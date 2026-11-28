@@ -26,6 +26,7 @@ import type { DivisionId } from '@/components/wow/nav/nav-brand-assets'
 import type { NavigationData } from '@/components/wow/nav/navigation-types'
 
 export type DivisionBrandProps = {
+  id: DivisionId
   homeHref: string
   logo: { light: string; dark: string }
   logoAlt: string
@@ -537,6 +538,7 @@ function resourcesTaglineFor(config: DivisionSiteConfig): string {
 export function getDivisionChrome(divisionId: DivisionId): DivisionChrome {
   const config = divisionSiteConfigs[divisionId]
   const brand: DivisionBrandProps = {
+    id: config.id,
     homeHref: config.homeHref,
     logo: config.logo,
     logoAlt: config.logoAlt,

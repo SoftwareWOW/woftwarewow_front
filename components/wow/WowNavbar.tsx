@@ -21,7 +21,6 @@ import {
 } from 'lucide-react'
 import { useLenis } from 'lenis/react'
 import { useTheme } from 'next-themes'
-import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/utils/cn'
@@ -29,6 +28,7 @@ import LanguageSwitcher from './LanguageSwitcher'
 import type { NavigationData } from './nav/navigation-types'
 import { navbarSuperagencyLogoClass } from './nav/nav-brand-assets'
 import { WowSuperagencyLogo } from './nav/WowSuperagencyLogo'
+import WowDivisionBrandSwitcher from './nav/WowDivisionBrandSwitcher'
 import { navPillActiveClass, navPillInactiveClass } from './nav/nav-interaction-styles'
 import WowMegaMenuPanel from './nav/WowMegaMenuPanel'
 import WowMobileBottomNav from './nav/WowMobileBottomNav'
@@ -72,6 +72,7 @@ export default function WowNavbar({
   const [languageOpen, setLanguageOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [navbarHidden, setNavbarHidden] = useState(false)
+  const [divisionConfirming, setDivisionConfirming] = useState(false)
 
   const actionMenuRef = useRef<HTMLDivElement>(null)
   const navContainerRef = useRef<HTMLDivElement>(null)
@@ -307,146 +308,141 @@ export default function WowNavbar({
                 />
               </Link>
             ) : (
-              <Link
-                href={brand.homeHref}
-                className="relative z-[1001] flex min-w-0 shrink items-center ps-2 md:w-[150px] md:ps-3 lg:w-[200px] lg:ps-5"
-                onMouseEnter={closeMegaMenu}
-                onFocus={closeMegaMenu}
-              >
-                <Image
-                  className="h-[20px] w-auto max-w-[calc(100vw-96px)] dark:hidden"
-                  src={brand.logo.light}
-                  alt={brand.logoAlt}
-                  width={200}
-                  height={24}
-                  unoptimized
-                  priority
-                />
-                <Image
-                  className="hidden h-[20px] w-auto max-w-[calc(100vw-96px)] dark:block"
-                  src={brand.logo.dark}
-                  alt={brand.logoAlt}
-                  width={200}
-                  height={24}
-                  unoptimized
-                  priority
-                />
-              </Link>
-            )}
-
-            <ul className="hidden min-w-0 flex-1 items-center justify-center md:flex md:gap-0 lg:gap-1 xl:gap-0">
-              {navData.items.map((item) => {
-                if (isDivisionNavLinkItem(item)) {
-                  return (
-                    <li key={item.id} className="shrink">
-                      <WowNavLink
-                        href={item.href}
-                        className={pillClass(false)}
-                        onMouseEnter={closeMegaMenu}
-                        onFocus={closeMegaMenu}
-                      >
-                        {item.label}
-                      </WowNavLink>
-                    </li>
-                  )
-                }
-
-                const isActive = activeMenuId === item.id
-
-                return (
-                  <li key={item.id} className="shrink">
-                    <button
-                      type="button"
-                      onMouseEnter={() => openMegaMenu(item.id)}
-                      onFocus={() => openMegaMenu(item.id)}
-                      onClick={() => (isActive ? closeMegaMenu() : openMegaMenu(item.id))}
-                      className={pillClass(isActive)}
-                      aria-expanded={isActive}
-                      aria-haspopup="true"
-                    >
-                      {item.label}
-
-                      <span
-                        className={`flex shrink-0 transition-transform duration-300 ${
-                          isActive ? '' : 'rotate-180'
-                        }`}
-                      >
-                        <ChevronDown
-                          aria-hidden
-                          className={`h-3 w-5 shrink-0 transition-colors duration-300 ${
-                            isActive
-                              ? 'stroke-black text-black dark:stroke-white dark:text-white'
-                              : 'stroke-current text-current dark:stroke-dark-100 dark:text-dark-100 dark:group-hover/nav-pill:stroke-white dark:group-hover/nav-pill:text-white'
-                          }`}
-                          strokeWidth={1.2}
-                        />
-                      </span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-
-            <div
-              className="relative z-[1002]"
-              ref={actionMenuRef}
-              onMouseEnter={openActionMenuOnDesktop}
-              onMouseLeave={closeActionMenuOnDesktop}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.innerWidth < 768) {
-                    setActionMenuOpen((open) => !open)
-                    setActiveMenuId(null)
+              <WowDivisionBrandSwitcher
+                divisionId={brand.id}
+                homeHref={brand.homeHref}
+                logo={brand.logo}
+                logoAlt={brand.logoAlt}
+                onOpenChange={(open) => {
+                  if (open) {
+                    closeMegaMenu()
+                    setActionMenuOpen(false)
+                    setNavbarHidden(false)
                   }
                 }}
-                className={`${actionBtnClass} ${actionMenuOpen ? 'bg-primary/80' : ''}`}
-                aria-label={actionMenuOpen ? navbar.closeActions : navbar.openActions}
-                aria-expanded={actionMenuOpen}
-              >
-                {mainIcon}
-              </button>
+                onConfirmingChange={setDivisionConfirming}
+              />
+            )}
 
-              {actionMenuOpen && (
-                <div className="absolute -left-[6px] top-full z-50 flex flex-col gap-2 rounded-bl-lg rounded-br-lg bg-white p-2 dark:bg-dark">
-                  {mounted && (
+            {!divisionConfirming ? (
+              <ul className="hidden min-w-0 flex-1 items-center justify-center md:flex md:gap-0 lg:gap-1 xl:gap-0">
+                {navData.items.map((item) => {
+                  if (isDivisionNavLinkItem(item)) {
+                    return (
+                      <li key={item.id} className="shrink">
+                        <WowNavLink
+                          href={item.href}
+                          className={pillClass(false)}
+                          onMouseEnter={closeMegaMenu}
+                          onFocus={closeMegaMenu}
+                        >
+                          {item.label}
+                        </WowNavLink>
+                      </li>
+                    )
+                  }
+
+                  const isActive = activeMenuId === item.id
+
+                  return (
+                    <li key={item.id} className="shrink">
+                      <button
+                        type="button"
+                        onMouseEnter={() => openMegaMenu(item.id)}
+                        onFocus={() => openMegaMenu(item.id)}
+                        onClick={() => (isActive ? closeMegaMenu() : openMegaMenu(item.id))}
+                        className={pillClass(isActive)}
+                        aria-expanded={isActive}
+                        aria-haspopup="true"
+                      >
+                        {item.label}
+
+                        <span
+                          className={`flex shrink-0 transition-transform duration-300 ${
+                            isActive ? '' : 'rotate-180'
+                          }`}
+                        >
+                          <ChevronDown
+                            aria-hidden
+                            className={`h-3 w-5 shrink-0 transition-colors duration-300 ${
+                              isActive
+                                ? 'stroke-black text-black dark:stroke-white dark:text-white'
+                                : 'stroke-current text-current dark:stroke-dark-100 dark:text-dark-100 dark:group-hover/nav-pill:stroke-white dark:group-hover/nav-pill:text-white'
+                            }`}
+                            strokeWidth={1.2}
+                          />
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : (
+              <div className="hidden min-w-0 flex-1 md:block" aria-hidden />
+            )}
+
+            {!divisionConfirming ? (
+              <div
+                className="relative z-[1002]"
+                ref={actionMenuRef}
+                onMouseEnter={openActionMenuOnDesktop}
+                onMouseLeave={closeActionMenuOnDesktop}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.innerWidth < 768) {
+                      setActionMenuOpen((open) => !open)
+                      setActiveMenuId(null)
+                    }
+                  }}
+                  className={`${actionBtnClass} ${actionMenuOpen ? 'bg-primary/80' : ''}`}
+                  aria-label={actionMenuOpen ? navbar.closeActions : navbar.openActions}
+                  aria-expanded={actionMenuOpen}
+                >
+                  {mainIcon}
+                </button>
+
+                {actionMenuOpen && (
+                  <div className="absolute -left-[6px] top-full z-50 flex flex-col gap-2 rounded-bl-lg rounded-br-lg bg-white p-2 dark:bg-dark">
+                    {mounted && (
+                      <button
+                        type="button"
+                        className={actionBtnClass}
+                        aria-label={navbar.toggleDarkMode}
+                        onClick={handleToggleTheme}
+                      >
+                        {darkModeIcon}
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       className={actionBtnClass}
-                      aria-label={navbar.toggleDarkMode}
-                      onClick={handleToggleTheme}
+                      aria-label={navbar.changeLanguage}
+                      onClick={() => {
+                        setActionMenuOpen(false)
+                        setLanguageOpen(true)
+                      }}
                     >
-                      {darkModeIcon}
+                      {languageIcon}
                     </button>
-                  )}
 
-                  <button
-                    type="button"
-                    className={actionBtnClass}
-                    aria-label={navbar.changeLanguage}
-                    onClick={() => {
-                      setActionMenuOpen(false)
-                      setLanguageOpen(true)
-                    }}
-                  >
-                    {languageIcon}
-                  </button>
-
-                  <button
-                    type="button"
-                    className={actionBtnClass}
-                    aria-label={navbar.openMessages}
-                    onClick={() => {
-                      setActionMenuOpen(false)
-                      contactDialog?.open()
-                    }}
-                  >
-                    {messagesIcon}
-                  </button>
-                </div>
-              )}
-            </div>
+                    <button
+                      type="button"
+                      className={actionBtnClass}
+                      aria-label={navbar.openMessages}
+                      onClick={() => {
+                        setActionMenuOpen(false)
+                        contactDialog?.open()
+                      }}
+                    >
+                      {messagesIcon}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : null}
           </nav>
 
           {useMegaMenu && activeMenuId && menuItems.some((item) => item.id === activeMenuId) && (
