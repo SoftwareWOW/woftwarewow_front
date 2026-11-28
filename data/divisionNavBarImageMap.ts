@@ -18,174 +18,174 @@ export const divisionNavBarImageByNavId: Record<string, string> = {
   // WOW Marketing — services
   searchEngineOptimization: divisionNavBarImage(
     marketingServices,
-    '1. Search Engine Optimization 1.svg',
+    '1. Search Engine Optimization.jpg',
   ),
   payPerClickAdvertising: divisionNavBarImage(
     marketingServices,
-    '2. Pay-Per-Click Advertising 1.svg',
+    '2. Pay-Per-Click Advertising.jpg',
   ),
-  socialMediaMarketing: divisionNavBarImage(marketingServices, '3. Social Media Marketing 1.svg'),
-  contentMarketing: divisionNavBarImage(marketingServices, '4. Content Marketing 1.svg'),
-  emailMarketing: divisionNavBarImage(marketingServices, '5. Email marketing 1.svg'),
+  socialMediaMarketing: divisionNavBarImage(marketingServices, '3. Social Media Marketing.jpg'),
+  contentMarketing: divisionNavBarImage(marketingServices, '4. Content Marketing.jpg'),
+  emailMarketing: divisionNavBarImage(marketingServices, '5. Email marketing.jpg'),
   marketingAutomationService: divisionNavBarImage(
     marketingServices,
-    '6. Marketing Automation 1.svg',
+    '6. Marketing Automation.jpg',
   ),
-  leadGenerationService: divisionNavBarImage(marketingServices, '7. Lead Generation 1.svg'),
-  analyticsReporting: divisionNavBarImage(marketingServices, '8. Analytics & Reporting 1.svg'),
-  localSeo: divisionNavBarImage(marketingServices, '9. Local SEO 1.svg'),
-  digitalStrategy: divisionNavBarImage(marketingServices, '10. Digital Strategy 1.svg'),
+  leadGenerationService: divisionNavBarImage(marketingServices, '7. Lead Generation.jpg'),
+  analyticsReporting: divisionNavBarImage(marketingServices, '8. Analytics & Reporting.jpg'),
+  localSeo: divisionNavBarImage(marketingServices, '9. Local SEO.jpg'),
+  digitalStrategy: divisionNavBarImage(marketingServices, '10. Digital Strategy.jpg'),
 
   // WOW Marketing — solutions
   brandAwarenessVisibility: divisionNavBarImage(
     marketingSolutions,
-    '1. Brand Awareness & Visibility 1.svg',
+    '1. Brand Awareness & Visibility.jpg',
   ),
   leadGenerationCustomerAcquisition: divisionNavBarImage(
     marketingSolutions,
-    '2. Lead Generation & Customer Acquisition 1.svg',
+    '2. Lead Generation & Customer Acquisition.jpg',
   ),
   ecommerceSalesGrowth: divisionNavBarImage(
     marketingSolutions,
-    '3. eCommerce & Sales Growth 1.svg',
+    '3. eCommerce & Sales Growth.jpg',
   ),
   productLaunchGoToMarket: divisionNavBarImage(
     marketingSolutions,
-    '4. Product Launch & Go-to-Market 1.svg',
+    '4. Product Launch & Go-to-Market.jpg',
   ),
   customerRetentionEngagement: divisionNavBarImage(
     marketingSolutions,
-    '5. Customer Retention & Engagement 1.svg',
+    '5. Customer Retention & Engagement.jpg',
   ),
   marketingPerformanceOptimization: divisionNavBarImage(
     marketingSolutions,
-    '6. Marketing Performance & Optimization 1.svg',
+    '6. Marketing Performance & Optimization.jpg',
   ),
 
   // SoftwareWOW — services
-  customSoftwareDevelopment: divisionNavBarImage(softwareServices, '1. Custom software 1.svg'),
-  webApplications: divisionNavBarImage(softwareServices, '2. Web & Mobile app 1.svg'),
-  mobileApplications: divisionNavBarImage(softwareServices, '2. Web & Mobile app 1.svg'),
-  businessSystemsAutomation: divisionNavBarImage(softwareServices, '3. Business system 1.svg'),
+  customSoftwareDevelopment: divisionNavBarImage(softwareServices, '1. Custom software.jpg'),
+  webApplications: divisionNavBarImage(softwareServices, '2. Web & Mobile app.jpg'),
+  mobileApplications: divisionNavBarImage(softwareServices, '2. Web & Mobile app.jpg'),
+  businessSystemsAutomation: divisionNavBarImage(softwareServices, '3. Business system.jpg'),
   productDesignPrototyping: divisionNavBarImage(
     softwareServices,
-    '4. Product Design & Prototyping 1.svg',
+    '4. Product Design & Prototyping.jpg',
   ),
   integrationsModernization: divisionNavBarImage(
     softwareServices,
-    '5. Integrations & Modernization 1.svg',
+    '5. Integrations & Modernization.jpg',
   ),
   softwareSupportImprovement: divisionNavBarImage(
     softwareServices,
-    '6. Software Support & Improvement 1.svg',
+    '6. Software Support & Improvement.jpg',
   ),
 
   // SoftwareWOW — solutions
-  manageMyBusiness: divisionNavBarImage(softwareSolutions, '1. Manage My Business 1.svg'),
-  serveMyCustomers: divisionNavBarImage(softwareSolutions, '2. Serve My Customers 1.svg'),
-  launchDigitalProduct: divisionNavBarImage(softwareSolutions, '3. Launch a Digital Product 1.svg'),
-  connectMyTools: divisionNavBarImage(softwareSolutions, '4. Connect My Tools 1.svg'),
+  manageMyBusiness: divisionNavBarImage(softwareSolutions, '1. Manage My Business.jpg'),
+  serveMyCustomers: divisionNavBarImage(softwareSolutions, '2. Serve My Customers.jpg'),
+  launchDigitalProduct: divisionNavBarImage(softwareSolutions, '3. Launch a Digital Product.jpg'),
+  connectMyTools: divisionNavBarImage(softwareSolutions, '4. Connect My Tools.jpg'),
   createMobileExperience: divisionNavBarImage(
     softwareSolutions,
-    '5. Create a Mobile Experience 1.svg',
+    '5. Create a Mobile Experience.jpg',
   ),
 
   // WOW Websites
-  businessWebsites: divisionNavBarImage(websites, '1. Business Websites 1.svg'),
-  ecommerceWebsites: divisionNavBarImage(websites, '2. eCommerce Websites 1.svg'),
-  websiteRedesigns: divisionNavBarImage(websites, '3. Website Redesigns 1.svg'),
-  landingPages: divisionNavBarImage(websites, '4. Landing pages 1.svg'),
-  accessibleWebExperiences: divisionNavBarImage(websites, '5.Accessible Web Experiences 1.svg'),
-  multilingualWebsites: divisionNavBarImage(websites, '6. Multilingual Websites 1.svg'),
-  websiteOptimization: divisionNavBarImage(websites, '7. Website Optimization 1.svg'),
-  conversionOptimization: divisionNavBarImage(websites, '8. Conversion Optimization 1.svg'),
+  businessWebsites: divisionNavBarImage(websites, '1. Business Websites.jpg'),
+  ecommerceWebsites: divisionNavBarImage(websites, '2. eCommerce Websites.jpg'),
+  websiteRedesigns: divisionNavBarImage(websites, '3. Website Redesigns.jpg'),
+  landingPages: divisionNavBarImage(websites, '4. Landing pages.jpg'),
+  accessibleWebExperiences: divisionNavBarImage(websites, '5.Accessible Web Experiences.jpg'),
+  multilingualWebsites: divisionNavBarImage(websites, '6. Multilingual Websites.jpg'),
+  websiteOptimization: divisionNavBarImage(websites, '7. Website Optimization.jpg'),
+  conversionOptimization: divisionNavBarImage(websites, '8. Conversion Optimization.jpg'),
 
   // WOW Design
-  brandIdentityStrategy: divisionNavBarImage(design, '1. Brand Identity & Strategy 1.svg'),
-  graphicMarketingDesign: divisionNavBarImage(design, '2. Graphic & Marketing Design 1.svg'),
-  uiUxDigitalDesign: divisionNavBarImage(design, '3. UI UX Design 1.svg'),
+  brandIdentityStrategy: divisionNavBarImage(design, '1. Brand Identity & Strategy.jpg'),
+  graphicMarketingDesign: divisionNavBarImage(design, '2. Graphic & Marketing Design.jpg'),
+  uiUxDigitalDesign: divisionNavBarImage(design, '3. UI UX Design.jpg'),
   videoMotionCreativeContent: divisionNavBarImage(
     design,
-    '4. Video, Motion & Creative Content 1.svg',
+    '4. Video, Motion & Creative Content.jpg',
   ),
 
   // WOW Intelligent — AI solutions
   aiAssistantsChatbots: divisionNavBarImage(
     intelligentAi,
-    '1. AI Assistants & Chatbots 1.svg',
+    '1. AI Assistants & Chatbots.jpg',
   ),
-  intelligentAutomation: divisionNavBarImage(intelligentAi, '2. Intelligent Automation 1.svg'),
+  intelligentAutomation: divisionNavBarImage(intelligentAi, '2. Intelligent Automation.jpg'),
   businessIntelligencePredictiveInsights: divisionNavBarImage(
     intelligentAi,
-    '3. Business Intelligence & Predictive Insights 1.svg',
+    '3. Business Intelligence & Predictive Insights.jpg',
   ),
 
   // WOW Intelligent — use cases
-  useCaseSales: divisionNavBarImage(intelligentUseCases, '1. Sales (2) 1.svg'),
-  useCaseMarketing: divisionNavBarImage(intelligentUseCases, '2. Marketing 1.svg'),
-  useCaseCustomerService: divisionNavBarImage(intelligentUseCases, '3. Customer Service 1.svg'),
-  useCaseOperations: divisionNavBarImage(intelligentUseCases, '4. Operations 1.svg'),
+  useCaseSales: divisionNavBarImage(intelligentUseCases, '1. Sales (2).jpg'),
+  useCaseMarketing: divisionNavBarImage(intelligentUseCases, '2. Marketing.jpg'),
+  useCaseCustomerService: divisionNavBarImage(intelligentUseCases, '3. Customer Service.jpg'),
+  useCaseOperations: divisionNavBarImage(intelligentUseCases, '4. Operations.jpg'),
 
   // WOW Accelerate — services
-  leadGeneration: divisionNavBarImage(accelerateServices, '1. Lead Generation.svg'),
+  leadGeneration: divisionNavBarImage(accelerateServices, '1. Lead Generation.jpg'),
   appointmentSettingOutreach: divisionNavBarImage(
     accelerateServices,
-    '7. Appointment Setting & Outreach 1.svg',
+    '7. Appointment Setting & Outreach.jpg',
   ),
   salesFunnelDevelopment: divisionNavBarImage(
     accelerateServices,
-    '2. Sales Funnel Development.svg',
+    '2. Sales Funnel Development.jpg',
   ),
   leadQualificationNurturing: divisionNavBarImage(
     accelerateServices,
-    '8. Lead Qualification & Nurturing 1.svg',
+    '8. Lead Qualification & Nurturing.jpg',
   ),
   crmSetupOptimization: divisionNavBarImage(
     accelerateServices,
-    '3. CRM Setup & Optimization.svg',
+    '3. CRM Setup & Optimization.jpg',
   ),
-  salesAutomation: divisionNavBarImage(accelerateServices, '4. Sales Automation 1.svg'),
+  salesAutomation: divisionNavBarImage(accelerateServices, '4. Sales Automation.jpg'),
   salesAnalyticsReporting: divisionNavBarImage(
     accelerateServices,
-    '5. Sales Analytics & Reporting.svg',
+    '5. Sales Analytics & Reporting.jpg',
   ),
   salesProcessOptimization: divisionNavBarImage(
     accelerateServices,
-    '6. Sales Process Optimization 1.svg',
+    '6. Sales Process Optimization.jpg',
   ),
 
   // WOW Accelerate — solutions
   leadGenerationOutbound: divisionNavBarImage(
     accelerateSolutions,
-    '1. Lead Generation & Outbound 1.svg',
+    '1. Lead Generation & Outbound.jpg',
   ),
   salesFunnelsConversion: divisionNavBarImage(
     accelerateSolutions,
-    '2.  Sales Funnels & Conversion 1.svg',
+    '2.  Sales Funnels & Conversion.jpg',
   ),
-  crmSalesSystems: divisionNavBarImage(accelerateSolutions, '3. CRM & Sales Systems 1.svg'),
+  crmSalesSystems: divisionNavBarImage(accelerateSolutions, '3. CRM & Sales Systems.jpg'),
   salesAutomationEnablement: divisionNavBarImage(
     accelerateSolutions,
-    '4. Sales Automation & Enablement 1.svg',
+    '4. Sales Automation & Enablement.jpg',
   ),
 
   // WOW Social
   socialMediaStrategyManagement: divisionNavBarImage(
     social,
-    '1. Social Media Strategy & Management 1.svg',
+    '1. Social Media Strategy & Management.jpg',
   ),
   socialInfluencerContentCreation: divisionNavBarImage(
     social,
-    '2. Social & Influencer Content Creation 1.svg',
+    '2. Social & Influencer Content Creation.jpg',
   ),
   paidSocialAdvertisingCommunityManagement: divisionNavBarImage(
     social,
-    'Social Media Growth Campaign 1.svg',
+    '3. Paid Social Advertising & Community Management.jpg',
   ),
 
   // WOW Host — hosting services only (solutions keep landing-nav fallbacks)
-  sharedWebHosting: divisionNavBarImage(host, 'Hyper-Realistic Blue-Lit Data Center 1.svg'),
-  vpsHosting: divisionNavBarImage(host, 'Futuristic Purple-Glowing VPS Server 1.svg'),
-  dedicatedServers: divisionNavBarImage(host, 'Futuristic Data Center Light Trails 1.svg'),
-  cloudHosting: divisionNavBarImage(host, 'Glowing Lavender Cloud in Purple Void 1.svg'),
+  sharedWebHosting: divisionNavBarImage(host, '1. Shared Web Hosting.jpg'),
+  vpsHosting: divisionNavBarImage(host, '2. VPS Hosting.jpg'),
+  dedicatedServers: divisionNavBarImage(host, '3. Dedicated Servers.jpg'),
+  cloudHosting: divisionNavBarImage(host, '4. Cloud Hosting.jpg'),
 }

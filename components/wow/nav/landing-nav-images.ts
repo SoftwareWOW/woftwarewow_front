@@ -4,12 +4,21 @@ export const LANDING_NAV_BASE = '/images/wow/LandingPageNaveBare'
 /** Division-specific mega-menu detail art in `public/images/wow/divisions_nav_bar`. */
 export const DIVISION_NAV_BAR_BASE = '/images/wow/divisions_nav_bar'
 
-export function landingNavImage(filename: string): string {
-  return `${LANDING_NAV_BASE}/${encodeURIComponent(filename)}`
+function encodeNavPath(...pathSegments: string[]): string {
+  return pathSegments
+    .flatMap((segment) => segment.split('/'))
+    .filter(Boolean)
+    .map((segment) => encodeURIComponent(segment))
+    .join('/')
+}
+
+/** Path segments under LandingPageNaveBare (e.g. `landingNavImage('Company', 'SoftwareWOW.jpg')`). */
+export function landingNavImage(...pathSegments: string[]): string {
+  return `${LANDING_NAV_BASE}/${encodeNavPath(...pathSegments)}`
 }
 
 export function divisionNavBarImage(...pathSegments: string[]): string {
-  return `${DIVISION_NAV_BAR_BASE}/${pathSegments.map((segment) => encodeURIComponent(segment)).join('/')}`
+  return `${DIVISION_NAV_BAR_BASE}/${encodeNavPath(...pathSegments)}`
 }
 
 /** Replaces legacy `/images/wow/nav/cards/*` files that now have SVG equivalents. */
