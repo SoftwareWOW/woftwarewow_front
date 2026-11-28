@@ -1,0 +1,88 @@
+import SalesJourneyGap from '@/app/[locale]/accelerate/services/sales-process-optimization/_components/SalesJourneyGap'
+import MarketingUseCaseAdvantageSection from '@/app/[locale]/intelligence/use-cases/marketing/_components/MarketingUseCaseAdvantageSection'
+import LandingPagesAdvantageSection from '@/app/[locale]/websites/services/landing-pages/_components/LandingPagesAdvantageSection'
+import LandingPagesProcessSection from '@/app/[locale]/websites/services/landing-pages/_components/LandingPagesProcessSection'
+import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
+import type { Locale } from '@/i18n/config'
+import type { Metadata } from 'next'
+import { setRequestLocale } from 'next-intl/server'
+import NetworkingCommunityHero from './_components/NetworkingCommunityHero'
+import { CONTENT, NETWORKING_COMMUNITY_PAGE_METADATA } from './_content/page-content'
+
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params
+  return {
+    title: NETWORKING_COMMUNITY_PAGE_METADATA.title,
+    description: NETWORKING_COMMUNITY_PAGE_METADATA.description,
+    openGraph: {
+      title: NETWORKING_COMMUNITY_PAGE_METADATA.title,
+      description: NETWORKING_COMMUNITY_PAGE_METADATA.description,
+      type: 'website',
+    },
+    alternates: {
+      canonical: `/${locale}/events/solutions/networking-community`,
+    },
+  }
+}
+
+export default async function NetworkingCommunityPage({ params }: Props) {
+  const { locale } = await params
+  setRequestLocale(locale as Locale)
+
+  const { hero, challenge, whatWeCreate, connectionAdvantage, process, cta } = CONTENT
+
+  return (
+    <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
+      {/* 1. Hero — host ProfessionalEmailHero / websites AccessibleWebHero (SalesRevenueHero / Home-25) */}
+      <NetworkingCommunityHero
+        badgeTitle={hero.badgeTitle}
+        title={hero.title}
+        italicTitle={hero.italicTitle}
+        description={hero.description}
+        images={[...hero.images]}
+        primaryCta={hero.primaryCta}
+        secondaryCta={hero.secondaryCta}
+        headingId="networking-community-hero-heading"
+      />
+
+      {/* 2. The Challenge — intelligence MarketingUseCaseAdvantageSection (Home-02 ProcessV2 four hover columns) */}
+      <MarketingUseCaseAdvantageSection
+        eyebrow={challenge.eyebrow}
+        title={challenge.title}
+        description={challenge.description}
+        pillars={[...challenge.pillars]}
+      />
+
+      {/* 3. What We Create — accelerate SalesJourneyGap (Home-19 ElevateBrandV2 numbered rows) */}
+      <SalesJourneyGap
+        eyebrow={whatWeCreate.eyebrow}
+        title={whatWeCreate.title}
+        body={whatWeCreate.body}
+        stages={[...whatWeCreate.stages]}
+      />
+
+      {/* 4. The Connection Advantage — websites LandingPagesAdvantageSection (BuiltAroundPeople media left + list right) */}
+      <LandingPagesAdvantageSection
+        eyebrow={connectionAdvantage.eyebrow}
+        title={connectionAdvantage.title}
+        description={connectionAdvantage.description}
+        benefits={[...connectionAdvantage.benefits]}
+        image={connectionAdvantage.image}
+      />
+
+      {/* 5. Our Event Process — websites LandingPagesProcessSection (analytics ModernizationPath 4-step timeline) */}
+      <LandingPagesProcessSection
+        eyebrow={process.eyebrow}
+        titleBefore={process.titleBefore}
+        titleAccent={process.titleAccent}
+        description={process.description}
+        steps={[...process.steps]}
+      />
+
+      {/* 6. General CTA — WowGrowthCta */}
+      <WowGrowthCta accentText={cta.accentText} mainText={cta.mainText} ariaLabel={cta.ariaLabel} />
+    </div>
+  )
+}
