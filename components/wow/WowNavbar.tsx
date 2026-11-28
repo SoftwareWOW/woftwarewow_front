@@ -381,13 +381,17 @@ export default function WowNavbar({
               <div className="hidden min-w-0 flex-1 md:block" aria-hidden />
             )}
 
-            {!divisionConfirming ? (
-              <div
-                className="relative z-[1002]"
-                ref={actionMenuRef}
-                onMouseEnter={openActionMenuOnDesktop}
-                onMouseLeave={closeActionMenuOnDesktop}
-              >
+            {/* Keep the actions button on mobile while confirming; hide only on desktop confirm. */}
+            <div
+              className={cn(
+                'relative z-[1002]',
+                divisionConfirming && 'max-md:flex md:hidden',
+                !divisionConfirming && 'flex',
+              )}
+              ref={actionMenuRef}
+              onMouseEnter={openActionMenuOnDesktop}
+              onMouseLeave={closeActionMenuOnDesktop}
+            >
                 <button
                   type="button"
                   onClick={() => {
@@ -441,8 +445,7 @@ export default function WowNavbar({
                     </button>
                   </div>
                 )}
-              </div>
-            ) : null}
+            </div>
           </nav>
 
           {useMegaMenu && activeMenuId && menuItems.some((item) => item.id === activeMenuId) && (

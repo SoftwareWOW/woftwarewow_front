@@ -9,7 +9,7 @@ import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
 import { Check, X } from 'lucide-react'
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 'react'
 
 /** Canonical switcher order — all public divisions. */
 export const DIVISION_SWITCHER_ORDER: readonly DivisionId[] = [
@@ -56,13 +56,13 @@ type WowDivisionBrandSwitcherProps = {
   className?: string
 }
 
-/** Match header action-button height so the switcher never grows the nav bar. */
+/** Match header action-button height so the switcher never grows the nav bar (desktop). */
 const switcherHeightClass = 'h-[52px] md:h-[56px] lg:h-[65px] xl:h-[79px]'
 
 const rowHeightClass = 'h-[26px] md:h-[28px] lg:h-[32px] xl:h-[38px]'
 
 const confirmBtnClass =
-  'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[52px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
+  'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[44px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
 
 const markClass =
   'h-[14px] w-auto max-w-full object-contain object-left md:h-[15px] lg:h-[16px] xl:h-[18px]'
@@ -104,13 +104,145 @@ function DivisionMark({
 
 function ParentCompanyRow({ className }: { className?: string }) {
   return (
-    <div className={cn('flex min-w-0 items-center gap-2', className)}>
+    <div className={cn('flex w-max max-w-full items-center gap-1.5 sm:gap-2', className)}>
       <WowSuperagencyLogo
-        className={cn(markClass, 'max-w-[min(100%,9.5rem)] shrink-0 xl:max-w-[11rem]')}
+        className={cn(markClass, 'max-w-[7.25rem] shrink-0 sm:max-w-[8.75rem] xl:max-w-[10.5rem]')}
       />
-      <span className="shrink-0 font-outfit text-[9px] font-light leading-none tracking-[0.02em] text-black/45 dark:text-[#808080] md:text-[10px]">
+      <span className="shrink-0 self-center whitespace-nowrap font-outfit text-[9px] font-light leading-none tracking-[0.02em] text-black/55 dark:text-[#B0B0B0] md:text-[10px]">
         Parent Company
       </span>
+    </div>
+  )
+}
+
+function DivisionList({
+  listId,
+  scrollRef,
+  divisionId,
+  onSelectSuperagency,
+  onSelectDivision,
+  className,
+  rowClassName,
+}: {
+  listId: string
+  scrollRef: RefObject<HTMLDivElement | null>
+  divisionId: DivisionId
+  onSelectSuperagency: () => void
+  onSelectDivision: (id: DivisionId) => void
+  className?: string
+  rowClassName?: string
+}) {
+  return (
+    <div
+      ref={scrollRef}
+      id={listId}
+      data-nav-scroll-lock-exempt
+      className={cn(
+        'h-full overflow-y-scroll overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0',
+        className,
+      )}
+      style={{
+        maskImage: 'linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%)',
+        WebkitMaskImage:
+          'linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%)',
+      }}
+    >
+      <button
+        type="button"
+        role="option"
+        aria-label="WOW Superagency, Parent Company"
+        aria-selected={false}
+        className={cn('flex w-full items-center px-0 opacity-80 transition-opacity hover:opacity-100', rowClassName ?? rowHeightClass)}
+        onClick={onSelectSuperagency}
+      >
+        <ParentCompanyRow />
+      </button>
+
+      {DIVISION_SWITCHER_ORDER.map((id) => {
+        const isActive = id === divisionId
+        return (
+          <button
+            key={id}
+            type="button"
+            role="option"
+            aria-label={DIVISION_SWITCHER_LABELS[id]}
+            aria-selected={isActive}
+            className={cn(
+              'flex w-full items-center px-0 transition-opacity',
+              isActive ? 'opacity-100' : 'opacity-80 hover:opacity-100',
+              rowClassName ?? rowHeightClass,
+            )}
+            onClick={() => onSelectDivision(id)}
+          >
+            <DivisionMark id={id} />
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function ConfirmPreview({
+  pending,
+  onCancel,
+  className,
+}: {
+  pending: PendingTarget
+  onCancel: () => void
+  className?: string
+}) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        'flex min-w-0 flex-col justify-center gap-1 overflow-hidden rounded-radius-sm border border-black/10 bg-black/[0.03] px-3 py-1.5 text-left dark:border-white/10 dark:bg-white/[0.06] md:gap-1.5 md:px-4',
+        className,
+      )}
+      aria-label="Change selected division"
+      onClick={onCancel}
+    >
+      <ParentCompanyRow />
+      {pending.kind === 'division' ? (
+        <span className="block min-w-0 overflow-hidden">
+          <DivisionMark id={pending.id} faded />
+        </span>
+      ) : (
+        <span className="font-outfit text-[10px] font-light text-black/40 dark:text-white/40 md:text-[11px]">
+          WOW Superagency
+        </span>
+      )}
+    </button>
+  )
+}
+
+function ConfirmActions({
+  onCancel,
+  onConfirm,
+}: {
+  onCancel: () => void
+  onConfirm: () => void
+}) {
+  return (
+    <div className="flex shrink-0 items-center gap-2 md:gap-3">
+      <button
+        type="button"
+        className={cn(
+          confirmBtnClass,
+          'border border-black/15 bg-white text-black hover:bg-black/5 dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:bg-white/5',
+        )}
+        aria-label="Cancel division switch"
+        onClick={onCancel}
+      >
+        <X className="size-5 !stroke-current md:size-7 lg:size-8 xl:size-9" strokeWidth={2} aria-hidden />
+      </button>
+      <button
+        type="button"
+        className={cn(confirmBtnClass, 'bg-primary text-white hover:bg-primary/80')}
+        aria-label="Confirm and visit selected division"
+        onClick={onConfirm}
+      >
+        <Check className="size-5 !stroke-white md:size-7 lg:size-8 xl:size-9" strokeWidth={2.5} aria-hidden />
+      </button>
     </div>
   )
 }
@@ -128,13 +260,22 @@ export default function WowDivisionBrandSwitcher({
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const mobileScrollRef = useRef<HTMLDivElement>(null)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const coarsePointerRef = useRef(false)
 
   const [mounted, setMounted] = useState(false)
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState<PendingTarget | null>(null)
+  const [mobilePanelTop, setMobilePanelTop] = useState(0)
   const confirming = pending !== null
+  const isInteractive = open || confirming
+
+  const updateMobilePanelTop = useCallback(() => {
+    const nav = rootRef.current?.closest('nav')
+    if (!nav) return
+    setMobilePanelTop(nav.getBoundingClientRect().bottom + 8)
+  }, [])
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current) {
@@ -178,6 +319,17 @@ export default function WowDivisionBrandSwitcher({
   }, [confirming, onConfirmingChange])
 
   useEffect(() => {
+    if (!isInteractive) return
+    updateMobilePanelTop()
+    window.addEventListener('resize', updateMobilePanelTop)
+    window.addEventListener('scroll', updateMobilePanelTop, true)
+    return () => {
+      window.removeEventListener('resize', updateMobilePanelTop)
+      window.removeEventListener('scroll', updateMobilePanelTop, true)
+    }
+  }, [isInteractive, updateMobilePanelTop])
+
+  useEffect(() => {
     if (!open) return
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -211,17 +363,24 @@ export default function WowDivisionBrandSwitcher({
 
   useEffect(() => {
     if (!open || confirming) return
-    const el = scrollRef.current
-    if (!el) return
 
-    const onWheel = (event: WheelEvent) => {
-      event.stopPropagation()
-      event.preventDefault()
-      el.scrollTop += event.deltaY
+    const bindWheel = (el: HTMLDivElement | null) => {
+      if (!el) return () => {}
+      const onWheel = (event: WheelEvent) => {
+        event.stopPropagation()
+        event.preventDefault()
+        el.scrollTop += event.deltaY
+      }
+      el.addEventListener('wheel', onWheel, { passive: false })
+      return () => el.removeEventListener('wheel', onWheel)
     }
 
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
+    const cleanDesktop = bindWheel(scrollRef.current)
+    const cleanMobile = bindWheel(mobileScrollRef.current)
+    return () => {
+      cleanDesktop()
+      cleanMobile()
+    }
   }, [confirming, open])
 
   const handleSelectSuperagency = () => {
@@ -250,18 +409,58 @@ export default function WowDivisionBrandSwitcher({
     onConfirmingChange?.(false)
   }
 
-  const isInteractive = open || confirming
+  const idleLogo = (
+    <Link
+      href={homeHref}
+      className="flex min-w-0 items-center"
+      aria-label={logoAlt}
+      aria-haspopup="listbox"
+      aria-expanded={isInteractive}
+      onFocus={() => {
+        if (mounted) openSwitcher()
+      }}
+      onClick={(event) => {
+        if (coarsePointerRef.current) {
+          event.preventDefault()
+          if (isInteractive) {
+            closeSwitcher()
+          } else {
+            openSwitcher()
+          }
+        }
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
+      <img
+        className="h-[20px] w-auto max-w-[calc(100vw-96px)] dark:hidden"
+        src={logo.light}
+        alt={logoAlt}
+        width={200}
+        height={24}
+        decoding="async"
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
+      <img
+        className="hidden h-[20px] w-auto max-w-[calc(100vw-96px)] dark:block"
+        src={logo.dark}
+        alt=""
+        width={200}
+        height={24}
+        decoding="async"
+      />
+    </Link>
+  )
 
   return (
     <div
       ref={rootRef}
       className={cn(
         'relative z-[1001] flex min-w-0 items-center',
-        confirming
-          ? 'min-w-0 flex-1 gap-3 md:gap-4 lg:gap-6'
-          : open
-            ? 'shrink ps-2 md:w-[220px] md:ps-3 lg:w-[260px] lg:ps-5 xl:w-[300px]'
-            : 'shrink ps-2 md:w-[150px] md:ps-3 lg:w-[200px] lg:ps-5',
+        /* Desktop confirming expands into the header; mobile keeps the idle logo slot. */
+        confirming ? 'md:min-w-0 md:flex-1 md:gap-4 lg:gap-6' : null,
+        !confirming && open
+          ? 'shrink ps-2 md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]'
+          : 'shrink ps-2 md:w-[150px] md:ps-3 lg:w-[200px] lg:ps-5',
         className,
       )}
       onMouseEnter={() => {
@@ -272,135 +471,79 @@ export default function WowDivisionBrandSwitcher({
         if (!confirming) scheduleClose()
       }}
     >
-      {!isInteractive ? (
-        <Link
-          href={homeHref}
-          className="flex min-w-0 items-center"
-          aria-label={logoAlt}
-          aria-haspopup="listbox"
-          onFocus={() => {
-            if (mounted) openSwitcher()
-          }}
-          onClick={(event) => {
-            if (coarsePointerRef.current) {
-              event.preventDefault()
-              openSwitcher()
-            }
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
-          <img
-            className="h-[20px] w-auto max-w-[calc(100vw-96px)] dark:hidden"
-            src={logo.light}
-            alt={logoAlt}
-            width={200}
-            height={24}
-            decoding="async"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
-          <img
-            className="hidden h-[20px] w-auto max-w-[calc(100vw-96px)] dark:block"
-            src={logo.dark}
-            alt=""
-            width={200}
-            height={24}
-            decoding="async"
-          />
-        </Link>
-      ) : confirming && pending ? (
-        <>
-          <button
-            type="button"
-            className={cn(
-              'flex min-w-0 flex-col justify-center gap-1.5 rounded-radius-sm border border-black/10 bg-black/[0.03] px-3 py-1.5 text-left dark:border-white/10 dark:bg-white/[0.06] md:gap-2 md:px-4 lg:min-w-[220px] xl:min-w-[260px]',
-              switcherHeightClass,
-            )}
-            aria-label="Change selected division"
-            onClick={handleCancelPending}
-          >
-            <ParentCompanyRow />
-            {pending.kind === 'division' ? (
-              <DivisionMark id={pending.id} faded />
-            ) : (
-              <span className="font-outfit text-[10px] font-light text-black/40 dark:text-white/40 md:text-[11px]">
-                WOW Superagency
-              </span>
-            )}
-          </button>
+      {/* Mobile always keeps the division logo in the header. Desktop replaces it when open. */}
+      <div className={cn(isInteractive && 'md:hidden')}>{idleLogo}</div>
 
-          <p className="hidden shrink-0 font-outfit text-[11px] font-light uppercase tracking-[0.16em] text-black/55 dark:text-white/80 sm:block md:text-xs lg:text-sm lg:tracking-[0.2em]">
-            Visit there?
-          </p>
-
-          <div className="ms-auto flex shrink-0 items-center gap-2 md:gap-3">
-            <button
-              type="button"
-              className={cn(
-                confirmBtnClass,
-                'border border-black/15 bg-white text-black hover:bg-black/5 dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:bg-white/5',
-              )}
-              aria-label="Cancel division switch"
-              onClick={handleCancelPending}
-            >
-              <X className="size-6 !stroke-current md:size-7 lg:size-8 xl:size-9" strokeWidth={2} aria-hidden />
-            </button>
-            <button
-              type="button"
-              className={cn(confirmBtnClass, 'bg-primary text-white hover:bg-primary/80')}
-              aria-label="Confirm and visit selected division"
-              onClick={handleConfirm}
-            >
-              <Check className="size-6 !stroke-white md:size-7 lg:size-8 xl:size-9" strokeWidth={2.5} aria-hidden />
-            </button>
+      {/* Desktop in-header UI */}
+      {isInteractive ? (
+        confirming && pending ? (
+          <div className="hidden min-w-0 flex-1 items-center gap-3 md:flex md:gap-4 lg:gap-6">
+            <ConfirmPreview
+              pending={pending}
+              onCancel={handleCancelPending}
+              className={cn(switcherHeightClass, 'min-w-[240px] lg:min-w-[280px] xl:min-w-[300px]')}
+            />
+            <p className="hidden shrink-0 font-outfit text-[11px] font-light uppercase tracking-[0.16em] text-black/55 dark:text-white/80 sm:block md:text-xs lg:text-sm lg:tracking-[0.2em]">
+              Visit there?
+            </p>
+            <div className="ms-auto">
+              <ConfirmActions onCancel={handleCancelPending} onConfirm={handleConfirm} />
+            </div>
           </div>
-        </>
-      ) : (
+        ) : (
+          <div
+            className={cn('relative hidden w-full min-w-0 overflow-hidden md:block', switcherHeightClass)}
+            role="listbox"
+            aria-label="Switch WOW division"
+            aria-owns={listId}
+            data-nav-scroll-lock-exempt
+          >
+            <DivisionList
+              listId={listId}
+              scrollRef={scrollRef}
+              divisionId={divisionId}
+              onSelectSuperagency={handleSelectSuperagency}
+              onSelectDivision={handleSelectDivision}
+            />
+          </div>
+        )
+      ) : null}
+
+      {/* Mobile panel — below the header, not inside it */}
+      {isInteractive ? (
         <div
-          className={cn('relative w-full min-w-0 overflow-hidden', switcherHeightClass)}
-          role="listbox"
-          aria-label="Switch WOW division"
-          aria-owns={listId}
+          className="fixed inset-x-[15px] z-[1005] md:hidden"
+          style={{ top: mobilePanelTop || undefined }}
           data-nav-scroll-lock-exempt
         >
-          <div
-            ref={scrollRef}
-            id={listId}
-            data-nav-scroll-lock-exempt
-            className="h-full overflow-y-scroll overscroll-contain [scrollbar-gutter:stable] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0"
-            style={{
-              maskImage:
-                'linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%)',
-              WebkitMaskImage:
-                'linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%)',
-            }}
-          >
-            <button
-              type="button"
-              role="option"
-              aria-label="WOW Superagency, Parent Company"
-              aria-selected={false}
-              className={cn('flex w-full items-center px-0', rowHeightClass)}
-              onClick={handleSelectSuperagency}
+          {confirming && pending ? (
+            <div className="flex items-center gap-2 rounded-radius-sm bg-white p-2 dark:bg-[#1F1F1F]">
+              <ConfirmPreview
+                pending={pending}
+                onCancel={handleCancelPending}
+                className="min-h-[52px] min-w-0 flex-1"
+              />
+              <ConfirmActions onCancel={handleCancelPending} onConfirm={handleConfirm} />
+            </div>
+          ) : (
+            <div
+              className="h-[56px] overflow-hidden rounded-radius-sm bg-white px-3 py-1 dark:bg-[#1F1F1F]"
+              role="listbox"
+              aria-label="Switch WOW division"
+              data-nav-scroll-lock-exempt
             >
-              <ParentCompanyRow />
-            </button>
-
-            {DIVISION_SWITCHER_ORDER.map((id) => (
-              <button
-                key={id}
-                type="button"
-                role="option"
-                aria-label={DIVISION_SWITCHER_LABELS[id]}
-                aria-selected={id === divisionId}
-                className={cn('flex w-full items-center px-0', rowHeightClass)}
-                onClick={() => handleSelectDivision(id)}
-              >
-                <DivisionMark id={id} />
-              </button>
-            ))}
-          </div>
+              <DivisionList
+                listId={`${listId}-mobile`}
+                scrollRef={mobileScrollRef}
+                divisionId={divisionId}
+                onSelectSuperagency={handleSelectSuperagency}
+                onSelectDivision={handleSelectDivision}
+                rowClassName="h-[28px]"
+              />
+            </div>
+          )}
         </div>
-      )}
+      ) : null}
     </div>
   )
 }
