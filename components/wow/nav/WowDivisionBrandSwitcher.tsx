@@ -141,18 +141,14 @@ function DivisionList({
         'h-full overflow-y-scroll overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0',
         className,
       )}
-      style={{
-        maskImage: 'linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%)',
-        WebkitMaskImage:
-          'linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%)',
-      }}
     >
       <button
         type="button"
         role="option"
         aria-label="WOW Superagency, Parent Company"
         aria-selected={false}
-        className={cn('flex w-full items-center px-0 opacity-80 transition-opacity hover:opacity-100', rowClassName ?? rowHeightClass)}
+        className={cn('flex w-full items-center px-0 transition-opacity', rowClassName ?? rowHeightClass)}
+        style={{ opacity: 0.3 }}
         onClick={onSelectSuperagency}
       >
         <ParentCompanyRow />
@@ -167,11 +163,8 @@ function DivisionList({
             role="option"
             aria-label={DIVISION_SWITCHER_LABELS[id]}
             aria-selected={isActive}
-            className={cn(
-              'flex w-full items-center px-0 transition-opacity',
-              isActive ? 'opacity-100' : 'opacity-80 hover:opacity-100',
-              rowClassName ?? rowHeightClass,
-            )}
+            className={cn('flex w-full items-center px-0 transition-opacity', rowClassName ?? rowHeightClass)}
+            style={{ opacity: isActive ? 1 : 0.3 }}
             onClick={() => onSelectDivision(id)}
           >
             <DivisionMark id={id} />
