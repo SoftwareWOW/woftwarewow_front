@@ -219,7 +219,7 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
         </div>
 
         <div
-          className="relative w-full px-11 sm:px-12 md:px-14 lg:px-16"
+          className="relative w-full lg:px-12"
           onMouseEnter={() => setIsAutoPlay(false)}
           onMouseLeave={() => setIsAutoPlay(true)}
         >
@@ -242,8 +242,8 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                     className="basis-full pl-4 md:basis-1/2 md:pl-6 lg:basis-1/3"
                   >
                     <RevealWrapper className="group mx-auto flex h-full w-full flex-col rounded-radius-md border border-[#1515151A] bg-background p-4 transition-colors duration-300 dark:border-[#EDF0F51A] sm:p-5">
-                      <Link href={project.href} className="mb-5 block overflow-hidden rounded-radius-md xl:mb-6">
-                        <figure className="overflow-hidden rounded-radius-md xl:aspect-[370/280]">
+                      <Link href={project.href} className="mb-5 block w-full overflow-hidden rounded-radius-md xl:mb-6">
+                        <figure className="aspect-[370/280] w-full overflow-hidden rounded-radius-md">
                           <Image
                             width={project.thumbnailWidth ?? 420}
                             height={project.thumbnailHeight ?? 320}
@@ -255,18 +255,18 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                         </figure>
                       </Link>
 
-                      <div className="flex flex-1 flex-col">
+                      <div className="flex flex-col lg:flex-1">
                         <Link href={project.href}>
                           <h3 className="text-[22px] font-normal leading-tight tracking-tight text-[#0D0D0D] transition-colors duration-300 group-hover:text-[#8b7cff] dark:text-[#F2F2F2] dark:group-hover:text-[#b794f4] md:text-[24px] lg:text-[27px]">
                             {project.title}
                           </h3>
                         </Link>
 
-                        <p className="mb-5 mt-3 line-clamp-2 text-base font-normal leading-[1.4] tracking-[0.4px] text-[#808080] md:mb-8 md:mt-4 md:text-lg">
+                        <p className="mb-5 mt-3 line-clamp-2 text-base font-normal leading-[1.4] tracking-[0.4px] text-[#808080] md:mt-4 md:text-lg lg:mb-8">
                           {project.description}
                         </p>
 
-                        <div className="mt-auto">
+                        <div className="lg:mt-auto">
                           <ButtonComponent href={project.href} variant={isFeatured ? 'primary' : 'white'}>
                             Read More
                           </ButtonComponent>
@@ -305,7 +305,7 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                 type="button"
                 onClick={() => handleManualNavigation('prev')}
                 aria-label="Previous case study"
-                className="absolute left-0 top-[28%] z-20 flex size-9 shrink-0 items-center justify-center rounded-radius-md border border-[#1515151A] bg-background text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] sm:size-10"
+                className="absolute left-0 top-[28%] z-20 hidden size-9 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex lg:size-10"
               >
                 <ChevronLeft className="size-5" strokeWidth={1.5} />
               </button>
@@ -314,7 +314,7 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                 type="button"
                 onClick={() => handleManualNavigation('next')}
                 aria-label="Next case study"
-                className="absolute right-0 top-[28%] z-20 flex size-9 shrink-0 items-center justify-center rounded-radius-md border border-[#1515151A] bg-background text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] sm:size-10"
+                className="absolute right-0 top-[28%] z-20 hidden size-9 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex lg:size-10"
               >
                 <ChevronRight className="size-5" strokeWidth={1.5} />
               </button>
