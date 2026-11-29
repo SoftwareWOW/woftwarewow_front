@@ -12,7 +12,7 @@ import { WowNavLink } from '@/components/wow/nav/WowNavLink'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Dictionary } from '@/i18n/types'
 import {
-  ArrowDown,
+  ArrowUpRight,
   ChevronDown,
   Globe,
   MessageCircle,
@@ -256,7 +256,21 @@ export default function WowNavbar({
 
   const handleToggleTheme = () => setTheme(currentTheme === 'dark' ? 'light' : 'dark')
 
-  const mainIcon = <ArrowDown aria-hidden className={iconClass} strokeWidth={2} />
+  /** Match WowProjects: up-right arrow with the same dual-arrow slide on hover. */
+  const mainIcon = (
+    <span className="relative size-7 overflow-hidden md:size-8 lg:size-9 xl:size-10">
+      <ArrowUpRight
+        aria-hidden
+        className="absolute left-1/2 top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 !stroke-white !text-white opacity-100 transition-all duration-500 group-hover:-translate-y-12 group-hover:translate-x-8 group-hover:opacity-0 md:size-8 lg:size-9 xl:size-10"
+        strokeWidth={2}
+      />
+      <ArrowUpRight
+        aria-hidden
+        className="absolute left-1/2 top-1/2 size-7 -translate-x-[140%] translate-y-[140%] !stroke-white !text-white opacity-0 transition-all duration-500 group-hover:-translate-x-1/2 group-hover:-translate-y-1/2 group-hover:opacity-100 md:size-8 lg:size-9 xl:size-10"
+        strokeWidth={2}
+      />
+    </span>
+  )
 
   const darkModeIcon =
     currentTheme === 'dark' ? (
@@ -359,7 +373,7 @@ export default function WowNavbar({
 
                         <span
                           className={`flex shrink-0 transition-transform duration-300 ${
-                            isActive ? '' : 'rotate-180'
+                            isActive ? 'rotate-180' : ''
                           }`}
                         >
                           <ChevronDown
