@@ -1,8 +1,16 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import {
+  Carousel,
+  CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useEffect, useMemo, useState } from 'react'
 import ButtonComponent from '../shared/ButtonComponent'
 import HeadingWithInstrument from '../shared/HeadingWithInstrument'
 import SectionLabel from '../shared/SectionLabel'
@@ -37,6 +45,8 @@ const articles = [
   },
 ]
 
+type GrowthArticle = (typeof articles)[number]
+
 type GrowthStrategiesProps = {
   eyebrow?: string
   titleBefore?: string
@@ -44,7 +54,7 @@ type GrowthStrategiesProps = {
   description?: string
   ctaLabel?: string
   ctaHref?: string
-  articles?: typeof articles
+  articles?: GrowthArticle[]
 }
 
 const GrowthStrategies = ({
@@ -56,30 +66,68 @@ const GrowthStrategies = ({
   ctaHref = '/blog',
   articles: articlesProp,
 }: GrowthStrategiesProps) => {
-  const articlesData = articlesProp ?? articles
+  const articlesData = useMemo(() => {
+    const source = articlesProp?.length ? articlesProp : articles
+    const seen = new Set<string>()
+    const unique: GrowthArticle[] = []
+
+    for (const article of source) {
+      const key = `${article.id}-${article.href}-${article.title}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      unique.push(article)
+    }
+
+    return unique
+  }, [articlesProp])
+
+  const [api, setApi] = useState<CarouselApi>()
+  const [snapCount, setSnapCount] = useState(0)
+  const [isAutoPlay, setIsAutoPlay] = useState(true)
+
+  useEffect(() => {
+    if (!api || !isAutoPlay || snapCount <= 1) return
+    const interval = setInterval(() => {
+      if (api.canScrollNext()) api.scrollNext()
+      else api.scrollTo(0)
+    }, 4000)
+    return () => clearInterval(interval)
+  }, [api, isAutoPlay, snapCount])
+
+  useEffect(() => {
+    if (!api) return
+
+    const sync = () => {
+      setSnapCount(api.scrollSnapList().length)
+    }
+
+    sync()
+    api.on('select', sync)
+    api.on('reInit', sync)
+    return () => {
+      api.off('select', sync)
+      api.off('reInit', sync)
+    }
+  }, [api, articlesData.length])
+
+  const handleManualNavigation = (direction: 'prev' | 'next') => {
+    if (!api) return
+    setIsAutoPlay(false)
+    if (direction === 'next') {
+      if (api.canScrollNext()) api.scrollNext()
+      else api.scrollTo(0)
+    } else if (api.canScrollPrev()) {
+      api.scrollPrev()
+    } else {
+      api.scrollTo(Math.max(snapCount - 1, 0))
+    }
+    setTimeout(() => setIsAutoPlay(true), 5000)
+  }
+
+  if (!articlesData.length) return null
+
   return (
     <section className="relative overflow-hidden bg-background px-3 transition-colors duration-300 dark:bg-background md:px-4">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 opacity-0 dark:opacity-20">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, color-mix(in srgb, currentColor 5%, transparent) 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
-          }}
-        />
-      </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 dark:opacity-100"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, transparent 40%, color-mix(in srgb, #ffffff 0%, rgba(0,0,0,0.05)) 100%)',
-        }}
-      />
-
       <div className="relative z-10 mx-auto max-w-[1320px]">
         <RevealWrapper>
           <SectionLabel className="mb-5">{eyebrow}</SectionLabel>
@@ -103,49 +151,84 @@ const GrowthStrategies = ({
           </RevealWrapper>
         </div>
 
-        <div className="divide-y divide-[#e5e5e5] dark:divide-white/10">
-          {articlesData.map((article) => (
-            <RevealWrapper
-              key={article.id}
-              className="group grid grid-cols-1 gap-6 border-b border-[#1515151A] py-8 transition-all duration-300 first:pt-0 last:pb-0 md:grid-cols-[auto_1fr] md:items-stretch md:gap-10 lg:gap-14"
-            >
-              <Link
-                href={article.href}
-                aria-label={`Read article: ${article.title}`}
-                className="relative block w-full shrink-0 overflow-hidden rounded-radius-sm border border-[#e5e5e5] shadow-sm transition-all duration-300 hover:shadow-md dark:border-white/5 dark:shadow-none md:h-full md:w-auto md:self-stretch"
+        <div
+          className="relative w-full"
+          onMouseEnter={() => setIsAutoPlay(false)}
+          onMouseLeave={() => setIsAutoPlay(true)}
+        >
+          <Carousel
+            setApi={setApi}
+            opts={{
+              align: 'start',
+              loop: false,
+              containScroll: 'trimSnaps',
+            }}
+            className="w-full overflow-hidden"
+          >
+            <CarouselContent className="-ml-4 md:-ml-6">
+              {articlesData.map((article, index) => (
+                <CarouselItem
+                  key={`${article.href}-${article.id}-${index}`}
+                  className="basis-full pl-4 md:basis-1/2 md:pl-6 lg:basis-1/3"
+                >
+                  <RevealWrapper>
+                    <Link
+                      href={article.href}
+                      aria-label={`Read article: ${article.title}`}
+                      className="group relative block aspect-[320/420] w-full overflow-hidden rounded-radius-md"
+                    >
+                      <Image
+                        src={article.thumbnail}
+                        alt={article.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+                      />
+
+                      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-4 sm:p-5">
+                        {article.date ? (
+                          <span className="inline-flex w-fit items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+                            {article.date}
+                          </span>
+                        ) : null}
+
+                        <h3 className="line-clamp-3 text-[18px] font-normal leading-snug tracking-[-0.02em] text-white sm:text-[20px] lg:text-[22px]">
+                          {article.title}
+                        </h3>
+                      </div>
+                    </Link>
+                  </RevealWrapper>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+
+          {snapCount > 1 && (
+            <div className="relative z-20 mt-8 flex items-center justify-start gap-3 md:mt-10">
+              <button
+                type="button"
+                onClick={() => handleManualNavigation('prev')}
+                aria-label="Previous article"
+                className="hidden size-10 shrink-0 items-center justify-center rounded-radius-sm bg-primary text-white transition-colors duration-300 hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 lg:flex"
               >
-                <Image
-                  src={article.thumbnail}
-                  alt=""
-                  width={340}
-                  height={220}
-                  className="aspect-[340/220] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-full md:w-auto md:max-w-none"
-                />
-              </Link>
+                <ChevronLeft className="size-5" strokeWidth={1.5} />
+              </button>
 
-              <div className="flex flex-1 flex-col">
-                <SectionLabel className="mb-3">{article.date}</SectionLabel>
-
-                <Link href={article.href}>
-                  <h3 className="mb-2 max-w-3xl text-[clamp(1.25rem,2.5vw,2rem)] font-light leading-[1.25] tracking-[-0.02em] text-[#0D0D0D] transition-colors duration-300 hover:text-[#8b7cff] dark:text-[#F2F2F2] dark:hover:text-[#b794f4]">
-                    {article.title}
-                  </h3>
-                </Link>
-
-                <p className="mb-4 max-w-3xl text-sm leading-relaxed text-[#808080] transition-colors duration-300 md:text-base">
-                  {article.description}
-                </p>
-
-             
-             <div className="flex justify-start">
-                   <ButtonComponent href={article.href} variant="white">
-                    Read More
-                  </ButtonComponent>
-             </div>
-               
-              </div>
-            </RevealWrapper>
-          ))}
+              <button
+                type="button"
+                onClick={() => handleManualNavigation('next')}
+                aria-label="Next article"
+                className="hidden size-10 shrink-0 items-center justify-center rounded-radius-sm bg-primary text-white transition-colors duration-300 hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 lg:flex"
+              >
+                <ChevronRight className="size-5" strokeWidth={1.5} />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
