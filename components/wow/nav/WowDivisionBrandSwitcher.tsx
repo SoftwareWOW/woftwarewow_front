@@ -188,7 +188,7 @@ function ConfirmPreview({
     <button
       type="button"
       className={cn(
-        'flex min-w-0 flex-col justify-center gap-1 overflow-hidden rounded-radius-sm border border-black/10 bg-black/[0.03] px-3 py-1.5 text-left dark:border-white/10 dark:bg-white/[0.06] md:gap-1.5 md:px-4',
+        'flex min-w-0 flex-col justify-center gap-1 overflow-hidden rounded-radius-sm border border-black/10 bg-transparent px-3 py-1.5 text-left dark:border-white/10 dark:bg-transparent md:gap-1.5 md:px-4',
         className,
       )}
       aria-label="Change selected division"
