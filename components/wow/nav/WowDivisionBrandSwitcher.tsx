@@ -450,10 +450,8 @@ export default function WowDivisionBrandSwitcher({
       className={cn(
         'relative z-[1001] flex min-w-0 items-center',
         /* Desktop confirming expands into the header; mobile keeps the idle logo slot. */
-        confirming ? 'md:min-w-0 md:flex-1 md:gap-4 lg:gap-6' : null,
-        !confirming && open
-          ? 'shrink ps-2 md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]'
-          : 'shrink ps-2 md:w-[150px] md:ps-3 lg:w-[200px] lg:ps-5',
+        confirming ? 'md:min-w-0 md:flex-1 md:gap-4 lg:gap-6' : 'md:shrink-0',
+        'shrink ps-2 md:w-[150px] md:ps-3 lg:w-[200px] lg:ps-5',
         className,
       )}
       onMouseEnter={() => {
@@ -465,7 +463,9 @@ export default function WowDivisionBrandSwitcher({
       }}
     >
       {/* Mobile always keeps the division logo in the header. Desktop replaces it when open. */}
-      <div className={cn(isInteractive && 'md:hidden')}>{idleLogo}</div>
+      <div className={cn(confirming && 'md:hidden', open && !confirming && 'md:invisible')}>
+        {idleLogo}
+      </div>
 
       {/* Desktop in-header UI */}
       {isInteractive ? (
@@ -485,7 +485,7 @@ export default function WowDivisionBrandSwitcher({
           </div>
         ) : (
           <div
-            className={cn('relative hidden w-full min-w-0 overflow-hidden md:block', switcherHeightClass)}
+            className={cn('absolute start-0 top-1/2 hidden min-w-0 -translate-y-1/2 overflow-hidden ps-2 md:block md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]', switcherHeightClass)}
             role="listbox"
             aria-label="Switch WOW division"
             aria-owns={listId}
