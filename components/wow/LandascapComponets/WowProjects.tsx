@@ -219,7 +219,7 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
         </div>
 
         <div
-          className="relative w-full lg:px-12"
+          className="relative w-full"
           onMouseEnter={() => setIsAutoPlay(false)}
           onMouseLeave={() => setIsAutoPlay(true)}
         >
@@ -277,48 +277,44 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                 )
               })}
             </CarouselContent>
-
-            {snapCount > 1 && (
-              <div className="relative z-20 mt-10 flex justify-center md:mt-12">
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: snapCount }).map((_, index) => (
-                    <CarouselDot
-                      key={`snap-dot-${index}`}
-                      isActive={index === currentIndex}
-                      onClick={() => {
-                        if (!api) return
-                        setIsAutoPlay(false)
-                        api.scrollTo(index)
-                        setTimeout(() => setIsAutoPlay(true), 5000)
-                      }}
-                      ariaLabel={`Go to page ${index + 1}`}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
           </Carousel>
 
           {snapCount > 1 && (
-            <>
+            <div className="relative z-20 mt-10 flex items-center justify-center gap-3 md:mt-12">
               <button
                 type="button"
                 onClick={() => handleManualNavigation('prev')}
                 aria-label="Previous case study"
-                className="absolute left-0 top-[28%] z-20 hidden size-9 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex lg:size-10"
+                className="hidden size-10 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex"
               >
                 <ChevronLeft className="size-5" strokeWidth={1.5} />
               </button>
+
+              <div className="flex items-center gap-1">
+                {Array.from({ length: snapCount }).map((_, index) => (
+                  <CarouselDot
+                    key={`snap-dot-${index}`}
+                    isActive={index === currentIndex}
+                    onClick={() => {
+                      if (!api) return
+                      setIsAutoPlay(false)
+                      api.scrollTo(index)
+                      setTimeout(() => setIsAutoPlay(true), 5000)
+                    }}
+                    ariaLabel={`Go to page ${index + 1}`}
+                  />
+                ))}
+              </div>
 
               <button
                 type="button"
                 onClick={() => handleManualNavigation('next')}
                 aria-label="Next case study"
-                className="absolute right-0 top-[28%] z-20 hidden size-9 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex lg:size-10"
+                className="hidden size-10 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex"
               >
                 <ChevronRight className="size-5" strokeWidth={1.5} />
               </button>
-            </>
+            </div>
           )}
         </div>
       </div>
