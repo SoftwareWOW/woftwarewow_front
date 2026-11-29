@@ -181,7 +181,7 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
   if (!projectsData.length) return null
 
   return (
-    <section className="relative overflow-hidden bg-background px-3 pb-14 pt-14 transition-colors duration-300 dark:bg-background md:px-4 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
+    <section className="relative overflow-hidden bg-background px-3 transition-colors duration-300 dark:bg-background md:px-4">
       <div className="relative z-10 mx-auto max-w-[1320px]">
         <div className="mb-10 flex flex-col items-start justify-center gap-4 gap-x-10 md:mb-16 md:flex-row lg:mb-24 lg:justify-start">
           <div className="flex-1 md:self-start">
