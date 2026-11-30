@@ -45,16 +45,16 @@ export default function DesignCreativityChallengeSection({
           </RevealWrapper>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-6 gap-y-9 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2 md:gap-y-5">
           {items.map((item) => (
             <RevealWrapper key={item.title} className="single-project-item underline-hover-effect">
               <Link href={item.href ?? '#'} className="w-full">
-                <figure className="overflow-hidden rounded-radius-md">
+                <figure className="relative aspect-square w-full overflow-hidden rounded-radius-md">
                   <Image
                     src={item.image}
-                    height={553}
-                    width={553}
-                    className="h-full w-full rounded-radius-md object-cover transition-all duration-500 hover:scale-125"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="rounded-radius-md object-cover transition-all duration-500 hover:scale-125"
                     alt={item.title}
                   />
                 </figure>
