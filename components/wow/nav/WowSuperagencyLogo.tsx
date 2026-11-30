@@ -36,7 +36,7 @@ export function WowSuperagencyLogo({ className, variant = 'default' }: WowSupera
     'block object-contain',
     objectClass,
     watermark
-      ? 'h-auto w-auto max-h-[clamp(2.5rem,8vw,5rem)] max-w-full opacity-20 dark:opacity-10'
+      ? 'h-auto w-full max-h-[clamp(3.5rem,min(22vw,9rem),9rem)] max-w-full opacity-20 dark:opacity-10'
       : (className ?? defaultSizeClass),
   )
 

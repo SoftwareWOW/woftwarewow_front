@@ -306,7 +306,7 @@ const WowSuperAgencyClient = ({
             <span className="block">
               {superAgencyClient.heading.part2}
 
-              <span className="font-instrument">
+              <span className="font-instrument italic">
                 {superAgencyClient.heading.highlight}
               </span>
             </span>

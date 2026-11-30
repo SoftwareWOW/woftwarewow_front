@@ -453,7 +453,10 @@ function DevisionOverviewContent({
                 >
                   Eleven Divisions.
                   <br />
-                  One Growth <InstrumentText>Ecosystem.</InstrumentText>
+                  One Growth{' '}
+                  <InstrumentText className="[&_.word]:!font-instrument [&_.word]:!italic">
+                    Ecosystem.
+                  </InstrumentText>
                 </h2>
               </TextAppearAnimation>
             </div>

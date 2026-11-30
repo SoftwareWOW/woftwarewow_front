@@ -4,7 +4,7 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import gradientBg from '@/public/images/services-gradient-bg-2.png'
 import Image from 'next/image'
 import { useState } from 'react'
-import { ArrowDown} from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import ButtonComponent, { ButtonComponentList } from '../shared/ButtonComponent'
 import SectionLabel from '../shared/SectionLabel'
 
@@ -240,16 +240,22 @@ const SolutionToChallenges = ({
                     </span>
                   </h3>
                   <div
-                    className={`flex size-[60px] shrink-0 items-center justify-center rounded-radius-sm bg-primary transition-colors duration-300 group-hover:bg-primary/50 dark:group-hover:bg-[#1F1F1F] md:size-[65px] lg:size-[79px] ${
+                    className={`relative flex size-[60px] shrink-0 items-center justify-center overflow-hidden rounded-radius-sm bg-primary transition-colors duration-300 group-hover:bg-primary/50 dark:group-hover:bg-[#1F1F1F] md:size-[65px] lg:size-[79px] ${
                       isActive ? 'bg-primary/50 dark:bg-[#1F1F1F]' : ''
                     }`}
                   >
-                    <ArrowDown                      aria-hidden
-                      className={`size-10 !stroke-white !text-white transition-transform duration-300 ease-out ${
-                        isActive ? 'rotate-180' : ''
-                      }`}
-                      strokeWidth={2}
-                    />
+                    <span className="relative size-10 overflow-hidden">
+                      <ArrowUpRight
+                        aria-hidden
+                        className="absolute left-1/2 top-1/2 size-10 -translate-x-1/2 -translate-y-1/2 !stroke-white !text-white opacity-100 transition-all duration-500 group-hover:-translate-y-12 group-hover:translate-x-8 group-hover:opacity-0"
+                        strokeWidth={2}
+                      />
+                      <ArrowUpRight
+                        aria-hidden
+                        className="absolute left-1/2 top-1/2 size-10 -translate-x-[140%] translate-y-[140%] !stroke-white !text-white opacity-0 transition-all duration-500 group-hover:-translate-x-1/2 group-hover:-translate-y-1/2 group-hover:opacity-100"
+                        strokeWidth={2}
+                      />
+                    </span>
                   </div>
                 </div>
                 <div

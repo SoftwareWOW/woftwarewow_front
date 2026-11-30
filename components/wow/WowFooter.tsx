@@ -4,6 +4,7 @@ import type { DivisionChromeFooter } from '@/components/wow/divisions/division-c
 import FooterTabContent from '@/components/wow/footer/FooterTabContent'
 import { footerTextTabs, type FooterTabId } from '@/components/wow/footer/footer-tab-data'
 import WowFooterShell from '@/components/wow/footer/WowFooterShell'
+import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import type { Dictionary } from '@/i18n/types'
 import { useMemo } from 'react'
 
@@ -28,6 +29,12 @@ export default function WowFooter({ footer, divisionChrome }: WowFooterProps) {
       tabs={tabs}
       defaultTabId="ask"
       copyright={copyright}
+      watermark={
+        <WowSuperagencyLogo
+          variant="watermark"
+          className="w-full max-w-[min(100%,1248px)] px-3 sm:px-5 2xl:px-6"
+        />
+      }
       renderPanel={(tab) => (
         <FooterTabContent tab={tab as FooterTabId} divisionChrome={divisionChrome} />
       )}

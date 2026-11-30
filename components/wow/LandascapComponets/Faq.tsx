@@ -145,13 +145,12 @@ const Faq = ({
                   </span>
                 </TextAppearAnimation>
               ) : (
-                <>
+                <span className="flex flex-col gap-0 leading-[1.02]">
                   <InstrumentText className="block font-light tracking-[-0.06em]">People</InstrumentText>
-                  <br />
                   <TextAppearAnimation>
                     <span className="text-appear block font-light">Asked Us</span>
                   </TextAppearAnimation>
-                </>
+                </span>
               )}
             </h2>
           </div>
