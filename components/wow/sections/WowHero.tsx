@@ -198,8 +198,8 @@ function NotchedCta({
     <div
       className={
         isTopRight
-          ? 'relative z-[2] rounded-bl-[10px] bg-backgroundBody pb-2 pl-2 dark:bg-dark'
-          : 'relative z-[2] rounded-tr-[10px] bg-backgroundBody pr-2 pt-2 dark:bg-dark'
+          ? 'relative z-[2] rounded-bl-[10px] bg-background pb-2 pl-2'
+          : 'relative z-[2] rounded-tr-[10px] bg-background pr-2 pt-2'
       }
     >
       <span
@@ -371,8 +371,7 @@ export default function WowHero({
           overflow-hidden
           isolate
 
-          [--hero-bg:#ededed]
-          dark:[--hero-bg:#0D0D0D]
+          [--hero-bg:var(--background)]
 
           ${stageBgClass}
         `}
