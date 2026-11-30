@@ -24,6 +24,8 @@ export default function WowFooter({ footer, divisionChrome }: WowFooterProps) {
     )
   }, [divisionChrome?.servicesTabLabel])
 
+  const footerBrand = divisionChrome?.resourcesBrand
+
   return (
     <WowFooterShell
       tabs={tabs}
@@ -32,6 +34,15 @@ export default function WowFooter({ footer, divisionChrome }: WowFooterProps) {
       watermark={
         <WowSuperagencyLogo
           variant="watermark"
+          brand={
+            footerBrand
+              ? {
+                  light: footerBrand.logo.light,
+                  dark: footerBrand.logo.dark,
+                  alt: footerBrand.logoAlt,
+                }
+              : undefined
+          }
           className="w-full max-w-[min(100%,1248px)] px-3 sm:px-5 2xl:px-6"
         />
       }
