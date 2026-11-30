@@ -119,15 +119,15 @@ const Home = async ({ params }: Props) => {
   return (
     <>
       {typedLocale === 'en-US' ? <LandingScrollResizeGuard /> : null}
-      {/* <WowHeroServerHeadline headline={heroCopy?.headline} lead={heroCopy?.lead} />
+      <WowHeroServerHeadline headline={heroCopy?.headline} lead={heroCopy?.lead} />
       <WowHero
         hero={dictionary.hero}
         copy={heroCopy ?? undefined}
         stabilizeProgressOnViewportChange={typedLocale === 'en-US'}
         serverHeadline
-      /> */}
+      />
       <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
-        {/* <div className="flex flex-col gap-0 lg:contents">
+        <div className="flex flex-col gap-0 lg:contents">
           <WowSuperAgencyClient
             superAgencyClient={superAgencyClient}
             clientImages={
@@ -161,7 +161,7 @@ const Home = async ({ params }: Props) => {
           title={humanTouch?.title}
           founder={humanTouch?.founder}
           galleryItems={humanTouch?.galleryItems}
-        /> */}
+        />
         <Faq faqs={faqs ?? undefined} />
         <WowProjects projects={projects ?? undefined} />
         <GrowthStrategies articles={growthArticles ?? undefined} />
