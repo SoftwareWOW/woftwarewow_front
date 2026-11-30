@@ -27,8 +27,14 @@ export default function HubExploreTopicCard({ title, description, image, href }:
           />
         </Link>
       </figure>
-      <h3 className="mb-2.5 mt-[30px] text-2xl leading-[1.1] tracking-normal md:text-[32px]">{title}</h3>
-      <p className="max-w-[95%] text-base leading-[1.6] tracking-[0.32px]">{description}</p>
+      <h3
+        className={`mb-2.5 mt-[30px] text-2xl leading-[1.1] tracking-normal md:text-[32px] ${description ? '' : 'text-center'}`}
+      >
+        {title}
+      </h3>
+      {description ? (
+        <p className="max-w-[95%] text-base leading-[1.6] tracking-[0.32px]">{description}</p>
+      ) : null}
     </div>
   )
 }

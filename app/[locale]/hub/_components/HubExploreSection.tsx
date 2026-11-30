@@ -28,28 +28,51 @@ export type HubExploreSectionContent = {
 type HubExploreSectionProps = {
   section?: HubExploreSectionContent
   useCmsTopics?: boolean
+  /** Centered eyebrow / title / description (hub service pages). */
+  centeredHeader?: boolean
 }
 
-export default function HubExploreSection({ section = HUB_EXPLORE, useCmsTopics = false }: HubExploreSectionProps) {
+export default function HubExploreSection({
+  section = HUB_EXPLORE,
+  useCmsTopics = false,
+  centeredHeader = false,
+}: HubExploreSectionProps) {
   const imageMap = useDivisionLandingImages()
 
   return (
     <section id={section.id} className={`scroll-mt-28 ${HUB_SECTION_SHELL}`}>
       <div className={HUB_SECTION_INNER}>
-        <RevealWrapper className="reveal-me flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-          <div className="max-w-2xl">
-            <SectionLabel className="mb-4">{section.eyebrow}</SectionLabel>
+        {centeredHeader ? (
+          <div className="mb-2 text-center md:mb-4">
+            <RevealWrapper className="reveal-me mb-4 flex justify-center">
+              <SectionLabel>{section.eyebrow}</SectionLabel>
+            </RevealWrapper>
             <TextAppearAnimation>
               <h2 className="text-appear">
                 {section.titleBefore}
                 {section.titleAccent ? <InstrumentText>{section.titleAccent}</InstrumentText> : null}
               </h2>
             </TextAppearAnimation>
+            <RevealWrapper className="reveal-me mt-4">
+              <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#808080]">{section.description}</p>
+            </RevealWrapper>
           </div>
-          <p className="max-w-lg text-base leading-relaxed text-[#808080] lg:max-w-[470px] lg:text-right">
-            {section.description}
-          </p>
-        </RevealWrapper>
+        ) : (
+          <RevealWrapper className="reveal-me flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div className="max-w-2xl">
+              <SectionLabel className="mb-4">{section.eyebrow}</SectionLabel>
+              <TextAppearAnimation>
+                <h2 className="text-appear">
+                  {section.titleBefore}
+                  {section.titleAccent ? <InstrumentText>{section.titleAccent}</InstrumentText> : null}
+                </h2>
+              </TextAppearAnimation>
+            </div>
+            <p className="max-w-lg text-base leading-relaxed text-[#808080] lg:max-w-[470px] lg:text-right">
+              {section.description}
+            </p>
+          </RevealWrapper>
+        )}
 
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {section.topics.map((topic, index) => (

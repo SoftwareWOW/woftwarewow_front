@@ -2,6 +2,7 @@ import gradientBg from '@/public/images/gradient-bg.png'
 import Image from 'next/image'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
+import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 
 type Pillar = {
@@ -12,6 +13,8 @@ type Pillar = {
 type MarketingUseCaseAdvantageSectionProps = {
   eyebrow: string
   title: string
+  /** Optional italic serif accent appended after title (e.g. “Creation.”). */
+  titleAccent?: string
   description: string
   pillars: ReadonlyArray<Pillar>
   /** When true (or when there are exactly 3 pillars), cards stay centered in one row on lg+. */
@@ -22,6 +25,7 @@ type MarketingUseCaseAdvantageSectionProps = {
 export default function MarketingUseCaseAdvantageSection({
   eyebrow,
   title,
+  titleAccent,
   description,
   pillars,
   centerCards,
@@ -44,7 +48,15 @@ export default function MarketingUseCaseAdvantageSection({
         <div className="mb-16 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:flex-row lg:mb-24 lg:justify-between">
           <div className="flex-1 md:self-start">
             <TextAppearAnimation>
-              <h2 className="text-appear">{title}</h2>
+              <h2 className="text-appear">
+                {title}
+                {titleAccent ? (
+                  <>
+                    <br className="hidden md:block" />
+                    <InstrumentText>{titleAccent}</InstrumentText>
+                  </>
+                ) : null}
+              </h2>
             </TextAppearAnimation>
           </div>
           <div className="flex-1 max-md:w-full md:self-end">
