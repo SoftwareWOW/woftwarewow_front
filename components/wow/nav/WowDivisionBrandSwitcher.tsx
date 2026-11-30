@@ -9,7 +9,7 @@ import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
 import { Check, X } from 'lucide-react'
-import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type Ref } from 'react'
 
 /** Canonical switcher order — all public divisions. */
 export const DIVISION_SWITCHER_ORDER: readonly DivisionId[] = [
@@ -125,7 +125,7 @@ function DivisionList({
   rowClassName,
 }: {
   listId: string
-  scrollRef: RefObject<HTMLDivElement | null>
+  scrollRef: Ref<HTMLDivElement>
   divisionId: DivisionId
   onSelectSuperagency: () => void
   onSelectDivision: (id: DivisionId) => void
