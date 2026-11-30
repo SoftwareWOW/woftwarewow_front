@@ -1,12 +1,11 @@
 import CreativeProcessSection from '@/app/[locale]/design/services/brand-identity-strategy/_components/CreativeProcessSection'
-import BrandingCreativeHero from '@/app/[locale]/for-you/branding-and-creative/_components/BrandingCreativeHero'
-import HubExploreSection from '@/app/[locale]/hub/_components/HubExploreSection'
+import DesignHero from '@/app/[locale]/design/_components/DesignHero'
 import MarketingUseCaseAdvantageSection from '@/app/[locale]/intelligence/use-cases/marketing/_components/MarketingUseCaseAdvantageSection'
-import EcommerceWebsitesChallengeSection from '@/app/[locale]/websites/services/ecommerce-websites/_components/EcommerceWebsitesChallengeSection'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
+import DesignCreativityChallengeSection from './_components/DesignCreativityChallengeSection'
 import { CONTENT, DESIGN_CREATIVITY_PAGE_METADATA } from './_content/page-content'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -31,36 +30,33 @@ export default async function HubDesignCreativityPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
-  const { hero, challenge, whatYoullLearn, advantage, howItWorks, cta } = CONTENT
+  const { hero, whatYoullLearn, advantage, howItWorks, cta } = CONTENT
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
-      {/* 1. Hero from for-you/branding-and-creative (Home-04 HeroV11 floating images) */}
-      <BrandingCreativeHero
+      {/* 1. Hero from design DesignHero (hover image gallery) */}
+      <DesignHero
         badgeTitle={hero.badgeTitle}
         title={hero.title}
         italicTitle={hero.italicTitle}
         description={hero.description}
-        images={[...hero.images]}
         primaryCta={hero.primaryCta}
         secondaryCta={hero.secondaryCta}
+        images={hero.images}
         headingId="hub-design-creativity-hero-heading"
+        useStaticImages
       />
 
-      {/* 2. The Creative Challenge from websites/ecommerce-websites (IntelligentAutomation 2×2 flip cards) */}
-      <EcommerceWebsitesChallengeSection
-        eyebrow={challenge.eyebrow}
-        titleBefore={challenge.titleBefore}
-        titleAccent={challenge.titleAccent}
-        titleSuffix={challenge.titleSuffix}
-        description={challenge.description}
-        capabilityCards={[...challenge.capabilityCards]}
+      {/* 2. What You'll Learn — homepage-03 PortfolioV3 2-col grid */}
+      <DesignCreativityChallengeSection
+        eyebrow={whatYoullLearn.eyebrow}
+        titleBefore={whatYoullLearn.titleBefore}
+        titleAccent={whatYoullLearn.titleAccent}
+        description={whatYoullLearn.description}
+        items={[...whatYoullLearn.items]}
       />
 
-      {/* 3. What You'll Learn from hub HubExploreSection (image + title topic grid) */}
-      <HubExploreSection section={whatYoullLearn} useCmsTopics centeredHeader />
-
-      {/* 4. Your Creative Advantage from intelligence MarketingUseCaseAdvantageSection (Home-02 ProcessV2) */}
+      {/* 3. Your Creative Advantage from intelligence MarketingUseCaseAdvantageSection (Home-02 ProcessV2) */}
       <MarketingUseCaseAdvantageSection
         eyebrow={advantage.eyebrow}
         title={advantage.title}
@@ -70,7 +66,7 @@ export default async function HubDesignCreativityPage({ params }: Props) {
         centerCards
       />
 
-      {/* 5. How It Works from design CreativeProcessSection (watermark numbered process) */}
+      {/* 4. How It Works from design CreativeProcessSection (watermark numbered process) */}
       <CreativeProcessSection
         eyebrow={howItWorks.eyebrow}
         title={howItWorks.title}
@@ -78,7 +74,7 @@ export default async function HubDesignCreativityPage({ params }: Props) {
         steps={[...howItWorks.steps]}
       />
 
-      {/* 6. General CTA from WowGrowthCta */}
+      {/* 5. General CTA from WowGrowthCta */}
       <WowGrowthCta accentText={cta.accentText} mainText={cta.mainText} ariaLabel={cta.ariaLabel} />
     </div>
   )

@@ -10,16 +10,39 @@ import { resolveLandingImageList } from '@/lib/strapi/division-landing/resolve-l
 import DesignHeroHoverImages from './DesignHeroHoverImages'
 import { DESIGN_HERO } from './design-content'
 
-export default function DesignHero() {
-  const hero = DESIGN_HERO
+type DesignHeroImage = { src: string; alt: string }
+
+type DesignHeroProps = {
+  badgeTitle?: string
+  title?: string
+  italicTitle?: string
+  description?: string
+  primaryCta?: { label: string; href: string }
+  secondaryCta?: { label: string; href: string }
+  images?: ReadonlyArray<DesignHeroImage>
+  headingId?: string
+  /** When true, use provided/fallback images only (skip CMS resolve). */
+  useStaticImages?: boolean
+}
+
+export default function DesignHero({
+  badgeTitle = DESIGN_HERO.badgeTitle,
+  title = DESIGN_HERO.title,
+  italicTitle = DESIGN_HERO.italicTitle,
+  description = DESIGN_HERO.description,
+  primaryCta = DESIGN_HERO.primaryCta,
+  secondaryCta = DESIGN_HERO.secondaryCta,
+  images,
+  headingId = 'wow-design-heading',
+  useStaticImages = false,
+}: DesignHeroProps = {}) {
   const imageMap = useDivisionLandingImages()
-  const heroFallbacks = hero.images.map((image) => image.src)
-  const resolvedSrcs = resolveLandingImageList(
-    imageMap,
-    LANDING_SECTION_KEYS.wowDesign.hero,
-    heroFallbacks,
-  )
-  const hoverImages = hero.images.map((image, index) => ({
+  const sourceImages = images?.length ? images : DESIGN_HERO.images
+  const heroFallbacks = sourceImages.map((image) => image.src)
+  const resolvedSrcs = useStaticImages
+    ? heroFallbacks
+    : resolveLandingImageList(imageMap, LANDING_SECTION_KEYS.wowDesign.hero, heroFallbacks)
+  const hoverImages = sourceImages.map((image, index) => ({
     ...image,
     src: resolvedSrcs[index] ?? image.src,
   }))
@@ -27,7 +50,7 @@ export default function DesignHero() {
   return (
     <section
       className="overflow-hidden pt-[30px] sm:pt-[30px] md:pt-[40px] lg:pt-[50px] xl:pt-[60px]"
-      aria-labelledby="wow-design-heading"
+      aria-labelledby={headingId}
     >
       <div className="relative">
         <div className="h-fw-full absolute left-1/2 top-1/2 -z-10 w-full -translate-x-1/2 -translate-y-1/2 scale-75 blur-[60px]">
@@ -42,22 +65,22 @@ export default function DesignHero() {
         </div>
         <RevealWrapper className="container">
           <div className="mb-4 flex justify-center">
-            <SectionLabel>{hero.badgeTitle}</SectionLabel>
+            <SectionLabel>{badgeTitle}</SectionLabel>
           </div>
-          <h1 id="wow-design-heading" className="text-center">
-            {hero.title}
-            <InstrumentText>{hero.italicTitle}</InstrumentText>
+          <h1 id={headingId} className="text-center">
+            {title}
+            <InstrumentText>{italicTitle}</InstrumentText>
           </h1>
-          <p className="mx-auto mt-3 max-w-3xl text-center text-[#808080]">{hero.description}</p>
+          <p className="mx-auto mt-3 max-w-3xl text-center text-[#808080]">{description}</p>
           <div className="mt-14 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonComponentList className="flex" itemClassName="block">
-              <ButtonComponent href={hero.primaryCta.href} variant="primary">
-                {hero.primaryCta.label}
+              <ButtonComponent href={primaryCta.href} variant="primary">
+                {primaryCta.label}
               </ButtonComponent>
             </ButtonComponentList>
             <ButtonComponentList className="flex" itemClassName="block">
-              <ButtonComponent href={hero.secondaryCta.href} variant="secondary">
-                {hero.secondaryCta.label}
+              <ButtonComponent href={secondaryCta.href} variant="secondary">
+                {secondaryCta.label}
               </ButtonComponent>
             </ButtonComponentList>
           </div>

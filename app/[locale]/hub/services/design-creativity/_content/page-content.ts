@@ -28,98 +28,43 @@ export const CONTENT = {
         src: '/images/wow/Hero/devision/Design 2.jpg',
         alt: 'Creative brand applications',
       },
-      {
-        src: '/images/wow/Hero/devision/Mockup 2 Dark.png',
-        alt: 'Digital product design mockups',
-      },
-      {
-        src: '/images/wow/Hero/project/case-study/InityInc.png',
-        alt: 'Brand identity case study',
-      },
-      {
-        src: '/images/wow/Hero/project/case-study/ccg.png',
-        alt: 'Creative campaign design',
-      },
-    ],
-  },
-  challenge: {
-    eyebrow: 'THE CREATIVE CHALLENGE',
-    titleBefore: 'Great Ideas Need the Right ',
-    titleAccent: 'Skills.',
-    titleSuffix: '',
-    description:
-      'Creativity grows through exploration and practice. Without strong foundations and a clear learning direction, turning ideas into polished creative work can feel difficult.',
-    capabilityCards: [
-      {
-        title: 'Creative Blocks',
-        headline: '',
-        description: 'Finding original ideas becomes difficult without inspiration and creative direction.',
-      },
-      {
-        title: 'Skill Gaps',
-        headline: '',
-        description: 'Missing design fundamentals can limit the quality of creative work.',
-      },
-      {
-        title: 'Tool Complexity',
-        headline: '',
-        description: 'Professional design applications can feel overwhelming without structured learning.',
-      },
-      {
-        title: 'Limited Practice',
-        headline: '',
-        description: 'Creative confidence develops through experimentation, practice, and constructive feedback.',
-      },
     ],
   },
   whatYoullLearn: {
-    id: 'what-youll-learn',
     eyebrow: "WHAT YOU'LL LEARN",
     titleBefore: 'Explore the Art of ',
     titleAccent: 'Creating.',
     description:
       'Discover the creative disciplines behind strong brands, compelling visuals, and intuitive digital experiences.',
-    topics: [
+    items: [
       {
-        slug: 'graphic-design',
         title: 'Graphic Design',
-        description: '',
-        coverImage: '/images/wow/Hero/devision/Mockup 2 Dark.png',
+        image: '/images/wow/Hero/devision/Mockup 2 Dark.png',
         href: EXPLORE_HREF,
       },
       {
-        slug: 'brand-identity',
         title: 'Brand Identity',
-        description: '',
-        coverImage: '/images/wow/Hero/project/case-study/davinci.png',
+        image: '/images/wow/Hero/project/case-study/davinci.png',
         href: EXPLORE_HREF,
       },
       {
-        slug: 'ui-ux-design',
         title: 'UI/UX Design',
-        description: '',
-        coverImage: '/images/wow/Hero/devision/Design 2.jpg',
+        image: '/images/wow/Hero/devision/Design 2.jpg',
         href: EXPLORE_HREF,
       },
       {
-        slug: 'motion-video',
         title: 'Motion & Video',
-        description: '',
-        coverImage: '/images/wow/Hero/project/case-study/ccg.png',
+        image: '/images/wow/Hero/project/case-study/ccg.png',
         href: EXPLORE_HREF,
       },
       {
-        slug: 'creative-thinking',
         title: 'Creative Thinking',
-        description: '',
-        coverImage: '/images/wow/Hero/devision/Design 1.jpg',
+        image: '/images/wow/Hero/devision/Design 2.jpg',
         href: EXPLORE_HREF,
       },
       {
-        slug: 'design-tools',
         title: 'Design Tools',
-        description: '',
-        coverImage: '/images/wow/Hero/project/case-study/InityInc.png',
+        image: '/images/wow/Hero/project/case-study/ccg.png',
         href: EXPLORE_HREF,
       },
     ],
