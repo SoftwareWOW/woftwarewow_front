@@ -5,6 +5,7 @@ import FooterTabContent from '@/components/wow/footer/FooterTabContent'
 import { footerTextTabs, type FooterTabId } from '@/components/wow/footer/footer-tab-data'
 import WowFooterShell from '@/components/wow/footer/WowFooterShell'
 import type { Dictionary } from '@/i18n/types'
+import { useMemo } from 'react'
 
 type WowFooterProps = {
   footer: Dictionary['footer'] & { copyright?: string }
@@ -14,9 +15,17 @@ type WowFooterProps = {
 export default function WowFooter({ footer, divisionChrome }: WowFooterProps) {
   const copyright = divisionChrome?.copyright ?? footer.copyright ?? '© 2026 WOW Superagency'
 
+  const tabs = useMemo(() => {
+    const servicesLabel = divisionChrome?.servicesTabLabel
+    if (!servicesLabel) return footerTextTabs
+    return footerTextTabs.map((tab) =>
+      tab.id === 'services' ? { ...tab, label: servicesLabel } : tab,
+    )
+  }, [divisionChrome?.servicesTabLabel])
+
   return (
     <WowFooterShell
-      tabs={footerTextTabs}
+      tabs={tabs}
       defaultTabId="ask"
       copyright={copyright}
       renderPanel={(tab) => (

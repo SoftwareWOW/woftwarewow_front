@@ -521,17 +521,19 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
     'Experiences and events that bring brands, communities, and ideas together.',
     [
       { id: 'ourEvents', label: 'Our Events', href: '/events#experiences' },
-      { id: 'services', label: 'Services', href: '/events#services' },
       { id: 'pastEvents', label: 'Past Events', href: '/portfolio/recent' },
       { id: 'about', label: 'About', href: '/about' },
     ],
     [
       {
-        id: 'services',
-        title: 'Services',
+        id: 'eventPages',
+        title: 'Event',
         links: [
-          { id: 'events', label: 'Events', href: '/events#services' },
-          { id: 'experiences', label: 'Experiences', href: '/events#experiences' },
+          { id: 'conferences', label: 'Conferences & Summits', href: '/events/solutions/conferences-summits' },
+          { id: 'launches', label: 'Brand & Product Launches', href: '/events/solutions/brand-product-launches' },
+          { id: 'corporate', label: 'Corporate Experiences', href: '/events/solutions/corporate-experiences' },
+          { id: 'networking', label: 'Networking & Community', href: '/events/solutions/networking-community' },
+          { id: 'hybrid', label: 'Hybrid & Virtual Events', href: '/events/solutions/hybrid-virtual-events' },
         ],
       },
       {

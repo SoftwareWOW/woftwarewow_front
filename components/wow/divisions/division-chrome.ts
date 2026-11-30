@@ -19,6 +19,7 @@ import { wowDesignMegaNavHref } from '@/data/wowDesignMegaNavRoutes'
 import { wowSocialMegaNavHref } from '@/data/wowSocialMegaNavRoutes'
 import { wowMarketingMegaNavHref } from '@/data/wowMarketingMegaNavRoutes'
 import { wowAccelerateMegaNavHref } from '@/data/wowAccelerateMegaNavRoutes'
+import { wowEventsMegaNavHref } from '@/data/wowEventsMegaNavRoutes'
 import { wowIntelligenceMegaNavHref } from '@/data/wowIntelligenceMegaNavRoutes'
 import { WOW_ACCELERATE_NAV_SERVICES } from '@/data/wowAccelerateNavContent'
 import type { NavMenuIconId } from '@/components/wow/nav/nav-assets'
@@ -49,6 +50,8 @@ export type DivisionResourcesBrand = DivisionBrandProps & {
 export type DivisionChromeFooter = {
   resourcesBrand: DivisionResourcesBrand
   serviceCards: ReadonlyArray<DivisionFooterServiceCard>
+  /** Override for the footer Services tab label (e.g. Events → "Event pages"). */
+  servicesTabLabel?: string
   copyright: string
 }
 
@@ -371,35 +374,35 @@ export const wowEventsFooterServiceCards: ReadonlyArray<DivisionFooterServiceCar
     title: 'Conferences & Summits',
     description:
       'Bring industry leaders together to exchange ideas, inspire innovation, and create opportunities.',
-    href: '/events#experiences',
+    href: wowEventsMegaNavHref('ourEventsConferencesSummits'),
     iconId: 'ourEventsConferencesSummits',
   },
   {
     title: 'Brand & Product Launches',
     description:
       'Celebrate bold ideas with memorable launches that capture attention and spark excitement.',
-    href: '/events#experiences',
+    href: wowEventsMegaNavHref('ourEventsBrandLaunches'),
     iconId: 'ourEventsBrandLaunches',
   },
   {
     title: 'Corporate Experiences',
     description:
       'Create engaging corporate experiences that strengthen teams, celebrate milestones, and inspire collaboration.',
-    href: '/events#experiences',
+    href: wowEventsMegaNavHref('ourEventsCorporateExperiences'),
     iconId: 'ourEventsCorporateExperiences',
   },
   {
     title: 'Networking & Community',
     description:
       'Bring people together through meaningful gatherings that build relationships and strengthen communities.',
-    href: '/events#experiences',
+    href: wowEventsMegaNavHref('ourEventsNetworkingCommunity'),
     iconId: 'ourEventsNetworkingCommunity',
   },
   {
     title: 'Hybrid & Virtual Events',
     description:
       'Connect audiences everywhere with engaging digital experiences that bring people together.',
-    href: '/events#experiences',
+    href: wowEventsMegaNavHref('ourEventsHybridVirtual'),
     iconId: 'ourEventsHybridVirtual',
   },
 ] as const
@@ -610,6 +613,7 @@ export function getDivisionChrome(divisionId: DivisionId): DivisionChrome {
         phoneHref: config.phoneHref,
       },
       serviceCards,
+      servicesTabLabel: divisionId === 'wowEvents' ? 'Event' : undefined,
       copyright: config.copyright,
     },
   }

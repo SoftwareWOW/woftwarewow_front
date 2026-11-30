@@ -23,7 +23,7 @@ const link = (id: string, label: string, description: string) => ({
   detailPanel: id,
 })
 
-/** WOW Events mega-nav — Figma-aligned Our Events, Services, and detail panels. */
+/** WOW Events mega-nav — Our Events and detail panels. */
 export const wowEventsNavigation = {
   detailPanels: {
     default: panel(
@@ -84,46 +84,6 @@ export const wowEventsNavigation = {
         'Hybrid event experiences',
         'Live webinars & workshops',
         'Online networking sessions',
-      ],
-    ),
-    eventsServicesConferencesCorporate: panel(
-      'Conferences & Corporate Events',
-      'Plan and deliver professional events that engage audiences and leave lasting impressions.',
-      [
-        'Event planning & coordination',
-        'Venue & vendor management',
-        'Guest registration & management',
-        'On-site event execution',
-      ],
-    ),
-    eventsServicesBrandLaunches: panel(
-      'Brand & Product Launches',
-      'Turn your next launch into a memorable experience that builds excitement and visibility.',
-      [
-        'Launch strategy & planning',
-        'Event branding & creative design',
-        'Product showcases & demonstrations',
-        'Launch promotion & media coordination',
-      ],
-    ),
-    eventsServicesNetworkingCommunity: panel(
-      'Networking & Community Events',
-      'Create purposeful gatherings that spark conversations, strengthen relationships, and grow communities.',
-      [
-        'Networking event planning',
-        'Community engagement activities',
-        'Guest invitations & registration',
-        'Event promotion & coordination',
-      ],
-    ),
-    eventsServicesHybridVirtual: panel(
-      'Hybrid & Virtual Experiences',
-      'Deliver seamless online and hybrid events that connect and engage audiences anywhere.',
-      [
-        'Virtual event planning',
-        'Live streaming & production',
-        'Hybrid event coordination',
-        'Interactive audience engagement',
       ],
     ),
   },
@@ -205,78 +165,6 @@ export const wowEventsNavigation = {
                 label: 'Hybrid & Virtual Events',
                 description: 'Connect audiences beyond boundaries.',
                 href: wowEventsMegaNavHref('ourEventsHybridVirtual'),
-              },
-            ],
-          },
-        ],
-      },
-    },
-    {
-      id: 'services',
-      label: 'Services',
-      navKind: 'menu' as const,
-      desktop: {
-        paddingX: 70,
-        paddingY: 40,
-        defaultSelection: 'eventsServicesConferencesCorporate',
-        columns: [
-          {
-            id: 'servicesList',
-            title: null,
-            items: [
-              link(
-                'eventsServicesConferencesCorporate',
-                'Conferences & Corporate Events',
-                'Professional events. Exceptional experiences.',
-              ),
-              link(
-                'eventsServicesBrandLaunches',
-                'Brand & Product Launches',
-                'Launch boldly. Leave an impression.',
-              ),
-              link(
-                'eventsServicesNetworkingCommunity',
-                'Networking & Community Events',
-                'Create connections that matter.',
-              ),
-              link(
-                'eventsServicesHybridVirtual',
-                'Hybrid & Virtual Experiences',
-                'Seamless experiences. Anywhere, anytime.',
-              ),
-            ],
-          },
-        ],
-      },
-      mobile: {
-        pages: [
-          {
-            id: 'services',
-            title: 'Services',
-            items: [
-              {
-                id: 'eventsServicesConferencesCorporate',
-                label: 'Conferences & Corporate Events',
-                description: 'Professional events. Exceptional experiences.',
-                href: wowEventsMegaNavHref('eventsServicesConferencesCorporate'),
-              },
-              {
-                id: 'eventsServicesBrandLaunches',
-                label: 'Brand & Product Launches',
-                description: 'Launch boldly. Leave an impression.',
-                href: wowEventsMegaNavHref('eventsServicesBrandLaunches'),
-              },
-              {
-                id: 'eventsServicesNetworkingCommunity',
-                label: 'Networking & Community Events',
-                description: 'Create connections that matter.',
-                href: wowEventsMegaNavHref('eventsServicesNetworkingCommunity'),
-              },
-              {
-                id: 'eventsServicesHybridVirtual',
-                label: 'Hybrid & Virtual Experiences',
-                description: 'Seamless experiences. Anywhere, anytime.',
-                href: wowEventsMegaNavHref('eventsServicesHybridVirtual'),
               },
             ],
           },
