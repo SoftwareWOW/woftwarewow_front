@@ -3,9 +3,9 @@
 import { navbarBrandLogo } from '@/components/wow/nav/nav-brand-assets'
 import { cn } from '@/utils/cn'
 
-/** 85px logo height at 1400px viewport; scales down on narrower screens. */
+/** 85px tall at 1400px viewport; scales down on narrower screens; spans content width. */
 export const footerWatermarkLogoHeightClass =
-  'h-[clamp(2.5rem,6.071428571vw,5.3125rem)] w-auto max-w-full'
+  'h-[clamp(2.5rem,6.071428571vw,5.3125rem)] w-full max-w-full'
 
 type WowSuperagencyLogoProps = {
   className?: string
@@ -67,9 +67,7 @@ export function WowSuperagencyLogo({
   )
 
   if (watermark) {
-    return (
-      <div className={cn('flex w-full justify-center', className)}>{logo}</div>
-    )
+    return <div className={cn('w-full', className)}>{logo}</div>
   }
 
   return (

@@ -43,7 +43,7 @@ export default function WowFooter({ footer, divisionChrome }: WowFooterProps) {
                 }
               : undefined
           }
-          className="w-full max-w-[min(100%,1248px)] px-3 sm:px-5 2xl:px-6"
+          className="w-full"
         />
       }
       renderPanel={(tab) => (

@@ -389,10 +389,12 @@ export default function WowFooterShell({
           {watermark ? (
             <div
               aria-hidden
-              className="footer-wow-watermark pointer-events-none -mx-3 mt-1 flex w-[calc(100%+1.5rem)] max-w-none shrink-0 justify-center overflow-hidden bg-background px-3 pb-2 pt-2 transition-colors duration-300 select-none dark:bg-background sm:-mx-4 sm:mt-1.5 sm:w-[calc(100%+2rem)] sm:px-4 sm:pb-2.5 sm:pt-2.5 2xl:-mx-10 2xl:mt-2 2xl:w-[calc(100%+5rem)] 2xl:px-10"
+              className="footer-wow-watermark pointer-events-none -mx-3 mt-1 w-[calc(100%+1.5rem)] max-w-none shrink-0 overflow-hidden bg-background pb-2 pt-2 transition-colors duration-300 select-none dark:bg-background sm:-mx-4 sm:mt-1.5 sm:w-[calc(100%+2rem)] sm:pb-2.5 sm:pt-2.5 2xl:-mx-10 2xl:mt-2 2xl:w-[calc(100%+5rem)]"
               data-footer-watermark
             >
-              {watermark}
+              <div className="mx-auto flex w-full max-w-[1248px] justify-center px-3 sm:px-5 2xl:px-6">
+                {watermark}
+              </div>
             </div>
           ) : null}
         </div>
