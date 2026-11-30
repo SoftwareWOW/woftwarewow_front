@@ -10,10 +10,11 @@ const outfit = Outfit({
 
 const seasons = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['300','400', '600'],
+  weight: ['300', '400', '600'],
   style: ['normal', 'italic'],
   variable: '--font-seasons',
   display: 'swap',
+  preload: true,
 })
 
 /** @deprecated Use `outfit` — kept as alias for existing imports */
