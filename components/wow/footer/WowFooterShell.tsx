@@ -256,7 +256,7 @@ export default function WowFooterShell({
           }
         }
       `}</style>
-      <div className="footer-frame relative bg-background px-3 pt-2 pb-2 transition-colors duration-300 dark:bg-[#151515] sm:px-4 sm:pt-3 sm:pb-2.5 lg:pb-0 2xl:px-10 2xl:pt-5">
+      <div className="footer-frame relative bg-background px-3 pt-2 pb-0 transition-colors duration-300 dark:bg-[#151515] sm:px-4 sm:pt-3 2xl:px-10 2xl:pt-5">
         <div className="footer-frame-inner relative z-10 mx-auto w-full max-w-[1440px]">
           <div className={footerShellContainerClass} data-footer-shell style={shellStyle}>
             <div
@@ -385,20 +385,22 @@ export default function WowFooterShell({
               </div>
             </div>
           </div>
-
-          {watermark ? (
-            <div
-              aria-hidden
-              className="footer-wow-watermark pointer-events-none -mx-3 mt-1 w-[calc(100%+1.5rem)] max-w-none shrink-0 overflow-hidden bg-background pb-2 pt-2 transition-colors duration-300 select-none dark:bg-background sm:-mx-4 sm:mt-1.5 sm:w-[calc(100%+2rem)] sm:pb-2.5 sm:pt-2.5 2xl:-mx-10 2xl:mt-2 2xl:w-[calc(100%+5rem)]"
-              data-footer-watermark
-            >
-              <div className="mx-auto flex w-full max-w-[1248px] justify-center px-3 sm:px-5 2xl:px-6">
-                {watermark}
-              </div>
-            </div>
-          ) : null}
         </div>
       </div>
+
+      {watermark ? (
+        <div
+          aria-hidden
+          className="footer-wow-watermark pointer-events-none w-full max-w-full shrink-0 select-none border-0 bg-transparent pb-2 pt-0 shadow-none sm:pb-2.5"
+          data-footer-watermark
+        >
+          <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-4 2xl:px-10">
+            <div className="mx-auto flex w-full max-w-[1248px] justify-center border-0 px-3 shadow-none sm:px-5 2xl:px-6">
+              {watermark}
+            </div>
+          </div>
+        </div>
+      ) : null}
     </footer>
   )
 }
