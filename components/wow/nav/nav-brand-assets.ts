@@ -55,6 +55,29 @@ export const divisionBrandLogos = {
   },
 } as const
 
+/** Brand division wordmarks — shared SVG height; gradient WOW starts at different X in each file. */
+export const DIVISION_LOGO_VIEWBOX_HEIGHT = 59.91
+
+/** Reference X for WOW column (Marketing Standard.svg, first cls-1 path). */
+export const DIVISION_WOW_ALIGN_REF_X = 4.11
+
+/**
+ * SVG user-space X where the gradient “WOW” starts (L coordinate on first cls-1 path).
+ * Omitted entries: align full logo left edge only (e.g. SoftwareWOW).
+ */
+export const divisionWowMarkOriginX: Partial<Record<DivisionId, number>> = {
+  wowMarketing: 4.11,
+  wowDesign: 14.86,
+  wowIntelligence: 14.06,
+  wowSocial: 10.63,
+  wowAccelerate: 7.21,
+  wowWebsites: 19.94,
+  wowImpact: 8.22,
+  wowHost: 14.9,
+  wowHub: 10.2,
+  wowEvents: 7.33,
+}
+
 /** Canonical division routes — domain/name only, no /divisions prefix */
 export const divisionHrefs: Record<DivisionId, string> = divisionHrefById
 

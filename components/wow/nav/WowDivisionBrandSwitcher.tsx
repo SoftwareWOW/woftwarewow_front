@@ -1,15 +1,18 @@
 'use client'
 
 import {
+  DIVISION_LOGO_VIEWBOX_HEIGHT,
+  DIVISION_WOW_ALIGN_REF_X,
   divisionBrandLogos,
   divisionHrefs,
+  divisionWowMarkOriginX,
   type DivisionId,
 } from '@/components/wow/nav/nav-brand-assets'
 import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
 import { Check, X } from 'lucide-react'
-import { useCallback, useEffect, useId, useRef, useState, type Ref } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type Ref } from 'react'
 
 /** Canonical switcher order — all public divisions. */
 export const DIVISION_SWITCHER_ORDER: readonly DivisionId[] = [
@@ -65,7 +68,20 @@ const confirmBtnClass =
   'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[44px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
 
 const markClass =
-  'h-[17px] w-auto max-w-full object-contain object-left md:h-[18px] lg:h-[19px] xl:h-[20px]'
+  'block h-[17px] w-auto max-w-full object-contain object-left md:h-[18px] lg:h-[19px] xl:h-[20px]'
+
+const markAlignVarsClass =
+  '[--mark-h:17px] md:[--mark-h:18px] lg:[--mark-h:19px] xl:[--mark-h:20px]'
+
+const markImgAlignClass =
+  '[margin-inline-start:calc(var(--wow-align-ratio,0)*-1*var(--mark-h))]'
+
+function divisionWowAlignRatio(id: DivisionId): number | undefined {
+  const originX = divisionWowMarkOriginX[id]
+  if (originX == null) return undefined
+  const ratio = (originX - DIVISION_WOW_ALIGN_REF_X) / DIVISION_LOGO_VIEWBOX_HEIGHT
+  return ratio === 0 ? undefined : ratio
+}
 
 function DivisionMark({
   id,
@@ -80,14 +96,23 @@ function DivisionMark({
   const dark = divisionBrandLogos.dark[id]
   if (!light || !dark) return null
 
+  const wowAlignRatio = divisionWowAlignRatio(id)
+  const alignStyle =
+    wowAlignRatio == null
+      ? undefined
+      : ({ ['--wow-align-ratio' as string]: String(wowAlignRatio) } as CSSProperties)
+
   return (
-    <>
+    <span
+      className={cn('block w-full min-w-0 text-left', markAlignVarsClass, className)}
+      style={alignStyle}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
       <img
         src={light}
         alt=""
         aria-hidden
-        className={cn(markClass, 'dark:hidden', faded && 'opacity-45', className)}
+        className={cn(markClass, markImgAlignClass, 'dark:hidden', faded && 'opacity-45')}
         decoding="async"
       />
       {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
@@ -95,10 +120,10 @@ function DivisionMark({
         src={dark}
         alt=""
         aria-hidden
-        className={cn(markClass, 'hidden dark:block', faded && 'opacity-45', className)}
+        className={cn(markClass, markImgAlignClass, 'hidden dark:block', faded && 'opacity-45')}
         decoding="async"
       />
-    </>
+    </span>
   )
 }
 
@@ -147,7 +172,10 @@ function DivisionList({
         role="option"
         aria-label="WOW Superagency, Parent Company"
         aria-selected={false}
-        className={cn('flex w-full items-center px-0 transition-opacity', rowClassName ?? rowHeightClass)}
+        className={cn(
+          'flex w-full items-center justify-start px-0 text-left transition-opacity',
+          rowClassName ?? rowHeightClass,
+        )}
         style={{ opacity: 0.3 }}
         onClick={onSelectSuperagency}
       >
@@ -163,7 +191,10 @@ function DivisionList({
             role="option"
             aria-label={DIVISION_SWITCHER_LABELS[id]}
             aria-selected={isActive}
-            className={cn('flex w-full items-center px-0 transition-opacity', rowClassName ?? rowHeightClass)}
+            className={cn(
+              'flex w-full items-center justify-start px-0 text-left transition-opacity',
+              rowClassName ?? rowHeightClass,
+            )}
             style={{ opacity: isActive ? 1 : 0.3 }}
             onClick={() => onSelectDivision(id)}
           >
