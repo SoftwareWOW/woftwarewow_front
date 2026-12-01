@@ -188,21 +188,18 @@ function ConfirmPreview({
     <button
       type="button"
       className={cn(
-        'flex min-w-0 flex-col justify-center gap-1 overflow-hidden rounded-radius-sm border border-black/10 bg-transparent px-3 py-1.5 text-left dark:border-white/10 dark:bg-transparent md:gap-1.5 md:px-4',
+        'flex min-w-0 items-center overflow-hidden rounded-radius-sm bg-transparent px-3 py-1.5 text-left dark:bg-transparent md:px-4',
         className,
       )}
       aria-label="Change selected division"
       onClick={onCancel}
     >
-      <ParentCompanyRow />
       {pending.kind === 'division' ? (
-        <span className="block min-w-0 overflow-hidden">
-          <DivisionMark id={pending.id} faded />
-        </span>
+        <DivisionMark id={pending.id} />
       ) : (
-        <span className="font-outfit text-[10px] font-light text-black/40 dark:text-white/40 md:text-[11px]">
-          WOW Superagency
-        </span>
+        <WowSuperagencyLogo
+          className={cn(markClass, 'max-w-[7.25rem] shrink-0 sm:max-w-[8.75rem] xl:max-w-[10.5rem]')}
+        />
       )}
     </button>
   )
