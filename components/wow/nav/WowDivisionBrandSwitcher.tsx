@@ -67,6 +67,10 @@ const rowHeightClass = 'h-[24px] md:h-[24px] lg:h-[26px] xl:h-[30px]'
 const confirmBtnClass =
   'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[44px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
 
+/** Header division logo (idle link) — slightly larger than switcher list marks. */
+const idleDivisionLogoClass =
+  'block h-[22px] w-auto max-w-[calc(100vw-96px)] object-contain object-left md:h-[23px] lg:h-[24px]'
+
 const markClass =
   'block h-[17px] w-auto max-w-full object-contain object-left md:h-[18px] lg:h-[19px] xl:h-[20px]'
 
@@ -453,7 +457,7 @@ export default function WowDivisionBrandSwitcher({
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
       <img
-        className="h-[20px] w-auto max-w-[calc(100vw-96px)] dark:hidden"
+        className={cn(idleDivisionLogoClass, 'dark:hidden')}
         src={logo.light}
         alt={logoAlt}
         width={200}
@@ -462,7 +466,7 @@ export default function WowDivisionBrandSwitcher({
       />
       {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
       <img
-        className="hidden h-[20px] w-auto max-w-[calc(100vw-96px)] dark:block"
+        className={cn(idleDivisionLogoClass, 'hidden dark:block')}
         src={logo.dark}
         alt=""
         width={200}
