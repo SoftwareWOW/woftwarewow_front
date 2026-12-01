@@ -11,14 +11,7 @@ import { useContactDialogOptional } from '@/components/wow/shared/ContactDialogP
 import { WowNavLink } from '@/components/wow/nav/WowNavLink'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Dictionary } from '@/i18n/types'
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Globe,
-  MessageCircle,
-  Moon,
-  Sun,
-} from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { useLenis } from 'lenis/react'
 import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -34,12 +27,19 @@ import WowMegaMenuPanel from './nav/WowMegaMenuPanel'
 import WowMobileBottomNav from './nav/WowMobileBottomNav'
 import WowMobileMenuSheet from './nav/WowMobileMenuSheet'
 import { mobileNavInsetClass } from './nav/mobile-nav-shell'
+import { NavbarActionMenuItem } from './nav/NavbarActionMenuItem'
+import {
+  NavbarLanguageIcon,
+  NavbarParentHomeIcon,
+  NavbarSupportChatIcon,
+  NavbarThemeCycleIcon,
+} from './nav/NavbarActionMenuIcons'
 
 const actionBtnClass =
   'group flex shrink-0 items-center justify-center rounded-radius-sm bg-primary p-4 text-white transition-all duration-300 ease-out hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[52px] md:size-[56px] lg:size-[65px] xl:size-[79px] md:p-4 lg:p-5'
 
-const iconClass =
-  'size-7 !text-white !stroke-white transition-transform duration-300 ease-out group-hover:rotate-[180deg] md:size-8 lg:size-9 xl:size-10'
+const actionMenuIconClass =
+  'size-7 text-white md:size-8 lg:size-9 xl:size-10'
 
 export type WowNavbarBrand = 'superagency' | DivisionBrandProps
 
@@ -272,15 +272,8 @@ export default function WowNavbar({
     </span>
   )
 
-  const darkModeIcon =
-    currentTheme === 'dark' ? (
-      <Sun aria-hidden className={iconClass} strokeWidth={1.5} />
-    ) : (
-      <Moon aria-hidden className={iconClass} strokeWidth={1.5} />
-    )
-
-  const languageIcon = <Globe aria-hidden className={iconClass} strokeWidth={1.5} />
-  const messagesIcon = <MessageCircle aria-hidden className={iconClass} strokeWidth={1.5} />
+  const isDivisionBrand = brand !== 'superagency'
+  const themeToggleHint = currentTheme === 'dark' ? 'light' : 'dark'
 
   const mobileItem = menuItems.find((item) => item.id === mobileMenuId) ?? null
 
@@ -424,39 +417,58 @@ export default function WowNavbar({
                 {actionMenuOpen && (
                   <div className="absolute -left-[6px] top-full z-50 flex flex-col gap-2 rounded-bl-lg rounded-br-lg bg-white p-2 dark:bg-dark">
                     {mounted && (
+                      <NavbarActionMenuItem hint={themeToggleHint}>
+                        <button
+                          type="button"
+                          className={actionBtnClass}
+                          aria-label={navbar.toggleDarkMode}
+                          onClick={handleToggleTheme}
+                        >
+                          <NavbarThemeCycleIcon className={actionMenuIconClass} />
+                        </button>
+                      </NavbarActionMenuItem>
+                    )}
+
+                    <NavbarActionMenuItem hint="another language">
                       <button
                         type="button"
                         className={actionBtnClass}
-                        aria-label={navbar.toggleDarkMode}
-                        onClick={handleToggleTheme}
+                        aria-label={navbar.changeLanguage}
+                        onClick={() => {
+                          setActionMenuOpen(false)
+                          setLanguageOpen(true)
+                        }}
                       >
-                        {darkModeIcon}
+                        <NavbarLanguageIcon className={actionMenuIconClass} />
                       </button>
-                    )}
+                    </NavbarActionMenuItem>
 
-                    <button
-                      type="button"
-                      className={actionBtnClass}
-                      aria-label={navbar.changeLanguage}
-                      onClick={() => {
-                        setActionMenuOpen(false)
-                        setLanguageOpen(true)
-                      }}
-                    >
-                      {languageIcon}
-                    </button>
+                    <NavbarActionMenuItem hint="another chat">
+                      <button
+                        type="button"
+                        className={actionBtnClass}
+                        aria-label={navbar.openMessages}
+                        onClick={() => {
+                          setActionMenuOpen(false)
+                          contactDialog?.open()
+                        }}
+                      >
+                        <NavbarSupportChatIcon className={actionMenuIconClass} />
+                      </button>
+                    </NavbarActionMenuItem>
 
-                    <button
-                      type="button"
-                      className={actionBtnClass}
-                      aria-label={navbar.openMessages}
-                      onClick={() => {
-                        setActionMenuOpen(false)
-                        contactDialog?.open()
-                      }}
-                    >
-                      {messagesIcon}
-                    </button>
+                    {isDivisionBrand ? (
+                      <NavbarActionMenuItem hint="another parent company">
+                        <Link
+                          href="/"
+                          className={actionBtnClass}
+                          aria-label="WOW Superagency home"
+                          onClick={() => setActionMenuOpen(false)}
+                        >
+                          <NavbarParentHomeIcon className={actionMenuIconClass} />
+                        </Link>
+                      </NavbarActionMenuItem>
+                    ) : null}
                   </div>
                 )}
             </div>
