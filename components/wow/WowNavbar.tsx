@@ -123,7 +123,7 @@ export default function WowNavbar({
     lastScrollYRef.current = getScrollY()
 
     const handleScroll = (currentScrollY: number) => {
-      if (activeMenuId || mobileMenuId) return
+      if (activeMenuId || mobileMenuId || actionMenuOpen) return
 
       const scrollingDown = currentScrollY > lastScrollYRef.current
       const scrollingUp = currentScrollY < lastScrollYRef.current
@@ -133,13 +133,11 @@ export default function WowNavbar({
       if (nearBottom) {
         setNavbarHidden(true)
         setActiveMenuId(null)
-        setActionMenuOpen(false)
       } else if (currentScrollY < 80) {
         setNavbarHidden(false)
       } else if (scrollingDown) {
         setNavbarHidden(true)
         setActiveMenuId(null)
-        setActionMenuOpen(false)
       } else if (scrollingUp) {
         setNavbarHidden(false)
       }
@@ -162,7 +160,7 @@ export default function WowNavbar({
     window.addEventListener('scroll', onWindowScroll, { passive: true })
 
     return () => window.removeEventListener('scroll', onWindowScroll)
-  }, [activeMenuId, mobileMenuId, lenis])
+  }, [actionMenuOpen, activeMenuId, mobileMenuId, lenis])
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current) {
@@ -216,6 +214,7 @@ export default function WowNavbar({
 
   useEffect(() => {
     if (!actionMenuOpen) return
+    setNavbarHidden(false)
 
     const handleClickOutside = (e: MouseEvent) => {
       if (actionMenuRef.current && !actionMenuRef.current.contains(e.target as Node)) {
@@ -298,7 +297,7 @@ export default function WowNavbar({
         className="fixed inset-x-0 top-0 z-[1000] w-full max-w-full overflow-x-clip px-[15px] pt-2 md:px-4 lg:px-8"
         initial={false}
         animate={{
-          y: navbarHidden ? '-120%' : '0%',
+          y: navbarHidden && !actionMenuOpen ? '-120%' : '0%',
         }}
         transition={{
           duration: 0.32,
