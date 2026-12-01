@@ -11,7 +11,7 @@ import { useContactDialogOptional } from '@/components/wow/shared/ContactDialogP
 import { WowNavLink } from '@/components/wow/nav/WowNavLink'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Dictionary } from '@/i18n/types'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Moon, Sun } from 'lucide-react'
 import { useLenis } from 'lenis/react'
 import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -29,17 +29,21 @@ import WowMobileMenuSheet from './nav/WowMobileMenuSheet'
 import { mobileNavInsetClass } from './nav/mobile-nav-shell'
 import { NavbarActionMenuItem } from './nav/NavbarActionMenuItem'
 import {
-  NavbarLanguageIcon,
+  NavbarAiMenuIcon,
+  NavbarLanguageMenuIcon,
   NavbarParentHomeIcon,
-  NavbarSupportChatIcon,
-  NavbarThemeCycleIcon,
 } from './nav/NavbarActionMenuIcons'
 
 const actionBtnClass =
-  'group flex shrink-0 items-center justify-center rounded-radius-sm bg-primary p-4 text-white transition-all duration-300 ease-out hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[52px] md:size-[56px] lg:size-[65px] xl:size-[79px] md:p-4 lg:p-5'
+  'group flex shrink-0 items-center justify-center rounded-radius-sm bg-primary p-4 text-white transition-all duration-300 ease-out hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 [&_svg]:!text-white size-[52px] md:size-[56px] lg:size-[65px] xl:size-[79px] md:p-4 lg:p-5'
 
 const actionMenuIconClass =
-  'size-7 text-white md:size-8 lg:size-9 xl:size-10'
+  'size-7 !text-white !stroke-white md:size-8 lg:size-9 xl:size-10'
+
+const actionMenuThemeIconClass = cn(
+  actionMenuIconClass,
+  'transition-transform duration-300 ease-out group-hover:rotate-[180deg]',
+)
 
 export type WowNavbarBrand = 'superagency' | DivisionBrandProps
 
@@ -273,7 +277,13 @@ export default function WowNavbar({
   )
 
   const isDivisionBrand = brand !== 'superagency'
-  const themeToggleHint = currentTheme === 'dark' ? 'light' : 'dark'
+  const themeToggleHint = currentTheme === 'dark' ? 'Light' : 'Dark'
+  const themeMenuIcon =
+    currentTheme === 'dark' ? (
+      <Sun aria-hidden className={actionMenuThemeIconClass} strokeWidth={1.5} />
+    ) : (
+      <Moon aria-hidden className={actionMenuThemeIconClass} strokeWidth={1.5} />
+    )
 
   const mobileItem = menuItems.find((item) => item.id === mobileMenuId) ?? null
 
@@ -424,12 +434,12 @@ export default function WowNavbar({
                           aria-label={navbar.toggleDarkMode}
                           onClick={handleToggleTheme}
                         >
-                          <NavbarThemeCycleIcon className={actionMenuIconClass} />
+                          {themeMenuIcon}
                         </button>
                       </NavbarActionMenuItem>
                     )}
 
-                    <NavbarActionMenuItem hint="another language">
+                    <NavbarActionMenuItem hint="Language">
                       <button
                         type="button"
                         className={actionBtnClass}
@@ -439,11 +449,11 @@ export default function WowNavbar({
                           setLanguageOpen(true)
                         }}
                       >
-                        <NavbarLanguageIcon className={actionMenuIconClass} />
+                        <NavbarLanguageMenuIcon className={actionMenuIconClass} />
                       </button>
                     </NavbarActionMenuItem>
 
-                    <NavbarActionMenuItem hint="another chat">
+                    <NavbarActionMenuItem hint="Chat">
                       <button
                         type="button"
                         className={actionBtnClass}
@@ -453,12 +463,12 @@ export default function WowNavbar({
                           contactDialog?.open()
                         }}
                       >
-                        <NavbarSupportChatIcon className={actionMenuIconClass} />
+                        <NavbarAiMenuIcon className={actionMenuIconClass} />
                       </button>
                     </NavbarActionMenuItem>
 
                     {isDivisionBrand ? (
-                      <NavbarActionMenuItem hint="another parent company">
+                      <NavbarActionMenuItem hint="Parent Company">
                         <Link
                           href="/"
                           className={actionBtnClass}

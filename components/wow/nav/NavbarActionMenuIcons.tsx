@@ -1,132 +1,75 @@
 import { cn } from '@/utils/cn'
 
-const base =
-  'inline-block size-7 shrink-0 text-white md:size-8 lg:size-9 xl:size-10'
+const iconSvgClass =
+  'inline-block size-7 shrink-0 !text-white md:size-8 lg:size-9 xl:size-10 [&_*]:!text-white'
 
-export function NavbarActionArrowIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 24 24"
-      fill="none"
-      className={cn(base, className)}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M7 17L17 7M17 7H9M17 7V15"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
+/** Fixed white — menu buttons use `currentColor` strokes; global `text-black` would turn them black in light mode. */
+const menuIconWhite = '#ffffff'
+
+const strokeWhite = {
+  stroke: menuIconWhite,
+  fill: 'none' as const,
 }
 
-/** Sun + moon combined (theme toggle). */
-export function NavbarThemeCycleIcon({ className }: { className?: string }) {
+/** Globe — stroke only (avoids Lucide circle fill overrides on primary buttons). */
+export function NavbarLanguageMenuIcon({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      fill="none"
-      className={cn(base, className)}
+      className={cn(iconSvgClass, className)}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="12" cy="12" r="9" {...strokeWhite} strokeWidth="1.5" />
+      <path d="M3 12h18" {...strokeWhite} strokeWidth="1.5" strokeLinecap="round" />
       <path
-        d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-      <path
-        d="M15.5 5.5C14 8 14 10 15.5 12.5C17 15 17 17 15.5 19.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
+        d="M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"
+        {...strokeWhite}
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
     </svg>
   )
 }
 
-/** Language / translate (G + 文). */
-export function NavbarLanguageIcon({ className }: { className?: string }) {
+/** Headset + chat bubble with face (outline). */
+export function NavbarAiMenuIcon({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      fill="none"
-      className={cn(base, className)}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <rect
-        x="4"
-        y="6"
-        width="11"
-        height="14"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      />
-      <text
-        x="7.5"
-        y="15"
-        fill="currentColor"
-        fontSize="7"
-        fontFamily="system-ui,sans-serif"
-        fontWeight="500"
-      >
-        G
-      </text>
-      <rect
-        x="11"
-        y="4"
-        width="9"
-        height="12"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      />
-      <text
-        x="13.5"
-        y="12.5"
-        fill="currentColor"
-        fontSize="7"
-        fontFamily="system-ui,sans-serif"
-        fontWeight="500"
-      >
-        文
-      </text>
-    </svg>
-  )
-}
-
-/** Support / chat with headset. */
-export function NavbarSupportChatIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 24 24"
-      fill="none"
-      className={cn(base, className)}
+      className={cn(iconSvgClass, className)}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M5 9a7 7 0 0 1 14 0v5a2 2 0 0 1-2 2h-1.5l-2.5 3v-3H9a2 2 0 0 1-2-2V9Z"
-        stroke="currentColor"
-        strokeWidth="1.75"
+        d="M5.5 10.25V9.25a6.5 6.5 0 0 1 13 0v1"
+        {...strokeWhite}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M4 10.75v4.25a1.25 1.25 0 0 0 1.25 1.25h1.25v-5.75H4Z"
+        {...strokeWhite}
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
       <path
-        d="M8.5 12.5h.01M12 12.5h.01M15.5 12.5h.01"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
+        d="M20 10.75v4.25a1.25 1.25 0 0 1-1.25 1.25h-1.25v-5.75H20Z"
+        {...strokeWhite}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
       />
       <path
-        d="M8 9.5c0-1 .8-2.2 2.2-2.5M16 9.5c0-1-.8-2.2-2.2-2.5"
-        stroke="currentColor"
+        d="M8 13h8a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2h-2.75l-2 1.75V20.5H8a2 2 0 0 1-2-2v-3.5a2 2 0 0 1 2-2Z"
+        {...strokeWhite}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="10.25" cy="16.75" r="0.6" fill={menuIconWhite} stroke="none" />
+      <circle cx="13.75" cy="16.75" r="0.6" fill={menuIconWhite} stroke="none" />
+      <path
+        d="M9.75 18.35c.45.5 1.1.75 2.25.75s1.8-.25 2.25-.75"
+        {...strokeWhite}
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -139,13 +82,12 @@ export function NavbarParentHomeIcon({ className }: { className?: string }) {
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      fill="none"
-      className={cn(base, className)}
+      className={cn(iconSvgClass, className)}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
         d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
-        stroke="currentColor"
+        {...strokeWhite}
         strokeWidth="1.75"
         strokeLinejoin="round"
       />
