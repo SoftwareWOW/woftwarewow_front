@@ -59,13 +59,13 @@ type WowDivisionBrandSwitcherProps = {
 /** Match header action-button height so the switcher never grows the nav bar (desktop). */
 const switcherHeightClass = 'h-[52px] md:h-[56px] lg:h-[65px] xl:h-[79px]'
 
-const rowHeightClass = 'h-[26px] md:h-[28px] lg:h-[32px] xl:h-[38px]'
+const rowHeightClass = 'h-[24px] md:h-[24px] lg:h-[26px] xl:h-[30px]'
 
 const confirmBtnClass =
   'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[44px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
 
 const markClass =
-  'h-[14px] w-auto max-w-full object-contain object-left md:h-[15px] lg:h-[16px] xl:h-[18px]'
+  'h-[17px] w-auto max-w-full object-contain object-left md:h-[18px] lg:h-[19px] xl:h-[20px]'
 
 function DivisionMark({
   id,
@@ -528,7 +528,7 @@ export default function WowDivisionBrandSwitcher({
                 divisionId={divisionId}
                 onSelectSuperagency={handleSelectSuperagency}
                 onSelectDivision={handleSelectDivision}
-                rowClassName="h-[28px]"
+                rowClassName="h-[24px]"
               />
             </div>
           )}
