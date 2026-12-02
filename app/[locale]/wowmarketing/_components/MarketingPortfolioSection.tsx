@@ -89,18 +89,20 @@ export default function MarketingPortfolioSection({
               <SectionLabel>{content.eyebrow}</SectionLabel>
             </RevealWrapper>
             <TextAppearAnimation>
-              <h2 className="text-appear">
-                {content.titleLine1}
-                <br />
-                {content.titleLine2} <InstrumentText>{content.titleAccent}</InstrumentText>
+              <h2 className="text-appear text-[length:clamp(1.75rem,5vw,4.5rem)] font-light leading-[1.12] tracking-[-0.03em]">
+                Creative That Connects.   
+                Marketing That Moves
+                <InstrumentText>{content.titleAccent}</InstrumentText>
               </h2>
             </TextAppearAnimation>
           </div>
           <div className="w-full max-w-md lg:pt-2">
             <RevealWrapper className="reveal-me">
-              <p className="text-base leading-relaxed text-[#808080] md:text-lg">{content.description}</p>
+              <p className="text-right text-base leading-relaxed text-[#808080] md:text-lg">
+                {content.description}
+              </p>
             </RevealWrapper>
-            <RevealWrapper className="reveal-me mt-6">
+            <RevealWrapper className="reveal-me mt-6 flex justify-end">
               <ButtonComponentList>
                 <ButtonComponent href={content.ctaHref} variant="white">
                   {content.ctaLabel}

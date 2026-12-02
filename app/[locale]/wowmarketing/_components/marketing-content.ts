@@ -22,7 +22,7 @@ export const MARKETING_PLATFORM_ICONS = [
   { id: 3, name: 'Meta', icon: 'simple-icons:meta' },
   { id: 4, name: 'Mailchimp', icon: 'simple-icons:mailchimp' },
   { id: 5, name: 'ActiveCampaign', icon: 'logos:active-campaign-icon' },
-  { id: 6, name: 'WordPress', icon: 'logos:wordpress-icon' },
+  { id: 6, name: 'WordPress', icon: 'simple-icons:wordpress' },
   { id: 7, name: 'Amazon', icon: 'simple-icons:amazon' },
   { id: 8, name: 'Canva', icon: 'simple-icons:canva' },
 ] as const

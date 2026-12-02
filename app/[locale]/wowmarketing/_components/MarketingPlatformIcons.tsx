@@ -11,26 +11,28 @@ addCollection(simpleIcons)
 
 function PlatformLogo({ icon, name }: { icon: string; name: string }) {
   return (
-    <figure className="flex h-14 w-[4.5rem] shrink-0 items-center justify-center sm:h-16 sm:w-20 md:h-[4.5rem] md:w-[5rem]">
+    <figure className="group flex min-h-[72px] w-full items-center justify-center border-b border-r border-black/10 px-3 py-5 transition-colors duration-300 last:border-r-0 hover:border-[#615CCE] hover:bg-[#615CCE] dark:border-white/10 sm:min-h-[80px] sm:px-4 md:min-h-[88px] md:border-b-0 md:py-6 lg:min-h-[96px]">
       <Icon
         icon={icon}
-        width={44}
-        height={44}
+        width={40}
+        height={40}
         aria-label={name}
-        className="max-h-[44px] max-w-[44px] text-secondary dark:text-backgroundBody"
+        className="max-h-[40px] max-w-[40px] brightness-0 transition duration-300 group-hover:brightness-0 group-hover:invert dark:invert sm:max-h-[44px] sm:max-w-[44px]"
       />
     </figure>
   )
 }
 
-/** Same layout as SoftwareWowPlatformIcons — static row, no marquee. */
+/** Same layout as SoftwareWowPlatformIcons — static row with Figma hover. */
 export default function MarketingPlatformIcons() {
   return (
     <RevealWrapper className="relative mt-6 md:mt-10">
-      <div className="grid w-full grid-cols-4 place-items-center gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-x-6 md:grid-cols-8 md:gap-x-3 lg:gap-x-6">
-        {MARKETING_PLATFORM_ICONS.map((tool) => (
-          <PlatformLogo key={tool.id} icon={tool.icon} name={tool.name} />
-        ))}
+      <div className="w-full overflow-hidden border border-black/10 bg-background transition-colors duration-300 dark:border-white/10 dark:bg-background">
+        <div className="grid w-full grid-cols-4 md:grid-cols-8 md:[&>*:nth-child(8)]:border-r-0 max-md:[&>*:nth-child(4)]:border-r-0 max-md:[&>*:nth-child(8)]:border-r-0">
+          {MARKETING_PLATFORM_ICONS.map((tool) => (
+            <PlatformLogo key={tool.id} icon={tool.icon} name={tool.name} />
+          ))}
+        </div>
       </div>
     </RevealWrapper>
   )

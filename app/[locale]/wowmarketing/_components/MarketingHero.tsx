@@ -43,7 +43,7 @@ export default function MarketingHero() {
             </div>
           </div>
 
-          <figure className="w-full max-w-[560px] shrink-0 overflow-hidden rounded-radius-md bg-[#D9D9D9] dark:bg-[#3A3A3A] lg:max-w-[48%]">
+          <figure className="w-full max-w-[560px] shrink-0 overflow-hidden rounded-radius-md bg-background transition-colors duration-300 dark:bg-background lg:max-w-[48%]">
             <Image
               src={heroSrc}
               alt={hero.image.alt}
