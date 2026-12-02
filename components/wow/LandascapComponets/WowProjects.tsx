@@ -12,10 +12,21 @@ import { isAllowedNextImageSrc } from '@/lib/strapi/client'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useMemo, useState } from 'react'
-import ButtonComponent, { ButtonComponentList } from '../shared/ButtonComponent'
+import {
+  type CSSProperties,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+} from 'react'
+import ButtonComponent, {
+  ButtonComponentList,
+} from '../shared/ButtonComponent'
 import HeadingWithInstrument from '../shared/HeadingWithInstrument'
 import SectionLabel from '../shared/SectionLabel'
+
+const PROJECTS_GLASS_RING_LEFT = '/images/wow/faq/glassyicon2.png'
+const PROJECTS_GLASS_RING_RIGHT = '/images/wow/faq/glassyicon3.png'
 
 type WowProjectItem = {
   id: number
@@ -89,11 +100,19 @@ type WowProjectsProps = {
   projects?: WowProjectItem[]
 }
 
-function withFallbackThumbnail(projects: WowProjectItem[]): WowProjectItem[] {
+function withFallbackThumbnail(
+  projects: WowProjectItem[]
+): WowProjectItem[] {
   return projects.map((project, index) => {
     if (isAllowedNextImageSrc(project.thumbnail)) return project
+
     const fallback = wowProjects[index % wowProjects.length]
-    return { ...project, thumbnail: fallback.thumbnail, alt: project.alt || fallback.alt }
+
+    return {
+      ...project,
+      thumbnail: fallback.thumbnail,
+      alt: project.alt || fallback.alt,
+    }
   })
 }
 
@@ -112,20 +131,36 @@ const CarouselDot = ({
     aria-label={ariaLabel}
     aria-current={isActive}
     className={`h-[2px] w-[10px] shrink-0 rounded-none border-0 p-0 transition-colors duration-300 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b7cff]/40 ${
-      isActive ? 'bg-[#8b7cff]' : 'bg-black/25 dark:bg-[#E8E8E8]/40'
+      isActive
+        ? 'bg-[#8b7cff]'
+        : 'bg-black/25 dark:bg-[#E8E8E8]/40'
     }`}
   />
 )
 
-const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
+const WowProjects = ({
+  projects: projectsProp,
+}: WowProjectsProps) => {
+  // Unique SVG filter ID for the glassy images
+  const glassFilterId = `wow-project-glass-${useId().replace(
+    /[^a-zA-Z0-9_-]/g,
+    ''
+  )}`
+
   const projectsData = useMemo(() => {
-    const source = projectsProp?.length ? projectsProp : wowProjects
+    const source = projectsProp?.length
+      ? projectsProp
+      : wowProjects
+
     const seen = new Set<string>()
     const unique: WowProjectItem[] = []
 
     for (const project of withFallbackThumbnail(source)) {
-      const key = project.href || `${project.id}-${project.title}`
+      const key =
+        project.href || `${project.id}-${project.title}`
+
       if (seen.has(key)) continue
+
       seen.add(key)
       unique.push(project)
     }
@@ -140,10 +175,12 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
 
   useEffect(() => {
     if (!api || !isAutoPlay || snapCount <= 1) return
+
     const interval = setInterval(() => {
       if (api.canScrollNext()) api.scrollNext()
       else api.scrollTo(0)
     }, 4000)
+
     return () => clearInterval(interval)
   }, [api, isAutoPlay, snapCount])
 
@@ -156,17 +193,23 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
     }
 
     sync()
+
     api.on('select', sync)
     api.on('reInit', sync)
+
     return () => {
       api.off('select', sync)
       api.off('reInit', sync)
     }
   }, [api, projectsData.length])
 
-  const handleManualNavigation = (direction: 'prev' | 'next') => {
+  const handleManualNavigation = (
+    direction: 'prev' | 'next'
+  ) => {
     if (!api) return
+
     setIsAutoPlay(false)
+
     if (direction === 'next') {
       if (api.canScrollNext()) api.scrollNext()
       else api.scrollTo(0)
@@ -175,6 +218,7 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
     } else {
       api.scrollTo(Math.max(snapCount - 1, 0))
     }
+
     setTimeout(() => setIsAutoPlay(true), 5000)
   }
 
@@ -183,10 +227,14 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
   return (
     <section className="relative overflow-hidden bg-background px-3 transition-colors duration-300 dark:bg-background md:px-4">
       <div className="relative z-10 mx-auto max-w-[1320px]">
-        <div className="mb-10 flex flex-col items-start justify-center gap-4 gap-x-10 md:mb-16 md:flex-row lg:mb-24 lg:justify-start">
+
+        {/* Section Heading */}
+        <div className="relative z-10 mb-10 flex flex-col items-start justify-center gap-4 gap-x-10 md:mb-16 md:flex-row lg:mb-24 lg:justify-start">
           <div className="flex-1 md:self-start">
             <RevealWrapper>
-              <SectionLabel className="mb-3">Case Studies</SectionLabel>
+              <SectionLabel className="mb-3">
+                Case Studies
+              </SectionLabel>
             </RevealWrapper>
 
             <HeadingWithInstrument
@@ -204,13 +252,18 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
           <div className="flex-1 md:self-end">
             <TextAppearAnimation>
               <p className="max-w-lg text-[#808080] md:place-self-end md:text-right">
-                See how businesses use technology, marketing, AI, and integrated growth systems to solve problems and
-                drive measurable outcomes.
+                See how businesses use technology, marketing,
+                AI, and integrated growth systems to solve
+                problems and drive measurable outcomes.
               </p>
             </TextAppearAnimation>
+
             <RevealWrapper className="mt-5 flex justify-start max-md:w-full md:mt-10 md:justify-end">
               <ButtonComponentList>
-                <ButtonComponent href="/case-studies" variant="white">
+                <ButtonComponent
+                  href="/case-studies"
+                  variant="white"
+                >
                   View All Case Studies
                 </ButtonComponent>
               </ButtonComponentList>
@@ -218,11 +271,149 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
           </div>
         </div>
 
+        {/* Projects Container */}
         <div
           className="relative w-full"
           onMouseEnter={() => setIsAutoPlay(false)}
           onMouseLeave={() => setIsAutoPlay(true)}
         >
+
+          {/* Glassy Image Black Background Removal Filter */}
+          <svg
+            aria-hidden="true"
+            width="0"
+            height="0"
+            className="pointer-events-none absolute"
+          >
+            <defs>
+              <filter
+                id={glassFilterId}
+                colorInterpolationFilters="sRGB"
+              >
+                <feColorMatrix
+                  type="matrix"
+                  values="
+                    0.78 0    0    0 0
+                    0    0.78 0    0 0
+                    0    0    0.78 0 0
+                    0.8  0.8  0.8  0 0
+                  "
+                />
+
+                <feComposite
+                  in2="SourceGraphic"
+                  operator="in"
+                />
+              </filter>
+            </defs>
+          </svg>
+
+          {/* Decorative Glassy Ring — Left */}
+          <div
+            aria-hidden="true"
+            style={
+              {
+                '--wow-glass-filter': `url(#${glassFilterId})`,
+              } as CSSProperties
+            }
+            className="
+              pointer-events-none
+              absolute
+              -left-10
+              top-0
+              z-0
+              w-[100px]
+              -translate-y-1/3
+              select-none
+              [filter:var(--wow-glass-filter)]
+
+              sm:-left-14
+              sm:w-[150px]
+
+              md:-left-20
+              md:w-[190px]
+
+              lg:-left-24
+              lg:w-[240px]
+
+              xl:-left-32
+              xl:w-[280px]
+
+              dark:[filter:var(--wow-glass-filter)_brightness(1.28)]
+            "
+          >
+            <Image
+              src={PROJECTS_GLASS_RING_LEFT}
+              alt=""
+              width={440}
+              height={440}
+              sizes="(max-width: 639px) 100px, (max-width: 767px) 150px, (max-width: 1023px) 190px, (max-width: 1279px) 240px, 280px"
+              className="
+                h-auto
+                w-full
+                origin-center
+                animate-faq-glass-float
+                object-contain
+                will-change-transform
+              "
+              priority={false}
+            />
+          </div>
+
+          {/* Decorative Glassy Ring — Right */}
+          <div
+            aria-hidden="true"
+            style={
+              {
+                '--wow-glass-filter': `url(#${glassFilterId})`,
+              } as CSSProperties
+            }
+            className="
+              pointer-events-none
+              absolute
+              -right-8
+              -top-8
+              z-0
+              w-[95px]
+              -translate-y-1/3
+              select-none
+              [filter:var(--wow-glass-filter)]
+
+              sm:-right-12
+              sm:w-[140px]
+
+              md:-right-14
+              md:-top-12
+              md:w-[180px]
+
+              lg:-right-16
+              lg:w-[220px]
+
+              xl:-right-20
+              xl:w-[260px]
+
+              dark:[filter:var(--wow-glass-filter)_brightness(1.28)]
+            "
+          >
+            <Image
+              src={PROJECTS_GLASS_RING_RIGHT}
+              alt=""
+              width={380}
+              height={380}
+              sizes="(max-width: 639px) 95px, (max-width: 767px) 140px, (max-width: 1023px) 180px, (max-width: 1279px) 220px, 260px"
+              className="
+                h-auto
+                w-full
+                origin-center
+                animate-faq-glass-float-alt
+                object-contain
+                will-change-transform
+              "
+              priority={false}
+            />
+          </div>
+
+          {/* Projects Carousel */}
           <Carousel
             setApi={setApi}
             opts={{
@@ -230,7 +421,7 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
               loop: false,
               containScroll: 'trimSnaps',
             }}
-            className="w-full overflow-hidden"
+            className="relative z-10 w-full overflow-hidden"
           >
             <CarouselContent className="-ml-4 md:-ml-6">
               {projectsData.map((project, index) => {
@@ -242,7 +433,11 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                     className="basis-full pl-4 md:basis-1/2 md:pl-6 lg:basis-1/3"
                   >
                     <RevealWrapper className="group mx-auto flex h-full w-full flex-col rounded-radius-md border border-[#1515151A] bg-background p-4 transition-colors duration-300 dark:border-[#EDF0F51A] sm:p-5">
-                      <Link href={project.href} className="mb-5 block w-full overflow-hidden rounded-radius-md xl:mb-6">
+
+                      <Link
+                        href={project.href}
+                        className="mb-5 block w-full overflow-hidden rounded-radius-md xl:mb-6"
+                      >
                         <figure className="aspect-[370/280] w-full overflow-hidden rounded-radius-md">
                           <Image
                             width={project.thumbnailWidth ?? 420}
@@ -267,11 +462,17 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                         </p>
 
                         <div className="lg:mt-auto">
-                          <ButtonComponent href={project.href} variant={isFeatured ? 'primary' : 'white'}>
+                          <ButtonComponent
+                            href={project.href}
+                            variant={
+                              isFeatured ? 'primary' : 'white'
+                            }
+                          >
                             Read More
                           </ButtonComponent>
                         </div>
                       </div>
+
                     </RevealWrapper>
                   </CarouselItem>
                 )
@@ -279,31 +480,43 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
             </CarouselContent>
           </Carousel>
 
+          {/* Carousel Navigation */}
           {snapCount > 1 && (
             <div className="relative z-20 mt-10 flex items-center justify-center gap-3 md:mt-12">
+
               <button
                 type="button"
                 onClick={() => handleManualNavigation('prev')}
                 aria-label="Previous case study"
                 className="hidden size-10 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex"
               >
-                <ChevronLeft className="size-5" strokeWidth={1.5} />
+                <ChevronLeft
+                  className="size-5"
+                  strokeWidth={1.5}
+                />
               </button>
 
               <div className="flex items-center gap-1">
-                {Array.from({ length: snapCount }).map((_, index) => (
-                  <CarouselDot
-                    key={`snap-dot-${index}`}
-                    isActive={index === currentIndex}
-                    onClick={() => {
-                      if (!api) return
-                      setIsAutoPlay(false)
-                      api.scrollTo(index)
-                      setTimeout(() => setIsAutoPlay(true), 5000)
-                    }}
-                    ariaLabel={`Go to page ${index + 1}`}
-                  />
-                ))}
+                {Array.from({ length: snapCount }).map(
+                  (_, index) => (
+                    <CarouselDot
+                      key={`snap-dot-${index}`}
+                      isActive={index === currentIndex}
+                      onClick={() => {
+                        if (!api) return
+
+                        setIsAutoPlay(false)
+                        api.scrollTo(index)
+
+                        setTimeout(
+                          () => setIsAutoPlay(true),
+                          5000
+                        )
+                      }}
+                      ariaLabel={`Go to page ${index + 1}`}
+                    />
+                  )
+                )}
               </div>
 
               <button
@@ -312,8 +525,12 @@ const WowProjects = ({ projects: projectsProp }: WowProjectsProps) => {
                 aria-label="Next case study"
                 className="hidden size-10 shrink-0 items-center justify-center rounded-radius-sm border border-[#1515151A] bg-backgroundBody text-[#0D0D0D] transition-colors duration-300 hover:border-primary hover:text-primary dark:border-[#EDF0F51A] dark:bg-dark dark:text-[#F2F2F2] dark:hover:border-[#b794f4] dark:hover:text-[#b794f4] lg:flex"
               >
-                <ChevronRight className="size-5" strokeWidth={1.5} />
+                <ChevronRight
+                  className="size-5"
+                  strokeWidth={1.5}
+                />
               </button>
+
             </div>
           )}
         </div>
