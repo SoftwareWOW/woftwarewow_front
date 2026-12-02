@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Outfit } from 'next/font/google'
+import { Instrument_Serif, Outfit } from 'next/font/google'
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -8,9 +8,10 @@ const outfit = Outfit({
   preload: true,
 })
 
-const seasons = Cormorant_Garamond({
+/** Brand “Instrument Serif” accent — italic display face (`font-instrument` / `font-seasons`). */
+const seasons = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['300', '400', '600'],
+  weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-seasons',
   display: 'swap',

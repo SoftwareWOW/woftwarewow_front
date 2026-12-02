@@ -42,7 +42,7 @@ export default function AccelerateFrameworkSection() {
           </div>
           <div className="w-full max-w-md lg:pt-2">
             <RevealWrapper className="reveal-me">
-              <p className="text-base leading-relaxed text-[#808080] md:text-lg">{content.headerDescription}</p>
+              <p className="text-right text-base leading-relaxed text-[#808080] md:text-lg">{content.headerDescription}</p>
             </RevealWrapper>
             <RevealWrapper className="reveal-me mt-6">
               <ButtonComponentList>

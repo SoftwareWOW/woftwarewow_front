@@ -19,7 +19,7 @@ export default function WowFeaturedWork() {
             <h2 className="text-appear text-[clamp(2rem,4vw,3rem)] font-light">Featured work</h2>
           </TextAppearAnimation>
           <RevealWrapper className="max-w-[470px]">
-            <p className="text-base text-colorText dark:text-dark-100">
+            <p className="text-right text-base text-colorText dark:text-dark-100">
               Our user-centered design encourages productivity and boosts revenue.
             </p>
             <WowButton href="/portfolio-agency/case-study" className="mt-6">

@@ -20,7 +20,7 @@ export default function WowExpertise() {
             <h2 className="text-appear text-[clamp(2rem,4vw,3rem)] font-light uppercase tracking-wide">OUR EXPERTISE</h2>
           </TextAppearAnimation>
           <RevealWrapper className="max-w-[470px]">
-            <p className="text-base text-colorText dark:text-dark-100">
+            <p className="text-right text-base text-colorText dark:text-dark-100">
               Personalized journeys designed to inspire, explore, and create unforgettable outcomes.
             </p>
             <WowButton href="/services" className="mt-6">

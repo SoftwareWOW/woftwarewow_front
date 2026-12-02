@@ -40,7 +40,7 @@ export default function SoftwareWowPortfolioSection({ projects }: Props) {
           </div>
           <div className="w-full max-w-md lg:pt-2">
             <RevealWrapper className="reveal-me">
-              <p className="text-base leading-relaxed text-[#808080] md:text-lg">{content.description}</p>
+              <p className="text-right text-base leading-relaxed text-[#808080] md:text-lg">{content.description}</p>
             </RevealWrapper>
           </div>
         </div>

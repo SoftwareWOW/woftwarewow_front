@@ -1,5 +1,4 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
-import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -88,15 +87,13 @@ export default function MarketingPortfolioSection({
             <RevealWrapper className="mb-3">
               <SectionLabel>{content.eyebrow}</SectionLabel>
             </RevealWrapper>
-            <TextAppearAnimation>
-              <h2 className="text-appear !text-[clamp(1.75rem,1.1rem+2.6vw,5rem)] font-light !leading-[1.12] tracking-[-0.03em]">
-                {content.titleLine1}
-                <br />
-                {content.titleLine2}
-                <br />
-                <InstrumentText>{content.titleAccent}</InstrumentText>
-              </h2>
-            </TextAppearAnimation>
+            <h2 className="!text-[clamp(1.75rem,1.1rem+2.6vw,5rem)] font-light !leading-[1.12] tracking-[-0.03em]">
+              {content.titleLine1}
+              <br />
+              {content.titleLine2}
+              <br />
+              <InstrumentText>{content.titleAccent}</InstrumentText>
+            </h2>
           </div>
           <div className="w-full max-w-md lg:pt-2">
             <RevealWrapper className="reveal-me">
