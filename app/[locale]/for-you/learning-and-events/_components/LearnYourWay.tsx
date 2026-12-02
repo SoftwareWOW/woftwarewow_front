@@ -4,8 +4,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import WowText from '@/components/wow/shared/WowText'
 import type { CmsPackageOfferSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems } from '@/lib/strapi/cms-section-props'
-import pricingBg from '@/public/images/pricing-gradient.png'
-import type { StaticImageData } from 'next/image'
+import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import Link from 'next/link'
 
 type Plan = {
@@ -18,7 +17,7 @@ type Plan = {
   ctaText: string
   ctaHref: string
   ctaVariant?: string
-  isFeatured?: StaticImageData
+  isFeatured?: boolean
 }
 
 const CheckmarkIcon = () => (
@@ -78,7 +77,7 @@ const DEFAULT_PLANS: Plan[] = [
     ctaText: 'Explore Events',
     ctaHref: '/events',
     ctaVariant: 'primary',
-    isFeatured: pricingBg,
+    isFeatured: true,
   },
 ]
 
@@ -144,12 +143,7 @@ const LearnYourWay = ({
                 key={id}
                 className="reveal-me relative flex min-h-[510px] w-full flex-col border bg-backgroundBody px-[30px] pb-28 pt-[30px] dark:border-dark dark:bg-dark"
               >
-                {isFeatured && (
-                  <div
-                    className="absolute inset-0 h-full w-full bg-cover bg-no-repeat"
-                    style={{ backgroundImage: `url(${isFeatured.src})` }}
-                  />
-                )}
+                {isFeatured ? <FeaturedCardGlow /> : null}
 
                 <h3 className="relative mb-3 text-3xl font-normal leading-tight max-sm:text-2xl md:text-4xl">
                   <WowText className="mr-2" />

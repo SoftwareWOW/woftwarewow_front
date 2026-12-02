@@ -1,5 +1,3 @@
-import pricingBg from '@/public/images/pricing-gradient.png'
-
 export const WEBSITES_HERO = {
   titleBefore: 'Your Website Should Do More Than Look Good.',
   titleAccent: 'It Should Grow Your Business.',
@@ -201,7 +199,7 @@ export const WEBSITES_SOLUTIONS = {
         'Performance optimization',
       ],
       ctaVariant: 'primary' as const,
-      isFeatured: pricingBg,
+      isFeatured: true,
     },
     {
       id: 3,

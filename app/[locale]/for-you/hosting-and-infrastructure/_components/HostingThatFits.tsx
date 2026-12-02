@@ -3,8 +3,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import type { CmsPackageOfferSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems } from '@/lib/strapi/cms-section-props'
-import pricingBg from '@/public/images/pricing-gradient.png'
-import type { StaticImageData } from 'next/image'
+import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import Link from 'next/link'
 
 type Plan = {
@@ -15,7 +14,7 @@ type Plan = {
   features: string[]
   ctaText?: string
   ctaVariant?: string
-  isFeatured?: StaticImageData
+  isFeatured?: boolean
 }
 
 const CheckmarkIcon = () => (
@@ -77,7 +76,7 @@ const DEFAULT_PRICING_PLANS: Plan[] = [
       'Business applications',
     ],
     ctaVariant: 'primary',
-    isFeatured: pricingBg,
+    isFeatured: true,
   },
   {
     id: 3,
@@ -159,12 +158,7 @@ const HostingThatFits = ({
               key={id}
               className="reveal-me relative flex min-h-[510px] w-full flex-col border bg-backgroundBody px-[30px] pb-28 pt-[30px] dark:border-dark dark:bg-dark"
             >
-              {isFeatured && (
-                <div
-                  className="absolute inset-0 h-full w-full bg-cover bg-no-repeat"
-                  style={{ backgroundImage: `url(${isFeatured.src})` }}
-                />
-              )}
+              {isFeatured ? <FeaturedCardGlow /> : null}
 
               <div className="relative mb-3 flex justify-end">
                 <div className="rv-badge">

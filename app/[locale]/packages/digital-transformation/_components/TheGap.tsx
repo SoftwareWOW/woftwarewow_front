@@ -1,8 +1,7 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
+import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import pricingBg from '@/public/images/pricing-gradient.png'
-import type { StaticImageData } from 'next/image'
 import type { CmsHeroAboutSection } from '@/lib/strapi/mappers/page-sections'
 
 type GapCard = {
@@ -10,7 +9,7 @@ type GapCard = {
   title: string
   features: string[]
   icon: 'x' | 'check'
-  isFeatured?: StaticImageData
+  isFeatured?: boolean
 }
 
 const CheckmarkIcon = () => (
@@ -64,7 +63,7 @@ const cards: GapCard[] = [
       'Modern digital tools',
       'A setup ready to grow',
     ],
-    isFeatured: pricingBg,
+    isFeatured: true,
   },
 ]
 
@@ -96,12 +95,7 @@ const TheGap = (_props: Props = {}) => {
               key={card.id}
               className="reveal-me relative flex w-full flex-col border bg-backgroundBody px-[30px] py-[30px] dark:border-dark dark:bg-dark"
             >
-              {card.isFeatured && (
-                <div
-                  className="absolute inset-0 h-full w-full bg-cover bg-no-repeat"
-                  style={{ backgroundImage: `url(${card.isFeatured.src})` }}
-                />
-              )}
+              {card.isFeatured ? <FeaturedCardGlow /> : null}
 
               <h3 className="relative mb-8 text-xl font-normal uppercase tracking-[0.04em] max-sm:text-lg md:text-2xl">
                 {card.title}

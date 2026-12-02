@@ -1,8 +1,8 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
+import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import pricingBg from '@/public/images/pricing-gradient.png'
 import { cmsImageSrc, mergeFeatureItems } from '@/lib/strapi/cms-section-props'
 import type { CmsPackageOfferSection } from '@/lib/strapi/mappers/page-sections'
 
@@ -69,7 +69,7 @@ const SaasPackageCard = ({
       items: categoryItems,
     }
   })
-  const backgroundSrc = cmsImageSrc(backgroundImage, pricingBg.src)
+  const customBackgroundSrc = cmsImageSrc(backgroundImage)
 
   return (
     <section className="overflow-hidden">
@@ -89,11 +89,15 @@ const SaasPackageCard = ({
         </div>
 
         <RevealWrapper className="reveal-me relative flex w-full flex-col overflow-hidden rounded-radius-sm border bg-backgroundBody p-[30px] dark:border-dark dark:bg-dark md:p-10">
-          <div
-            className="pointer-events-none absolute inset-0 h-full w-full bg-cover bg-no-repeat"
-            style={{ backgroundImage: `url(${backgroundSrc ?? pricingBg.src})` }}
-            aria-hidden
-          />
+          {customBackgroundSrc ? (
+            <div
+              className="pointer-events-none absolute inset-0 h-full w-full bg-cover bg-no-repeat"
+              style={{ backgroundImage: `url(${customBackgroundSrc})` }}
+              aria-hidden
+            />
+          ) : (
+            <FeaturedCardGlow />
+          )}
 
           <div className="relative flex flex-1 flex-col">
             <h3 className="mb-5 text-lg font-normal uppercase tracking-[0.06em] md:text-xl">

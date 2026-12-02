@@ -3,7 +3,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import pricingBg from '@/public/images/pricing-gradient.png'
+import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import { DESIGN_FLEXIBLE_START } from './design-content'
 
 const CheckmarkIcon = () => (
@@ -53,12 +53,7 @@ export default function DesignFlexibleStartSection() {
                 key={plan.id}
                 className="reveal-me relative flex min-h-[510px] w-full flex-col border bg-backgroundBody px-[30px] pb-[30px] pt-[30px] dark:border-dark dark:bg-dark"
               >
-                {isFeatured ? (
-                  <div
-                    className="absolute inset-0 h-full w-full bg-cover bg-no-repeat"
-                    style={{ backgroundImage: `url(${pricingBg.src})` }}
-                  />
-                ) : null}
+                {isFeatured ? <FeaturedCardGlow /> : null}
 
                 <div className="relative mb-3 flex justify-end">
                   <div className="rv-badge">

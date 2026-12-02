@@ -1,15 +1,14 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
+import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import pricingBg from '@/public/images/pricing-gradient.png'
-import type { StaticImageData } from 'next/image'
 type GapCard = {
   id: number
   title: string
   features: string[]
   icon: 'x' | 'check'
-  isFeatured?: boolean | StaticImageData
+  isFeatured?: boolean
 }
 
 const DEFAULT_CARDS: GapCard[] = [
@@ -30,7 +29,7 @@ const DEFAULT_CARDS: GapCard[] = [
     title: 'What you need next',
     icon: 'check',
     features: ['Smarter workflows', 'Connected systems', 'Better automation', 'Modern digital tools', 'A setup ready to grow'],
-    isFeatured: pricingBg,
+    isFeatured: true,
   },
 ]
 
@@ -111,18 +110,12 @@ const TheGap = ({
 
         <div className="mx-auto grid max-w-5xl grid-cols-1 items-stretch gap-[30px] md:grid-cols-2">
           {displayCards.map((card) => {
-            const bg = card.isFeatured === true ? pricingBg : typeof card.isFeatured === 'object' ? card.isFeatured : undefined
             return (
               <RevealWrapper
                 key={card.id}
                 className="reveal-me relative flex w-full flex-col border bg-backgroundBody px-[30px] py-[30px] dark:border-dark dark:bg-dark"
               >
-                {bg ? (
-                  <div
-                    className="absolute inset-0 h-full w-full bg-cover bg-no-repeat"
-                    style={{ backgroundImage: `url(${bg.src})` }}
-                  />
-                ) : null}
+                {card.isFeatured ? <FeaturedCardGlow /> : null}
 
                 <h3 className="relative mb-8 text-xl font-normal uppercase tracking-[0.04em] max-sm:text-lg md:text-2xl">
                   {card.title}
