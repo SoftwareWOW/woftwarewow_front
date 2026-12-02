@@ -12,13 +12,7 @@ import { isAllowedNextImageSrc } from '@/lib/strapi/client'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-  type CSSProperties,
-  useEffect,
-  useId,
-  useMemo,
-  useState,
-} from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ButtonComponent, {
   ButtonComponentList,
 } from '../shared/ButtonComponent'
@@ -141,12 +135,6 @@ const CarouselDot = ({
 const WowProjects = ({
   projects: projectsProp,
 }: WowProjectsProps) => {
-  // Unique SVG filter ID for the glassy images
-  const glassFilterId = `wow-project-glass-${useId().replace(
-    /[^a-zA-Z0-9_-]/g,
-    ''
-  )}`
-
   const projectsData = useMemo(() => {
     const source = projectsProp?.length
       ? projectsProp
@@ -227,9 +215,8 @@ const WowProjects = ({
   return (
     <section className="relative overflow-hidden bg-background px-3 transition-colors duration-300 dark:bg-background md:px-4">
       <div className="relative z-10 mx-auto max-w-[1320px]">
-
         {/* Section Heading */}
-        <div className="relative z-10 mb-10 flex flex-col items-start justify-center gap-4 gap-x-10 md:mb-16 md:flex-row lg:mb-24 lg:justify-start">
+        <div className="mb-10 flex flex-col items-start justify-center gap-4 gap-x-10 md:mb-16 md:flex-row lg:mb-24 lg:justify-start">
           <div className="flex-1 md:self-start">
             <RevealWrapper>
               <SectionLabel className="mb-3">
@@ -270,149 +257,45 @@ const WowProjects = ({
             </RevealWrapper>
           </div>
         </div>
+      </div>
 
-        {/* Projects Container */}
+      {/* Projects area — glass icons outside z-10 so mix-blend-screen works like Faq */}
+      <div
+        className="relative mx-auto max-w-[1320px]"
+        onMouseEnter={() => setIsAutoPlay(false)}
+        onMouseLeave={() => setIsAutoPlay(true)}
+      >
+        {/* Decorative Glassy Ring — Left (Faq mix-blend-screen) */}
         <div
-          className="relative w-full"
-          onMouseEnter={() => setIsAutoPlay(false)}
-          onMouseLeave={() => setIsAutoPlay(true)}
+          aria-hidden
+          className="pointer-events-none absolute -left-10 top-0 z-0 w-[100px] -translate-y-1/3 select-none mix-blend-screen sm:-left-14 sm:w-[150px] md:-left-20 md:w-[190px] lg:-left-24 lg:w-[240px] xl:-left-32 xl:w-[280px]"
         >
+          <Image
+            src={PROJECTS_GLASS_RING_LEFT}
+            alt=""
+            width={440}
+            height={440}
+            className="h-auto w-full origin-center animate-faq-glass-float object-contain will-change-transform"
+            priority={false}
+          />
+        </div>
 
-          {/* Glassy Image Black Background Removal Filter */}
-          <svg
-            aria-hidden="true"
-            width="0"
-            height="0"
-            className="pointer-events-none absolute"
-          >
-            <defs>
-              <filter
-                id={glassFilterId}
-                colorInterpolationFilters="sRGB"
-              >
-                <feColorMatrix
-                  type="matrix"
-                  values="
-                    0.78 0    0    0 0
-                    0    0.78 0    0 0
-                    0    0    0.78 0 0
-                    0.8  0.8  0.8  0 0
-                  "
-                />
+        {/* Decorative Glassy Ring — Right (Faq mix-blend-screen) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-8 -top-8 z-0 w-[95px] -translate-y-1/3 select-none mix-blend-screen sm:-right-12 sm:w-[140px] md:-right-14 md:-top-12 md:w-[180px] lg:-right-16 lg:w-[220px] xl:-right-20 xl:w-[260px]"
+        >
+          <Image
+            src={PROJECTS_GLASS_RING_RIGHT}
+            alt=""
+            width={380}
+            height={380}
+            className="h-auto w-full origin-center animate-faq-glass-float-alt object-contain will-change-transform"
+            priority={false}
+          />
+        </div>
 
-                <feComposite
-                  in2="SourceGraphic"
-                  operator="in"
-                />
-              </filter>
-            </defs>
-          </svg>
-
-          {/* Decorative Glassy Ring — Left */}
-          <div
-            aria-hidden="true"
-            style={
-              {
-                '--wow-glass-filter': `url(#${glassFilterId})`,
-              } as CSSProperties
-            }
-            className="
-              pointer-events-none
-              absolute
-              -left-10
-              top-0
-              z-0
-              w-[100px]
-              -translate-y-1/3
-              select-none
-              [filter:var(--wow-glass-filter)]
-
-              sm:-left-14
-              sm:w-[150px]
-
-              md:-left-20
-              md:w-[190px]
-
-              lg:-left-24
-              lg:w-[240px]
-
-              xl:-left-32
-              xl:w-[280px]
-
-              dark:[filter:var(--wow-glass-filter)_brightness(1.28)]
-            "
-          >
-            <Image
-              src={PROJECTS_GLASS_RING_LEFT}
-              alt=""
-              width={440}
-              height={440}
-              sizes="(max-width: 639px) 100px, (max-width: 767px) 150px, (max-width: 1023px) 190px, (max-width: 1279px) 240px, 280px"
-              className="
-                h-auto
-                w-full
-                origin-center
-                animate-faq-glass-float
-                object-contain
-                will-change-transform
-              "
-              priority={false}
-            />
-          </div>
-
-          {/* Decorative Glassy Ring — Right */}
-          <div
-            aria-hidden="true"
-            style={
-              {
-                '--wow-glass-filter': `url(#${glassFilterId})`,
-              } as CSSProperties
-            }
-            className="
-              pointer-events-none
-              absolute
-              -right-8
-              -top-8
-              z-0
-              w-[95px]
-              -translate-y-1/3
-              select-none
-              [filter:var(--wow-glass-filter)]
-
-              sm:-right-12
-              sm:w-[140px]
-
-              md:-right-14
-              md:-top-12
-              md:w-[180px]
-
-              lg:-right-16
-              lg:w-[220px]
-
-              xl:-right-20
-              xl:w-[260px]
-
-              dark:[filter:var(--wow-glass-filter)_brightness(1.28)]
-            "
-          >
-            <Image
-              src={PROJECTS_GLASS_RING_RIGHT}
-              alt=""
-              width={380}
-              height={380}
-              sizes="(max-width: 639px) 95px, (max-width: 767px) 140px, (max-width: 1023px) 180px, (max-width: 1279px) 220px, 260px"
-              className="
-                h-auto
-                w-full
-                origin-center
-                animate-faq-glass-float-alt
-                object-contain
-                will-change-transform
-              "
-              priority={false}
-            />
-          </div>
-
+        <div className="relative z-10 w-full">
           {/* Projects Carousel */}
           <Carousel
             setApi={setApi}
@@ -421,7 +304,7 @@ const WowProjects = ({
               loop: false,
               containScroll: 'trimSnaps',
             }}
-            className="relative z-10 w-full overflow-hidden"
+            className="w-full overflow-hidden"
           >
             <CarouselContent className="-ml-4 md:-ml-6">
               {projectsData.map((project, index) => {
