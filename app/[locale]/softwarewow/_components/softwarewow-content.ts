@@ -1,5 +1,3 @@
-import pricingBg from '@/public/images/pricing-gradient.png'
-
 /** Static copy for SoftwareWOW division page. */
 
 /** Vertical rhythm between blocks comes from `page.tsx` flex `gap-*` only — no section py/my. */
@@ -320,7 +318,7 @@ export const SOFTWAREWOW_SOLUTIONS = {
         'Deployment & launch',
       ],
       ctaVariant: 'primary' as const,
-      isFeatured: pricingBg,
+      isFeatured: true,
     },
     {
       id: 3,
