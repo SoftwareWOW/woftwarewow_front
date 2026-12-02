@@ -15,14 +15,22 @@ const logoImageClassName =
 export type MarqueeDivisionHint = Pick<NavigationDetailPanel, 'title' | 'description'> & {
   divisionId: DivisionId
   imageSrc: string
+  /** Logo bounds in viewport coords — card anchors above this. */
+  anchor: { top: number; left: number; width: number; height: number }
 }
 
-function hintFromDetail(divisionId: DivisionId, detail: NavigationDetailPanel): MarqueeDivisionHint {
+function hintFromDetail(
+  divisionId: DivisionId,
+  detail: NavigationDetailPanel,
+  anchorEl: HTMLElement,
+): MarqueeDivisionHint {
+  const rect = anchorEl.getBoundingClientRect()
   return {
     divisionId,
     title: detail.title,
     description: detail.description,
     imageSrc: getNavCardImage(divisionId),
+    anchor: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
   }
 }
 
@@ -39,14 +47,16 @@ export default function WowDivisionMarqueeLogoHover({
   detail,
   onHintChange,
 }: WowDivisionMarqueeLogoHoverProps) {
+  const showHint = (el: HTMLElement) => onHintChange(hintFromDetail(divisionId, detail, el))
+
   return (
     <button
       type="button"
-      className={cn(logoScaleClassName, 'focus-visible:ring-2 focus-visible:ring-primary/40')}
+      className={cn(logoScaleClassName, 'relative focus-visible:ring-2 focus-visible:ring-primary/40')}
       aria-label={label}
-      onMouseEnter={() => onHintChange(hintFromDetail(divisionId, detail))}
+      onMouseEnter={(e) => showHint(e.currentTarget)}
       onMouseLeave={() => onHintChange(null)}
-      onFocus={() => onHintChange(hintFromDetail(divisionId, detail))}
+      onFocus={(e) => showHint(e.currentTarget)}
       onBlur={() => onHintChange(null)}
     >
       <WowDivisionLogo divisionId={divisionId} variant="menu" className={logoImageClassName} />
