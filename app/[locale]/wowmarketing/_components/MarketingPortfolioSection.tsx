@@ -89,9 +89,11 @@ export default function MarketingPortfolioSection({
               <SectionLabel>{content.eyebrow}</SectionLabel>
             </RevealWrapper>
             <TextAppearAnimation>
-              <h2 className="text-appear text-[length:clamp(1.75rem,5vw,4.5rem)] font-light leading-[1.12] tracking-[-0.03em]">
-                Creative That Connects.   
-                Marketing That Moves
+              <h2 className="text-appear !text-[clamp(1.75rem,1.1rem+2.6vw,5rem)] font-light !leading-[1.12] tracking-[-0.03em]">
+                {content.titleLine1}
+                <br />
+                {content.titleLine2}
+                <br />
                 <InstrumentText>{content.titleAccent}</InstrumentText>
               </h2>
             </TextAppearAnimation>
