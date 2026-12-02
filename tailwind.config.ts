@@ -133,6 +133,14 @@ export default {
           '0%, 100%': { transform: 'translate(-50%, -50%) translateY(0)' },
           '50%': { transform: 'translate(-50%, -50%) translateY(-6px)' },
         },
+        'faq-glass-float': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)', opacity: '0.85' },
+          '50%': { transform: 'translate3d(0, -14px, 0) rotate(4deg) scale(1.04)', opacity: '1' },
+        },
+        'faq-glass-float-alt': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)', opacity: '0.85' },
+          '50%': { transform: 'translate3d(0, 12px, 0) rotate(-5deg) scale(1.05)', opacity: '1' },
+        },
       },
       animation: {
         'mega-menu-in': 'mega-menu-in 220ms cubic-bezier(0.65, 0.05, 0, 1) forwards',
@@ -150,6 +158,8 @@ export default {
         'social-orbit': 'social-orbit 24s linear infinite',
         'social-orbit-slow': 'social-orbit 36s linear infinite reverse',
         'social-float': 'social-float 5s ease-in-out infinite',
+        'faq-glass-float': 'faq-glass-float 7s ease-in-out infinite',
+        'faq-glass-float-alt': 'faq-glass-float-alt 8.5s ease-in-out infinite',
       },
       borderRadius: {
         'radius-sm': 'var(--radius-sm)',

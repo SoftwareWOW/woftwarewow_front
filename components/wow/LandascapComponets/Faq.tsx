@@ -2,11 +2,14 @@
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
-import Link from 'next/link'
+import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import ButtonComponent, { ButtonComponentList } from '../shared/ButtonComponent'
 import InstrumentText from '../shared/InstrumentText'
 import SectionLabel from '../shared/SectionLabel'
+
+/** User-uploaded glass plus — black bg knocks out via mix-blend-mode: screen. */
+const FAQ_GLASS_PLUS = '/images/wow/faq/glassyicon1.png'
 
 const INITIAL_VISIBLE_COUNT = 6
 
@@ -130,6 +133,38 @@ const Faq = ({
 
   return (
     <section className={sectionClassName}>
+      {/* Decorative glass plus — top left (all breakpoints) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-6 top-2 z-0 w-[140px] select-none mix-blend-screen sm:-left-10 sm:top-0 sm:w-[200px] md:-left-12 md:w-[280px] lg:-left-16 lg:w-[340px] xl:w-[400px]"
+      >
+        <Image
+          src={FAQ_GLASS_PLUS}
+          alt=""
+          width={400}
+          height={400}
+          className="h-auto w-full origin-center animate-faq-glass-float object-contain will-change-transform"
+          priority={false}
+        />
+      </div>
+
+      {/* Decorative glass plus — bottom right (all breakpoints) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-4 -right-6 z-0 w-[150px] select-none mix-blend-screen sm:-bottom-6 sm:-right-8 sm:w-[220px] md:-right-10 md:w-[300px] lg:-bottom-10 lg:-right-14 lg:w-[380px] xl:w-[440px]"
+      >
+        <div className="origin-center rotate-[18deg]">
+          <Image
+            src={FAQ_GLASS_PLUS}
+            alt=""
+            width={440}
+            height={440}
+            className="h-auto w-full origin-center animate-faq-glass-float-alt object-contain will-change-transform"
+            priority={false}
+          />
+        </div>
+      </div>
+
       <div className={innerClassName}>
         <div className="mb-10 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:mb-20 lg:flex-row lg:items-end lg:justify-between">
           <div>
