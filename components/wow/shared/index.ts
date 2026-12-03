@@ -2,4 +2,5 @@ export { default as ButtonComponent, ButtonComponentList } from './ButtonCompone
 export { default as SectionLabel } from './SectionLabel'
 export { default as HeadingWithInstrument } from './HeadingWithInstrument'
 export { default as FeaturedCardGlow } from './FeaturedCardGlow'
+export { default as FaqGlassIcons } from './FaqGlassIcons'
 export { WowH1, WowH2, WowP, WowLabel, WOW_FONT_WEIGHT } from './WowTypography'

@@ -3,14 +3,11 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
+import FaqGlassIcons from '@/components/wow/shared/FaqGlassIcons'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import { DESIGN_FAQ_HEADER, DESIGN_FAQS } from './design-content'
-
-/** Same glass plus as Superagency homepage FAQ — black bg knocks out via mix-blend-mode: screen. */
-const FAQ_GLASS_PLUS = '/images/wow/faq/glassyicon1.png'
 
 export default function DesignFaqSection() {
   const faqItems = DESIGN_FAQS
@@ -33,38 +30,7 @@ export default function DesignFaqSection() {
     <section className="relative overflow-x-clip px-3 md:px-4">
       {/* Glass icons anchored to content width so they stay in place when zooming out */}
       <div className="relative mx-auto max-w-[1320px]">
-        {/* Decorative glass plus — top left */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -left-6 top-2 z-0 w-[140px] select-none mix-blend-screen sm:-left-10 sm:top-0 sm:w-[200px] md:-left-12 md:w-[280px] lg:-left-16 lg:w-[340px] xl:w-[400px]"
-        >
-          <Image
-            src={FAQ_GLASS_PLUS}
-            alt=""
-            width={400}
-            height={400}
-            className="h-auto w-full origin-center animate-faq-glass-float object-contain will-change-transform"
-            priority={false}
-          />
-        </div>
-
-        {/* Decorative glass plus — bottom right (lowered to sit under last cards) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-16 -right-6 z-0 w-[150px] select-none mix-blend-screen sm:-bottom-20 sm:-right-8 sm:w-[220px] md:-bottom-24 md:-right-10 md:w-[300px] lg:-bottom-40 lg:-right-20 lg:w-[380px] xl:w-[440px]"
-        >
-          <div className="origin-center rotate-[18deg]">
-            <Image
-              src={FAQ_GLASS_PLUS}
-              alt=""
-              width={440}
-              height={440}
-              className="h-auto w-full origin-center animate-faq-glass-float-alt object-contain will-change-transform"
-              priority={false}
-            />
-          </div>
-        </div>
-
+        <FaqGlassIcons />
         <div className="relative z-10">
         <div className="mb-8 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>

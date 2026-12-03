@@ -9,7 +9,7 @@ export default function SoftwareRfq() {
   return (
     <Faq
       faqs={[...SOFTWAREWOW_FAQS]}
-      sectionClassName={`${SOFTWAREWOW_SECTION_SHELL} relative overflow-hidden`}
+      sectionClassName={`${SOFTWAREWOW_SECTION_SHELL} relative overflow-x-clip`}
       innerClassName="container relative z-10"
     />
   )

@@ -3,6 +3,7 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
+import FaqGlassIcons from '@/components/wow/shared/FaqGlassIcons'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import gradientBg from '@/public/images/gradient-bg.png'
@@ -20,7 +21,7 @@ export default function EventsFaqSection() {
   }
 
   return (
-    <section className="relative isolate overflow-hidden pb-14 pt-14 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
+    <section className="relative isolate overflow-x-clip pb-14 pt-14 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 scale-x-[2.8] scale-y-[3.4] sm:scale-y-[1.6] md:scale-x-[1.9] md:scale-y-[1.5] lg:scale-x-[1.7] lg:scale-y-[1.5] xl:scale-y-[1.4] 2xl:scale-y-[1]"
@@ -29,6 +30,8 @@ export default function EventsFaqSection() {
       </div>
 
       <div className="container relative z-[1]">
+        <FaqGlassIcons />
+        <div className="relative z-10">
         <div className="mb-8 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <RevealWrapper>
@@ -108,6 +111,7 @@ export default function EventsFaqSection() {
             </div>
           ))}
         </RevealWrapper>
+        </div>
       </div>
     </section>
   )

@@ -3,6 +3,7 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
+import FaqGlassIcons from '@/components/wow/shared/FaqGlassIcons'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
@@ -26,8 +27,10 @@ export default function HubFaqSection() {
   }
 
   return (
-    <section className={`relative overflow-hidden ${HUB_SECTION_SHELL}`}>
-      <div className={`${HUB_SECTION_INNER} relative z-10`}>
+    <section className={`relative overflow-x-clip ${HUB_SECTION_SHELL}`}>
+      <div className={`${HUB_SECTION_INNER} relative`}>
+        <FaqGlassIcons />
+        <div className="relative z-10">
         <div className="flex flex-col items-start justify-center gap-x-10 gap-y-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <RevealWrapper>
@@ -109,6 +112,7 @@ export default function HubFaqSection() {
               ))}
             </RevealWrapper>
           ))}
+        </div>
         </div>
       </div>
     </section>

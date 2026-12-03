@@ -3,6 +3,7 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
+import FaqGlassIcons from '@/components/wow/shared/FaqGlassIcons'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
@@ -28,9 +29,11 @@ export default function HostFaqSection() {
   return (
     <section
       id="support"
-      className="scroll-mt-28 relative overflow-hidden bg-background transition-colors duration-300 dark:bg-background"
+      className="scroll-mt-28 relative overflow-x-clip bg-background transition-colors duration-300 dark:bg-background"
     >
-      <div className="container relative z-10">
+      <div className="container relative">
+        <FaqGlassIcons />
+        <div className="relative z-10">
         <div className="mb-8 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <RevealWrapper>
@@ -103,6 +106,7 @@ export default function HostFaqSection() {
               ))}
             </RevealWrapper>
           ))}
+        </div>
         </div>
       </div>
     </section>
