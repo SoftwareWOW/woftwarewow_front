@@ -10,6 +10,8 @@ interface WowGrowthCtaProps {
   accentText?: string
   mainText?: string
   ariaLabel?: string
+  /** Which phrase uses Instrument italic. Default keeps existing CTA behavior. */
+  instrumentTarget?: 'accent' | 'main'
   /** Overrides default `.container` width (e.g. event detail 1320px column). */
   innerClassName?: string
   sectionClassName?: string
@@ -19,6 +21,7 @@ const WowGrowthCta = ({
   accentText = 'Ready to',
   mainText = 'Grow?',
   ariaLabel = 'Contact WOW Superagency',
+  instrumentTarget = 'accent',
   innerClassName,
   sectionClassName,
 }: WowGrowthCtaProps) => {
@@ -28,6 +31,7 @@ const WowGrowthCta = ({
   // Callers that already set horizontal padding (event detail) keep their own inset.
   const sectionInset = sectionClassName && /\bpx-/.test(sectionClassName) ? '' : 'xl:px-4'
   const contactDialog = useContactDialogOptional()
+  const instrumentClassName = 'max-md:mr-3 text-[length:inherit] sm:max-md:mr-4 xl:text-[100px]'
 
   const handleOpenContact = () => {
     contactDialog?.open()
@@ -42,13 +46,19 @@ const WowGrowthCta = ({
           as="h2"
           className="reveal-me min-w-0 flex-1 text-[clamp(1.75rem,5.5vw,6rem)] font-light leading-[1.15] tracking-[-0.03em] sm:leading-[1.1] lg:tracking-[-2.88px]"
         >
-          <InstrumentText className="max-md:mr-3 text-[length:inherit] sm:max-md:mr-4 xl:text-[100px]">
-            {accentText}
-          </InstrumentText>
+          {instrumentTarget === 'accent' ? (
+            <InstrumentText className={instrumentClassName}>{accentText}</InstrumentText>
+          ) : (
+            accentText
+          )}
 
           <br className="hidden md:block" />
 
-          {mainText}
+          {instrumentTarget === 'main' ? (
+            <InstrumentText className={instrumentClassName}>{mainText}</InstrumentText>
+          ) : (
+            mainText
+          )}
         </RevealWrapper>
 
         <button

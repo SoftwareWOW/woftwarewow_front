@@ -304,8 +304,8 @@ export const IMPACT_CHANNELS = {
 } as const
 
 export const IMPACT_CTA = {
-  accentText: 'Your Story Deserves',
-  mainText: 'to Be Heard.',
+  accentText: 'Your Story Deserves to Be ',
+  mainText: 'Heard.',
   ariaLabel: 'Contact WOW Impact at WOW Superagency',
 } as const
 
