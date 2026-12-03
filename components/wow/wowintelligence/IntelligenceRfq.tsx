@@ -3,158 +3,155 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
+import FaqGlassIcons from '@/components/wow/shared/FaqGlassIcons'
+import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import gradientBg from '@/public/images/gradient-bg.png'
-import Image from 'next/image'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
-const INITIAL_VISIBLE_COUNT = 4
+const FAQ_HEADER = {
+  sectionLabel: 'FAQ',
+  titleBefore: 'Questions,',
+  titleAccent: 'Answered',
+  description:
+    'Answers to common questions about our services, process, pricing, and how we help businesses grow.',
+  viewAllHref: '/faq',
+} as const
 
-const faqData = [
+const FAQ_ITEMS = [
   {
     id: 1,
-    question: 'What does WOW Intelligence actually do for my business?',
+    question: 'What can AI automate in my business?',
     answer:
-      'WOW Intelligence connects your customer channels and business data to an AI core that answers inquiries, qualifies leads, updates your CRM, automates workflows, and surfaces insights — so your team spends less time on repetitive work and more time on growth.',
+      'AI can handle repetitive tasks like lead qualification, customer support replies, data entry, reporting, and routine workflows—so your team can focus on higher-value work.',
   },
   {
     id: 2,
-    question: 'What AI solutions can you build?',
+    question: 'Do I need to know which AI technology I want?',
     answer:
-      'We design and deploy AI assistants, chatbots, lead qualification flows, smart automations, predictive analytics, reporting dashboards, and custom intelligence layers tailored to how your business operates today.',
+      'No. We start with your business goals and workflows, then recommend the right approach—whether that is an assistant, automation, analytics, or a combination.',
   },
   {
     id: 3,
-    question: 'Can WOW Intelligence integrate with tools we already use?',
+    question: 'Can you build AI assistants or chatbots?',
     answer:
-      'Yes. We connect to CRMs, email, live chat, help desks, Slack, Microsoft Teams, WhatsApp, and other platforms you rely on — so intelligence flows through your existing stack instead of replacing it.',
+      'Yes. We design and deploy AI assistants and chatbots for customer support, lead qualification, internal knowledge, and service enquiries—connected to the tools you already use.',
   },
   {
     id: 4,
-    question: 'How long does an AI or automation project take?',
+    question: 'Can AI connect with our existing systems?',
     answer:
-      'Timelines depend on scope. A focused assistant or automation workflow can launch in a few weeks, while broader intelligence layers with multiple integrations may take longer. After discovery, we share a clear roadmap with milestones.',
+      'Yes. We integrate with CRMs, help desks, email, chat platforms, and other systems so intelligence flows through your current stack instead of replacing it.',
   },
   {
     id: 5,
-    question: 'Is our business data kept secure?',
+    question: 'Can you help us understand where to use AI?',
     answer:
-      'Yes. We follow industry best practices for data security and confidentiality. Access controls, secure integrations, and compliance considerations are built into every WOW Intelligence engagement from the start.',
+      'Yes. The engagement can begin with identifying workflows, bottlenecks, and opportunities before deciding what should be implemented.',
   },
   {
     id: 6,
-    question: 'Do we need an in-house AI team to work with you?',
+    question: 'Do you provide predictive analytics?',
     answer:
-      'No. WOW Intelligence handles strategy, architecture, integration, deployment, and ongoing optimization. We explain everything in plain language and train your team on the tools we deliver.',
+      'Yes. We build predictive insights and reporting that help you anticipate demand, spot risks, and make faster, more informed decisions.',
   },
-  {
-    id: 7,
-    question: 'How do you estimate cost for an intelligence project?',
-    answer:
-      'We start with a discovery and audit to understand your goals, data, and workflows. From there, we provide a transparent proposal with scope, deliverables, timeline, and investment before build work begins.',
-  },
-  {
-    id: 8,
-    question: 'How do we get started with WOW Intelligence?',
-    answer:
-      'Book a strategy call or reach out through our contact form. We will review your current processes, identify high-impact AI opportunities, and outline the smartest next step for your business.',
-  },
-]
+] as const
 
-const IntelligenceRfq = () => {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const [showAll, setShowAll] = useState(false)
+/** Layout aligned with WOW Design FAQ — 3-column cards + glass icons. */
+export default function IntelligenceRfq() {
+  const [activeAccordion, setActiveAccordion] = useState<number | null>(null)
 
-  const visibleFaqs = showAll ? faqData : faqData.slice(0, INITIAL_VISIBLE_COUNT)
+  const faqColumns = useMemo(() => {
+    const columns: Array<Array<(typeof FAQ_ITEMS)[number]>> = [[], [], []]
+    FAQ_ITEMS.forEach((faq, index) => {
+      columns[index % 3].push(faq)
+    })
+    return columns
+  }, [])
 
-  const toggleAccordion = (index: number) => {
-    setActiveIndex(activeIndex === index ? null : index)
-  }
-
-  const handleToggleShowAll = () => {
-    if (showAll && activeIndex !== null && activeIndex >= INITIAL_VISIBLE_COUNT) {
-      setActiveIndex(null)
-    }
-    setShowAll((prev) => !prev)
+  const toggleAccordion = (id: number) => {
+    setActiveAccordion((prevActive) => (prevActive === id ? null : id))
   }
 
   return (
-    <section className="relative isolate overflow-hidden pb-14 pt-14 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
-      {/* Same gradient backdrop as shared FAQ (home-08) */}
-      <div className="absolute left-1/2 top-1/2 -z-30 -translate-x-1/2 -translate-y-1/2 scale-x-[2.8] scale-y-[3.4] sm:scale-y-[1.6] md:scale-x-[1.9] md:scale-y-[1.5] lg:scale-x-[1.7] lg:scale-y-[1.5] xl:scale-y-[1.4] 2xl:scale-y-[1]">
-        <Image src={gradientBg} alt="gradient-bg" />
-      </div>
+    <section className="relative overflow-x-clip px-3 md:px-4">
+      <div className="relative mx-auto max-w-[1320px]">
+        <FaqGlassIcons />
+        <div className="relative z-10">
+          <div className="mb-8 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <RevealWrapper>
+                <SectionLabel className="mb-5">{FAQ_HEADER.sectionLabel}</SectionLabel>
+              </RevealWrapper>
 
-      <div className="container relative z-10">
-        <div className="mb-10 text-center md:mb-16">
-          <RevealWrapper>
-            <SectionLabel className="mb-5">Intelligence FAQ</SectionLabel>
-          </RevealWrapper>
-          <TextAppearAnimation>
-            <h2 className="text-appear text-foreground dark:text-backgroundBody">
-              Frequently Asked{' '}
-              <span className="font-instrument italic !bg-none !bg-clip-border !text-inherit">Questions</span>
-            </h2>
-          </TextAppearAnimation>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#808080] sm:text-lg">
-            Answers to common questions about AI assistants, automation, data integration, and how WOW
-            Intelligence helps your business work smarter.
-          </p>
-        </div>
-
-        <RevealWrapper className="mx-auto w-full max-w-[900px] [&>*:not(:last-child)]:mb-6">
-          {visibleFaqs.map((item, index) => (
-            <div
-              key={item.id}
-              className={`faq-body-transition overflow-hidden border bg-backgroundBody duration-[400ms] dark:bg-dark ${
-                activeIndex === index ? 'pb-10' : 'pb-0'
-              }`}
-              style={{
-                borderColor: activeIndex === index ? 'black' : 'transparent',
-              }}
-            >
-              <div
-                className={`relative cursor-pointer py-5 max-md:px-5 md:px-10 md:py-[35px] ${
-                  activeIndex === index ? 'open active' : ''
-                }`}
-                onClick={() => toggleAccordion(index)}
-              >
-                <h3 className="text-xl font-light max-lg:pr-[33px] sm:text-[23px] sm:font-light md:text-[25px] md:leading-[25.2px] md:tracking-wide">
-                  {item.question}
-                </h3>
-                <div
-                  className={`accordion-header-icon transition-transform duration-[400ms] ${
-                    activeIndex === index ? 'rotate-180' : 'rotate-0'
-                  }`}
-                />
-              </div>
-              <div
-                className={`grid transition-all duration-[400ms] ease-in-out ${
-                  activeIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <p className="faq-body-transition duration-[500ms] max-md:px-5 max-md:text-base md:px-10">
-                    {item.answer}
-                  </p>
-                </div>
-              </div>
+              <h2 className="!text-[clamp(2rem,4.571428571vw,4rem)] font-light leading-[1.05] tracking-[-0.055em] text-[#0D0D0D] transition-colors duration-300 dark:text-[#F2F2F2]">
+                <TextAppearAnimation>
+                  <span className="text-appear block font-light">
+                    {FAQ_HEADER.titleBefore} <InstrumentText>{FAQ_HEADER.titleAccent}</InstrumentText>
+                  </span>
+                </TextAppearAnimation>
+              </h2>
             </div>
-          ))}
-        </RevealWrapper>
 
-        {faqData.length > INITIAL_VISIBLE_COUNT && (
-          <RevealWrapper className="mt-10 flex justify-center md:mt-14">
-            <ButtonComponentList>
-              <ButtonComponent type="button" variant="secondary" onClick={handleToggleShowAll} ariaExpanded={showAll}>
-                {showAll ? 'See Less' : 'See More'}
-              </ButtonComponent>
-            </ButtonComponentList>
-          </RevealWrapper>
-        )}
+            <div className="max-w-[420px] lg:text-right">
+              <TextAppearAnimation>
+                <p className="text-appear text-base leading-relaxed text-[#808080] transition-colors duration-300 md:text-lg">
+                  {FAQ_HEADER.description}
+                </p>
+              </TextAppearAnimation>
+              <RevealWrapper className="mt-6 flex justify-end md:mt-8">
+                <ButtonComponentList>
+                  <ButtonComponent href={FAQ_HEADER.viewAllHref} variant="white">
+                    View All FAQ
+                  </ButtonComponent>
+                </ButtonComponentList>
+              </RevealWrapper>
+            </div>
+          </div>
+
+          <div className="mx-auto grid w-full grid-cols-1 items-start gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {faqColumns.map((faqArray, index) => (
+              <RevealWrapper key={index} className="space-y-[30px]">
+                {faqArray.map((faq) => (
+                  <div className="reveal-me" key={faq.id}>
+                    <div
+                      className={`accordion-itemV4 faq-body-transition relative flex w-full cursor-pointer flex-col border px-6 pb-6 pt-6 duration-300 dark:bg-dark ${
+                        activeAccordion === faq.id
+                          ? 'open active border-black dark:border-white'
+                          : 'border-black/10 dark:border-white/10'
+                      }`}
+                      data-active={activeAccordion === faq.id ? true : false}
+                      onClick={() => toggleAccordion(faq.id)}
+                    >
+                      <h3 className="text-[23px] font-light tracking-normal md:text-[25px] md:leading-[34.2px]">
+                        {faq.question}
+                      </h3>
+                      <div
+                        className={`grid transition-all duration-[400ms] ease-in-out ${
+                          activeAccordion === faq.id ? 'mt-6 grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="accordion-bodyV4 transition-transform duration-[400] ease-in-out">
+                            <p className="font-[375]">{faq.answer}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-auto flex justify-end pt-6">
+                        <div
+                          className={`accordion-header-iconV4 !relative !bottom-auto !right-auto aspect-square shrink-0 !rounded-full transition-transform duration-[400ms] dark:border-dark ${
+                            activeAccordion === faq.id ? 'rotate-180' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </RevealWrapper>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )
 }
-
-export default IntelligenceRfq

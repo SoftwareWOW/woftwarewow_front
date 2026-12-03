@@ -266,7 +266,7 @@ export const INTELLIGENCE_TESTIMONIALS = {
 } as const
 
 export const INTELLIGENCE_CTA = {
-  accentText: 'Ready to',
-  mainText: 'automate?',
+  accentText: 'Have an idea?',
+  mainText: "Let's get it launched.",
   ariaLabel: 'Talk to an AI Expert at WOW Superagency',
 } as const
