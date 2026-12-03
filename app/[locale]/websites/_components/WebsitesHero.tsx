@@ -46,15 +46,15 @@ export default function WebsitesHero() {
           </RevealWrapper>
         </div>
 
-        <RevealWrapper className="reveal-me relative mx-auto max-w-5xl">
-          <figure className="relative overflow-hidden rounded-radius-md">
+        <RevealWrapper className="reveal-me relative w-full">
+          <figure className="relative aspect-[16/9] w-full overflow-hidden rounded-radius-md md:aspect-[2/1]">
             <Image
               src={heroSrc}
               alt={hero.image.alt}
-              width={1280}
-              height={720}
+              fill
               priority
-              className="h-auto w-full object-cover"
+              sizes="(max-width: 1320px) 100vw, 1320px"
+              className="object-cover object-center"
             />
           </figure>
         </RevealWrapper>
