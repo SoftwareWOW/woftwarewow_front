@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import Link from 'next/link'
 import RevealWrapper from '../animation/RevealWrapper'
 import AboutHoverImages from './AboutHoverImages'
@@ -7,13 +8,7 @@ const HeroV13 = () => {
     <section className="overflow-hidden pb-14 pt-[120px] sm:pt-[135px] md:pb-16 md:pt-[150px] lg:pb-[88px] lg:pt-44 xl:pb-[100px] xl:pt-48">
       <div className="relative">
         {/* Gradient Background Effect */}
-        <div className="h-fw-full absolute left-1/2 top-1/2 -z-10 w-full -translate-x-1/2 -translate-y-1/2 scale-75 blur-[60px]">
-          <img
-            src="/images/hero-gradient-bg.png"
-            alt="hero-gradient-background"
-            className="absolute left-[42%] top-[44%] -translate-x-1/2 -translate-y-1/2"
-          />
-        </div>
+        <AmbientGlow />
         {/* Hero Content */}
         <RevealWrapper className="container">
           <h1 className="text-center">

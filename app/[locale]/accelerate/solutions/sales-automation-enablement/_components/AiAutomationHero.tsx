@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
@@ -31,18 +32,7 @@ const AiAutomationHero = ({
       className="relative overflow-hidden pb-14 pt-[40px] md:pb-[90px] md:pt-[50px] lg:pb-[110px] lg:pt-[60px]"
       aria-labelledby="ai-automation-package-heading"
     >
-      <div
-        id="hero-gradient-wrapper"
-        className="h-fw-full absolute top-1/2 -z-10 w-full -translate-y-1/2 scale-75 blur-[90px]"
-      >
-        <img
-          src="/images/hero-gradient-background.png"
-          alt=""
-          aria-hidden
-          id="hero-gradient"
-          className="absolute top-1/2 -translate-y-1/2"
-        />
-      </div>
+      <AmbientGlow />
 
       <div className="container">
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">

@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -10,9 +11,7 @@ const ManageMyBusinessHero = () => {
       className="relative overflow-x-clip px-3 pt-10 sm:pt-10 md:px-4 lg:pt-[50px] xl:pt-[60px]"
       aria-labelledby="manage-my-business-hero-heading"
     >
-      <div className="absolute left-0 top-0 -z-10 blur-[65px]" aria-hidden="true">
-        <img src="/images/hero-gradient-background.png" alt="" className="left-0 top-0" role="presentation" />
-      </div>
+      <AmbientGlow />
       <RevealWrapper className="reveal-me mx-auto flex max-w-[1600px] flex-col items-start justify-start gap-y-8 px-6 md:px-14 xl:flex-row xl:justify-between">
         <div className="flex-1">
           <SectionLabel className="mb-5">Manage My Business</SectionLabel>

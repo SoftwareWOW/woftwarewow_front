@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
@@ -49,19 +50,7 @@ const CreateMobileExperienceHero = () => {
       className="relative overflow-hidden pt-[50px] md:pt-[60px] xl:pt-[70px]"
       aria-labelledby="create-mobile-experience-hero-heading"
     >
-      <div
-        id="hero-gradient-wrapper"
-        className="absolute left-0 top-0 -z-10 blur-[65px] md:-top-[10%] lg:-left-[17%] 2xl:left-0"
-        aria-hidden="true"
-      >
-        <img
-          src="/images/hero-gradient-background.png"
-          alt=""
-          id="hero-gradient"
-          className="-top-[10%] left-0 scale-50"
-          role="presentation"
-        />
-      </div>
+      <AmbientGlow />
       <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-x-5 gap-y-10 px-4 md:px-[30px] lg:flex-row">
         <div className="md:flex-1">
           <RevealWrapper

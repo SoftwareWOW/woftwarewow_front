@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -33,16 +34,7 @@ const ProfessionalServicesHero = ({
       aria-labelledby="professional-services-heading"
     >
       <div className="relative">
-        <div className="h-fw-full absolute left-1/2 top-1/2 -z-10 w-full -translate-x-1/2 -translate-y-1/2 scale-75 blur-[60px]">
-          <img
-            loading="eager"
-            fetchPriority="high"
-            src="/images/hero-gradient-bg.png"
-            alt=""
-            aria-hidden
-            className="absolute left-[42%] top-[44%] -translate-x-1/2 -translate-y-1/2"
-          />
-        </div>
+        <AmbientGlow />
         <RevealWrapper className="container">
           <div className="mb-4 flex justify-center">
             <SectionLabel>{badgeTitle}</SectionLabel>

@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
@@ -29,7 +30,8 @@ const SalesRevenueHero = ({
   const [open, setOpen] = useState(false)
 
   return (
-    <section className="video-section relative overflow-hidden bg-[url('/images/hero-img/hero-gradient-bg.png')] bg-cover bg-no-repeat object-cover object-center pt-[107px] dark:bg-none md:pt-[100px] xl:pt-[120px]">
+    <section className="video-section relative overflow-hidden pt-[107px] dark:bg-none md:pt-[100px] xl:pt-[120px]">
+      <AmbientGlow />
       <div className="hero-video-container mx-auto max-w-[1600px] px-4 md:px-[30px]">
         <div className="flex flex-col items-center gap-x-20 gap-y-14 lg:flex-row lg:items-stretch">
           <RevealWrapper className="reveal-me group relative w-full lg:flex lg:w-1/2 lg:flex-col">

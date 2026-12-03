@@ -1,59 +1,25 @@
 'use client'
 
-import heroGradient from '@/public/images/hero-gradient-background.png'
-import { useGSAP } from '@gsap/react'
-import { gsap, Linear } from 'gsap'
-import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import AmbientGlow from '@/components/shared/AmbientGlow'
 
 interface PropsType {
   scale?: boolean
+  /** Optional CMS / custom image override — kept for pages that pass a photo background. */
   backgroundSrc?: string
 }
 
+/**
+ * Ambient hero/process glow.
+ * Default: CSS indigo/mauve radial glow (no old teal/orange image).
+ * When `backgroundSrc` is set, falls back to a blurred image for CMS overrides.
+ */
 const HeroGradientAnimation = ({ scale = false, backgroundSrc }: PropsType) => {
-  const [isClient, setIsClient] = useState(false)
-  const wrapperRef = useRef(null)
-  const bgRef = useRef(null)
-
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
-
-  useGSAP(
-    () => {
-      if (isClient && wrapperRef.current && bgRef.current) {
-        const wrapper = wrapperRef.current
-        const bg = bgRef.current
-
-        const wrapperAnimation = gsap.to(wrapper, {
-          scale: 0.6,
-          repeat: -1,
-          duration: 3,
-          yoyo: true,
-          ease: Linear.easeNone,
-        })
-
-        const bgAnimation = gsap.to(bg, {
-          repeat: -1,
-          duration: 3,
-          rotation: 360,
-          ease: Linear.easeNone,
-        })
-
-        return () => {
-          wrapperAnimation.kill()
-          bgAnimation.kill()
-        }
-      }
-    },
-    { dependencies: [isClient] },
-  )
-
   if (backgroundSrc) {
     return (
       <div
-        className={`pointer-events-none absolute left-0 top-0 -z-10 h-full w-full blur-[50px] ${scale ? 'scale-75' : 'scale-100'}`}
+        className={`pointer-events-none absolute left-0 top-0 -z-10 h-full w-full blur-[50px] ${
+          scale ? 'scale-75' : 'scale-100'
+        }`}
       >
         <img
           src={backgroundSrc}
@@ -65,34 +31,7 @@ const HeroGradientAnimation = ({ scale = false, backgroundSrc }: PropsType) => {
     )
   }
 
-  if (!isClient) {
-    return (
-      <div className="absolute left-0 top-0 -z-10 h-full w-full blur-[50px]">
-        <Image
-          src={heroGradient}
-          alt="hero-gradient-background"
-          priority={true}
-          placeholder="blur"
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        />
-      </div>
-    )
-  }
-
-  return (
-    <div
-      ref={wrapperRef}
-      className={`absolute left-0 top-0 -z-10 h-full w-full blur-[50px] ${scale ? 'scale-75' : 'scale-100'}`}>
-      <Image
-        src={heroGradient}
-        alt="hero-gradient-background"
-        priority={true}
-        placeholder="blur"
-        ref={bgRef}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-      />
-    </div>
-  )
+  return <AmbientGlow scale={scale} />
 }
 
 export default HeroGradientAnimation

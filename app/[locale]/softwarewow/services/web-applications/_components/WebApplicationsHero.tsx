@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
@@ -12,20 +13,7 @@ const WebApplicationsHero = () => {
       className="relative overflow-hidden pb-14 pt-[80px] md:pb-[90px] md:pt-[90px] lg:pb-[110px] lg:pt-[100px]"
       aria-labelledby="web-apps-hero-heading"
     >
-      <div
-        id="hero-gradient-wrapper"
-        className="h-fw-full absolute top-1/2 -z-10 w-full -translate-y-1/2 scale-75 blur-[90px]"
-        aria-hidden
-      >
-        <img
-                loading="eager"
-                fetchPriority="high"
-          src="/images/hero-gradient-background.png"
-          alt=""
-          id="hero-gradient"
-          className="absolute top-1/2 -translate-y-1/2"
-        />
-      </div>
+      <AmbientGlow />
 
       <div className="container">
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">

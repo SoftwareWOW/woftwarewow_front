@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
@@ -23,9 +24,10 @@ const WhiteLabelHero = ({ title, italicTitle, description, images }: WhiteLabelH
 
   return (
     <section
-      className="video-section relative overflow-hidden bg-[url('/images/hero-img/hero-gradient-bg.png')] bg-cover bg-no-repeat object-cover object-center pt-[107px] dark:bg-none md:pt-[100px] xl:pt-[120px]"
+      className="video-section relative overflow-hidden pt-[107px] dark:bg-none md:pt-[100px] xl:pt-[120px]"
       aria-labelledby="whitelabel-hero-heading"
     >
+      <AmbientGlow />
       <div className="hero-video-container mx-auto max-w-[1600px] px-4 pb-14 md:px-[30px] md:pb-16 lg:pb-[88px] xl:pb-[100px]">
         <div className="flex flex-col items-center gap-x-12 gap-y-10 lg:flex-row lg:items-center lg:gap-x-16 xl:gap-x-20">
           {heroImage?.src ? (

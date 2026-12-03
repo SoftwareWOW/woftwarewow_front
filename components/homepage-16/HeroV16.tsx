@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -8,16 +9,9 @@ import VideoModal from '../shared/VideoModal'
 const HeroV16 = () => {
   const [open, setOpen] = useState(false)
   return (
-    <section className="relative overflow-hidden bg-[url('/images/hero-img/hero-gradient-bg.png')] bg-cover bg-no-repeat object-cover pt-[107px] md:pt-[130px] xl:pt-[180px]">
+    <section className="relative overflow-hidden pt-[107px] md:pt-[130px] xl:pt-[180px]">
       {/* Gradient Background Wrapper */}
-      <div id="hero-gradient-wrapper" className="absolute left-0 top-0 -z-10 h-full w-full blur-[85px] md:blur-[80px]">
-        <img
-          src="/images/hero-gradient-background.png"
-          alt="hero-gradient-background"
-          id="hero-gradient"
-          className="absolute left-0 top-1/2 max-md:-translate-y-[60%] md:-translate-y-1/2 lg:scale-75 xl:scale-100"
-        />
-      </div>
+      <AmbientGlow />
 
       <div className="video-section mx-auto max-w-[1300px] px-4 pb-14 md:px-[30px] md:pb-16 lg:pb-[88px] xl:pb-[100px]">
         <div className="flex flex-col items-end gap-8 lg:flex-row">

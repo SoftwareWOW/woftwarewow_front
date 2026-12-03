@@ -34,7 +34,7 @@ const OurProcess = () => {
   return (
     <section className="relative mx-auto max-w-[1600px] px-5">
       <div className="flex flex-col items-center justify-between lg:flex-row">
-        <div>
+        <div className="relative">
           <HeroGradientAnimation />
           <RevealWrapper className="mb-3">
             <SectionLabel>Our Process</SectionLabel>

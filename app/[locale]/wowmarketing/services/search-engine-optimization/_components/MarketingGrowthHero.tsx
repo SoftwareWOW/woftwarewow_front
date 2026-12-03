@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
@@ -49,18 +50,10 @@ const MarketingGrowthHero = ({
 
   return (
     <section
-      className="relative overflow-hidden bg-[url('/images/hero-img/hero-gradient-bg.png')] bg-cover bg-no-repeat object-cover pt-[30px] md:pt-[40px] xl:pt-[50px]"
+      className="relative overflow-hidden pt-[30px] md:pt-[40px] xl:pt-[50px]"
       aria-labelledby="marketing-growth-heading"
     >
-      <div id="hero-gradient-wrapper" className="absolute left-0 top-0 -z-10 h-full w-full blur-[85px] md:blur-[80px]">
-        <img
-          src="/images/hero-gradient-background.png"
-          alt=""
-          aria-hidden
-          id="hero-gradient"
-          className="absolute left-0 top-1/2 max-md:-translate-y-[60%] md:-translate-y-1/2 lg:scale-75 xl:scale-100"
-        />
-      </div>
+      <AmbientGlow />
 
       <div className="video-section mx-auto max-w-[1300px] px-4 md:px-[30px]">
         <div className="flex flex-col items-end gap-8 lg:flex-row">

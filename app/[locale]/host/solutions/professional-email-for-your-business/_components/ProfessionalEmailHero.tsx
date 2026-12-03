@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
@@ -46,9 +47,10 @@ export default function ProfessionalEmailHero({
 
   return (
     <section
-      className="video-section relative overflow-hidden bg-[url('/images/hero-img/hero-gradient-bg.png')] bg-cover bg-no-repeat object-cover object-center pt-[30px] dark:bg-none md:pt-[40px] xl:pt-[50px]"
+      className="video-section relative overflow-hidden pt-[30px] dark:bg-none md:pt-[40px] xl:pt-[50px]"
       aria-labelledby={headingId}
     >
+      <AmbientGlow />
       <div className="hero-video-container mx-auto max-w-[1600px] px-4 md:px-[30px]">
         <div className="flex flex-col items-center gap-x-20 gap-y-14 lg:flex-row lg:items-stretch">
           <RevealWrapper className="reveal-me group relative w-full lg:flex lg:w-1/2 lg:flex-col">

@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -26,15 +27,7 @@ const SocialCommunityHero = ({
       className="relative overflow-hidden pt-[137px] md:pt-[160px] xl:pt-[220px]"
       aria-labelledby="social-community-heading"
     >
-      <div id="hero-gradient-wrapper" className="absolute left-0 top-0 -z-10 blur-[65px]" aria-hidden="true">
-        <img
-          src="/images/hero-gradient-background.png"
-          alt=""
-          id="hero-gradient"
-          className="left-0 top-0"
-          role="presentation"
-        />
-      </div>
+      <AmbientGlow />
 
       <RevealWrapper className="reveal-me mx-auto flex max-w-[1600px] flex-col items-start justify-start gap-y-8 px-6 md:px-14 xl:flex-row xl:justify-between">
         <div className="flex-1">

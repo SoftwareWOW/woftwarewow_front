@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -36,14 +37,7 @@ const WhyUsHero = ({
 
   return (
     <section className="relative overflow-hidden pt-28 md:pt-[160px] xl:pt-[180px]" aria-labelledby="why-us-heading">
-      <div className="pointer-events-none absolute left-0 top-0 -z-10 blur-[65px] md:-top-[10%] lg:-left-[17%] 2xl:left-0">
-        <img
-          src="/images/hero-gradient-background.png"
-          alt=""
-          aria-hidden
-          className="-top-[10%] left-0 scale-50"
-        />
-      </div>
+      <AmbientGlow />
 
       <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-x-5 gap-y-10 px-4 md:px-[30px] lg:flex-row">
         <div className="md:flex-1">

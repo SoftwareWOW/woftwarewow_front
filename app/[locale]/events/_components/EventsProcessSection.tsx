@@ -2,6 +2,7 @@
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation02 from '@/components/animation/TextAppearAnimation02'
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -14,17 +15,7 @@ export default function EventsProcessSection() {
     <section className="relative mx-auto max-w-[1600px] px-5">
       <div className="flex flex-col items-center justify-between lg:flex-row">
         <div className="relative z-0 min-w-0 flex-1 py-8 lg:py-12">
-          {/* Soft ambient glow — long transparent falloff so it never reads as a boxed image. */}
-          <div
-            className="pointer-events-none absolute inset-0 -z-10 opacity-50 dark:opacity-100"
-            aria-hidden
-            style={{
-              backgroundImage: [
-                'radial-gradient(ellipse 60% 55% at 32% 38%, rgba(70, 65, 150, 0.55) 0%, rgba(70, 65, 150, 0.22) 28%, rgba(70, 65, 150, 0.06) 48%, transparent 68%)',
-                'radial-gradient(ellipse 55% 52% at 64% 54%, rgba(130, 70, 80, 0.48) 0%, rgba(130, 70, 80, 0.18) 30%, rgba(130, 70, 80, 0.05) 50%, transparent 70%)',
-              ].join(', '),
-            }}
-          />
+          <AmbientGlow />
           <RevealWrapper className="reveal-me relative mb-3">
             <SectionLabel>{content.eyebrow}</SectionLabel>
           </RevealWrapper>

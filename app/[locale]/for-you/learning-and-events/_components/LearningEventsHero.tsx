@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -55,9 +56,7 @@ const LearningEventsHero = ({
       className="relative overflow-hidden pt-10 md:pt-[50px] xl:pt-[60px]"
       aria-labelledby={headingId}
     >
-      <div className="pointer-events-none absolute left-0 top-0 -z-10 blur-[65px] md:-top-[10%] lg:-left-[17%] 2xl:left-0">
-        <img src="/images/hero-gradient-background.png" alt="" aria-hidden className="-top-[10%] left-0 scale-50" />
-      </div>
+      <AmbientGlow />
 
       <RevealWrapper className="container flex flex-col items-center justify-between gap-10 xl:flex-row xl:gap-14">
         <div className="w-full max-w-xl xl:max-w-[560px]">

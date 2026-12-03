@@ -1,3 +1,4 @@
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -10,9 +11,7 @@ const LaunchDigitalProductHero = () => {
       className="relative overflow-x-clip px-3 pt-10 sm:pt-10 md:px-4 lg:pt-[50px] xl:pt-[60px]"
       aria-labelledby="launch-digital-product-hero-heading"
     >
-      <div className="absolute left-0 top-0 -z-10 blur-[65px]" aria-hidden="true">
-        <img src="/images/hero-gradient-background.png" alt="" className="left-0 top-0" role="presentation" />
-      </div>
+      <AmbientGlow />
       <div className="mx-auto max-w-[1600px] px-6 md:px-14">
         <div className="flex flex-col gap-8 lg:flex-row">
           <div className="w-full flex-1">

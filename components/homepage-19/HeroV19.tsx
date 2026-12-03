@@ -1,4 +1,5 @@
 'use client'
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import RevealWrapper from '../animation/RevealWrapper'
@@ -46,16 +47,7 @@ const HeroV19 = () => {
   return (
     <section className="relative overflow-hidden pt-[137px] md:pt-[160px] xl:pt-[180px]">
       {/* Gradient Background Wrapper */}
-      <div
-        id="hero-gradient-wrapper"
-        className="absolute left-0 top-0 -z-10 blur-[65px] md:-top-[10%] lg:-left-[17%] 2xl:left-0">
-        <img
-          src="/images/hero-gradient-background.png"
-          alt="hero-gradient-background"
-          id="hero-gradient"
-          className="-top-[10%] left-0 scale-50"
-        />
-      </div>
+      <AmbientGlow />
       <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-x-5 gap-y-10 px-4 md:px-[30px] lg:flex-row">
         {/* Content */}
         <div className="md:flex-1">
