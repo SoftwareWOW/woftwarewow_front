@@ -18,11 +18,13 @@ export default function SocialProcessSection() {
           </RevealWrapper>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4 lg:gap-x-6">
-          {content.steps.map((step) => (
+        <div className="grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-6 lg:gap-x-6">
+          {content.steps.map((step, index) => (
             <RevealWrapper
               key={step.title}
-              className="relative flex flex-col items-center justify-center overflow-hidden pt-16 sm:pt-20 md:pt-24"
+              className={`relative flex w-full max-w-[320px] flex-col items-center justify-center overflow-hidden pt-16 sm:pt-20 md:pt-24 lg:col-span-2 lg:max-w-none${
+                index === 3 ? ' lg:col-start-2' : ''
+              }`}
             >
               <span
                 aria-hidden
