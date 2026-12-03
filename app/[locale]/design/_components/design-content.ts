@@ -269,7 +269,8 @@ export const DESIGN_CTA = {
 
 export const DESIGN_FAQ_HEADER = {
   sectionLabel: 'FAQ',
-  titleBefore: 'Questions About Working With ',
+  titleLine1: 'Questions About',
+  titleLine2Before: 'Working With ',
   titleAccent: 'WOW Design?',
   description:
     "From first concepts to final creative assets, here's what to know before starting your design project.",
