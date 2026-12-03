@@ -83,10 +83,8 @@ export default function WebsitesWhatWeBuildSection() {
           </RevealWrapper>
           <TextAppearAnimation>
             <h2 className="text-appear mx-auto w-full max-w-none lg:leading-[1.1]">
-              {content.titleBefore}
-              <br className="hidden sm:block" />
-              <span className="sm:hidden"> </span>
-              <InstrumentText className="block sm:inline">{content.titleAccent}</InstrumentText>
+              {content.titleBefore}{' '}
+              <InstrumentText className="whitespace-nowrap">{content.titleAccent}</InstrumentText>
             </h2>
           </TextAppearAnimation>
         </div>

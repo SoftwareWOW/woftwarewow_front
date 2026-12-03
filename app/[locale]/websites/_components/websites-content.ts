@@ -73,7 +73,7 @@ export const WEBSITES_PROBLEM = {
 
 export const WEBSITES_WHAT_WE_BUILD = {
   eyebrow: 'WHAT WE BUILD',
-  titleBefore: 'From Your First Website to Your Next Digital',
+  titleBefore: 'From Your First Website to Your Next\u00A0Digital',
   titleAccent: 'Growth Engine',
   items: [
     { title: 'Business Websites' },

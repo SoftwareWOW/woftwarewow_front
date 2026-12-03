@@ -79,7 +79,8 @@ export default function WebsitesPlatformsIntro({ logos: logosProp }: Props) {
             <h2 className="mb-5">{copy.heading}</h2>
             <p className="text-base leading-relaxed text-[#808080] md:text-lg">
               {copy.bodyBefore}
-              <WowText>{copy.bodyBrand}</WowText>
+              <span className="font-light tracking-[-0.06em] text-secondary dark:text-white">Software</span>
+              <WowText>WOW</WowText>
               {copy.bodyAfter}
             </p>
           </RevealWrapper>
