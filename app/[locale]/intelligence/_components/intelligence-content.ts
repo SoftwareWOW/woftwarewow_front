@@ -44,9 +44,8 @@ export const INTELLIGENCE_PRACTICAL_AI = {
 
 export const INTELLIGENCE_PROBLEM = {
   eyebrow: 'PROBLEM',
-  titleBefore: 'Your Business Is Already Full of Work AI Can',
-  titleAccent: 'Help',
-  titleSuffix: 'With',
+  titleBefore: 'Your Business Is Already Full of Work AI\u00A0Can',
+  titleAccent: 'Help With',
   description:
     'Teams spend valuable time answering the same questions, moving information between systems, following up manually, searching for answers, and making decisions from scattered data.',
   contextLine: 'Customer asks a question',

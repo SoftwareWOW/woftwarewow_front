@@ -14,12 +14,14 @@ const WorkflowSteps = ({ steps }: { steps: readonly string[] }) => (
     <p className="mb-4 text-base font-light text-secondary dark:text-backgroundBody md:text-lg">
       {INTELLIGENCE_PROBLEM.contextLine}
     </p>
-    {steps.map((step, index) => (
-      <div key={step} className="w-full">
+    {steps.map((step) => (
+      <div key={step} className="flex w-full items-center gap-2.5 py-1.5">
+        <ArrowDown
+          aria-hidden
+          className="size-5 shrink-0 opacity-40 text-secondary dark:text-backgroundBody"
+          strokeWidth={1.5}
+        />
         <p className="text-base leading-[1.5] text-secondary/70 dark:text-backgroundBody/70 md:text-[17px]">{step}</p>
-        {index < steps.length - 1 && (
-          <ArrowDown aria-hidden className="my-3 size-5 opacity-40 text-secondary dark:text-backgroundBody" strokeWidth={1.5} />
-        )}
       </div>
     ))}
   </div>
@@ -37,7 +39,8 @@ export default function IntelligenceProblemSection() {
           </RevealWrapper>
           <TextAppearAnimation>
             <h2 className="text-appear mx-auto mb-5 md:mb-8">
-              {content.titleBefore} <InstrumentText>{content.titleAccent}</InstrumentText> {content.titleSuffix}
+              {content.titleBefore}{' '}
+              <InstrumentText className="whitespace-nowrap">{content.titleAccent}</InstrumentText>
             </h2>
           </TextAppearAnimation>
           <RevealWrapper className="reveal-me">
