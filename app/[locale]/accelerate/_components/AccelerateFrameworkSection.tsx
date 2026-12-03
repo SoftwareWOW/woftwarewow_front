@@ -56,9 +56,9 @@ export default function AccelerateFrameworkSection() {
 
         <RevealWrapper className="flex flex-col gap-12 md:flex-row md:items-stretch md:gap-[30px]">
           <div className="w-full shrink-0 md:w-max md:order-1">
-            <ul className="relative space-y-5 border-secondary dark:border-backgroundBody md:border-l md:space-y-6">
+            <ul className="relative space-y-8 border-secondary dark:border-backgroundBody md:border-l md:border-l-[1.5px] lg:space-y-10">
               {steps.map((step, index) => (
-                <li key={step.number} className="relative max-w-max pl-10">
+                <li key={step.number} className="relative max-w-max px-10">
                   <div
                     className={`absolute left-0 flex items-center justify-center rounded-full border-background bg-secondary px-3.5 py-5 text-lg font-bold text-white dark:shadow-[inset_0_0_0_1px_#EDF0F51A] md:-left-11 md:border-[18px] lg:px-6 lg:py-8 ${
                       index === 0 ? 'lg:-left-[52px]' : 'lg:-left-[54px]'
@@ -81,12 +81,12 @@ export default function AccelerateFrameworkSection() {
             </ul>
           </div>
 
-          <figure className="relative min-h-[320px] w-full overflow-hidden rounded-radius-md md:order-2 md:min-h-[480px] min-w-0 flex-1 md:w-auto lg:min-h-[560px]">
+          <figure className="relative min-h-[320px] w-full min-w-0 flex-1 overflow-hidden rounded-radius-md bg-background md:order-2 md:min-h-[480px] md:w-auto lg:min-h-[560px]">
             <Image
               src={frameworkSrc}
               alt={content.image.alt}
               fill
-              className="rounded-radius-md object-cover"
+              className="rounded-radius-md object-cover mix-blend-screen"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </figure>
