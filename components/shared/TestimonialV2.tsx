@@ -6,7 +6,24 @@ import Marquee from 'react-fast-marquee'
 import RevealWrapper from '../animation/RevealWrapper'
 import TextAppearAnimation from '../animation/TextAppearAnimation'
 
-const TestimonialV2 = () => {
+export type TestimonialV2Review = {
+  id: number
+  avatar: string
+  name: string
+  position: string
+  quote: string
+  date: string
+  lightLogo?: string
+  darkLogo?: string
+}
+
+type TestimonialV2Props = {
+  reviews?: TestimonialV2Review[]
+}
+
+const TestimonialV2 = ({ reviews }: TestimonialV2Props) => {
+  const items = reviews ?? (reviewsData as TestimonialV2Review[])
+
   return (
     <section className="overflow-hidden pb-14 pt-14 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
       <div className="container">
@@ -25,18 +42,19 @@ const TestimonialV2 = () => {
         <RevealWrapper>
           <Marquee speed={60}>
             <div className="flex justify-center gap-6">
-              {reviewsData.map((review) => (
+              {items.map((review) => (
                 <div
                   className="max-w-[388px] border p-5 first:ml-6 dark:border-backgroundBody/10 md:max-w-[408px]"
                   key={review.id}>
                   <div className="flex items-center space-x-4 pb-4">
                     <Image
                       src={review.avatar}
-                      alt="Wade Warren"
+                      alt={review.name}
                       width={70}
                       height={70}
                       quality={100}
-                      className="h-16 w-16 rounded-full"
+                      unoptimized
+                      className="h-16 w-16 rounded-full object-cover"
                     />
                     <div>
                       <h3 className="text-[22px] leading-[28.8px] tracking-wide">{review.name}</h3>
@@ -92,18 +110,19 @@ const TestimonialV2 = () => {
           <div className="absolute right-0 top-0 z-40 h-full w-[25%] bg-gradient-to-l from-backgroundBody to-transparent dark:from-dark-gradient"></div>
           <Marquee speed={60} direction="right">
             <div className="flex justify-center gap-6">
-              {reviewsData.toReversed()?.map((review) => (
+              {[...items].reverse().map((review) => (
                 <div
                   className="max-w-[388px] border p-5 first:ml-6 dark:border-backgroundBody/10 md:max-w-[408px]"
                   key={review.id}>
                   <div className="flex items-center space-x-4 pb-4">
                     <Image
                       src={review.avatar}
-                      alt="Wade Warren"
+                      alt={review.name}
                       width={70}
                       height={70}
                       quality={100}
-                      className="h-16 w-16 rounded-full"
+                      unoptimized
+                      className="h-16 w-16 rounded-full object-cover"
                     />
                     <div>
                       <h3 className="text-[22px] leading-[28.8px] tracking-wide">{review.name}</h3>

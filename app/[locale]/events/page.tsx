@@ -18,7 +18,7 @@ import EventsProcessSection from './_components/EventsProcessSection'
 import EventsServicesSection from './_components/EventsServicesSection'
 import EventsToolsSection from './_components/EventsToolsSection'
 import EventsWorkSection from './_components/EventsWorkSection'
-import { EVENTS_CTA, EVENTS_SERVICES } from './_components/events-content'
+import { EVENTS_CLIENT_REVIEWS, EVENTS_CTA, EVENTS_SERVICES } from './_components/events-content'
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
 export const revalidate = 60
@@ -60,7 +60,7 @@ export default async function WowEventsPage({ params }: Props) {
       <EventsServicesSection items={serviceItems} />
       <EventsApproachSection />
       <EventsProcessSection />
-      <TestimonialV2 />
+      <TestimonialV2 reviews={[...EVENTS_CLIENT_REVIEWS]} />
       <EventsPackagesSection />
       <EventsToolsSection />
       <WowEcosystem ecosystem={dictionary.ecosystem} />

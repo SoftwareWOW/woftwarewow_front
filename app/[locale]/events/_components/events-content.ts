@@ -319,6 +319,74 @@ export const EVENTS_CTA = {
   ariaLabel: 'Contact WOW Events at WOW Superagency',
 } as const
 
+/** Client avatars for Events testimonials — real photos under /images/wow/Hero/client. */
+export const EVENTS_CLIENT_REVIEWS = [
+  {
+    id: 1,
+    avatar: '/images/wow/Hero/client/Michael Carter.png',
+    name: 'Wade Warren',
+    position: 'Product Designer',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Feb 03, 2024',
+  },
+  {
+    id: 2,
+    avatar: '/images/wow/Hero/client/Emma Richardson.jpg',
+    name: 'Marvin McKinney',
+    position: 'Manager at Lattice',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Feb 10, 2024',
+  },
+  {
+    id: 3,
+    avatar: '/images/wow/Hero/client/Daniel Foster.png',
+    name: 'Arlene McCoy',
+    position: 'General Manager at Lattice',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Feb 17, 2024',
+  },
+  {
+    id: 4,
+    avatar: '/images/wow/Hero/client/Sophia Bennett.png',
+    name: 'Eleanor Pena',
+    position: 'Software Engineer at TechCorp',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Feb 24, 2024',
+  },
+  {
+    id: 5,
+    avatar: '/images/wow/Hero/client/Avatar.png',
+    name: 'Theresa Webb',
+    position: 'UX Specialist at Designify',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Mar 03, 2024',
+  },
+  {
+    id: 6,
+    avatar: '/images/wow/Hero/client/Avatar (1).png',
+    name: 'Darlene Robertson',
+    position: 'Marketing Lead at InnovateHub',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Mar 10, 2024',
+  },
+  {
+    id: 7,
+    avatar: '/images/wow/Hero/client/Avatar (2).png',
+    name: 'Courtney Henry',
+    position: 'Data Scientist at InsightsPro',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Mar 17, 2024',
+  },
+  {
+    id: 8,
+    avatar: '/images/wow/Hero/client/client1.png',
+    name: 'Ronald Richards',
+    position: 'Project Manager at BuildMaster',
+    quote: 'Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.',
+    date: 'Mar 24, 2024',
+  },
+] as const
+
 export const EVENTS_FAQ_HEADER = {
   sectionLabel: 'FAQ',
   titleBefore: 'Everything You Need to Know About Planning With ',

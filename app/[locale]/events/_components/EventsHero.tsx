@@ -15,7 +15,10 @@ export default function EventsHero() {
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowEvents.hero, 0, heroImage.src)
 
   return (
-    <section className="relative w-full overflow-hidden" aria-labelledby="events-hero-heading">
+    <section
+      className="relative w-full overflow-hidden -mt-[max(5.5rem,8vh)] md:-mt-[max(5.5rem,6vh)]"
+      aria-labelledby="events-hero-heading"
+    >
       <img
         loading="eager"
         fetchPriority="high"
@@ -26,7 +29,7 @@ export default function EventsHero() {
       />
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/45 via-black/50 to-black/65" aria-hidden />
 
-      <div className="container relative z-10 flex min-h-[70vh] items-end pb-10 pt-[120px] sm:min-h-[75vh] sm:items-center sm:pb-14 sm:pt-[135px] md:min-h-[80vh] md:pb-16 md:pt-[150px] lg:min-h-screen lg:pb-20 lg:pt-44">
+      <div className="container relative z-10 flex min-h-[70vh] items-end pb-10 pt-[max(7.5rem,12vh)] sm:min-h-[75vh] sm:items-center sm:pb-14 md:min-h-[80vh] md:pb-16 lg:min-h-screen lg:pb-20 lg:pt-44">
         <RevealWrapper className="reveal-me w-full max-w-3xl">
           <SectionLabel className="mb-4 border-white/20 bg-black/30 text-backgroundBody dark:text-backgroundBody">
             {hero.badgeTitle}
