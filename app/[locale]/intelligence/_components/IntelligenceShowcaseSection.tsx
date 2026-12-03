@@ -24,7 +24,7 @@ export default function IntelligenceShowcaseSection() {
               src={showcaseSrc}
               alt={content.image.alt}
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(max-width: 1280px) 100vw, 1152px"
               priority={false}
             />
