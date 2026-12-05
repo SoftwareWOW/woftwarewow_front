@@ -64,9 +64,7 @@ export default async function WowEventsPage({ params }: Props) {
       <EventsPackagesSection />
       <EventsToolsSection />
       <WowEcosystem ecosystem={dictionary.ecosystem} />
-      <div className="relative z-0 min-w-0 overflow-visible">
-        <EventsFaqSection />
-      </div>
+      <EventsFaqSection />
       <div className="mb-3">
         <WowGrowthCta
           accentText={EVENTS_CTA.accentText}

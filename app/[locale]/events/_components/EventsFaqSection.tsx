@@ -19,9 +19,13 @@ export default function EventsFaqSection() {
   }
 
   return (
-    <section className="relative isolate overflow-x-clip pb-14 pt-14 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
-
-      {/* Figma Gradient Background — Pure CSS */}
+    /*
+      mix-blend-screen needs a light backdrop inside the same isolation group.
+      Division page overflow/stacking otherwise composites the glass against transparent
+      black (screen becomes a no-op → dark sticker). isolate + bg-background fixes it.
+      Glow stays behind glass so it participates in the blend backdrop.
+    */
+    <section className="relative isolate overflow-x-clip bg-background px-3 pb-14 pt-14 transition-colors duration-300 dark:bg-background md:px-4 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -57,8 +61,9 @@ export default function EventsFaqSection() {
         />
       </div>
 
-      <div className="container relative z-[1]">
+      <div className="relative mx-auto max-w-[1320px]">
         <FaqGlassIcons />
+
         <div className="relative z-10">
           <div className="mb-8 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -94,12 +99,11 @@ export default function EventsFaqSection() {
             {faqItems.map((item, index) => (
               <div
                 key={item.id}
-                className={`faq-body-transition overflow-hidden border bg-backgroundBody duration-[400ms] dark:bg-dark ${
-                  activeIndex === index ? 'pb-10' : 'pb-0'
+                className={`faq-body-transition overflow-hidden border duration-[400ms] dark:bg-dark ${
+                  activeIndex === index
+                    ? 'border-black pb-10 dark:border-white'
+                    : 'border-black/10 pb-0 dark:border-white/10'
                 }`}
-                style={{
-                  borderColor: activeIndex === index ? 'black' : 'transparent ',
-                }}
               >
                 <div
                   className={`relative cursor-pointer py-5 max-md:px-5 md:px-10 md:py-[35px] ${

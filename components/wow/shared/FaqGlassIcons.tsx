@@ -25,7 +25,7 @@ export default function FaqGlassIcons({ lowerRight = true }: FaqGlassIconsProps)
           alt=""
           width={400}
           height={400}
-          className="h-auto w-full origin-center animate-faq-glass-float object-contain will-change-transform"
+          className="h-auto w-full origin-center animate-faq-glass-float object-contain"
           priority={false}
         />
       </div>
@@ -45,7 +45,7 @@ export default function FaqGlassIcons({ lowerRight = true }: FaqGlassIconsProps)
             alt=""
             width={440}
             height={440}
-            className="h-auto w-full origin-center animate-faq-glass-float-alt object-contain will-change-transform"
+            className="h-auto w-full origin-center animate-faq-glass-float-alt object-contain"
             priority={false}
           />
         </div>
