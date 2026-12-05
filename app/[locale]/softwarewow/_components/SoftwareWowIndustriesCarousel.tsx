@@ -2,15 +2,21 @@
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
+import {
+  Carousel,
+  type CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import { ArrowUpRight } from 'lucide-react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
 import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landing-image'
 import { useDivisionLandingImages } from '@/lib/strapi/division-landing/DivisionLandingImageContext'
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
+import { ArrowUpRight } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import { SOFTWAREWOW_INDUSTRIES, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
 
 type IndustrySlide = (typeof SOFTWAREWOW_INDUSTRIES.slides)[number]
@@ -24,75 +30,38 @@ export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }:
   const content = SOFTWAREWOW_INDUSTRIES
   const useCmsSlides = Boolean(slidesFromCms)
   const slides = slidesFromCms ?? content.slides
-  const slideRefs = useRef<(HTMLDivElement | null)[]>([])
+  const [api, setApi] = useState<CarouselApi>()
   const [currentIndex, setCurrentIndex] = useState(0)
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [isAutoPlay, setIsAutoPlay] = useState(true)
 
-  const updateSlider = useCallback(() => {
-    const slideEls = slideRefs.current.filter(Boolean) as HTMLDivElement[]
-    if (!slideEls.length) return
+  useEffect(() => {
+    if (!api) return
 
-    const totalSlides = slideEls.length
-    const gap = 24
-    const slideWidth = slideEls[0]?.offsetWidth || 0
-
-    slideEls.forEach((slide, index) => {
-      const offset = index - currentIndex
-      const zIndex = totalSlides - Math.abs(offset)
-      const xPos = offset * (slideWidth + gap)
-      let scale = 1 - Math.abs(offset) * 0.12
-      let opacity = 1 - Math.abs(offset) * 0.25
-
-      if (offset === 0) {
-        scale = 1
-        opacity = 1
-      } else if (Math.abs(offset) > 1) {
-        opacity = 0.45
-        scale = 0.78
-      }
-
-      slide.style.transform = `translateX(${xPos}px) scale(${scale})`
-      slide.style.opacity = Math.max(0.35, opacity).toString()
-      slide.style.zIndex = zIndex.toString()
-    })
-  }, [currentIndex])
-
-  const nextSlide = useCallback(() => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % slides.length)
-  }, [slides.length])
-
-  const startSlider = useCallback(() => {
-    if (intervalRef.current) clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(nextSlide, 4000)
-  }, [nextSlide])
-
-  const stopSlider = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current)
-      intervalRef.current = null
+    const onSelect = () => {
+      setCurrentIndex(api.selectedScrollSnap())
     }
-  }, [])
 
-  useEffect(() => {
-    slideRefs.current = []
-    setCurrentIndex(0)
-  }, [slides.length])
+    onSelect()
+    api.on('select', onSelect)
+    api.on('reInit', onSelect)
 
-  useEffect(() => {
-    updateSlider()
-  }, [currentIndex, updateSlider, slides.length])
-
-  useEffect(() => {
-    startSlider()
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current)
+      api.off('select', onSelect)
+      api.off('reInit', onSelect)
     }
-  }, [startSlider, slides.length])
+  }, [api])
 
   useEffect(() => {
-    window.addEventListener('resize', updateSlider)
-    return () => window.removeEventListener('resize', updateSlider)
-  }, [updateSlider])
+    if (!api || !isAutoPlay || slides.length <= 1) return
+
+    const interval = window.setInterval(() => {
+      api.scrollNext()
+    }, 4000)
+
+    return () => {
+      window.clearInterval(interval)
+    }
+  }, [api, isAutoPlay, slides.length])
 
   return (
     <section className={SOFTWAREWOW_SECTION_SHELL}>
@@ -122,66 +91,84 @@ export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }:
           }}
         />
 
-        <div className="relative flex min-h-[480px] items-center justify-center sm:min-h-[520px] md:min-h-[560px]">
-          <div className="container relative flex w-full items-center justify-center">
-            <div className="relative flex h-full w-full items-center justify-center overflow-visible">
-              {slides.map((slide, index) => (
-                <div
-                  key={slide.title}
-                  ref={(el) => {
-                    if (el) slideRefs.current[index] = el
-                  }}
-                  className="absolute w-[min(300px,78vw)] overflow-visible transition-[transform,opacity] duration-500 ease-out sm:w-[340px] md:w-[380px] lg:w-[400px]"
-                  onMouseEnter={stopSlider}
-                  onMouseLeave={startSlider}
-                >
-                  <Link href={slide.href} className="group block">
-                    <article className="relative w-full overflow-visible pb-14 sm:pb-16">
-                      <figure className="relative aspect-[4/5] w-full overflow-hidden rounded-radius-md [clip-path:inset(0_round_var(--radius-md))]">
-                        <Image
-                          src={
-                            useCmsSlides
-                              ? slide.image
-                              : resolveLandingImage(
-                                  imageMap,
-                                  LANDING_SECTION_KEYS.softwareWow.industries,
-                                  index,
-                                  slide.image,
-                                )
-                          }
-                          alt={slide.title}
-                          fill
-                          className="rounded-radius-md object-cover"
-                          sizes="(max-width: 768px) 300px, 400px"
-                        />
-                      </figure>
+        <div
+          className="relative"
+          onMouseEnter={() => setIsAutoPlay(false)}
+          onMouseLeave={() => setIsAutoPlay(true)}
+        >
+          <Carousel
+            setApi={setApi}
+            opts={{
+              align: 'center',
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-6">
+              {slides.map((slide, index) => {
+                const isActive = index === currentIndex
 
-                      <div className="absolute inset-x-4 bottom-0 translate-y-[4%] rounded-radius-md bg-[#1a1a1a] px-5 py-5 sm:inset-x-5 sm:px-6 sm:py-6">
-                        <h5 className="text-lg font-light leading-snug text-[#F2F2F2] sm:text-xl">{slide.title}</h5>
-                        <div className="mt-2 flex items-end gap-3 sm:mt-3 sm:gap-4">
-                          <p className="min-w-0 flex-1 text-sm leading-relaxed text-[#F2F2F2]/70 sm:text-[15px]">
-                            {slide.description}
-                          </p>
-                          <figure className="relative size-10 shrink-0 overflow-hidden rounded-radius-sm bg-primary sm:size-11">
-                            <ArrowUpRight
-                              aria-hidden
-                              className="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 !stroke-white !text-white opacity-100 transition-all duration-500 group-hover:-translate-y-10 group-hover:translate-x-7 group-hover:opacity-0"
-                              strokeWidth={2}
-                            />
-                            <ArrowUpRight
-                              aria-hidden
-                              className="absolute size-6 -translate-x-3 translate-y-8 !stroke-white !text-white opacity-0 transition-all duration-500 group-hover:translate-x-[13px] group-hover:translate-y-[10px] group-hover:opacity-100"
-                              strokeWidth={2}
+                return (
+                  <CarouselItem
+                    key={slide.title}
+                    className="basis-[min(300px,78vw)] pl-6 sm:basis-[340px] md:basis-[380px] lg:basis-[400px]"
+                  >
+                    <div
+                      className={`overflow-visible transition-[transform,opacity] duration-500 ease-out ${
+                        isActive ? 'scale-100 opacity-100' : 'scale-[0.88] opacity-70'
+                      }`}
+                    >
+                      <Link href={slide.href} className="group block">
+                        <article className="relative w-full overflow-visible pb-14 sm:pb-16">
+                          <figure className="relative aspect-[4/5] w-full overflow-hidden rounded-radius-md [clip-path:inset(0_round_var(--radius-md))]">
+                            <Image
+                              src={
+                                useCmsSlides
+                                  ? slide.image
+                                  : resolveLandingImage(
+                                      imageMap,
+                                      LANDING_SECTION_KEYS.softwareWow.industries,
+                                      index,
+                                      slide.image,
+                                    )
+                              }
+                              alt={slide.title}
+                              fill
+                              className="rounded-radius-md object-cover"
+                              sizes="(max-width: 768px) 300px, 400px"
                             />
                           </figure>
-                        </div>
-                      </div>
-                    </article>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
+
+                          <div className="absolute inset-x-4 bottom-0 translate-y-[4%] rounded-radius-md bg-[#1a1a1a] px-5 py-5 sm:inset-x-5 sm:px-6 sm:py-6">
+                            <h5 className="text-lg font-light leading-snug text-[#F2F2F2] sm:text-xl">
+                              {slide.title}
+                            </h5>
+                            <div className="mt-2 flex items-end gap-3 sm:mt-3 sm:gap-4">
+                              <p className="min-w-0 flex-1 text-sm leading-relaxed text-[#F2F2F2]/70 sm:text-[15px]">
+                                {slide.description}
+                              </p>
+                              <figure className="relative size-10 shrink-0 overflow-hidden rounded-radius-sm bg-primary sm:size-11">
+                                <ArrowUpRight
+                                  aria-hidden
+                                  className="absolute left-1/2 top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 !stroke-white !text-white opacity-100 transition-all duration-500 group-hover:-translate-y-10 group-hover:translate-x-7 group-hover:opacity-0"
+                                  strokeWidth={2}
+                                />
+                                <ArrowUpRight
+                                  aria-hidden
+                                  className="absolute size-6 -translate-x-3 translate-y-8 !stroke-white !text-white opacity-0 transition-all duration-500 group-hover:translate-x-[13px] group-hover:translate-y-[10px] group-hover:opacity-100"
+                                  strokeWidth={2}
+                                />
+                              </figure>
+                            </div>
+                          </div>
+                        </article>
+                      </Link>
+                    </div>
+                  </CarouselItem>
+                )
+              })}
+            </CarouselContent>
+          </Carousel>
         </div>
 
         <div className="relative z-10 mt-6 flex justify-center gap-2 md:mt-8">
@@ -191,7 +178,7 @@ export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }:
               type="button"
               aria-label={`Go to slide ${index + 1}`}
               aria-current={index === currentIndex ? 'true' : undefined}
-              onClick={() => setCurrentIndex(index)}
+              onClick={() => api?.scrollTo(index)}
               className={`h-1 w-8 rounded-radius-sm transition-colors duration-300 ${
                 index === currentIndex ? 'bg-primary' : 'bg-secondary/25 dark:bg-backgroundBody/25'
               }`}
