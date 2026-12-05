@@ -13,7 +13,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landing-image'
 import { useDivisionLandingImages } from '@/lib/strapi/division-landing/DivisionLandingImageContext'
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -24,6 +24,9 @@ type IndustrySlide = (typeof SOFTWAREWOW_INDUSTRIES.slides)[number]
 type SoftwareWowIndustriesCarouselProps = {
   slides?: readonly IndustrySlide[]
 }
+
+const glassNavButtonClass =
+  'absolute top-[42%] z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-radius-sm border border-white/50 bg-white/25 text-[#0D0D0D] backdrop-blur-md transition-colors duration-300 hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:border-white/20 dark:bg-white/10 dark:text-[#F2F2F2] dark:hover:bg-white/20 sm:size-12 md:size-14'
 
 export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }: SoftwareWowIndustriesCarouselProps) {
   const imageMap = useDivisionLandingImages()
@@ -169,6 +172,27 @@ export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }:
               })}
             </CarouselContent>
           </Carousel>
+
+          {slides.length > 1 ? (
+            <>
+              <button
+                type="button"
+                aria-label="Previous industry"
+                onClick={() => api?.scrollPrev()}
+                className={`${glassNavButtonClass} left-3 md:left-6 lg:left-10`}
+              >
+                <ChevronLeft className="size-5 sm:size-6" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next industry"
+                onClick={() => api?.scrollNext()}
+                className={`${glassNavButtonClass} right-3 md:right-6 lg:right-10`}
+              >
+                <ChevronRight className="size-5 sm:size-6" strokeWidth={1.75} />
+              </button>
+            </>
+          ) : null}
         </div>
 
         <div className="relative z-10 mt-6 flex justify-center gap-2 md:mt-8">
