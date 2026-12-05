@@ -26,7 +26,7 @@ type SoftwareWowIndustriesCarouselProps = {
 }
 
 const glassNavButtonClass =
-  'absolute top-[42%] z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-radius-sm border border-white/50 bg-white/25 text-[#0D0D0D] backdrop-blur-md transition-colors duration-300 hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:border-white/20 dark:bg-white/10 dark:text-[#F2F2F2] dark:hover:bg-white/20 sm:size-12 md:size-14'
+  'absolute top-[42%] z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-radius-sm border border-white/50 bg-white/25 text-[#0D0D0D] backdrop-blur-md transition-colors duration-300 hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:border-white/20 dark:bg-white/10 dark:text-[#F2F2F2] dark:hover:bg-white/20 sm:size-12 md:size-14'
 
 export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }: SoftwareWowIndustriesCarouselProps) {
   const imageMap = useDivisionLandingImages()
@@ -107,18 +107,20 @@ export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }:
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-6">
+            <CarouselContent className="-ml-0 sm:-ml-6">
               {slides.map((slide, index) => {
                 const isActive = index === currentIndex
 
                 return (
                   <CarouselItem
                     key={slide.title}
-                    className="basis-[min(300px,78vw)] pl-6 sm:basis-[340px] md:basis-[380px] lg:basis-[400px]"
+                    className="basis-full pl-0 sm:basis-[340px] sm:pl-6 md:basis-[380px] lg:basis-[400px]"
                   >
                     <div
-                      className={`overflow-visible transition-[transform,opacity] duration-500 ease-out ${
-                        isActive ? 'scale-100 opacity-100' : 'scale-[0.88] opacity-70'
+                      className={`mx-auto w-full max-w-[340px] overflow-visible transition-[transform,opacity] duration-500 ease-out sm:max-w-none ${
+                        isActive
+                          ? 'scale-100 opacity-100'
+                          : 'scale-100 opacity-0 sm:scale-[0.88] sm:opacity-70'
                       }`}
                     >
                       <Link href={slide.href} className="group block">
@@ -138,7 +140,7 @@ export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }:
                               alt={slide.title}
                               fill
                               className="rounded-radius-md object-cover"
-                              sizes="(max-width: 768px) 300px, 400px"
+                              sizes="(max-width: 639px) 90vw, (max-width: 768px) 340px, 400px"
                             />
                           </figure>
 
