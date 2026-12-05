@@ -425,6 +425,19 @@ export default function WowNavbar({
 
                 {actionMenuOpen && (
                   <div className="absolute -left-[6px] top-full z-50 flex flex-col gap-2 rounded-bl-lg rounded-br-lg bg-white p-2 dark:bg-dark">
+                    {isDivisionBrand ? (
+                      <NavbarActionMenuItem hint="WOW Superagency">
+                        <Link
+                          href="/"
+                          className={actionBtnClass}
+                          aria-label="WOW Superagency"
+                          onClick={() => setActionMenuOpen(false)}
+                        >
+                          <NavbarParentHomeIcon className={actionMenuIconClass} />
+                        </Link>
+                      </NavbarActionMenuItem>
+                    ) : null}
+
                     {mounted && (
                       <NavbarActionMenuItem hint={themeToggleHint}>
                         <button
@@ -465,19 +478,6 @@ export default function WowNavbar({
                         <NavbarAiMenuIcon className={actionMenuIconClass} />
                       </button>
                     </NavbarActionMenuItem>
-
-                    {isDivisionBrand ? (
-                      <NavbarActionMenuItem hint="Parent Company">
-                        <Link
-                          href="/"
-                          className={actionBtnClass}
-                          aria-label="WOW Superagency home"
-                          onClick={() => setActionMenuOpen(false)}
-                        >
-                          <NavbarParentHomeIcon className={actionMenuIconClass} />
-                        </Link>
-                      </NavbarActionMenuItem>
-                    ) : null}
                   </div>
                 )}
             </div>
