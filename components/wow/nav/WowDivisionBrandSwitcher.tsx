@@ -9,10 +9,18 @@ import {
   type DivisionId,
 } from '@/components/wow/nav/nav-brand-assets'
 import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
+import {
+  WheelPicker,
+  WheelPickerWrapper,
+  type WheelPickerOption,
+} from '@/components/wheel-picker'
 import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
+import { useLenis } from 'lenis/react'
 import { Check, X } from 'lucide-react'
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type Ref } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
+
+const SUPERAGENCY_VALUE = 'superagency'
 
 /** Canonical switcher order — all public divisions. */
 export const DIVISION_SWITCHER_ORDER: readonly DivisionId[] = [
@@ -61,8 +69,6 @@ type WowDivisionBrandSwitcherProps = {
 
 /** Match header action-button height so the switcher never grows the nav bar (desktop). */
 const switcherHeightClass = 'h-[52px] md:h-[56px] lg:h-[65px] xl:h-[79px]'
-
-const rowHeightClass = 'h-[24px] md:h-[24px] lg:h-[26px] xl:h-[30px]'
 
 const confirmBtnClass =
   'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[44px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
@@ -144,68 +150,112 @@ function ParentCompanyRow({ className }: { className?: string }) {
   )
 }
 
-function DivisionList({
+function DivisionWheelList({
   listId,
-  scrollRef,
   divisionId,
   onSelectSuperagency,
   onSelectDivision,
   className,
-  rowClassName,
+  optionItemHeight = 24,
 }: {
   listId: string
-  scrollRef: Ref<HTMLDivElement>
   divisionId: DivisionId
   onSelectSuperagency: () => void
   onSelectDivision: (id: DivisionId) => void
   className?: string
-  rowClassName?: string
+  optionItemHeight?: number
 }) {
-  return (
-    <div
-      ref={scrollRef}
-      id={listId}
-      data-nav-scroll-lock-exempt
-      className={cn(
-        'h-full overflow-y-scroll overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar]:w-0',
-        className,
-      )}
-    >
-      <button
-        type="button"
-        role="option"
-        aria-label="WOW Superagency, Parent Company"
-        aria-selected={false}
-        className={cn(
-          'flex w-full items-center justify-start px-0 text-left transition-opacity',
-          rowClassName ?? rowHeightClass,
-        )}
-        style={{ opacity: 0.3 }}
-        onClick={onSelectSuperagency}
-      >
-        <ParentCompanyRow />
-      </button>
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [value, setValue] = useState<string>(divisionId)
 
-      {DIVISION_SWITCHER_ORDER.map((id) => {
-        const isActive = id === divisionId
-        return (
+  useEffect(() => {
+    setValue(divisionId)
+  }, [divisionId])
+
+  // After the picker handles the gesture, stop it bubbling to Lenis / the page.
+  useEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+
+    const stopBubble = (event: Event) => {
+      event.stopPropagation()
+    }
+
+    el.addEventListener('wheel', stopBubble)
+    el.addEventListener('touchmove', stopBubble)
+    return () => {
+      el.removeEventListener('wheel', stopBubble)
+      el.removeEventListener('touchmove', stopBubble)
+    }
+  }, [])
+
+  const options = useMemo<WheelPickerOption[]>(
+    () => [
+      {
+        value: SUPERAGENCY_VALUE,
+        label: (
           <button
-            key={id}
+            type="button"
+            role="option"
+            aria-label="WOW Superagency, Parent Company"
+            aria-selected={false}
+            className="flex h-full w-full items-center justify-start"
+            onClick={onSelectSuperagency}
+          >
+            <ParentCompanyRow />
+          </button>
+        ),
+        textValue: 'WOW Superagency Parent Company',
+      },
+      ...DIVISION_SWITCHER_ORDER.map((id) => ({
+        value: id,
+        label: (
+          <button
             type="button"
             role="option"
             aria-label={DIVISION_SWITCHER_LABELS[id]}
-            aria-selected={isActive}
-            className={cn(
-              'flex w-full items-center justify-start px-0 text-left transition-opacity',
-              rowClassName ?? rowHeightClass,
-            )}
-            style={{ opacity: isActive ? 1 : 0.3 }}
+            aria-selected={id === divisionId}
+            className="flex h-full w-full items-center justify-start"
             onClick={() => onSelectDivision(id)}
           >
             <DivisionMark id={id} />
           </button>
-        )
-      })}
+        ),
+        textValue: DIVISION_SWITCHER_LABELS[id],
+      })),
+    ],
+    [divisionId, onSelectDivision, onSelectSuperagency],
+  )
+
+  return (
+    <div
+      ref={rootRef}
+      id={listId}
+      data-lenis-prevent
+      data-nav-scroll-lock-exempt
+      className={cn(
+        'division-wheel-picker h-full w-full min-w-0 overflow-hidden',
+        className,
+      )}
+      role="listbox"
+      aria-label="Switch WOW division"
+    >
+      <WheelPickerWrapper className="flex h-full w-full items-center border-0 bg-transparent p-0 shadow-none">
+        <WheelPicker
+          options={options}
+          value={value}
+          onValueChange={setValue}
+          optionItemHeight={optionItemHeight}
+          /* Must be > 4: visibleCount=4 → 90°/item and tan(90°) collapses the wheel. */
+          visibleCount={8}
+          classNames={{
+            // Hide 3D cylinder copies — they mirror/stack over the highlight logos.
+            optionItem: 'pointer-events-none !justify-start !opacity-0',
+            highlightWrapper: 'z-[1] overflow-hidden bg-white dark:bg-[#1F1F1F]',
+            highlightItem: '!justify-start text-left',
+          }}
+        />
+      </WheelPickerWrapper>
     </div>
   )
 }
@@ -282,10 +332,9 @@ export default function WowDivisionBrandSwitcher({
   className,
 }: WowDivisionBrandSwitcherProps) {
   const router = useRouter()
+  const lenis = useLenis()
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const mobileScrollRef = useRef<HTMLDivElement>(null)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const coarsePointerRef = useRef(false)
 
@@ -344,6 +393,14 @@ export default function WowDivisionBrandSwitcher({
   }, [confirming, onConfirmingChange])
 
   useEffect(() => {
+    if (!open || confirming) return
+    lenis?.stop()
+    return () => {
+      lenis?.start()
+    }
+  }, [confirming, lenis, open])
+
+  useEffect(() => {
     if (!isInteractive) return
     updateMobilePanelTop()
     window.addEventListener('resize', updateMobilePanelTop)
@@ -385,28 +442,6 @@ export default function WowDivisionBrandSwitcher({
       document.removeEventListener('touchstart', onPointerDown)
     }
   }, [closeSwitcher, onConfirmingChange, open, pending])
-
-  useEffect(() => {
-    if (!open || confirming) return
-
-    const bindWheel = (el: HTMLDivElement | null) => {
-      if (!el) return () => {}
-      const onWheel = (event: WheelEvent) => {
-        event.stopPropagation()
-        event.preventDefault()
-        el.scrollTop += event.deltaY
-      }
-      el.addEventListener('wheel', onWheel, { passive: false })
-      return () => el.removeEventListener('wheel', onWheel)
-    }
-
-    const cleanDesktop = bindWheel(scrollRef.current)
-    const cleanMobile = bindWheel(mobileScrollRef.current)
-    return () => {
-      cleanDesktop()
-      cleanMobile()
-    }
-  }, [confirming, open])
 
   const handleSelectSuperagency = () => {
     setPending({ kind: 'superagency', href: '/' })
@@ -518,17 +553,15 @@ export default function WowDivisionBrandSwitcher({
         ) : (
           <div
             className={cn('absolute start-0 top-1/2 hidden min-w-0 -translate-y-1/2 overflow-hidden ps-2 md:block md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]', switcherHeightClass)}
-            role="listbox"
-            aria-label="Switch WOW division"
             aria-owns={listId}
             data-nav-scroll-lock-exempt
           >
-            <DivisionList
+            <DivisionWheelList
               listId={listId}
-              scrollRef={scrollRef}
               divisionId={divisionId}
               onSelectSuperagency={handleSelectSuperagency}
               onSelectDivision={handleSelectDivision}
+              optionItemHeight={24}
             />
           </div>
         )
@@ -553,17 +586,14 @@ export default function WowDivisionBrandSwitcher({
           ) : (
             <div
               className="h-[56px] overflow-hidden rounded-radius-sm bg-white px-3 py-1 dark:bg-[#1F1F1F]"
-              role="listbox"
-              aria-label="Switch WOW division"
               data-nav-scroll-lock-exempt
             >
-              <DivisionList
+              <DivisionWheelList
                 listId={`${listId}-mobile`}
-                scrollRef={mobileScrollRef}
                 divisionId={divisionId}
                 onSelectSuperagency={handleSelectSuperagency}
                 onSelectDivision={handleSelectDivision}
-                rowClassName="h-[24px]"
+                optionItemHeight={24}
               />
             </div>
           )}
