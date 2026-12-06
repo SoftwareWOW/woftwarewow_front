@@ -103,7 +103,8 @@ export default function WowNavbar({
       const target = event.target
       if (!(target instanceof Node)) return
       if (navContainerRef.current?.contains(target)) return
-      if (target instanceof Element && target.closest('[data-nav-scroll-lock-exempt]')) return
+      const element = target instanceof Element ? target : target.parentElement
+      if (element?.closest('[data-nav-scroll-lock-exempt]')) return
       event.preventDefault()
     }
 

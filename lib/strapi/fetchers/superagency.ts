@@ -1,10 +1,11 @@
-import type { Locale } from '@/i18n/config';
+import { defaultLocale, type Locale } from '@/i18n/config';
 import { fetchCollection, fetchSingleType } from '@/lib/strapi/client';
 import {
   isHomepageCmsEmpty,
   loadSuperagencyHomepageDevFallback,
 } from '@/lib/strapi/dev-fallback';
 import { getStrapiFetchConcurrency, runInBatches } from '@/lib/strapi/fetch-concurrency';
+import { mergeHumanTouchMedia } from '@/lib/strapi/mappers/superagency';
 import { cache } from 'react';
 import type {
   StrapiSuperagencyEcosystem,
@@ -201,11 +202,24 @@ export const getSuperagencyHomepage = cache(async function getSuperagencyHomepag
     StrapiSuperagencyPartnerLogo[],
   ];
 
+  let resolvedHumanTouch = humanTouch;
+
+  if (locale !== defaultLocale) {
+    const englishHumanTouch = await fetchSingleType<StrapiSuperagencyHumanTouch>(
+      'superagency-human-touch',
+      {
+        locale: defaultLocale,
+        populate: HUMAN_TOUCH_POPULATE,
+      },
+    );
+    resolvedHumanTouch = mergeHumanTouchMedia(humanTouch, englishHumanTouch);
+  }
+
   let data = {
     hero,
     stats,
     solutions,
-    humanTouch,
+    humanTouch: resolvedHumanTouch,
     growthCta,
     ecosystem,
     divisions,

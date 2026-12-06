@@ -283,6 +283,74 @@ function mapStrapiGalleryImage(image?: StrapiMedia | null) {
     : undefined;
 }
 
+function hasStrapiMediaUrl(image?: StrapiMedia | null) {
+  return Boolean(getStrapiMediaUrl(image ?? undefined));
+}
+
+/**
+ * Keep localized Human Touch copy, but fill missing gallery/avatar media from
+ * the English entry when a locale omitted images in Strapi.
+ */
+export function mergeHumanTouchMedia(
+  primary: StrapiSuperagencyHumanTouch | null,
+  fallback: StrapiSuperagencyHumanTouch | null,
+): StrapiSuperagencyHumanTouch | null {
+  if (!primary?.content) return primary ?? fallback;
+  if (!fallback?.content) return primary;
+
+  const primaryContent = primary.content;
+  const fallbackContent = fallback.content;
+  const galleryPositions = ['leftTop', 'leftBottom', 'rightTop', 'rightBottom'] as const;
+
+  const primaryByPosition = new Map(
+    (primaryContent.galleryItems ?? [])
+      .filter((item) => item.position)
+      .map((item) => [item.position as (typeof galleryPositions)[number], item]),
+  );
+  const fallbackByPosition = new Map(
+    (fallbackContent.galleryItems ?? [])
+      .filter((item) => item.position)
+      .map((item) => [item.position as (typeof galleryPositions)[number], item]),
+  );
+
+  const galleryItems = galleryPositions.map((position) => {
+    const primaryItem = primaryByPosition.get(position);
+    const fallbackItem = fallbackByPosition.get(position);
+
+    if (hasStrapiMediaUrl(primaryItem?.image)) {
+      return primaryItem!;
+    }
+    if (fallbackItem && hasStrapiMediaUrl(fallbackItem.image)) {
+      return {
+        ...(primaryItem ?? { position }),
+        position,
+        image: fallbackItem.image,
+      };
+    }
+    return primaryItem ?? fallbackItem ?? { position };
+  });
+
+  const primaryFounder = primaryContent.founder;
+  const fallbackFounder = fallbackContent.founder;
+  const founder = primaryFounder
+    ? {
+        ...primaryFounder,
+        avatar: hasStrapiMediaUrl(primaryFounder.avatar)
+          ? primaryFounder.avatar
+          : (fallbackFounder?.avatar ?? primaryFounder.avatar),
+      }
+    : primaryFounder;
+
+  return {
+    ...primary,
+    content: {
+      ...primaryContent,
+      founder,
+      galleryItems,
+    },
+  };
+}
+
 export function mapStrapiHumanTouch(humanTouch: StrapiSuperagencyHumanTouch | null) {
   const content = humanTouch?.content;
   if (!content) return null;

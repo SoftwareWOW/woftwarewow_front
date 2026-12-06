@@ -217,12 +217,16 @@ const WowSuperAgencyClient = ({
         relative
         overflow-hidden
         bg-background
+        pb-10
         pt-10
         transition-colors
         duration-300
 
+        sm:pb-12
         sm:pt-12
+        md:pb-16
         md:pt-16
+        lg:pb-20
         lg:pt-20
       "
     >
@@ -830,10 +834,12 @@ const WowSuperAgencyClient = ({
                 relative
                 z-20
                 mt-5
+                mb-2
                 flex
                 justify-center
 
                 md:mt-6
+                md:mb-4
               "
             >
               <div className="flex items-center gap-1">

@@ -59,9 +59,10 @@ export default function WowMobileMenuSheet({ item, navbar, onClose }: WowMobileM
         className={`pointer-events-none absolute bottom-[calc(100px+env(safe-area-inset-bottom))] ${mobileNavInsetClass}`}
       >
         <div
+          data-nav-scroll-lock-exempt
           className={`pointer-events-auto animate-mobile-sheet-in overflow-hidden rounded-radius-sm bg-white p-[10px] shadow-nav dark:bg-dark-200 dark:shadow-none ${mobileNavShellClass}`}
         >
-          <div className="flex max-h-[min(461px,calc(100dvh-180px))] min-w-0 flex-col overflow-hidden">
+          <div className="flex max-h-[min(461px,calc(100dvh-180px))] min-h-0 min-w-0 flex-col overflow-hidden">
             {hasMultiplePages && (
               <div
                 className="mt-[10px] grid shrink-0 gap-[6px]"
@@ -88,7 +89,7 @@ export default function WowMobileMenuSheet({ item, navbar, onClose }: WowMobileM
 
             <div
               data-nav-scroll-lock-exempt
-              className="mt-[10px] min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+              className="mt-[10px] min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [-webkit-overflow-scrolling:touch]"
             >
               <ul className="flex min-w-0 flex-col gap-[3px]">
                 {activePage?.items.map((entry) => (
