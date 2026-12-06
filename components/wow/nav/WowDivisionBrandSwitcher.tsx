@@ -84,7 +84,7 @@ const wheelViewportClass = 'h-[72px] md:h-[78px] lg:h-[84px] xl:h-[90px]'
 const confirmBtnClass =
   'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[44px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
 
-/** Header division logo (idle link) — slightly larger than switcher list marks. */
+/** Header division logo (idle link) — also used for wheel items so hover size matches. */
 const idleDivisionLogoClass =
   'block h-[22px] w-auto max-w-[calc(100vw-96px)] object-contain object-left md:h-[23px] lg:h-[24px]'
 
@@ -93,6 +93,9 @@ const markClass =
 
 const markAlignVarsClass =
   '[--mark-h:17px] md:[--mark-h:18px] lg:[--mark-h:19px] xl:[--mark-h:20px]'
+
+const idleMarkAlignVarsClass =
+  '[--mark-h:22px] md:[--mark-h:23px] lg:[--mark-h:24px]'
 
 const markImgAlignClass =
   '[margin-inline-start:calc(var(--wow-align-ratio,0)*-1*var(--mark-h))]'
@@ -107,11 +110,15 @@ function divisionWowAlignRatio(id: DivisionId): number | undefined {
 function DivisionMark({
   id,
   className,
-  faded = false,
+  active = true,
+  size = 'mark',
 }: {
   id: DivisionId
   className?: string
-  faded?: boolean
+  /** Center/active logo = 100%, others = 30%. */
+  active?: boolean
+  /** `idle` matches non-hover header logo size. */
+  size?: 'mark' | 'idle'
 }) {
   const light = divisionBrandLogos.light[id]
   const dark = divisionBrandLogos.dark[id]
@@ -122,10 +129,17 @@ function DivisionMark({
     wowAlignRatio == null
       ? undefined
       : ({ ['--wow-align-ratio' as string]: String(wowAlignRatio) } as CSSProperties)
+  const logoClass = size === 'idle' ? idleDivisionLogoClass : markClass
+  const alignVarsClass = size === 'idle' ? idleMarkAlignVarsClass : markAlignVarsClass
 
   return (
     <span
-      className={cn('block w-full min-w-0 text-left', markAlignVarsClass, className)}
+      className={cn(
+        'block w-full min-w-0 text-left transition-opacity duration-200',
+        alignVarsClass,
+        active ? 'opacity-100' : 'opacity-30',
+        className,
+      )}
       style={alignStyle}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
@@ -133,7 +147,7 @@ function DivisionMark({
         src={light}
         alt=""
         aria-hidden
-        className={cn(markClass, markImgAlignClass, 'dark:hidden', faded && 'opacity-45')}
+        className={cn(logoClass, markImgAlignClass, 'dark:hidden')}
         decoding="async"
       />
       {/* eslint-disable-next-line @next/next/no-img-element -- local SVG brand marks */}
@@ -141,18 +155,34 @@ function DivisionMark({
         src={dark}
         alt=""
         aria-hidden
-        className={cn(markClass, markImgAlignClass, 'hidden dark:block', faded && 'opacity-45')}
+        className={cn(logoClass, markImgAlignClass, 'hidden dark:block')}
         decoding="async"
       />
     </span>
   )
 }
 
-function ParentCompanyRow({ className }: { className?: string }) {
+function ParentCompanyRow({
+  className,
+  active = true,
+  size = 'mark',
+}: {
+  className?: string
+  active?: boolean
+  size?: 'mark' | 'idle'
+}) {
+  const logoClass = size === 'idle' ? idleDivisionLogoClass : markClass
+
   return (
-    <div className={cn('flex w-max max-w-full items-center gap-1.5 sm:gap-2', className)}>
+    <div
+      className={cn(
+        'flex w-max max-w-full items-center gap-1.5 transition-opacity duration-200 sm:gap-2',
+        active ? 'opacity-100' : 'opacity-30',
+        className,
+      )}
+    >
       <WowSuperagencyLogo
-        className={cn(markClass, 'max-w-[7.25rem] shrink-0 sm:max-w-[8.75rem] xl:max-w-[10.5rem]')}
+        className={cn(logoClass, 'max-w-[7.25rem] shrink-0 sm:max-w-[8.75rem] xl:max-w-[10.5rem]')}
       />
       <span className="shrink-0 self-center whitespace-nowrap font-outfit text-[9px] font-light leading-none tracking-[0.02em] text-black/55 dark:text-[#B0B0B0] md:text-[10px]">
         Parent Company
@@ -213,7 +243,7 @@ function DivisionWheelList({
             className="flex h-full w-full items-center justify-start"
             onClick={onSelectSuperagency}
           >
-            <ParentCompanyRow />
+            <ParentCompanyRow active={value === SUPERAGENCY_VALUE} size="idle" />
           </button>
         ),
         textValue: 'WOW Superagency Parent Company',
@@ -229,7 +259,7 @@ function DivisionWheelList({
             className="flex h-full w-full items-center justify-start"
             onClick={() => onSelectDivision(id)}
           >
-            <DivisionMark id={id} />
+            <DivisionMark id={id} active={value === id} size="idle" />
           </button>
         ),
         textValue: DIVISION_SWITCHER_LABELS[id],
