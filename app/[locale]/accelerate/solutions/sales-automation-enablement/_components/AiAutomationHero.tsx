@@ -1,5 +1,6 @@
-import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
+
+import AmbientGlow from '@/components/shared/AmbientGlow'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'

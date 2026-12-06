@@ -73,7 +73,11 @@ export default function AccelerateSalesToolsMarquee() {
             key={tool.id}
             icon={tool.icon}
             name={tool.name}
-            invertInDark={'invertInDark' in tool ? tool.invertInDark : undefined}
+            invertInDark={
+              'invertInDark' in tool
+                ? Boolean((tool as { invertInDark?: boolean }).invertInDark)
+                : undefined
+            }
             color={'color' in tool ? tool.color : undefined}
           />
         ))}

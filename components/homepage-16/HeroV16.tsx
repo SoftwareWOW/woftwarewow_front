@@ -1,5 +1,6 @@
-import AmbientGlow from '@/components/shared/AmbientGlow'
 'use client'
+
+import AmbientGlow from '@/components/shared/AmbientGlow'
 import Link from 'next/link'
 import { useState } from 'react'
 import RevealWrapper from '../animation/RevealWrapper'
