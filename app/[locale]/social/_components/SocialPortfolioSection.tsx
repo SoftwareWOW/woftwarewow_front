@@ -65,7 +65,7 @@ export default function SocialPortfolioSection({ projects, workExplorer }: Socia
           <div
             role="tablist"
             aria-label="Social portfolio categories"
-            className="flex w-full flex-wrap overflow-hidden rounded-radius-sm border border-[#e5e5e5] bg-[#f5f5f5] dark:border-white/10 dark:bg-dark/50 sm:flex-nowrap"
+            className="flex w-full flex-nowrap overflow-x-auto overflow-y-hidden rounded-radius-sm border border-[#e5e5e5] bg-[#f5f5f5] [-webkit-overflow-scrolling:touch] dark:border-white/10 dark:bg-dark/50 sm:overflow-hidden"
           >
             {filters.map((category, index) => {
               const isActive = activeCategory === category.slug
@@ -76,7 +76,7 @@ export default function SocialPortfolioSection({ projects, workExplorer }: Socia
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category.slug)}
-                  className={`relative flex-1 px-3 py-3.5 text-center text-[11px] font-light uppercase tracking-[0.14em] transition-colors duration-300 sm:px-4 sm:py-4 sm:text-xs md:text-[13px] ${
+                  className={`relative shrink-0 whitespace-nowrap px-3 py-3.5 text-center text-[11px] font-light uppercase tracking-[0.14em] transition-colors duration-300 sm:flex-1 sm:shrink sm:px-4 sm:py-4 sm:text-xs md:text-[13px] ${
                     isActive
                       ? 'bg-primary text-white'
                       : 'bg-background text-[#0D0D0D] hover:bg-[#8b7cff]/10 dark:text-[#F2F2F2] dark:hover:bg-white/5'

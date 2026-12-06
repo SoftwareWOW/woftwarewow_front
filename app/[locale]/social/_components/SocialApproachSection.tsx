@@ -49,9 +49,9 @@ export default function SocialApproachSection() {
             >
               <InstrumentText
                 variant="solid"
-                className="w-8 text-xl leading-[32px] text-secondary/70 transition-colors duration-300 ease-in-out group-hover:text-secondary dark:text-backgroundBody/70 dark:group-hover:text-backgroundBody"
+                className="w-8 shrink-0 whitespace-nowrap text-xl leading-[32px] text-secondary/70 transition-colors duration-300 ease-in-out group-hover:text-secondary dark:text-backgroundBody/70 dark:group-hover:text-backgroundBody"
               >
-                0 {item.id}
+                0{item.id}
               </InstrumentText>
               <h3 className="wow-approach-step-title">
                 {item.title}
