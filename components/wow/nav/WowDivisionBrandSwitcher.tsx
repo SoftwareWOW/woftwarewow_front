@@ -207,28 +207,69 @@ function DivisionWheelList({
   optionItemHeight?: number
 }) {
   const rootRef = useRef<HTMLDivElement>(null)
+  const inputKindRef = useRef<'pointer' | 'wheel' | null>(null)
+  const skipCommitRef = useRef(true)
   const [value, setValue] = useState<string>(divisionId)
 
+  const commitValue = useCallback(
+    (next: string) => {
+      if (next === SUPERAGENCY_VALUE) {
+        onSelectSuperagency()
+        return
+      }
+      onSelectDivision(next as DivisionId)
+    },
+    [onSelectDivision, onSelectSuperagency],
+  )
+
   useEffect(() => {
+    skipCommitRef.current = true
     setValue(divisionId)
+    const timer = window.setTimeout(() => {
+      skipCommitRef.current = false
+    }, 120)
+    return () => window.clearTimeout(timer)
   }, [divisionId])
 
-  // After the picker handles the gesture, stop it bubbling to Lenis / the page.
+  // Track input kind + keep gestures from bubbling to Lenis / the page.
+  // WheelPicker calls preventDefault on touch/mouse, so button onClick often never fires —
+  // commit selection from onValueChange when the gesture was a pointer tap/drag instead.
   useEffect(() => {
     const el = rootRef.current
     if (!el) return
 
-    const stopBubble = (event: Event) => {
+    const onPointerDown = () => {
+      inputKindRef.current = 'pointer'
+    }
+    const onWheel = (event: Event) => {
+      inputKindRef.current = 'wheel'
+      event.stopPropagation()
+    }
+    const onTouchMove = (event: Event) => {
       event.stopPropagation()
     }
 
-    el.addEventListener('wheel', stopBubble)
-    el.addEventListener('touchmove', stopBubble)
+    el.addEventListener('pointerdown', onPointerDown)
+    el.addEventListener('wheel', onWheel)
+    el.addEventListener('touchmove', onTouchMove)
     return () => {
-      el.removeEventListener('wheel', stopBubble)
-      el.removeEventListener('touchmove', stopBubble)
+      el.removeEventListener('pointerdown', onPointerDown)
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('touchmove', onTouchMove)
     }
   }, [])
+
+  const handleValueChange = useCallback(
+    (next: string) => {
+      setValue(next)
+      if (skipCommitRef.current) return
+      if (inputKindRef.current === 'pointer') {
+        commitValue(next)
+      }
+      inputKindRef.current = null
+    },
+    [commitValue],
+  )
 
   const options = useMemo<WheelPickerOption[]>(
     () => [
@@ -289,7 +330,7 @@ function DivisionWheelList({
         <WheelPicker
           options={options}
           value={value}
-          onValueChange={setValue}
+          onValueChange={handleValueChange}
           optionItemHeight={optionItemHeight}
           /* Must be > 4: visibleCount=4 → 90°/item and tan(90°) collapses the wheel. */
           visibleCount={8}
