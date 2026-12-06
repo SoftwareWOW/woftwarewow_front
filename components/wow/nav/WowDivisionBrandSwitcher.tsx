@@ -18,7 +18,15 @@ import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
 import { useLenis } from 'lenis/react'
 import { Check, X } from 'lucide-react'
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react'
 
 const SUPERAGENCY_VALUE = 'superagency'
 
@@ -69,6 +77,9 @@ type WowDivisionBrandSwitcherProps = {
 
 /** Match header action-button height so the switcher never grows the nav bar (desktop). */
 const switcherHeightClass = 'h-[52px] md:h-[56px] lg:h-[65px] xl:h-[79px]'
+
+/** Tall enough for previous + active + next logo rows in the wheel. */
+const wheelViewportClass = 'h-[72px] md:h-[78px] lg:h-[84px] xl:h-[90px]'
 
 const confirmBtnClass =
   'group flex shrink-0 items-center justify-center rounded-radius-sm transition-colors duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 size-[44px] md:size-[56px] lg:size-[65px] xl:size-[79px]'
@@ -156,7 +167,7 @@ function DivisionWheelList({
   onSelectSuperagency,
   onSelectDivision,
   className,
-  optionItemHeight = 24,
+  optionItemHeight = 30,
 }: {
   listId: string
   divisionId: DivisionId
@@ -198,7 +209,7 @@ function DivisionWheelList({
             type="button"
             role="option"
             aria-label="WOW Superagency, Parent Company"
-            aria-selected={false}
+            aria-selected={value === SUPERAGENCY_VALUE}
             className="flex h-full w-full items-center justify-start"
             onClick={onSelectSuperagency}
           >
@@ -214,7 +225,7 @@ function DivisionWheelList({
             type="button"
             role="option"
             aria-label={DIVISION_SWITCHER_LABELS[id]}
-            aria-selected={id === divisionId}
+            aria-selected={value === id}
             className="flex h-full w-full items-center justify-start"
             onClick={() => onSelectDivision(id)}
           >
@@ -224,7 +235,7 @@ function DivisionWheelList({
         textValue: DIVISION_SWITCHER_LABELS[id],
       })),
     ],
-    [divisionId, onSelectDivision, onSelectSuperagency],
+    [onSelectDivision, onSelectSuperagency, value],
   )
 
   return (
@@ -234,7 +245,11 @@ function DivisionWheelList({
       data-lenis-prevent
       data-nav-scroll-lock-exempt
       className={cn(
-        'division-wheel-picker h-full w-full min-w-0 overflow-hidden',
+        // Show option stack (prev/active/next); hide highlight strip to avoid duplicate center logo.
+        'h-full w-full min-w-0 overflow-hidden',
+        '[&_[data-rwp-option]]:backface-hidden',
+        '[&_[data-rwp-highlight-wrapper]]:pointer-events-none [&_[data-rwp-highlight-wrapper]]:!opacity-0',
+        '[&_[data-rwp-highlight-item]]:pointer-events-none [&_[data-rwp-highlight-item]]:!opacity-0',
         className,
       )}
       role="listbox"
@@ -249,9 +264,8 @@ function DivisionWheelList({
           /* Must be > 4: visibleCount=4 → 90°/item and tan(90°) collapses the wheel. */
           visibleCount={8}
           classNames={{
-            // Hide 3D cylinder copies — they mirror/stack over the highlight logos.
-            optionItem: 'pointer-events-none !justify-start !opacity-0',
-            highlightWrapper: 'z-[1] overflow-hidden bg-white dark:bg-[#1F1F1F]',
+            optionItem: '!justify-start text-left',
+            highlightWrapper: 'bg-transparent',
             highlightItem: '!justify-start text-left',
           }}
         />
@@ -552,7 +566,10 @@ export default function WowDivisionBrandSwitcher({
           </div>
         ) : (
           <div
-            className={cn('absolute start-0 top-1/2 hidden min-w-0 -translate-y-1/2 overflow-hidden ps-2 md:block md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]', switcherHeightClass)}
+            className={cn(
+              'absolute start-0 top-1/2 hidden min-w-0 -translate-y-1/2 overflow-hidden ps-2 md:block md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]',
+              wheelViewportClass,
+            )}
             aria-owns={listId}
             data-nav-scroll-lock-exempt
           >
@@ -561,7 +578,7 @@ export default function WowDivisionBrandSwitcher({
               divisionId={divisionId}
               onSelectSuperagency={handleSelectSuperagency}
               onSelectDivision={handleSelectDivision}
-              optionItemHeight={24}
+              optionItemHeight={30}
             />
           </div>
         )
@@ -585,7 +602,7 @@ export default function WowDivisionBrandSwitcher({
             </div>
           ) : (
             <div
-              className="h-[56px] overflow-hidden rounded-radius-sm bg-white px-3 py-1 dark:bg-[#1F1F1F]"
+              className="h-[90px] overflow-hidden rounded-radius-sm bg-white px-3 py-1 dark:bg-[#1F1F1F]"
               data-nav-scroll-lock-exempt
             >
               <DivisionWheelList
@@ -593,7 +610,7 @@ export default function WowDivisionBrandSwitcher({
                 divisionId={divisionId}
                 onSelectSuperagency={handleSelectSuperagency}
                 onSelectDivision={handleSelectDivision}
-                optionItemHeight={24}
+                optionItemHeight={30}
               />
             </div>
           )}
