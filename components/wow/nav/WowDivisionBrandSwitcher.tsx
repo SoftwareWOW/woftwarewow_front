@@ -182,9 +182,7 @@ function ParentCompanyRow({
         className,
       )}
     >
-      <WowSuperagencyLogo
-        className={cn(logoClass, 'max-w-[7.25rem] shrink-0 sm:max-w-[8.75rem] xl:max-w-[10.5rem]')}
-      />
+      <WowSuperagencyLogo className={logoClass} />
       <span className="shrink-0 self-center whitespace-nowrap font-outfit text-[9px] font-light leading-none tracking-[0.02em] text-black/55 dark:text-[#B0B0B0] md:text-[10px]">
         Parent Company
       </span>
@@ -434,9 +432,7 @@ function ConfirmPreview({
       {pending.kind === 'division' ? (
         <DivisionMark id={pending.id} />
       ) : (
-        <WowSuperagencyLogo
-          className={cn(markClass, 'max-w-[7.25rem] shrink-0 sm:max-w-[8.75rem] xl:max-w-[10.5rem]')}
-        />
+        <WowSuperagencyLogo className={markClass} />
       )}
     </button>
   )
