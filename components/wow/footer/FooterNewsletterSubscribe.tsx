@@ -117,7 +117,7 @@ export default function FooterNewsletterSubscribe() {
           aria-describedby={fieldError ? statusId : undefined}
           disabled={isSubmitting}
           className={cn(
-            'h-10 min-w-0 flex-1 rounded-radius-sm border px-3 font-outfit text-sm font-light sm:h-11 2xl:h-14 2xl:px-4 2xl:text-base',
+            'h-12 min-h-12 min-w-0 flex-1 rounded-radius-sm border px-3 font-outfit text-sm font-light sm:h-11 sm:min-h-11 2xl:h-14 2xl:min-h-14 2xl:px-4 2xl:text-base',
             'border-[#1515151A] text-secondary placeholder:text-[#808080] focus:outline-none',
             footerSectionBgClass,
             'dark:border-[#EDF0F51A] dark:text-[#F2F2F2]',
