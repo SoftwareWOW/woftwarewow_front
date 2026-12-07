@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
 import { useLenis } from 'lenis/react'
 import { useLocale } from 'next-intl'
-import { FormEvent, useId, useState } from 'react'
+import { FormEvent, useEffect, useId, useRef, useState } from 'react'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -20,11 +20,39 @@ export default function FooterNewsletterSubscribe() {
   const locale = useLocale()
   const consentId = useId()
   const statusId = useId()
+  const emailInputRef = useRef<HTMLInputElement>(null)
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [website, setWebsite] = useState('')
   const [fieldError, setFieldError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // While the email field is focused, any intentional page scroll should scroll —
+  // blur so the keyboard/viewport/Lenis loop cannot keep reclaiming focus.
+  useEffect(() => {
+    const blurEmailIfFocused = () => {
+      const el = emailInputRef.current
+      if (!el || document.activeElement !== el) return
+      el.blur()
+    }
+
+    const onWheel = () => blurEmailIfFocused()
+    const onTouchMove = () => blurEmailIfFocused()
+    const onScroll = () => blurEmailIfFocused()
+
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true })
+
+    const unsubLenis = lenis?.on('scroll', blurEmailIfFocused)
+
+    return () => {
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('scroll', onScroll, true)
+      unsubLenis?.()
+    }
+  }, [lenis])
 
   const handleSubscribe = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -106,6 +134,7 @@ export default function FooterNewsletterSubscribe() {
         />
 
         <input
+          ref={emailInputRef}
           type="email"
           required
           value={email}
@@ -120,13 +149,6 @@ export default function FooterNewsletterSubscribe() {
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError ? statusId : undefined}
           disabled={isSubmitting}
-          onFocus={() => {
-            lenis?.stop()
-          }}
-          onBlur={() => {
-            lenis?.resize()
-            lenis?.start()
-          }}
           className={cn(
             'h-12 min-h-12 min-w-0 flex-1 rounded-radius-sm border px-3 font-outfit text-base font-light sm:h-11 sm:min-h-11 sm:text-sm 2xl:h-14 2xl:min-h-14 2xl:px-4 2xl:text-base',
             'border-[#1515151A] text-secondary placeholder:text-[#808080] focus:outline-none',

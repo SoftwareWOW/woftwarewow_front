@@ -318,6 +318,8 @@ export default function WowNavbar({
             {brand === 'superagency' ? (
               <Link
                 href="/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative z-[1001] flex min-w-0 max-w-[min(100%,16.8125rem)] flex-1 items-center overflow-hidden ps-2 sm:max-w-none md:max-w-[16.8125rem] md:shrink-0 md:flex-none md:overflow-visible md:ps-3 lg:ps-5"
               >
                 <WowSuperagencyLogo

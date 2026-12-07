@@ -14,10 +14,11 @@ import {
   WheelPickerWrapper,
   type WheelPickerOption,
 } from '@/components/wheel-picker'
-import { Link, useRouter } from '@/i18n/navigation'
+import { getPathname, Link } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
 import { useLenis } from 'lenis/react'
 import { Check, X } from 'lucide-react'
+import { useLocale } from 'next-intl'
 import {
   useCallback,
   useEffect,
@@ -482,7 +483,7 @@ export default function WowDivisionBrandSwitcher({
   onConfirmingChange,
   className,
 }: WowDivisionBrandSwitcherProps) {
-  const router = useRouter()
+  const locale = useLocale()
   const lenis = useLenis()
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -624,7 +625,8 @@ export default function WowDivisionBrandSwitcher({
     if (!pending) return
     const href = pending.href
     closeSwitcher()
-    router.push(href)
+    const pathname = getPathname({ locale, href })
+    window.open(pathname, '_blank', 'noopener,noreferrer')
   }
 
   const handleCancelPending = () => {
