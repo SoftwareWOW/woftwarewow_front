@@ -207,8 +207,11 @@ function DivisionWheelList({
   optionItemHeight?: number
 }) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const inputKindRef = useRef<'pointer' | 'wheel' | null>(null)
   const skipCommitRef = useRef(true)
+  const valueRef = useRef<string>(divisionId)
+  const gestureRef = useRef({ y: 0, moved: false })
+  const tapCommitRef = useRef(false)
+  const tapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [value, setValue] = useState<string>(divisionId)
 
   const commitValue = useCallback(
@@ -224,6 +227,7 @@ function DivisionWheelList({
 
   useEffect(() => {
     skipCommitRef.current = true
+    valueRef.current = divisionId
     setValue(divisionId)
     const timer = window.setTimeout(() => {
       skipCommitRef.current = false
@@ -231,42 +235,95 @@ function DivisionWheelList({
     return () => window.clearTimeout(timer)
   }, [divisionId])
 
-  // Track input kind + keep gestures from bubbling to Lenis / the page.
-  // WheelPicker calls preventDefault on touch/mouse, so button onClick often never fires —
-  // commit selection from onValueChange when the gesture was a pointer tap/drag instead.
+  useEffect(() => {
+    return () => {
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current)
+    }
+  }, [])
+
+  // Scroll/drag only browses. A real tap commits the centered logo.
+  // WheelPicker preventDefault often blocks button onClick, so we detect tap ourselves.
   useEffect(() => {
     const el = rootRef.current
     if (!el) return
 
-    const onPointerDown = () => {
-      inputKindRef.current = 'pointer'
+    const clearTapTimer = () => {
+      if (tapTimerRef.current) {
+        clearTimeout(tapTimerRef.current)
+        tapTimerRef.current = null
+      }
     }
+
+    const onPointerDown = (event: PointerEvent) => {
+      gestureRef.current = { y: event.clientY, moved: false }
+      tapCommitRef.current = false
+      clearTapTimer()
+    }
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (Math.abs(event.clientY - gestureRef.current.y) > 8) {
+        gestureRef.current.moved = true
+        tapCommitRef.current = false
+        clearTapTimer()
+      }
+    }
+
+    const onPointerUp = () => {
+      if (gestureRef.current.moved || skipCommitRef.current) return
+
+      // Mark as tap; prefer committing from onValueChange after click-to-center.
+      // If value does not change (already centered), commit after the picker settles.
+      tapCommitRef.current = true
+      clearTapTimer()
+      tapTimerRef.current = setTimeout(() => {
+        if (!tapCommitRef.current || skipCommitRef.current) return
+        tapCommitRef.current = false
+        commitValue(valueRef.current)
+      }, 380)
+    }
+
     const onWheel = (event: Event) => {
-      inputKindRef.current = 'wheel'
+      tapCommitRef.current = false
+      clearTapTimer()
       event.stopPropagation()
     }
+
     const onTouchMove = (event: Event) => {
       event.stopPropagation()
     }
 
     el.addEventListener('pointerdown', onPointerDown)
+    el.addEventListener('pointermove', onPointerMove)
+    el.addEventListener('pointerup', onPointerUp)
+    el.addEventListener('pointercancel', onPointerUp)
     el.addEventListener('wheel', onWheel)
     el.addEventListener('touchmove', onTouchMove)
     return () => {
+      clearTapTimer()
       el.removeEventListener('pointerdown', onPointerDown)
+      el.removeEventListener('pointermove', onPointerMove)
+      el.removeEventListener('pointerup', onPointerUp)
+      el.removeEventListener('pointercancel', onPointerUp)
       el.removeEventListener('wheel', onWheel)
       el.removeEventListener('touchmove', onTouchMove)
     }
-  }, [])
+  }, [commitValue])
 
   const handleValueChange = useCallback(
     (next: string) => {
+      valueRef.current = next
       setValue(next)
       if (skipCommitRef.current) return
-      if (inputKindRef.current === 'pointer') {
+
+      // Only commit when this value change came from a tap, not from drag/wheel browsing.
+      if (tapCommitRef.current) {
+        tapCommitRef.current = false
+        if (tapTimerRef.current) {
+          clearTimeout(tapTimerRef.current)
+          tapTimerRef.current = null
+        }
         commitValue(next)
       }
-      inputKindRef.current = null
     },
     [commitValue],
   )
@@ -276,37 +333,33 @@ function DivisionWheelList({
       {
         value: SUPERAGENCY_VALUE,
         label: (
-          <button
-            type="button"
+          <div
             role="option"
             aria-label="WOW Superagency, Parent Company"
             aria-selected={value === SUPERAGENCY_VALUE}
-            className="flex h-full w-full items-center justify-start"
-            onClick={onSelectSuperagency}
+            className="flex h-full w-full cursor-pointer items-center justify-start"
           >
             <ParentCompanyRow active={value === SUPERAGENCY_VALUE} size="idle" />
-          </button>
+          </div>
         ),
         textValue: 'WOW Superagency Parent Company',
       },
       ...DIVISION_SWITCHER_ORDER.map((id) => ({
         value: id,
         label: (
-          <button
-            type="button"
+          <div
             role="option"
             aria-label={DIVISION_SWITCHER_LABELS[id]}
             aria-selected={value === id}
-            className="flex h-full w-full items-center justify-start"
-            onClick={() => onSelectDivision(id)}
+            className="flex h-full w-full cursor-pointer items-center justify-start"
           >
             <DivisionMark id={id} active={value === id} size="idle" />
-          </button>
+          </div>
         ),
         textValue: DIVISION_SWITCHER_LABELS[id],
       })),
     ],
-    [onSelectDivision, onSelectSuperagency, value],
+    [value],
   )
 
   return (
@@ -317,8 +370,9 @@ function DivisionWheelList({
       data-nav-scroll-lock-exempt
       className={cn(
         // Show option stack (prev/active/next); hide highlight strip to avoid duplicate center logo.
-        'h-full w-full min-w-0 overflow-hidden',
-        '[&_[data-rwp-option]]:backface-hidden',
+        'h-full w-full min-w-0 cursor-pointer overflow-hidden',
+        '[&_[data-rwp]]:!cursor-pointer',
+        '[&_[data-rwp-option]]:backface-hidden [&_[data-rwp-option]]:!cursor-pointer',
         '[&_[data-rwp-highlight-wrapper]]:pointer-events-none [&_[data-rwp-highlight-wrapper]]:!opacity-0',
         '[&_[data-rwp-highlight-item]]:pointer-events-none [&_[data-rwp-highlight-item]]:!opacity-0',
         className,
@@ -326,7 +380,7 @@ function DivisionWheelList({
       role="listbox"
       aria-label="Switch WOW division"
     >
-      <WheelPickerWrapper className="flex h-full w-full items-center border-0 bg-transparent p-0 shadow-none">
+      <WheelPickerWrapper className="flex h-full w-full cursor-pointer items-center border-0 bg-transparent p-0 shadow-none">
         <WheelPicker
           options={options}
           value={value}
@@ -335,7 +389,7 @@ function DivisionWheelList({
           /* Must be > 4: visibleCount=4 → 90°/item and tan(90°) collapses the wheel. */
           visibleCount={8}
           classNames={{
-            optionItem: '!justify-start text-left',
+            optionItem: '!cursor-pointer !justify-start text-left',
             highlightWrapper: 'bg-transparent',
             highlightItem: '!justify-start text-left',
           }}
@@ -557,21 +611,21 @@ export default function WowDivisionBrandSwitcher({
   const idleLogo = (
     <Link
       href={homeHref}
-      className="flex min-w-0 items-center"
+      className="flex min-w-0 cursor-pointer items-center"
       aria-label={logoAlt}
       aria-haspopup="listbox"
       aria-expanded={isInteractive}
       onFocus={() => {
-        if (mounted) openSwitcher()
+        // Desktop only — on mobile, focus+click would open then immediately close.
+        if (mounted && !coarsePointerRef.current) openSwitcher()
       }}
       onClick={(event) => {
-        if (coarsePointerRef.current) {
-          event.preventDefault()
-          if (isInteractive) {
-            closeSwitcher()
-          } else {
-            openSwitcher()
-          }
+        if (!coarsePointerRef.current) return
+        event.preventDefault()
+        if (isInteractive) {
+          closeSwitcher()
+        } else {
+          openSwitcher()
         }
       }}
     >
@@ -638,7 +692,7 @@ export default function WowDivisionBrandSwitcher({
         ) : (
           <div
             className={cn(
-              'absolute start-0 top-1/2 hidden min-w-0 -translate-y-1/2 overflow-hidden ps-2 md:block md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]',
+              'absolute start-0 top-1/2 hidden min-w-0 -translate-y-1/2 cursor-pointer overflow-hidden ps-2 md:block md:w-[280px] md:ps-3 lg:w-[320px] lg:ps-5 xl:w-[340px]',
               wheelViewportClass,
             )}
             aria-owns={listId}
