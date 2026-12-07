@@ -432,6 +432,8 @@ export default function WowNavbar({
                       <NavbarActionMenuItem hint="WOW Superagency">
                         <Link
                           href="/"
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className={actionBtnClass}
                           aria-label="WOW Superagency"
                           onClick={() => setActionMenuOpen(false)}
