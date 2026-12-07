@@ -22,6 +22,17 @@ export default function LandingScrollResizeGuard() {
     lenis.on('scroll', rememberScroll)
 
     const preserveScrollOnViewportChange = () => {
+      const active = document.activeElement
+      if (
+        active instanceof HTMLElement &&
+        (active.tagName === 'INPUT' ||
+          active.tagName === 'TEXTAREA' ||
+          active.tagName === 'SELECT' ||
+          active.isContentEditable)
+      ) {
+        return
+      }
+
       const savedScroll = lastScrollRef.current
       if (savedScroll < 32) return
 

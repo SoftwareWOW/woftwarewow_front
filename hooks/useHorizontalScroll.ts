@@ -12,6 +12,14 @@ if (typeof window !== 'undefined') {
   ScrollTrigger.config({ ignoreMobileResize: true })
 }
 
+function isFormFieldFocused() {
+  if (typeof document === 'undefined') return false
+  const el = document.activeElement
+  if (!(el instanceof HTMLElement)) return false
+  const tag = el.tagName
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable
+}
+
 interface HorizontalScrollOptions {
   offset?: number
   duration?: number
@@ -87,6 +95,10 @@ export default function useHorizontalScroll(
       mm.add(
         `(min-width: ${Math.max(0, minWidth)}px)`,
         () => {
+          ScrollTrigger.getAll().forEach((existing) => {
+            if (existing.trigger === trigger) existing.kill(true)
+          })
+
           const viewportWidth = () => {
             const width =
               trigger.clientWidth || window.innerWidth
@@ -217,33 +229,36 @@ export default function useHorizontalScroll(
           callbacksRef.current.onPinReady?.()
 
           let refreshFrame = 0
-          const refreshTimeouts: Array<ReturnType<typeof setTimeout>> = []
+          let settleTimeout = 0
 
           const refresh = () => {
+            if (isFormFieldFocused()) return
+
             cancelAnimationFrame(refreshFrame)
 
             refreshFrame = requestAnimationFrame(() => {
+              if (isFormFieldFocused()) return
               ScrollTrigger.refresh()
               notify()
               callbacksRef.current.onPinReady?.()
             })
           }
 
-          // After client-side route return, Lenis + layout settle late.
-          // Extra refresh passes prevent an empty pinned viewport (lavender/white gap).
-          ;[50, 200, 500, 1000].forEach((delay) => {
-            refreshTimeouts.push(setTimeout(refresh, delay))
-          })
+          // One delayed refresh after layout/Lenis settle on route return.
+          // Do not keep refreshing on intersection — that re-pins mid-scroll
+          // and lets later sections overlay this block.
+          settleTimeout = window.setTimeout(refresh, 120)
 
-          // Watch layout changes without continuously
-          // refreshing during horizontal transforms.
-          const observer = new ResizeObserver(refresh)
+          const observer = new ResizeObserver(() => {
+            if (isFormFieldFocused()) return
+            refresh()
+          })
           observer.observe(content)
-          observer.observe(trigger)
 
           let previousWidth = window.innerWidth
 
           const onResize = () => {
+            if (isFormFieldFocused()) return
             if (window.innerWidth !== previousWidth) {
               previousWidth = window.innerWidth
               refresh()
@@ -261,16 +276,13 @@ export default function useHorizontalScroll(
             refresh
           )
 
-          const onPageShow = () => refresh()
-          window.addEventListener('pageshow', onPageShow)
-
           const firstFrame =
             requestAnimationFrame(refresh)
 
           return () => {
             cancelAnimationFrame(firstFrame)
             cancelAnimationFrame(refreshFrame)
-            refreshTimeouts.forEach((timeoutId) => clearTimeout(timeoutId))
+            window.clearTimeout(settleTimeout)
 
             observer.disconnect()
 
@@ -284,14 +296,14 @@ export default function useHorizontalScroll(
               refresh
             )
 
-            window.removeEventListener('pageshow', onPageShow)
-
-            // true reverts pin/pinSpacing so soft-nav remounts don't leave empty spacers
             scrollTrigger?.kill(true)
             animation.kill()
 
             gsap.set(content, {
               clearProps: 'transform',
+            })
+            gsap.set(trigger, {
+              clearProps: 'position,top,left,width,zIndex,margin,padding,transform',
             })
           }
         }

@@ -86,6 +86,17 @@ function LenisScrollEffects({ children }: Readonly<{ children: ReactNode }>) {
     })
 
     const handleRefresh = () => {
+      const active = document.activeElement
+      if (
+        active instanceof HTMLElement &&
+        (active.tagName === 'INPUT' ||
+          active.tagName === 'TEXTAREA' ||
+          active.tagName === 'SELECT' ||
+          active.isContentEditable)
+      ) {
+        return
+      }
+
       const savedScroll = lenis.scroll
       lenis.resize()
       if (savedScroll > 32 && lenis.scroll < 32) {

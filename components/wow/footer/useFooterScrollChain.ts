@@ -22,7 +22,14 @@ export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
     const footer = footerRef.current
     if (!footer) return
 
-    const consume = (delta: number, pointerInFooter: boolean) => {
+    const consume = (delta: number, pointerInFooter: boolean, target: EventTarget | null) => {
+      if (
+        target instanceof HTMLElement &&
+        (target.closest('input, textarea, select, [contenteditable="true"]'))
+      ) {
+        return false
+      }
+
       const scroller = footerScroller(footer)
       const maxScroll = footerScrollMax(scroller)
       if (maxScroll <= 1 || delta === 0) return false
@@ -64,7 +71,7 @@ export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
     const onWheel = (event: WheelEvent) => {
       const target = event.target
       const pointerInFooter = target instanceof Node && footer.contains(target)
-      if (!consume(event.deltaY, pointerInFooter)) return
+      if (!consume(event.deltaY, pointerInFooter, target)) return
       event.preventDefault()
       event.stopPropagation()
     }
@@ -84,7 +91,7 @@ export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
       lastTouchY = touch.clientY
       const target = event.target
       const pointerInFooter = target instanceof Node && footer.contains(target)
-      if (!consume(delta, pointerInFooter)) return
+      if (!consume(delta, pointerInFooter, target)) return
       event.preventDefault()
       event.stopPropagation()
     }
