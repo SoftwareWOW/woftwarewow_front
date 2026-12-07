@@ -217,6 +217,7 @@ export default function useHorizontalScroll(
           callbacksRef.current.onPinReady?.()
 
           let refreshFrame = 0
+          const refreshTimeouts: Array<ReturnType<typeof setTimeout>> = []
 
           const refresh = () => {
             cancelAnimationFrame(refreshFrame)
@@ -224,13 +225,21 @@ export default function useHorizontalScroll(
             refreshFrame = requestAnimationFrame(() => {
               ScrollTrigger.refresh()
               notify()
+              callbacksRef.current.onPinReady?.()
             })
           }
+
+          // After client-side route return, Lenis + layout settle late.
+          // Extra refresh passes prevent an empty pinned viewport (lavender/white gap).
+          ;[50, 200, 500, 1000].forEach((delay) => {
+            refreshTimeouts.push(setTimeout(refresh, delay))
+          })
 
           // Watch layout changes without continuously
           // refreshing during horizontal transforms.
           const observer = new ResizeObserver(refresh)
           observer.observe(content)
+          observer.observe(trigger)
 
           let previousWidth = window.innerWidth
 
@@ -252,12 +261,16 @@ export default function useHorizontalScroll(
             refresh
           )
 
+          const onPageShow = () => refresh()
+          window.addEventListener('pageshow', onPageShow)
+
           const firstFrame =
             requestAnimationFrame(refresh)
 
           return () => {
             cancelAnimationFrame(firstFrame)
             cancelAnimationFrame(refreshFrame)
+            refreshTimeouts.forEach((timeoutId) => clearTimeout(timeoutId))
 
             observer.disconnect()
 
@@ -271,7 +284,10 @@ export default function useHorizontalScroll(
               refresh
             )
 
-            scrollTrigger?.kill()
+            window.removeEventListener('pageshow', onPageShow)
+
+            // true reverts pin/pinSpacing so soft-nav remounts don't leave empty spacers
+            scrollTrigger?.kill(true)
             animation.kill()
 
             gsap.set(content, {

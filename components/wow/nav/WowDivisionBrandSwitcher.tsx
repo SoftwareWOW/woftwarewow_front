@@ -225,18 +225,26 @@ function DivisionWheelList({
     [onSelectDivision, onSelectSuperagency],
   )
 
+  // Block commits on mount — opening tap / ghost events must not select+close.
   useEffect(() => {
     skipCommitRef.current = true
     valueRef.current = divisionId
     setValue(divisionId)
+    tapCommitRef.current = false
     const timer = window.setTimeout(() => {
       skipCommitRef.current = false
-    }, 120)
+    }, 650)
     return () => window.clearTimeout(timer)
   }, [divisionId])
 
   useEffect(() => {
+    skipCommitRef.current = true
+    tapCommitRef.current = false
+    const timer = window.setTimeout(() => {
+      skipCommitRef.current = false
+    }, 650)
     return () => {
+      window.clearTimeout(timer)
       if (tapTimerRef.current) clearTimeout(tapTimerRef.current)
     }
   }, [])
@@ -255,6 +263,7 @@ function DivisionWheelList({
     }
 
     const onPointerDown = (event: PointerEvent) => {
+      if (skipCommitRef.current) return
       gestureRef.current = { y: event.clientY, moved: false }
       tapCommitRef.current = false
       clearTapTimer()
@@ -278,6 +287,8 @@ function DivisionWheelList({
       tapTimerRef.current = setTimeout(() => {
         if (!tapCommitRef.current || skipCommitRef.current) return
         tapCommitRef.current = false
+        // Tapping the already-current division should not dismiss the open panel.
+        if (valueRef.current === divisionId) return
         commitValue(valueRef.current)
       }, 380)
     }
@@ -307,7 +318,7 @@ function DivisionWheelList({
       el.removeEventListener('wheel', onWheel)
       el.removeEventListener('touchmove', onTouchMove)
     }
-  }, [commitValue])
+  }, [commitValue, divisionId])
 
   const handleValueChange = useCallback(
     (next: string) => {
@@ -322,10 +333,11 @@ function DivisionWheelList({
           clearTimeout(tapTimerRef.current)
           tapTimerRef.current = null
         }
+        if (next === divisionId) return
         commitValue(next)
       }
     },
-    [commitValue],
+    [commitValue, divisionId],
   )
 
   const options = useMemo<WheelPickerOption[]>(
@@ -476,6 +488,9 @@ export default function WowDivisionBrandSwitcher({
   const rootRef = useRef<HTMLDivElement>(null)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const coarsePointerRef = useRef(false)
+  /** Ignore outside-close briefly after open — mobile synthetic mousedown would close the panel. */
+  const ignoreOutsideUntilRef = useRef(0)
+  const openRef = useRef(false)
 
   const [mounted, setMounted] = useState(false)
   const [open, setOpen] = useState(false)
@@ -483,6 +498,15 @@ export default function WowDivisionBrandSwitcher({
   const [mobilePanelTop, setMobilePanelTop] = useState(0)
   const confirming = pending !== null
   const isInteractive = open || confirming
+  openRef.current = open || confirming
+
+  const isCoarsePointer = useCallback(() => {
+    if (typeof window === 'undefined') return false
+    return (
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches
+    )
+  }, [])
 
   const updateMobilePanelTop = useCallback(() => {
     const nav = rootRef.current?.closest('nav')
@@ -507,6 +531,8 @@ export default function WowDivisionBrandSwitcher({
 
   const openSwitcher = useCallback(() => {
     clearCloseTimer()
+    // Block outside-close from the same tap's delayed ghost mouse events.
+    ignoreOutsideUntilRef.current = Date.now() + 700
     setOpen(true)
     onOpenChange?.(true)
   }, [clearCloseTimer, onOpenChange])
@@ -523,9 +549,9 @@ export default function WowDivisionBrandSwitcher({
 
   useEffect(() => {
     setMounted(true)
-    coarsePointerRef.current = window.matchMedia('(hover: none)').matches
+    coarsePointerRef.current = isCoarsePointer()
     return () => clearCloseTimer()
-  }, [clearCloseTimer])
+  }, [clearCloseTimer, isCoarsePointer])
 
   useEffect(() => {
     onConfirmingChange?.(confirming)
@@ -564,7 +590,8 @@ export default function WowDivisionBrandSwitcher({
       }
     }
 
-    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+    const onOutsidePointer = (event: PointerEvent | MouseEvent | TouchEvent) => {
+      if (Date.now() < ignoreOutsideUntilRef.current) return
       const target = event.target
       if (!(target instanceof Node)) return
       if (rootRef.current?.contains(target)) return
@@ -572,13 +599,12 @@ export default function WowDivisionBrandSwitcher({
     }
 
     document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('mousedown', onPointerDown)
-    document.addEventListener('touchstart', onPointerDown)
+    // pointerdown covers touch + mouse; avoid duplicate touchstart+mousedown (ghost close).
+    document.addEventListener('pointerdown', onOutsidePointer)
 
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('mousedown', onPointerDown)
-      document.removeEventListener('touchstart', onPointerDown)
+      document.removeEventListener('pointerdown', onOutsidePointer)
     }
   }, [closeSwitcher, onConfirmingChange, open, pending])
 
@@ -588,10 +614,8 @@ export default function WowDivisionBrandSwitcher({
   }
 
   const handleSelectDivision = (id: DivisionId) => {
-    if (id === divisionId) {
-      closeSwitcher()
-      return
-    }
+    // Stay open when the centered logo is the current page — avoids open-then-close on mobile.
+    if (id === divisionId) return
     setPending({ kind: 'division', id, href: divisionHrefs[id] })
     onConfirmingChange?.(true)
   }
@@ -617,12 +641,18 @@ export default function WowDivisionBrandSwitcher({
       aria-expanded={isInteractive}
       onFocus={() => {
         // Desktop only — on mobile, focus+click would open then immediately close.
-        if (mounted && !coarsePointerRef.current) openSwitcher()
+        if (mounted && !isCoarsePointer()) openSwitcher()
       }}
       onClick={(event) => {
-        if (!coarsePointerRef.current) return
+        if (!isCoarsePointer()) return
         event.preventDefault()
-        if (isInteractive) {
+        event.stopPropagation()
+        // Ghost click after open lands on the logo again — don't treat it as "close".
+        if (Date.now() < ignoreOutsideUntilRef.current) {
+          if (!openRef.current) openSwitcher()
+          return
+        }
+        if (openRef.current) {
           closeSwitcher()
         } else {
           openSwitcher()
@@ -661,10 +691,14 @@ export default function WowDivisionBrandSwitcher({
         className,
       )}
       onMouseEnter={() => {
+        // Hover open/close is desktop-only. Mobile synthesizes mouseleave when the
+        // panel opens, which was auto-closing the division box.
+        if (isCoarsePointer()) return
         clearCloseTimer()
         if (!confirming) openSwitcher()
       }}
       onMouseLeave={() => {
+        if (isCoarsePointer()) return
         if (!confirming) scheduleClose()
       }}
     >

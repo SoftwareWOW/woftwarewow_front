@@ -91,6 +91,18 @@ const TextAppearAnimation: FC<AnimatedTextProps> = ({ children, animationOptions
 
       ScrollTrigger.refresh()
 
+      // Soft-nav remount: if the block is already in view, `once` can miss onEnter
+      // and leave words at opacity 0 (blank lavender section until hard refresh).
+      requestAnimationFrame(() => {
+        const st = timeline.scrollTrigger
+        if (!st || hasAnimatedRef.current) return
+        const rect = element.getBoundingClientRect()
+        if (rect.top < window.innerHeight * 0.65 && rect.bottom > 0) {
+          timeline.progress(1)
+          hasAnimatedRef.current = true
+        }
+      })
+
       return () => {
         timeline.kill()
       }

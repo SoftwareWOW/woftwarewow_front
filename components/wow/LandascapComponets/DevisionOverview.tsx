@@ -329,6 +329,50 @@ function DevisionOverviewContent({
     scheduleActiveCardUpdate()
   }, [triggerRef, scheduleActiveCardUpdate])
 
+  // Soft-nav back to Superagency: force ScrollTrigger to re-measure this pin
+  // so the card strip is not left off-screen / empty until a hard refresh.
+  useEffect(() => {
+    let cancelled = false
+    const timers: Array<ReturnType<typeof setTimeout>> = []
+
+    const refreshSection = async () => {
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+      if (cancelled) return
+      ScrollTrigger.refresh()
+      scheduleActiveCardUpdate()
+    }
+
+    const frame = requestAnimationFrame(() => {
+      void refreshSection()
+    })
+
+    ;[100, 350, 800].forEach((delay) => {
+      timers.push(setTimeout(() => void refreshSection(), delay))
+    })
+
+    const section = triggerRef.current
+    let observer: IntersectionObserver | null = null
+
+    if (section && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            void refreshSection()
+          }
+        },
+        { threshold: [0, 0.15, 0.5] },
+      )
+      observer.observe(section)
+    }
+
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(frame)
+      timers.forEach((timeoutId) => clearTimeout(timeoutId))
+      observer?.disconnect()
+    }
+  }, [pathname, scheduleActiveCardUpdate, triggerRef])
+
   useEffect(() => {
     const onResize = () => scheduleActiveCardUpdate()
 
