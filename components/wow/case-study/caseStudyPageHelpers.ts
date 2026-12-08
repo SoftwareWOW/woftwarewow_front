@@ -21,15 +21,21 @@ export async function buildCaseStudyListMetadata(locale: Locale): Promise<Metada
   return buildFooterResourceMetadata(PAGE_KEY, locale, { title: 'Case Study' })
 }
 
-export async function generateCaseStudyStaticParams() {
-  const studies = getMarkDownData('data/case-study') as CaseStudyItem[]
-  const slugSet = new Set(studies.map((study) => study.slug))
+export async function generateCaseStudyStaticParams(divisionId?: DivisionId) {
+  const slugSet = new Set<string>()
+
+  if (!divisionId) {
+    const studies = getMarkDownData('data/case-study') as CaseStudyItem[]
+    studies.forEach((study) => {
+      if (study.slug) slugSet.add(study.slug)
+    })
+  }
 
   try {
-    const cmsSlugs = await getCaseStudySlugs('en-US')
+    const cmsSlugs = await getCaseStudySlugs('en-US', divisionId)
     cmsSlugs.forEach((slug) => slugSet.add(slug))
   } catch {
-    // Strapi unavailable at build time — markdown slugs only
+    // Strapi unavailable at build time — markdown/superagency slugs only
   }
 
   return Array.from(slugSet, (slug) => ({ slug }))
@@ -38,8 +44,9 @@ export async function generateCaseStudyStaticParams() {
 export async function buildCaseStudyDetailsMetadata(
   slug: string,
   locale: Locale,
+  divisionId?: DivisionId,
 ): Promise<Metadata> {
-  const cms = await loadCaseStudyBySlug(slug, locale)
+  const cms = await loadCaseStudyBySlug(slug, locale, divisionId)
 
   if (cms?.seo?.title || cms?.seo?.description) {
     return {
@@ -48,14 +55,16 @@ export async function buildCaseStudyDetailsMetadata(
     }
   }
 
-  try {
-    const studyFile = getMarkDownContent('data/case-study/', slug)
-    const markdown = normalizeCaseStudyData(studyFile.data as Record<string, unknown>, slug)
-    if (markdown?.title) {
-      return { title: `${markdown.title} | Case Study` }
+  if (!divisionId) {
+    try {
+      const studyFile = getMarkDownContent('data/case-study/', slug)
+      const markdown = normalizeCaseStudyData(studyFile.data as Record<string, unknown>, slug)
+      if (markdown?.title) {
+        return { title: `${markdown.title} | Case Study` }
+      }
+    } catch {
+      // fall through
     }
-  } catch {
-    // fall through
   }
 
   return { title: 'Case Study' }

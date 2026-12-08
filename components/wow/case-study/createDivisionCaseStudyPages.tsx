@@ -31,6 +31,7 @@ export function createDivisionCaseStudyListPage(divisionId: DivisionId) {
         locale={locale as Locale}
         basePath={basePath}
         ctaAriaLabel={ctaAriaLabel}
+        divisionId={divisionId}
       />
     )
   }
@@ -54,15 +55,22 @@ export function createDivisionCaseStudyDetailsPage(divisionId: DivisionId) {
         locale={locale as Locale}
         slug={slug}
         ctaAriaLabel={ctaAriaLabel}
+        divisionId={divisionId}
       />
     )
   }
 }
 
-export function createDivisionCaseStudyDetailsMetadata() {
+export function createDivisionCaseStudyDetailsMetadata(divisionId: DivisionId) {
   return async function generateMetadata({ params }: DetailParams): Promise<Metadata> {
     const { locale, slug } = await params
-    return buildCaseStudyDetailsMetadata(slug, locale as Locale)
+    return buildCaseStudyDetailsMetadata(slug, locale as Locale, divisionId)
+  }
+}
+
+export function createDivisionCaseStudyStaticParams(divisionId: DivisionId) {
+  return async function generateStaticParams() {
+    return generateCaseStudyStaticParams(divisionId)
   }
 }
 

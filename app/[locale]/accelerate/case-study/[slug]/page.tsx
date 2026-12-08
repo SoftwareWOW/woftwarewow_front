@@ -1,15 +1,12 @@
 import {
   createDivisionCaseStudyDetailsMetadata,
   createDivisionCaseStudyDetailsPage,
-  generateCaseStudyStaticParams,
+  createDivisionCaseStudyStaticParams,
 } from '@/components/wow/case-study/createDivisionCaseStudyPages'
 
 export const revalidate = 60
 export const dynamicParams = true
 
-export async function generateStaticParams() {
-  return generateCaseStudyStaticParams()
-}
-
-export const generateMetadata = createDivisionCaseStudyDetailsMetadata()
+export const generateStaticParams = createDivisionCaseStudyStaticParams('wowAccelerate')
+export const generateMetadata = createDivisionCaseStudyDetailsMetadata('wowAccelerate')
 export default createDivisionCaseStudyDetailsPage('wowAccelerate')

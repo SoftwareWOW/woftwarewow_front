@@ -10,6 +10,7 @@ import CaseStudySuccessMetrics from '@/components/wow/case-study/CaseStudySucces
 import CaseStudyTargetAudience from '@/components/wow/case-study/CaseStudyTargetAudience'
 import WowSuperAgencyClient from '@/components/wow/sections/WowSuperAgencyClient'
 import type { Locale } from '@/i18n/config'
+import type { DivisionId } from '@/i18n/division-paths'
 import { getDictionary } from '@/i18n/dictionary'
 import { normalizeCaseStudyData } from '@/lib/case-study/normalizeCaseStudyData'
 import { getSuperagencyHomepage } from '@/lib/strapi/fetchers/superagency'
@@ -25,6 +26,8 @@ type CaseStudyDetailsPageContentProps = {
   locale: Locale
   slug: string
   ctaAriaLabel?: string
+  /** When set, only load a project that belongs to this division. */
+  divisionId?: DivisionId
 }
 
 function loadMarkdownCaseStudy(slug: string) {
@@ -40,13 +43,15 @@ export default async function CaseStudyDetailsPageContent({
   locale,
   slug,
   ctaAriaLabel = 'Contact WOW Superagency',
+  divisionId,
 }: CaseStudyDetailsPageContentProps) {
   const dictionary = await getDictionary(locale)
   const [cms, homepageCms] = await Promise.all([
-    loadCaseStudyBySlug(slug, locale),
+    loadCaseStudyBySlug(slug, locale, divisionId),
     getSuperagencyHomepage(locale),
   ])
-  const study = cms?.study ?? loadMarkdownCaseStudy(slug)
+  // Markdown fallback is Superagency-only — division pages stay Strapi-scoped.
+  const study = cms?.study ?? (divisionId ? null : loadMarkdownCaseStudy(slug))
 
   if (!study) {
     notFound()

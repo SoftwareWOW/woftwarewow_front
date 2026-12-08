@@ -1,6 +1,4 @@
-import RevealWrapper from '@/components/animation/RevealWrapper'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
-import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import type { CaseStudyListItem } from '@/lib/strapi/mappers/case-study'
 
 const DEFAULT_PROJECTS: CaseStudyListItem[] = [
@@ -58,11 +56,25 @@ type ProjectsProps = {
   projects?: CaseStudyListItem[] | null
   /** Detail links base path, e.g. `/case-study` or `/software/case-study`. */
   basePath?: string
+  /** Superagency may fall back to local defaults; divisions stay empty until CMS has data. */
+  allowStaticFallback?: boolean
 }
 
-const Projects = ({ projects, basePath = '/case-study' }: ProjectsProps = {}) => {
-  const displayProjects = projects?.length ? projects : DEFAULT_PROJECTS
+const Projects = ({
+  projects,
+  basePath = '/case-study',
+  allowStaticFallback = true,
+}: ProjectsProps = {}) => {
+  const displayProjects = projects?.length
+    ? projects
+    : allowStaticFallback
+      ? DEFAULT_PROJECTS
+      : []
   const detailBase = basePath.replace(/\/$/, '') || '/case-study'
+
+  if (!displayProjects.length) {
+    return null
+  }
 
   return (
     <section className="overflow-hidden">
@@ -99,14 +111,6 @@ const Projects = ({ projects, basePath = '/case-study' }: ProjectsProps = {}) =>
           </RevealWrapperV2>
         ))}
       </div>
-
-      <RevealWrapper className="mt-10 flex justify-center md:mt-14">
-        <ButtonComponentList>
-          <ButtonComponent href="/projects/all" variant="primary">
-            View all
-          </ButtonComponent>
-        </ButtonComponentList>
-      </RevealWrapper>
     </section>
   )
 }
