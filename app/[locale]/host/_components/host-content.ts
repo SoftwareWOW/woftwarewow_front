@@ -293,8 +293,8 @@ export const HOST_TOOLS = {
 } as const
 
 export const HOST_CTA = {
-  accentText: 'Give Your Business a',
-  mainText: 'Stronger Digital Foundation',
+  leadingText: 'Give Your Business a Stronger ',
+  instrumentText: 'Digital Foundation.',
   ariaLabel: 'Contact WOW Host at WOW Superagency',
 } as const
 

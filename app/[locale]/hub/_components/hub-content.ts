@@ -297,7 +297,7 @@ export const HUB_FAQS = [
 ] as const
 
 export const HUB_CTA = {
-  accentText: 'Have an idea?',
-  mainText: "Let's get it launched.",
+  leadingText: "Have an idea? Let's get it ",
+  instrumentText: 'launched.',
   ariaLabel: 'Contact WOW Hub at WOW Superagency',
 } as const

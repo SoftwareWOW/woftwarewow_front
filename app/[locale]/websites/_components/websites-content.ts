@@ -262,8 +262,8 @@ export const WEBSITES_PORTFOLIO = {
 } as const
 
 export const WEBSITES_CTA = {
-  accentText: 'Ready to',
-  mainText: 'build your website?',
+  leadingText: "Have an idea? Let's get it ",
+  instrumentText: 'launched.',
   ariaLabel: 'Contact WOW Websites',
 } as const
 

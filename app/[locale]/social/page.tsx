@@ -47,7 +47,7 @@ import SocialProcessSection from './_components/SocialProcessSection'
 
 import SocialServicesSection from './_components/SocialServicesSection'
 
-import { SOCIAL_CTA, SOCIAL_PORTFOLIO, SOCIAL_SERVICES } from './_components/social-content'
+import { SOCIAL_PORTFOLIO, SOCIAL_SERVICES } from './_components/social-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
@@ -159,13 +159,9 @@ export default async function WowSocialPage({ params }: Props) {
       <div className="mb-3">
 
         <WowGrowthCta
-
-          accentText={SOCIAL_CTA.accentText}
-
-          mainText={SOCIAL_CTA.mainText}
-
-          ariaLabel={SOCIAL_CTA.ariaLabel}
-
+          leadingText={dictionary.growthCta.social.leadingText}
+          instrumentText={dictionary.growthCta.social.instrumentText}
+          ariaLabel={dictionary.growthCta.social.ariaLabel}
         />
 
       </div>

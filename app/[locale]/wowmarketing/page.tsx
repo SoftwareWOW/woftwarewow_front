@@ -13,7 +13,7 @@ import MarketingPlatformsIntro from './_components/MarketingPlatformsIntro'
 import MarketingPortfolioSection from './_components/MarketingPortfolioSection'
 import { SOFTWAREWOW_INDUSTRIES } from '@/app/[locale]/softwarewow/_components/softwarewow-content'
 import SoftwareWowIndustriesCarousel from '@/app/[locale]/softwarewow/_components/SoftwareWowIndustriesCarousel'
-import { MARKETING_CTA, MARKETING_FAQS, MARKETING_PORTFOLIO } from './_components/marketing-content'
+import { MARKETING_FAQS, MARKETING_PORTFOLIO } from './_components/marketing-content'
 
 
 
@@ -83,9 +83,9 @@ export default async function WowMarketingPage({ params }: Props) {
       <Faq faqs={[...MARKETING_FAQS]} />
       <div className="mb-3">
         <WowGrowthCta
-          accentText={MARKETING_CTA.accentText}
-          mainText={MARKETING_CTA.mainText}
-          ariaLabel={MARKETING_CTA.ariaLabel}
+          leadingText={dictionary.growthCta.marketing.leadingText}
+          instrumentText={dictionary.growthCta.marketing.instrumentText}
+          ariaLabel={dictionary.growthCta.marketing.ariaLabel}
         />
       </div>
     </div>

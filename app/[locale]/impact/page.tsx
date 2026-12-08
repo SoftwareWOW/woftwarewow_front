@@ -38,7 +38,7 @@ import ImpactServicesSection from './_components/ImpactServicesSection'
 
 import ImpactWorkSection from './_components/ImpactWorkSection'
 
-import { IMPACT_CTA, IMPACT_SERVICES } from './_components/impact-content'
+import { IMPACT_SERVICES } from './_components/impact-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
@@ -141,10 +141,9 @@ export default async function WowImpactPage({ params }: Props) {
    <div className="-mb-5 sm:-mb-10 md:-mb-15 lg:-mb-20">
 
         <WowGrowthCta
-          accentText={IMPACT_CTA.accentText}
-          mainText={IMPACT_CTA.mainText}
-          instrumentTarget="main"
-          ariaLabel={IMPACT_CTA.ariaLabel}
+          leadingText={dictionary.growthCta.impact.leadingText}
+          instrumentText={dictionary.growthCta.impact.instrumentText}
+          ariaLabel={dictionary.growthCta.impact.ariaLabel}
         />
 
       </div>

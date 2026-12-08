@@ -18,7 +18,7 @@ import EventsProcessSection from './_components/EventsProcessSection'
 import EventsServicesSection from './_components/EventsServicesSection'
 import EventsToolsSection from './_components/EventsToolsSection'
 import EventsWorkSection from './_components/EventsWorkSection'
-import { EVENTS_CLIENT_REVIEWS, EVENTS_CTA, EVENTS_SERVICES } from './_components/events-content'
+import { EVENTS_CLIENT_REVIEWS, EVENTS_SERVICES } from './_components/events-content'
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
 export const revalidate = 60
@@ -67,9 +67,9 @@ export default async function WowEventsPage({ params }: Props) {
       <EventsFaqSection />
       <div className="mb-3">
         <WowGrowthCta
-          accentText={EVENTS_CTA.accentText}
-          mainText={EVENTS_CTA.mainText}
-          ariaLabel={EVENTS_CTA.ariaLabel}
+          leadingText={dictionary.growthCta.events.leadingText}
+          instrumentText={dictionary.growthCta.events.instrumentText}
+          ariaLabel={dictionary.growthCta.events.ariaLabel}
         />
       </div>
     </div>

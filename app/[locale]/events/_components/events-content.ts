@@ -314,8 +314,8 @@ export const EVENTS_TOOLS = {
 } as const
 
 export const EVENTS_CTA = {
-  accentText: 'Have an idea?',
-  mainText: "Let's get it launched.",
+  leadingText: "Have an idea? Let's get it ",
+  instrumentText: 'launched.',
   ariaLabel: 'Contact WOW Events at WOW Superagency',
 } as const
 

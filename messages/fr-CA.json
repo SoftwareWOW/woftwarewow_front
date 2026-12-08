@@ -1984,6 +1984,68 @@
       "button": "Réserver"
     }
   },
+  "growthCta": {
+    "superagency": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Contacter WOW Superagency"
+    },
+    "softwareWow": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Contacter SoftwareWOW à propos de votre idée logicielle"
+    },
+    "marketing": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Contacter WOW Marketing"
+    },
+    "websites": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Contacter WOW Websites"
+    },
+    "intelligence": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Parler à un expert IA chez WOW Superagency"
+    },
+    "accelerate": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Lancer votre idée de croissance commerciale avec WOW Accelerate"
+    },
+    "design": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "créer.",
+      "ariaLabel": "Démarrer votre projet créatif avec WOW Design"
+    },
+    "social": {
+      "leadingText": "Votre prochain grand moment social commence ",
+      "instrumentText": "ici.",
+      "ariaLabel": "Contacter WOW Social chez WOW Superagency"
+    },
+    "host": {
+      "leadingText": "Offrez à votre entreprise une base ",
+      "instrumentText": "numérique solide.",
+      "ariaLabel": "Contacter WOW Host chez WOW Superagency"
+    },
+    "impact": {
+      "leadingText": "Votre histoire mérite d'être ",
+      "instrumentText": "entendue.",
+      "ariaLabel": "Contacter WOW Impact chez WOW Superagency"
+    },
+    "events": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Contacter WOW Events chez WOW Superagency"
+    },
+    "hub": {
+      "leadingText": "Vous avez une idée? Allons la ",
+      "instrumentText": "lancer.",
+      "ariaLabel": "Contacter WOW Hub chez WOW Superagency"
+    }
+  },
   "footer": {
     "description": "WOW Superagency offre des services mondiaux en affaires et en technologie, transformant les marques avec des solutions personnalisées depuis plus d'une décennie.",
     "companyHeading": "Entreprise",

@@ -34,7 +34,7 @@ import HubLearningPathwaysSection from './_components/HubLearningPathwaysSection
 
 import HubProgramsSection from './_components/HubProgramsSection'
 
-import { HUB_CTA, HUB_EXPLORE } from './_components/hub-content'
+import { HUB_EXPLORE } from './_components/hub-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
@@ -127,13 +127,9 @@ export default async function WowHubPage({ params }: Props) {
       <div className="mb-3">
 
         <WowGrowthCta
-
-          accentText={HUB_CTA.accentText}
-
-          mainText={HUB_CTA.mainText}
-
-          ariaLabel={HUB_CTA.ariaLabel}
-
+          leadingText={dictionary.growthCta.hub.leadingText}
+          instrumentText={dictionary.growthCta.hub.instrumentText}
+          ariaLabel={dictionary.growthCta.hub.ariaLabel}
         />
 
       </div>

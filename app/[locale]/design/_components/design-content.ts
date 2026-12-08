@@ -262,8 +262,8 @@ export const DESIGN_CREATIVE_TOOL_ICONS = [
 ] as const
 
 export const DESIGN_CTA = {
-  accentText: 'Have an idea?',
-  mainText: "Let's bring it to life.",
+  leadingText: "Have an idea? Let's ",
+  instrumentText: 'Design it.',
   ariaLabel: 'Start your creative project with WOW Design',
 } as const
 

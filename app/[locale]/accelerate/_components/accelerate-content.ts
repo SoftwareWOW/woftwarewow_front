@@ -269,7 +269,7 @@ export const ACCELERATE_FAQ_HEADER = {
 } as const
 
 export const ACCELERATE_CTA = {
-  accentText: 'Have an idea?',
-  mainText: "Let's get it launched.",
+  leadingText: "Have an idea? Let's get it ",
+  instrumentText: 'launched.',
   ariaLabel: 'Launch your sales growth idea with WOW Accelerate',
 } as const

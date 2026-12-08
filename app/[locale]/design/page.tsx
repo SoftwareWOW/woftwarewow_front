@@ -16,7 +16,7 @@ import DesignPortfolioSection from './_components/DesignPortfolioSection'
 
 import DesignServicesSection from './_components/DesignServicesSection'
 
-import { DESIGN_CTA, DESIGN_PORTFOLIO, DESIGN_SERVICES } from './_components/design-content'
+import { DESIGN_PORTFOLIO, DESIGN_SERVICES } from './_components/design-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
@@ -139,13 +139,9 @@ export default async function WowDesignPage({ params }: Props) {
       <div className="mb-3">
 
         <WowGrowthCta
-
-          accentText={DESIGN_CTA.accentText}
-
-          mainText={DESIGN_CTA.mainText}
-
-          ariaLabel={DESIGN_CTA.ariaLabel}
-
+          leadingText={dictionary.growthCta.design.leadingText}
+          instrumentText={dictionary.growthCta.design.instrumentText}
+          ariaLabel={dictionary.growthCta.design.ariaLabel}
         />
 
       </div>

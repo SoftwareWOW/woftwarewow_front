@@ -52,7 +52,6 @@ import SoftwareWowTestimonialsSection from './_components/SoftwareWowTestimonial
 import SoftwareWowWhySection from './_components/SoftwareWowWhySection'
 
 import {
-  SOFTWAREWOW_CTA,
   SOFTWAREWOW_INDUSTRIES,
   SOFTWAREWOW_PORTFOLIO,
   SOFTWAREWOW_SERVICES,
@@ -164,13 +163,9 @@ export default async function SoftwareWowPage({ params }: Props) {
       <div className="mb-3">
 
         <WowGrowthCta
-
-          accentText={SOFTWAREWOW_CTA.accentText}
-
-          mainText={SOFTWAREWOW_CTA.mainText}
-
-          ariaLabel={SOFTWAREWOW_CTA.ariaLabel}
-
+          leadingText={dictionary.growthCta.softwareWow.leadingText}
+          instrumentText={dictionary.growthCta.softwareWow.instrumentText}
+          ariaLabel={dictionary.growthCta.softwareWow.ariaLabel}
         />
 
       </div>

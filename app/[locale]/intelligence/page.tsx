@@ -3,6 +3,7 @@ import IntelligenceClients from '@/components/wow/wowintelligence/IntelligenceCl
 import IntelligenceRfq from '@/components/wow/wowintelligence/IntelligenceRfq'
 import Marquess from '@/components/wow/LandascapComponets/Marquee'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
+import { getDictionary } from '@/i18n/dictionary'
 import type { Locale } from '@/i18n/config'
 import { DivisionLandingImageProvider } from '@/lib/strapi/division-landing/DivisionLandingImageContext'
 import { mergeClientReviews } from '@/lib/strapi/division-landing/merge-landing-content'
@@ -18,7 +19,6 @@ import IntelligenceProblemSection from './_components/IntelligenceProblemSection
 import IntelligenceShowcaseSection from './_components/IntelligenceShowcaseSection'
 import {
   INTELLIGENCE_CLIENT_REVIEWS,
-  INTELLIGENCE_CTA,
   INTELLIGENCE_TESTIMONIALS,
 } from './_components/intelligence-content'
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
@@ -44,6 +44,7 @@ export default async function WowIntelligencePage({ params }: Props) {
   setRequestLocale(locale as Locale)
 
   const typedLocale = locale as Locale
+  const dictionary = await getDictionary(typedLocale)
   const { imageMap, content } = await loadDivisionLandingBundles('wowIntelligence', typedLocale)
   const clientReviews = mergeClientReviews(
     INTELLIGENCE_CLIENT_REVIEWS,
@@ -68,9 +69,9 @@ export default async function WowIntelligencePage({ params }: Props) {
       <IntelligenceFlexibleStartSection />
       <IntelligenceRfq />
       <WowGrowthCta
-        accentText={INTELLIGENCE_CTA.accentText}
-        mainText={INTELLIGENCE_CTA.mainText}
-        ariaLabel={INTELLIGENCE_CTA.ariaLabel}
+        leadingText={dictionary.growthCta.intelligence.leadingText}
+        instrumentText={dictionary.growthCta.intelligence.instrumentText}
+        ariaLabel={dictionary.growthCta.intelligence.ariaLabel}
       />
     </div>
     </DivisionLandingImageProvider>

@@ -41,7 +41,7 @@ import HostProcessSection from './_components/HostProcessSection'
 
 import HostToolsSection from './_components/HostToolsSection'
 
-import { HOST_CTA, HOST_ESSENTIALS_SERVICES, HOST_HOSTING_SOLUTIONS } from './_components/host-content'
+import { HOST_ESSENTIALS_SERVICES, HOST_HOSTING_SOLUTIONS } from './_components/host-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
@@ -146,7 +146,11 @@ export default async function WowHostPage({ params }: Props) {
 
       <div className="mb-3">
 
-        <WowGrowthCta accentText={HOST_CTA.accentText} mainText={HOST_CTA.mainText} ariaLabel={HOST_CTA.ariaLabel} />
+        <WowGrowthCta
+          leadingText={dictionary.growthCta.host.leadingText}
+          instrumentText={dictionary.growthCta.host.instrumentText}
+          ariaLabel={dictionary.growthCta.host.ariaLabel}
+        />
 
       </div>
 

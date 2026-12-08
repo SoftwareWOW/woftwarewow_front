@@ -1984,6 +1984,68 @@
       "button": "Book Now"
     }
   },
+  "growthCta": {
+    "superagency": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Contact WOW Superagency"
+    },
+    "softwareWow": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Contact SoftwareWOW about your software idea"
+    },
+    "marketing": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Contact WOW Marketing"
+    },
+    "websites": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Contact WOW Websites"
+    },
+    "intelligence": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Talk to an AI Expert at WOW Superagency"
+    },
+    "accelerate": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Launch your sales growth idea with WOW Accelerate"
+    },
+    "design": {
+      "leadingText": "Have an idea? Let's ",
+      "instrumentText": "Design it.",
+      "ariaLabel": "Start your creative project with WOW Design"
+    },
+    "social": {
+      "leadingText": "Your Next Big Social Moment ",
+      "instrumentText": "Starts Here.",
+      "ariaLabel": "Contact WOW Social at WOW Superagency"
+    },
+    "host": {
+      "leadingText": "Give Your Business a Stronger ",
+      "instrumentText": "Digital Foundation.",
+      "ariaLabel": "Contact WOW Host at WOW Superagency"
+    },
+    "impact": {
+      "leadingText": "Your Story Deserves to Be ",
+      "instrumentText": "Heard.",
+      "ariaLabel": "Contact WOW Impact at WOW Superagency"
+    },
+    "events": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Contact WOW Events at WOW Superagency"
+    },
+    "hub": {
+      "leadingText": "Have an idea? Let's get it ",
+      "instrumentText": "launched.",
+      "ariaLabel": "Contact WOW Hub at WOW Superagency"
+    }
+  },
   "footer": {
     "description": "WOW Superagency offers global business and technology services, transforming brands with customized solutions for over a decade.",
     "companyHeading": "Company",

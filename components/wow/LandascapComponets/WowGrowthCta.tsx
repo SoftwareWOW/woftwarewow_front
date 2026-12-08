@@ -7,10 +7,25 @@ import { useContactDialogOptional } from '../shared/ContactDialogProvider'
 import InstrumentText from '../shared/InstrumentText'
 
 interface WowGrowthCtaProps {
+  /**
+   * @deprecated Prefer `leadingText` + `instrumentText`.
+   * Kept for existing pages: first line / leading phrase.
+   */
   accentText?: string
+  /**
+   * @deprecated Prefer `leadingText` + `instrumentText`.
+   * Kept for existing pages: second line / trailing phrase.
+   */
   mainText?: string
+  /** Normal page font portion (e.g. "Have an idea? Let’s get it "). */
+  leadingText?: string
+  /** Instrument italic portion (e.g. "launched."). */
+  instrumentText?: string
   ariaLabel?: string
-  /** Which phrase uses Instrument italic. Default keeps existing CTA behavior. */
+  /**
+   * Which of the legacy accent/main fields uses Instrument italic.
+   * Ignored when `leadingText` + `instrumentText` are provided.
+   */
   instrumentTarget?: 'accent' | 'main'
   /** Overrides default `.container` width (e.g. event detail 1320px column). */
   innerClassName?: string
@@ -18,9 +33,11 @@ interface WowGrowthCtaProps {
 }
 
 const WowGrowthCta = ({
-  accentText = 'Ready to',
-  mainText = 'Grow?',
-  ariaLabel = 'Contact WOW Superagency',
+  accentText = '',
+  mainText = '',
+  leadingText,
+  instrumentText,
+  ariaLabel = '',
   instrumentTarget = 'accent',
   innerClassName,
   sectionClassName,
@@ -37,6 +54,9 @@ const WowGrowthCta = ({
     contactDialog?.open()
   }
 
+  const useExplicitInstrumentPair =
+    typeof leadingText === 'string' && typeof instrumentText === 'string'
+
   return (
     <section
       className={`relative bg-background pb-5 transition-colors duration-300 dark:bg-background sm:pb-10 md:pb-15 lg:pb-20${sectionInset ? ` ${sectionInset}` : ''}${sectionClassName ? ` ${sectionClassName}` : ''}`}
@@ -46,18 +66,28 @@ const WowGrowthCta = ({
           as="h2"
           className="reveal-me min-w-0 flex-1 text-[clamp(1.75rem,5.5vw,6rem)] font-light leading-[1.15] tracking-[-0.03em] sm:leading-[1.1] lg:tracking-[-2.88px]"
         >
-          {instrumentTarget === 'accent' ? (
-            <InstrumentText className={instrumentClassName}>{accentText}</InstrumentText>
+          {useExplicitInstrumentPair ? (
+            <>
+              {leadingText}
+              <br className="hidden md:block" />
+              <InstrumentText className={instrumentClassName}>{instrumentText}</InstrumentText>
+            </>
           ) : (
-            accentText
-          )}
+            <>
+              {instrumentTarget === 'accent' ? (
+                <InstrumentText className={instrumentClassName}>{accentText}</InstrumentText>
+              ) : (
+                accentText
+              )}
 
-          <br className="hidden md:block" />
+              <br className="hidden md:block" />
 
-          {instrumentTarget === 'main' ? (
-            <InstrumentText className={instrumentClassName}>{mainText}</InstrumentText>
-          ) : (
-            mainText
+              {instrumentTarget === 'main' ? (
+                <InstrumentText className={instrumentClassName}>{mainText}</InstrumentText>
+              ) : (
+                mainText
+              )}
+            </>
           )}
         </RevealWrapper>
 

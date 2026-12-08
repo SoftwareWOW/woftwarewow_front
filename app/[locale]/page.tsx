@@ -167,9 +167,11 @@ const Home = async ({ params }: Props) => {
         <GrowthStrategies articles={growthArticles ?? undefined} />
         <div className="mb-3">
           <WowGrowthCta
-            accentText={growthCta?.accentText ?? 'Ready to'}
-            mainText={growthCta?.mainText ?? 'Grow?'}
-            ariaLabel={growthCta?.ariaLabel ?? 'Contact WOW Superagency'}
+            leadingText={dictionary.growthCta.superagency.leadingText}
+            instrumentText={dictionary.growthCta.superagency.instrumentText}
+            ariaLabel={
+              growthCta?.ariaLabel ?? dictionary.growthCta.superagency.ariaLabel
+            }
           />
         </div>
       </div>

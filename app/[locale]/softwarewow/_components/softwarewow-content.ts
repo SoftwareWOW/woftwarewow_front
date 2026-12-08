@@ -393,7 +393,7 @@ export const SOFTWAREWOW_FAQS = [
 ] as const
 
 export const SOFTWAREWOW_CTA = {
-  accentText: 'Have an idea?',
-  mainText: "Let's get it launched.",
+  leadingText: "Have an idea? Let's get it ",
+  instrumentText: 'launched.',
   ariaLabel: 'Contact SoftwareWOW about your software idea',
 } as const

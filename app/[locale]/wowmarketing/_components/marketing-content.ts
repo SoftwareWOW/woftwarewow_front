@@ -292,7 +292,7 @@ export const MARKETING_FAQS = [
 ] as const
 
 export const MARKETING_CTA = {
-  accentText: 'Ready to',
-  mainText: 'grow with WOW Marketing?',
+  leadingText: "Have an idea? Let's get it ",
+  instrumentText: 'launched.',
   ariaLabel: 'Contact WOW Marketing',
 } as const

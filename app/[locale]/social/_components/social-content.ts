@@ -282,8 +282,8 @@ export const SOCIAL_CREATIVE_TOOLS = {
 } as const
 
 export const SOCIAL_CTA = {
-  accentText: 'Ready to grow',
-  mainText: 'socially?',
+  leadingText: 'Your Next Big Social Moment ',
+  instrumentText: 'Starts Here.',
   ariaLabel: 'Contact WOW Social at WOW Superagency',
 } as const
 

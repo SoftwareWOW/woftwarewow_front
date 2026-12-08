@@ -7,7 +7,7 @@ import AccelerateHowWeWorkSection from './_components/AccelerateHowWeWorkSection
 import AccelerateProblemSection from './_components/AccelerateProblemSection'
 import AccelerateFaqSection from './_components/AccelerateFaqSection'
 import AccelerateStatsMarqueeSection from './_components/AccelerateStatsMarqueeSection'
-import { ACCELERATE_CTA, ACCELERATE_SOLUTIONS } from './_components/accelerate-content'
+import { ACCELERATE_SOLUTIONS } from './_components/accelerate-content'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import WowSuperAgencyClient from '@/components/wow/sections/WowSuperAgencyClient'
 import WowEcosystem from '@/components/wow/WowEcosystem'
@@ -80,9 +80,9 @@ export default async function WowAcceleratePage({ params }: Props) {
       <AccelerateFaqSection />
       <div className="mb-3">
         <WowGrowthCta
-          accentText={ACCELERATE_CTA.accentText}
-          mainText={ACCELERATE_CTA.mainText}
-          ariaLabel={ACCELERATE_CTA.ariaLabel}
+          leadingText={dictionary.growthCta.accelerate.leadingText}
+          instrumentText={dictionary.growthCta.accelerate.instrumentText}
+          ariaLabel={dictionary.growthCta.accelerate.ariaLabel}
         />
       </div>
     </div>

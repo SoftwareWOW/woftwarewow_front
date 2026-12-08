@@ -26,7 +26,7 @@ import WebsitesProcessSection from './_components/WebsitesProcessSection'
 import WebsitesSolutionsSection from './_components/WebsitesSolutionsSection'
 import WebsitesWhatWeBuildSection from './_components/WebsitesWhatWeBuildSection'
 import WebsitesWhyWowSection from './_components/WebsitesWhyWowSection'
-import { WEBSITES_CTA, WEBSITES_FAQS, WEBSITES_PORTFOLIO } from './_components/websites-content'
+import { WEBSITES_FAQS, WEBSITES_PORTFOLIO } from './_components/websites-content'
 
 export const revalidate = 60
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
@@ -81,9 +81,9 @@ export default async function WowWebsitesPage({ params }: Props) {
       <Faq faqs={[...WEBSITES_FAQS]} />
       <div className="mb-3">
         <WowGrowthCta
-          accentText={WEBSITES_CTA.accentText}
-          mainText={WEBSITES_CTA.mainText}
-          ariaLabel={WEBSITES_CTA.ariaLabel}
+          leadingText={dictionary.growthCta.websites.leadingText}
+          instrumentText={dictionary.growthCta.websites.instrumentText}
+          ariaLabel={dictionary.growthCta.websites.ariaLabel}
         />
       </div>
     </div>
