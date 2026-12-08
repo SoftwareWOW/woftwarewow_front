@@ -133,7 +133,7 @@ export const wowSocialNavigation = {
       id: 'ourWork',
       label: 'Our Work',
       navKind: 'link' as const,
-      href: '/portfolio',
+      href: '/social/case-study',
       desktop: {
         paddingX: 70,
         paddingY: 40,

@@ -380,7 +380,7 @@ export const softwareWowNavigation = {
       id: 'ourWork',
       label: 'Our Work',
       navKind: 'link' as const,
-      href: '/portfolio',
+      href: '/software/case-study',
       desktop: {
         paddingX: 70,
         paddingY: 40,

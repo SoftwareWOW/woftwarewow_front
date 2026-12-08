@@ -154,7 +154,7 @@ export const wowImpactNavigation = {
       id: 'successStories',
       label: 'Success Stories',
       navKind: 'link' as const,
-      href: '/case-study',
+      href: '/impact/case-study',
       desktop: {
         paddingX: 70,
         paddingY: 40,

@@ -154,7 +154,7 @@ export const wowDesignNavigation = {
       id: 'portfolio',
       label: 'Portfolio',
       navKind: 'link' as const,
-      href: '/portfolio',
+      href: '/design/case-study',
       desktop: {
         paddingX: 70,
         paddingY: 40,

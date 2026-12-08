@@ -126,6 +126,16 @@ export function getDivisionRewrites(): Rewrite[] {
       destination: `/${locale}/${MARKETING_DIVISION_APP_SEGMENT}`,
     })
 
+    rules.push({
+      source: `/${locale}/marketing/case-study`,
+      destination: `/${locale}/${MARKETING_DIVISION_APP_SEGMENT}/case-study`,
+    })
+
+    rules.push({
+      source: `/${locale}/marketing/case-study/:slug`,
+      destination: `/${locale}/${MARKETING_DIVISION_APP_SEGMENT}/case-study/:slug`,
+    })
+
     for (const route of WOW_MARKETING_MEGA_NAV_SERVICE_ROUTES) {
       rules.push({
         source: `/${locale}/marketing/services/${route.serviceSegment}`,

@@ -88,7 +88,7 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
       [
         { id: 'services', label: 'Services', href: '/software#services' },
         { id: 'solutions', label: 'Solutions', href: '/software#solutions' },
-        { id: 'work', label: 'Our Work', href: '/portfolio' },
+        { id: 'work', label: 'Our Work', href: '/software/case-study' },
         { id: 'about', label: 'About', href: '/about' },
       ],
       [
@@ -147,7 +147,7 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
     [
       { id: 'services', label: 'Services', href: '/marketing#services' },
       { id: 'solutions', label: 'Solutions', href: '/marketing#solutions' },
-      { id: 'caseStudies', label: 'Case Studies', href: '/case-study' },
+      { id: 'caseStudies', label: 'Case Studies', href: '/marketing/case-study' },
       { id: 'about', label: 'About', href: '/about' },
     ],
     [
@@ -184,7 +184,7 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
     'Product, brand, and experience design that makes digital feel premium and human.',
     [
       { id: 'services', label: 'Services', href: '/design#services' },
-      { id: 'portfolio', label: 'Portfolio', href: '/portfolio' },
+      { id: 'portfolio', label: 'Portfolio', href: '/design/case-study' },
       { id: 'about', label: 'About', href: '/about' },
     ],
     [
@@ -288,7 +288,7 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
     'Social strategy, content, and community systems that build presence and engagement.',
     [
       { id: 'services', label: 'Services', href: '/social#services' },
-      { id: 'ourWork', label: 'Our Work', href: '/portfolio' },
+      { id: 'ourWork', label: 'Our Work', href: '/social/case-study' },
       { id: 'packages', label: 'Packages', href: '/packages/brand-authority' },
       { id: 'about', label: 'About', href: '/about' },
     ],
@@ -339,7 +339,7 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
     [
       { id: 'services', label: 'Services', href: '/accelerate#services' },
       { id: 'solutions', label: 'Solutions', href: '/accelerate#solutions' },
-      { id: 'caseStudies', label: 'Case Studies', href: '/case-study' },
+      { id: 'caseStudies', label: 'Case Studies', href: '/accelerate/case-study' },
       { id: 'about', label: 'About', href: '/about' },
     ],
     [
@@ -375,7 +375,7 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
     'High-performing websites engineered for clarity, conversion, and continuous growth.',
     [
       { id: 'services', label: 'Services', href: '/websites#services' },
-      { id: 'portfolio', label: 'Portfolio', href: '/portfolio' },
+      { id: 'portfolio', label: 'Portfolio', href: '/websites/case-study' },
       { id: 'packages', label: 'Packages', href: '/packages/website-growth-engine' },
       { id: 'about', label: 'About', href: '/about' },
     ],
@@ -412,7 +412,7 @@ export const divisionSiteConfigs: Record<DivisionId, DivisionSiteConfig> = {
     'Purpose-driven digital solutions that help organizations create measurable community impact.',
     [
       { id: 'services', label: 'Services', href: '/impact#services' },
-      { id: 'successStories', label: 'Success Stories', href: '/case-study' },
+      { id: 'successStories', label: 'Success Stories', href: '/impact/case-study' },
       { id: 'about', label: 'About', href: '/about' },
     ],
     [

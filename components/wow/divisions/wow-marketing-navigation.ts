@@ -446,7 +446,7 @@ export const wowMarketingNavigation = {
       id: 'caseStudies',
       label: 'Case Studies',
       navKind: 'link' as const,
-      href: '/case-study',
+      href: '/marketing/case-study',
       desktop: {
         paddingX: 70,
         paddingY: 40,

@@ -56,10 +56,13 @@ const DEFAULT_PROJECTS: CaseStudyListItem[] = [
 
 type ProjectsProps = {
   projects?: CaseStudyListItem[] | null
+  /** Detail links base path, e.g. `/case-study` or `/software/case-study`. */
+  basePath?: string
 }
 
-const Projects = ({ projects }: ProjectsProps = {}) => {
+const Projects = ({ projects, basePath = '/case-study' }: ProjectsProps = {}) => {
   const displayProjects = projects?.length ? projects : DEFAULT_PROJECTS
+  const detailBase = basePath.replace(/\/$/, '') || '/case-study'
 
   return (
     <section className="overflow-hidden">
@@ -67,7 +70,7 @@ const Projects = ({ projects }: ProjectsProps = {}) => {
         {displayProjects.map((project) => (
           <RevealWrapperV2
             as="a"
-            href={`/case-study/${project.slug}`}
+            href={`${detailBase}/${project.slug}`}
             key={project.slug}
             className="reveal-me project-item underline-hover-effect group col-span-full flex flex-col gap-x-10 gap-y-6 lg:items-center"
           >
