@@ -2,9 +2,15 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { MARKETING_PROCESS } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
-export default function MarketingProcessSection() {
-  const content = MARKETING_PROCESS
+type MarketingProcessSectionProps = {
+  content?: LocalizedMarketingContent['process']
+}
+
+export default function MarketingProcessSection({
+  content = MARKETING_PROCESS,
+}: MarketingProcessSectionProps = {}) {
 
   return (
     <section className="bg-background transition-colors duration-300 dark:bg-background">

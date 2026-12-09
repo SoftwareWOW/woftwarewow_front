@@ -10,17 +10,22 @@ import Link from 'next/link'
 import type { CmsLandingWorkExplorer } from '@/lib/strapi/types/division-landing'
 import { mapWorkExplorerToSocialPortfolio } from '@/lib/strapi/division-landing/map-social-portfolio-work'
 import { useMemo, useState } from 'react'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_PORTFOLIO } from './social-content'
 
 type PortfolioProject = (typeof SOCIAL_PORTFOLIO.projects)[number]
 
 type SocialPortfolioSectionProps = {
+  content?: LocalizedSocialContent['portfolio']
   projects?: readonly PortfolioProject[]
   workExplorer?: CmsLandingWorkExplorer
 }
 
-export default function SocialPortfolioSection({ projects, workExplorer }: SocialPortfolioSectionProps) {
-  const content = SOCIAL_PORTFOLIO
+export default function SocialPortfolioSection({
+  content = SOCIAL_PORTFOLIO,
+  projects,
+  workExplorer,
+}: SocialPortfolioSectionProps) {
   const useCmsWork = Boolean(workExplorer?.cards.length)
   const cmsPortfolio = useCmsWork ? mapWorkExplorerToSocialPortfolio(workExplorer!) : null
   const filters = cmsPortfolio?.filters ?? content.filters

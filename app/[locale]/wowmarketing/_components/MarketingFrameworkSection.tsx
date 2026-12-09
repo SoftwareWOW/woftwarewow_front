@@ -8,9 +8,15 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { MARKETING_FRAMEWORK } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
-export default function MarketingFrameworkSection() {
-  const content = MARKETING_FRAMEWORK
+type MarketingFrameworkSectionProps = {
+  content?: LocalizedMarketingContent['framework']
+}
+
+export default function MarketingFrameworkSection({
+  content = MARKETING_FRAMEWORK,
+}: MarketingFrameworkSectionProps = {}) {
   const frameworkSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowMarketing.framework,
     0,

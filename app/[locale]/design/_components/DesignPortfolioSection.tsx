@@ -7,15 +7,19 @@ import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { DESIGN_PORTFOLIO } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
-type PortfolioProject = (typeof DESIGN_PORTFOLIO.projects)[number]
+type PortfolioProject = LocalizedDesignContent['portfolio']['projects'][number]
 
 type DesignPortfolioSectionProps = {
+  content?: LocalizedDesignContent['portfolio']
   projects?: readonly PortfolioProject[]
 }
 
-export default function DesignPortfolioSection({ projects }: DesignPortfolioSectionProps) {
-  const content = DESIGN_PORTFOLIO
+export default function DesignPortfolioSection({
+  content = DESIGN_PORTFOLIO,
+  projects,
+}: DesignPortfolioSectionProps) {
   const projectList = projects ?? content.projects
 
   return (

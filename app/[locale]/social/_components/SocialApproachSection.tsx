@@ -2,10 +2,14 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_APPROACH } from './social-content'
 
-export default function SocialApproachSection() {
-  const content = SOCIAL_APPROACH
+export default function SocialApproachSection({
+  content = SOCIAL_APPROACH,
+}: {
+  content?: LocalizedSocialContent['approach']
+}) {
 
   return (
     <section>

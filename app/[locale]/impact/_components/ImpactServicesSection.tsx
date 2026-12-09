@@ -11,15 +11,20 @@ import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landi
 import Image from 'next/image'
 import Link from 'next/link'
 import { IMPACT_SERVICES } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
-type ServiceItem = (typeof IMPACT_SERVICES.items)[number]
+type ServiceItem = LocalizedImpactContent['services']['items'][number]
 
 type ImpactServicesSectionProps = {
+  content?: LocalizedImpactContent['services']
   items?: readonly ServiceItem[]
 }
 
-export default function ImpactServicesSection({ items: itemsFromCms }: ImpactServicesSectionProps) {
-  const section = IMPACT_SERVICES
+export default function ImpactServicesSection({
+  content = IMPACT_SERVICES,
+  items: itemsFromCms,
+}: ImpactServicesSectionProps = {}) {
+  const section = content
   const imageMap = useDivisionLandingImages()
   const useCmsItems = Boolean(itemsFromCms)
   const displayItems = itemsFromCms ?? section.items

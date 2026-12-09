@@ -5,6 +5,11 @@ import ButtonComponent from '@/components/wow/shared/ButtonComponent'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { SOFTWAREWOW_SECTION_SHELL, SOFTWAREWOW_SOLUTIONS } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
+
+type SoftwareWowSolutionsSectionProps = {
+  content?: LocalizedSoftwareWowContent['solutions']
+}
 
 type Plan = {
   id: number
@@ -52,8 +57,8 @@ const CheckmarkIcon = () => (
 )
 
 /** Work With Us cards — Figma-inspired featured card background. */
-export default function SoftwareWowSolutionsSection() {
-  const section = SOFTWAREWOW_SOLUTIONS
+export default function SoftwareWowSolutionsSection({ content = SOFTWAREWOW_SOLUTIONS }: SoftwareWowSolutionsSectionProps) {
+  const section = content
 
   const pricingPlans: Plan[] = section.plans.map((plan) => ({
     id: plan.id,

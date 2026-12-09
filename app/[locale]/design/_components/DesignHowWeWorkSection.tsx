@@ -4,9 +4,13 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { DESIGN_HOW_WE_WORK } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
-export default function DesignHowWeWorkSection() {
-  const content = DESIGN_HOW_WE_WORK
+export default function DesignHowWeWorkSection({
+  content = DESIGN_HOW_WE_WORK,
+}: {
+  content?: LocalizedDesignContent['howWeWork']
+}) {
 
   return (
     <section>

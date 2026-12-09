@@ -2,9 +2,15 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { MARKETING_APPROACH } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
-export default function MarketingApproachGrid() {
-  const content = MARKETING_APPROACH
+type MarketingApproachGridProps = {
+  content?: LocalizedMarketingContent['approach']
+}
+
+export default function MarketingApproachGrid({
+  content = MARKETING_APPROACH,
+}: MarketingApproachGridProps = {}) {
 
   return (
     <section className="bg-background transition-colors duration-300 dark:bg-background">

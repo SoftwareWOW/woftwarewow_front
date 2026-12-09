@@ -26,7 +26,7 @@ import WebsitesProcessSection from './_components/WebsitesProcessSection'
 import WebsitesSolutionsSection from './_components/WebsitesSolutionsSection'
 import WebsitesWhatWeBuildSection from './_components/WebsitesWhatWeBuildSection'
 import WebsitesWhyWowSection from './_components/WebsitesWhyWowSection'
-import { WEBSITES_FAQS, WEBSITES_PORTFOLIO } from './_components/websites-content'
+import { localizeWebsitesContent } from './_components/localize-websites-content'
 
 export const revalidate = 60
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
@@ -37,12 +37,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
-  return divisionPageMetadata(
-    locale,
-    '/websites',
-    'WOW Websites | WOW Superagency',
-    'High-performing websites engineered for clarity, conversion, and continuous growth.',
-  )
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.websites.metadata
+
+  return divisionPageMetadata(locale, '/websites', title, description)
 }
 
 export default async function WowWebsitesPage({ params }: Props) {
@@ -51,6 +49,7 @@ export default async function WowWebsitesPage({ params }: Props) {
 
   const typedLocale = locale as Locale
   const dictionary = await getDictionary(typedLocale)
+  const copy = localizeWebsitesContent(dictionary.divisionLandings.websites)
   const [{ imageMap }, softwareWowLanding, cmsProjects] = await Promise.all([
     loadDivisionLandingBundles('wowWebsites', typedLocale),
     loadDivisionLandingBundles('softwareWow', typedLocale),
@@ -60,25 +59,25 @@ export default async function WowWebsitesPage({ params }: Props) {
     SOFTWAREWOW_INDUSTRIES.slides,
     landingContentCards(softwareWowLanding.content, 'industries'),
   )
-  const portfolioProjects = mergeDivisionPortfolioImages(WEBSITES_PORTFOLIO.projects, cmsProjects)
+  const portfolioProjects = mergeDivisionPortfolioImages(copy.portfolio.projects, cmsProjects)
 
   return (
     <DivisionLandingImageProvider imageMap={imageMap}>
     <div className="flex flex-col gap-12 bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
-      <WebsitesHero />
-       <WebsitesPortfolioSection projects={portfolioProjects} />
+      <WebsitesHero content={copy.hero} />
+       <WebsitesPortfolioSection content={copy.portfolio} projects={portfolioProjects} />
        <WowDivisionsMarquee />
-      <WebsitesProblemSection />
-      <WebsitesBuiltToPerformSection />
-      <WebsitesWhatWeBuildSection />
-      <WebsitesFrameworkSection />
-      <WebsitesProcessSection />
-      <WebsitesWhyWowSection />
+      <WebsitesProblemSection content={copy.problem} />
+      <WebsitesBuiltToPerformSection content={copy.outcomes} />
+      <WebsitesWhatWeBuildSection content={copy.whatWeBuild} />
+      <WebsitesFrameworkSection content={copy.framework} />
+      <WebsitesProcessSection content={copy.process} />
+      <WebsitesWhyWowSection content={copy.whyWow} />
       <SoftwareWowIndustriesCarousel slides={industrySlides} />
-      <WebsitesPlatformsIntro logos={defaultLogoData} />
-      <WebsitesSolutionsSection />
+      <WebsitesPlatformsIntro logos={defaultLogoData} content={copy.platforms} />
+      <WebsitesSolutionsSection content={copy.solutions} />
       <WowEcosystem ecosystem={dictionary.ecosystem} />
-      <Faq faqs={[...WEBSITES_FAQS]} />
+      <Faq faqs={[...copy.faqs]} />
       <div className="mb-3">
         <WowGrowthCta
           leadingText={dictionary.growthCta.websites.leadingText}

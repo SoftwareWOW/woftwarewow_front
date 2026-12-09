@@ -7,11 +7,16 @@ import FaqGlassIcons from '@/components/wow/shared/FaqGlassIcons'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_FAQ_HEADER, SOCIAL_FAQS } from './social-content'
 
-export default function SocialFaqSection() {
-  const faqItems = SOCIAL_FAQS
-  const header = SOCIAL_FAQ_HEADER
+export default function SocialFaqSection({
+  header = SOCIAL_FAQ_HEADER,
+  faqs: faqItems = SOCIAL_FAQS,
+}: {
+  header?: LocalizedSocialContent['faqHeader']
+  faqs?: LocalizedSocialContent['faqs']
+}) {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null)
 
   const faqColumns = useMemo(() => {

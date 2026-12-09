@@ -3,10 +3,14 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { DESIGN_APPROACH } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
 /** Layout: same as about/partners WaysToPartner (Home-15 ElevateBrand — numbered hover rows). */
-export default function DesignApproachSection() {
-  const content = DESIGN_APPROACH
+export default function DesignApproachSection({
+  content = DESIGN_APPROACH,
+}: {
+  content?: LocalizedDesignContent['approach']
+}) {
 
   return (
     <section>

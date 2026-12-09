@@ -1,5 +1,16 @@
 /** Static copy for WOW Social division page. */
 
+export const SOCIAL_HERO = {
+  titleBefore: 'This is where content becomes',
+  titleAccent: 'community.',
+  description:
+    'Create social strategies, ads, and influencer campaigns that convert engagement into sales.',
+  primaryCta: { label: 'Start Growing Socially', href: '/contact' },
+  secondaryCta: { label: 'Book a Strategy Call', href: '/meet' },
+  imageAlt: 'Social media content and community mockup',
+} as const
+
+
 export const SOCIAL_PORTFOLIO = {
   eyebrow: 'SOCIAL MEDIA',
   titleBefore: 'Content Worth ',

@@ -5,14 +5,15 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ArrowDown } from 'lucide-react'
 import { INTELLIGENCE_PROBLEM } from './intelligence-content'
+import type { LocalizedIntelligenceContent } from './localize-intelligence-content'
 
 const cardClassName =
   'relative rounded-radius-md border border-secondary/15 bg-background px-[30px] pb-[30px] pt-8 dark:border-backgroundBody/25 dark:bg-background md:pt-12'
 
-const WorkflowSteps = ({ steps }: { steps: readonly string[] }) => (
+const WorkflowSteps = ({ steps, contextLine }: { steps: readonly string[]; contextLine: string }) => (
   <div className="flex flex-col items-start text-left">
     <p className="mb-4 text-base font-light text-secondary dark:text-backgroundBody md:text-lg">
-      {INTELLIGENCE_PROBLEM.contextLine}
+      {contextLine}
     </p>
     {steps.map((step) => (
       <div key={step} className="flex w-full items-center gap-2.5 py-1.5">
@@ -27,8 +28,11 @@ const WorkflowSteps = ({ steps }: { steps: readonly string[] }) => (
   </div>
 )
 
-export default function IntelligenceProblemSection() {
-  const content = INTELLIGENCE_PROBLEM
+export default function IntelligenceProblemSection({
+  content = INTELLIGENCE_PROBLEM,
+}: {
+  content?: LocalizedIntelligenceContent['problem']
+}) {
 
   return (
     <section className="relative overflow-hidden bg-background transition-colors duration-300 dark:bg-background">
@@ -53,14 +57,14 @@ export default function IntelligenceProblemSection() {
             <h6 className="mb-8 text-2xl font-light uppercase tracking-[0.04em] text-secondary dark:text-backgroundBody md:mb-10 md:text-3xl">
               {content.withoutAiLabel}
             </h6>
-            <WorkflowSteps steps={content.withoutSteps} />
+            <WorkflowSteps steps={content.withoutSteps} contextLine={content.contextLine} />
           </div>
 
           <div className={cardClassName}>
             <h6 className="mb-8 text-2xl font-light uppercase tracking-[0.04em] text-inherit md:mb-10 md:text-3xl">
               {content.withAiLabel}
             </h6>
-            <WorkflowSteps steps={content.withSteps} />
+            <WorkflowSteps steps={content.withSteps} contextLine={content.contextLine} />
           </div>
         </RevealWrapper>
 

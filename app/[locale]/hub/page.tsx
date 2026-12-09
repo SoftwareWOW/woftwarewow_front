@@ -34,110 +34,74 @@ import HubLearningPathwaysSection from './_components/HubLearningPathwaysSection
 
 import HubProgramsSection from './_components/HubProgramsSection'
 
-import { HUB_EXPLORE } from './_components/hub-content'
+import { localizeHubContent } from './_components/localize-hub-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
-
-
 export const revalidate = 60
 
-
-
 type Props = {
-
   params: Promise<{ locale: string }>
-
 }
-
-
 
 export async function generateMetadata({ params }: Props) {
-
   const { locale } = await params
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.hub.metadata
 
-  return divisionPageMetadata(
-
-    locale,
-
-    '/hub',
-
-    'WOW Hub | WOW Superagency',
-
-    'Learn more, grow smarter, and achieve bigger with courses, workshops, resources, and a community built for practical skill development.',
-
-  )
-
+  return divisionPageMetadata(locale, '/hub', title, description)
 }
 
-
-
 export default async function WowHubPage({ params }: Props) {
-
   const { locale } = await params
-
   setRequestLocale(locale as Locale)
 
-
-
   const typedLocale = locale as Locale
-
   const dictionary = await getDictionary(typedLocale)
-
+  const copy = localizeHubContent(dictionary.divisionLandings.hub)
   const { imageMap, content } = await loadDivisionLandingBundles('wowHub', typedLocale)
   const exploreTopics = mergeExploreTopics(
-    HUB_EXPLORE.topics,
+    copy.explore.topics,
     landingContentCards(content, 'explore'),
   )
   const exploreFromCms = Boolean(landingContentCards(content, 'explore')?.length)
 
-
-
   return (
-
     <DivisionLandingImageProvider imageMap={imageMap}>
+      <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
+        <HubHero content={copy.hero} />
 
-    <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
-
-      <HubHero />
-
-      <HubExploreSection
-        section={{ ...HUB_EXPLORE, topics: exploreTopics }}
-        useCmsTopics={exploreFromCms}
-      />
-
-      <WowDivisionsMarquee />
-
-      <HubChallengeSection />
-
-      <HubProgramsSection />
-
-      <HubLearningPathwaysSection />
-
-      <HubHowItWorksSection />
-
-      <HubLearningOptionsSection />
-
-      <HubCommunitySection />
-
-      <WowEcosystem ecosystem={dictionary.ecosystem} />
-
-      <HubFaqSection />
-
-      <div className="mb-3">
-
-        <WowGrowthCta
-          leadingText={dictionary.growthCta.hub.leadingText}
-          instrumentText={dictionary.growthCta.hub.instrumentText}
-          ariaLabel={dictionary.growthCta.hub.ariaLabel}
+        <HubExploreSection
+          section={{ ...copy.explore, topics: exploreTopics }}
+          useCmsTopics={exploreFromCms}
         />
 
+        <WowDivisionsMarquee />
+
+        <HubChallengeSection content={copy.challenge} />
+
+        <HubProgramsSection content={copy.programs} />
+
+        <HubLearningPathwaysSection content={copy.learningPathways} />
+
+        <HubHowItWorksSection content={copy.howItWorks} />
+
+        <HubLearningOptionsSection content={copy.learningOptions} />
+
+        <HubCommunitySection content={copy.community} />
+
+        <WowEcosystem ecosystem={dictionary.ecosystem} />
+
+        <HubFaqSection header={copy.faqHeader} faqs={copy.faqs} />
+
+        <div className="mb-3">
+          <WowGrowthCta
+            leadingText={dictionary.growthCta.hub.leadingText}
+            instrumentText={dictionary.growthCta.hub.instrumentText}
+            ariaLabel={dictionary.growthCta.hub.ariaLabel}
+          />
+        </div>
       </div>
-
-    </div>
-
     </DivisionLandingImageProvider>
-
   )
-
 }

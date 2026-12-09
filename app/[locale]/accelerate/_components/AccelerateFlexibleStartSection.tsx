@@ -5,6 +5,7 @@ import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ACCELERATE_FLEXIBLE_START } from './accelerate-content'
+import type { LocalizedAccelerateContent } from './localize-accelerate-content'
 
 const CheckmarkIcon = () => (
   <span>
@@ -23,8 +24,11 @@ const CheckmarkIcon = () => (
   </span>
 )
 
-export default function AccelerateFlexibleStartSection() {
-  const section = ACCELERATE_FLEXIBLE_START
+export default function AccelerateFlexibleStartSection({
+  content: section = ACCELERATE_FLEXIBLE_START,
+}: {
+  content?: LocalizedAccelerateContent['flexibleStart']
+}) {
   const defaultCtaText = section.cta.label
   const defaultCtaHref = section.cta.href
 

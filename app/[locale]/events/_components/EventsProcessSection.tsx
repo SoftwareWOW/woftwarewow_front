@@ -7,9 +7,13 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { EVENTS_PROCESS } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
 
-export default function EventsProcessSection() {
-  const content = EVENTS_PROCESS
+type EventsProcessSectionProps = {
+  content?: LocalizedEventsContent['process']
+}
+
+export default function EventsProcessSection({ content = EVENTS_PROCESS }: EventsProcessSectionProps = {}) {
 
   return (
     <section className="relative mx-auto max-w-[1600px] px-5">

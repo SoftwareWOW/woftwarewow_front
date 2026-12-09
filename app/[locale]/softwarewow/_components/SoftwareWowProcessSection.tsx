@@ -3,9 +3,13 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { SOFTWAREWOW_PROCESS, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
-export default function SoftwareWowProcessSection() {
-  const content = SOFTWAREWOW_PROCESS
+type SoftwareWowProcessSectionProps = {
+  content?: LocalizedSoftwareWowContent['process']
+}
+
+export default function SoftwareWowProcessSection({ content = SOFTWAREWOW_PROCESS }: SoftwareWowProcessSectionProps) {
 
   return (
     <section className={SOFTWAREWOW_SECTION_SHELL}>

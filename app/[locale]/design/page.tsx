@@ -16,7 +16,7 @@ import DesignPortfolioSection from './_components/DesignPortfolioSection'
 
 import DesignServicesSection from './_components/DesignServicesSection'
 
-import { DESIGN_PORTFOLIO, DESIGN_SERVICES } from './_components/design-content'
+import { localizeDesignContent } from './_components/localize-design-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
@@ -43,113 +43,63 @@ import { divisionPageMetadata } from '@/lib/seo/division-page-metadata'
 
 import { setRequestLocale } from 'next-intl/server'
 
-
-
 export const revalidate = 60
 
-
-
 type Props = {
-
   params: Promise<{ locale: string }>
-
 }
-
-
 
 export async function generateMetadata({ params }: Props) {
-
   const { locale } = await params
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.design.metadata
 
-  return divisionPageMetadata(
-
-    locale,
-
-    '/design',
-
-    'WOW Design | WOW Superagency',
-
-    'Product, brand, and experience design that makes digital feel premium and human.',
-
-  )
-
+  return divisionPageMetadata(locale, '/design', title, description)
 }
 
-
-
 export default async function WowDesignPage({ params }: Props) {
-
   const { locale } = await params
-
   setRequestLocale(locale as Locale)
 
-
-
   const typedLocale = locale as Locale
-
   const dictionary = await getDictionary(typedLocale)
-
+  const copy = localizeDesignContent(dictionary.divisionLandings.design)
   const [{ imageMap, content }, cmsProjects] = await Promise.all([
     loadDivisionLandingBundles('wowDesign', typedLocale),
     getSuperagencyProjectsForPortfolio(typedLocale),
   ])
 
-  const portfolioProjects = mergeDivisionPortfolioImages(DESIGN_PORTFOLIO.projects, cmsProjects)
+  const portfolioProjects = mergeDivisionPortfolioImages(copy.portfolio.projects, cmsProjects)
   const serviceItems = mergeServiceItemsWithAlt(
-    DESIGN_SERVICES.items,
+    copy.services.items,
     landingContentCards(content, 'services'),
   )
 
-
-
   return (
-
     <DivisionLandingImageProvider imageMap={imageMap}>
-
-    <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
-
-      <DesignHero />
-
-      <DesignPortfolioSection projects={portfolioProjects} />
-
-      <WowDivisionsMarquee />
-
-      <DesignChallengeSection />
-
-      <DesignServicesSection items={serviceItems} />
-
-      <DesignApproachSection />
-
-      <DesignHowWeWorkSection />
-
-      <div className="-mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20">
-
-        <WowSuperAgencyClient superAgencyClient={dictionary.superAgencyClient} />
-
+      <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
+        <DesignHero content={copy.hero} />
+        <DesignPortfolioSection content={copy.portfolio} projects={portfolioProjects} />
+        <WowDivisionsMarquee />
+        <DesignChallengeSection content={copy.challenge} />
+        <DesignServicesSection content={copy.services} items={serviceItems} />
+        <DesignApproachSection content={copy.approach} />
+        <DesignHowWeWorkSection content={copy.howWeWork} />
+        <div className="-mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20">
+          <WowSuperAgencyClient superAgencyClient={dictionary.superAgencyClient} />
+        </div>
+        <DesignFlexibleStartSection content={copy.flexibleStart} />
+        <DesignCreativeToolsSection content={copy.creativeTools} />
+        <WowEcosystem ecosystem={dictionary.ecosystem} />
+        <DesignFaqSection header={copy.faqHeader} faqs={copy.faqs} />
+        <div className="mb-3">
+          <WowGrowthCta
+            leadingText={dictionary.growthCta.design.leadingText}
+            instrumentText={dictionary.growthCta.design.instrumentText}
+            ariaLabel={dictionary.growthCta.design.ariaLabel}
+          />
+        </div>
       </div>
-
-      <DesignFlexibleStartSection />
-
-      <DesignCreativeToolsSection />
-
-      <WowEcosystem ecosystem={dictionary.ecosystem} />
-
-      <DesignFaqSection />
-
-      <div className="mb-3">
-
-        <WowGrowthCta
-          leadingText={dictionary.growthCta.design.leadingText}
-          instrumentText={dictionary.growthCta.design.instrumentText}
-          ariaLabel={dictionary.growthCta.design.ariaLabel}
-        />
-
-      </div>
-
-    </div>
-
     </DivisionLandingImageProvider>
-
   )
-
 }

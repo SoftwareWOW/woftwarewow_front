@@ -5,6 +5,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { HUB_LEARNING_PATHWAYS, HUB_SECTION_INNER, HUB_SECTION_SHELL } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
 const IconBars = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={61} height={60} viewBox="0 0 61 60" fill="none" aria-hidden className="shrink-0">
@@ -51,8 +52,13 @@ function PathwayCard({ title, href, icon }: { title: string; href: string; icon:
   )
 }
 
-export default function HubLearningPathwaysSection() {
-  const content = HUB_LEARNING_PATHWAYS
+type HubLearningPathwaysSectionProps = {
+  content?: LocalizedHubContent['learningPathways']
+}
+
+export default function HubLearningPathwaysSection({
+  content = HUB_LEARNING_PATHWAYS,
+}: HubLearningPathwaysSectionProps = {}) {
   const topRow = content.items.slice(0, 3)
   const bottomRow = content.items.slice(3)
 

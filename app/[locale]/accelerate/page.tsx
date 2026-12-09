@@ -7,7 +7,7 @@ import AccelerateHowWeWorkSection from './_components/AccelerateHowWeWorkSection
 import AccelerateProblemSection from './_components/AccelerateProblemSection'
 import AccelerateFaqSection from './_components/AccelerateFaqSection'
 import AccelerateStatsMarqueeSection from './_components/AccelerateStatsMarqueeSection'
-import { ACCELERATE_SOLUTIONS } from './_components/accelerate-content'
+import { localizeAccelerateContent } from './_components/localize-accelerate-content'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import WowSuperAgencyClient from '@/components/wow/sections/WowSuperAgencyClient'
 import WowEcosystem from '@/components/wow/WowEcosystem'
@@ -30,12 +30,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
-  return divisionPageMetadata(
-    locale,
-    '/accelerate',
-    'WOW Accelerate | WOW Superagency',
-    'Lead generation, sales funnels, CRM, and automation that turn opportunities into consistent revenue.',
-  )
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.accelerate.metadata
+
+  return divisionPageMetadata(locale, '/accelerate', title, description)
 }
 
 export default async function WowAcceleratePage({ params }: Props) {
@@ -44,6 +42,7 @@ export default async function WowAcceleratePage({ params }: Props) {
 
   const typedLocale = locale as Locale
   const dictionary = await getDictionary(typedLocale)
+  const copy = localizeAccelerateContent(dictionary.divisionLandings.accelerate)
   const [landing, homepageCms] = await Promise.all([
     getDivisionLandingPage('wowAccelerate', typedLocale),
     getSuperagencyHomepage(typedLocale),
@@ -54,16 +53,16 @@ export default async function WowAcceleratePage({ params }: Props) {
     dictionary.superAgencyClient,
   )
 
-  const solutions = ACCELERATE_SOLUTIONS
+  const solutions = copy.solutions
 
   return (
     <DivisionLandingImageProvider imageMap={imageMap}>
     <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
-      <AccelerateHero />
-      <AccelerateStatsMarqueeSection />
+      <AccelerateHero content={copy.hero} />
+      <AccelerateStatsMarqueeSection content={copy.stats} />
       <WowDivisionsMarquee />
-      <AccelerateProblemSection />
-      <AccelerateServicesGrid />
+      <AccelerateProblemSection content={copy.problem} />
+      <AccelerateServicesGrid content={copy.services} />
       <AuthorityFoundation
         sectionId="solutions"
         eyebrow={solutions.eyebrow}
@@ -72,12 +71,12 @@ export default async function WowAcceleratePage({ params }: Props) {
         description={solutions.description}
         items={[...solutions.items]}
       />
-      <AccelerateFrameworkSection />
-      <AccelerateHowWeWorkSection />
+      <AccelerateFrameworkSection content={copy.framework} />
+      <AccelerateHowWeWorkSection content={copy.howWeWork} />
       <WowSuperAgencyClient {...superAgencyClientSection} />
-      <AccelerateFlexibleStartSection />
+      <AccelerateFlexibleStartSection content={copy.flexibleStart} />
       <WowEcosystem ecosystem={dictionary.ecosystem} />
-      <AccelerateFaqSection />
+      <AccelerateFaqSection header={copy.faqHeader} faqs={copy.faqs} />
       <div className="mb-3">
         <WowGrowthCta
           leadingText={dictionary.growthCta.accelerate.leadingText}

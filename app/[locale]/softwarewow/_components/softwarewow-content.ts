@@ -4,6 +4,14 @@
 export const SOFTWAREWOW_SECTION_SHELL =
   'bg-background transition-colors duration-300 dark:bg-background'
 
+export const SOFTWAREWOW_HERO = {
+  imageAlt: 'SoftwareWOW technology',
+  title: 'So, you want the tech that gives your business an edge?',
+  titleHighlight: 'Perfect',
+  description:
+    'We develop intelligent systems and future-ready apps that make your business more productive and more competitive.',
+} as const
+
 export const SOFTWAREWOW_PORTFOLIO = {
   eyebrow: 'OUR WORK',
   titleBefore: 'Ideas Turned Into Real',

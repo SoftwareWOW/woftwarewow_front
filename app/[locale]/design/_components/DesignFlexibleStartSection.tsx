@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import { DESIGN_FLEXIBLE_START } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
 const CheckmarkIcon = () => (
   <span>
@@ -23,8 +24,11 @@ const CheckmarkIcon = () => (
   </span>
 )
 
-export default function DesignFlexibleStartSection() {
-  const section = DESIGN_FLEXIBLE_START
+export default function DesignFlexibleStartSection({
+  content: section = DESIGN_FLEXIBLE_START,
+}: {
+  content?: LocalizedDesignContent['flexibleStart']
+}) {
 
   return (
     <section className="overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

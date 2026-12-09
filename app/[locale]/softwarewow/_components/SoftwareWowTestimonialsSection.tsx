@@ -7,6 +7,7 @@ import type { Dictionary } from '@/i18n/types'
 import Image from 'next/image'
 import Marquee from 'react-fast-marquee'
 import { SOFTWAREWOW_SECTION_SHELL, SOFTWAREWOW_TESTIMONIALS } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
 const CLIENT_IMAGES: Record<string, string> = {
   'Michael Carter': '/images/wow/Hero/client/Michael Carter.png',
@@ -16,11 +17,14 @@ const CLIENT_IMAGES: Record<string, string> = {
 }
 
 type Props = {
+  content?: LocalizedSoftwareWowContent['testimonials']
   superAgencyClient: Dictionary['superAgencyClient']
 }
 
-export default function SoftwareWowTestimonialsSection({ superAgencyClient }: Props) {
-  const content = SOFTWAREWOW_TESTIMONIALS
+export default function SoftwareWowTestimonialsSection({
+  content = SOFTWAREWOW_TESTIMONIALS,
+  superAgencyClient,
+}: Props) {
   const clientImages = CLIENT_IMAGES
   const reviews = superAgencyClient.reviews ?? []
 

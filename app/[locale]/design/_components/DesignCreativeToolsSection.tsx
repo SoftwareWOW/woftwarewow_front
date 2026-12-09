@@ -1,9 +1,14 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import DesignCreativeToolsMarquee from './DesignCreativeToolsMarquee'
 import { DESIGN_CREATIVE_TOOLS } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
-export default function DesignCreativeToolsSection() {
-  const { bodyParagraph } = DESIGN_CREATIVE_TOOLS
+export default function DesignCreativeToolsSection({
+  content = DESIGN_CREATIVE_TOOLS,
+}: {
+  content?: LocalizedDesignContent['creativeTools']
+}) {
+  const { bodyParagraph } = content
 
   return (
     <section className="about relative bg-background transition-colors duration-300 dark:bg-background">

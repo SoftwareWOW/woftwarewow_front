@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import { EVENTS_PACKAGES } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
 
 const CheckmarkIcon = () => (
   <span>
@@ -23,8 +24,12 @@ const CheckmarkIcon = () => (
   </span>
 )
 
-export default function EventsPackagesSection() {
-  const section = EVENTS_PACKAGES
+type EventsPackagesSectionProps = {
+  content?: LocalizedEventsContent['packages']
+}
+
+export default function EventsPackagesSection({ content = EVENTS_PACKAGES }: EventsPackagesSectionProps = {}) {
+  const section = content
 
   return (
     <section id="packages" className="scroll-mt-28 overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

@@ -4,9 +4,13 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { IMPACT_PROCESS } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
-export default function ImpactProcessSection() {
-  const content = IMPACT_PROCESS
+type ImpactProcessSectionProps = {
+  content?: LocalizedImpactContent['process']
+}
+
+export default function ImpactProcessSection({ content = IMPACT_PROCESS }: ImpactProcessSectionProps = {}) {
 
   return (
     <section className="bg-background transition-colors duration-300 dark:bg-background">

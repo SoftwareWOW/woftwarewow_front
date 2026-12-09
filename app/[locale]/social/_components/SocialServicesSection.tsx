@@ -10,16 +10,20 @@ import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-lan
 import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landing-image'
 import Image from 'next/image'
 import Link from 'next/link'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_SERVICES } from './social-content'
 
 type ServiceItem = (typeof SOCIAL_SERVICES.items)[number]
 
 type SocialServicesSectionProps = {
+  content?: LocalizedSocialContent['services']
   items?: readonly ServiceItem[]
 }
 
-export default function SocialServicesSection({ items: itemsFromCms }: SocialServicesSectionProps) {
-  const content = SOCIAL_SERVICES
+export default function SocialServicesSection({
+  content = SOCIAL_SERVICES,
+  items: itemsFromCms,
+}: SocialServicesSectionProps) {
   const imageMap = useDivisionLandingImages()
   const useCmsItems = Boolean(itemsFromCms)
   const displayItems = itemsFromCms ?? content.items

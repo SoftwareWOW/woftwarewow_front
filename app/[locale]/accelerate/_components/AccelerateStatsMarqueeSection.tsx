@@ -4,9 +4,14 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import CounterAnimation from '@/utils/CounterAnimation'
 import AccelerateSalesToolsMarquee from './AccelerateSalesToolsMarquee'
 import { ACCELERATE_STATS } from './accelerate-content'
+import type { LocalizedAccelerateContent } from './localize-accelerate-content'
 
-export default function AccelerateStatsMarqueeSection() {
-  const { heading, bodyParagraph, stats } = ACCELERATE_STATS
+export default function AccelerateStatsMarqueeSection({
+  content = ACCELERATE_STATS,
+}: {
+  content?: LocalizedAccelerateContent['stats']
+}) {
+  const { heading, bodyParagraph, stats } = content
 
   return (
     <>

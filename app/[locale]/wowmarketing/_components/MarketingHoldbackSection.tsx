@@ -8,6 +8,7 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { MARKETING_HOLDBACK } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
 const XIcon = () => (
   <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-radius-sm border border-secondary/30 sm:size-6 dark:border-backgroundBody/30">
@@ -22,8 +23,13 @@ const XIcon = () => (
   </span>
 )
 
-export default function MarketingHoldbackSection() {
-  const content = MARKETING_HOLDBACK
+type MarketingHoldbackSectionProps = {
+  content?: LocalizedMarketingContent['holdback']
+}
+
+export default function MarketingHoldbackSection({
+  content = MARKETING_HOLDBACK,
+}: MarketingHoldbackSectionProps = {}) {
   const imageSrc = useLandingImage(LANDING_SECTION_KEYS.wowMarketing.holdback, 0, content.image.src)
 
   return (

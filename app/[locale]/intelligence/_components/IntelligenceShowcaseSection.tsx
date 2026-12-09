@@ -5,10 +5,14 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { INTELLIGENCE_SHOWCASE } from './intelligence-content'
+import type { LocalizedIntelligenceContent } from './localize-intelligence-content'
 
 /** Full-width showcase image only. */
-export default function IntelligenceShowcaseSection() {
-  const content = INTELLIGENCE_SHOWCASE
+export default function IntelligenceShowcaseSection({
+  content = INTELLIGENCE_SHOWCASE,
+}: {
+  content?: LocalizedIntelligenceContent['showcase']
+}) {
   const showcaseSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowIntelligence.showcase,
     0,

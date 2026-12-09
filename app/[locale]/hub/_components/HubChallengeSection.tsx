@@ -3,9 +3,13 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { HUB_CHALLENGE, HUB_SECTION_INNER, HUB_SECTION_SHELL } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
-export default function HubChallengeSection() {
-  const content = HUB_CHALLENGE
+type HubChallengeSectionProps = {
+  content?: LocalizedHubContent['challenge']
+}
+
+export default function HubChallengeSection({ content = HUB_CHALLENGE }: HubChallengeSectionProps = {}) {
 
   return (
     <section className={HUB_SECTION_SHELL}>

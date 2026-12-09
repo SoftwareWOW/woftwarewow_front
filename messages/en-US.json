@@ -2152,5 +2152,3426 @@
   },
   "common": {
     "loading": "Loading..."
+  },
+  "divisionLandings": {
+    "design": {
+      "metadata": {
+        "title": "WOW Design | WOW Superagency",
+        "description": "Product, brand, and experience design that makes digital feel premium and human."
+      },
+      "approach": {
+        "eyebrow": "OUR APPROACH",
+        "titleBefore": "From Imagination to ",
+        "titleAccent": "Identity.",
+        "description": "Every memorable brand starts with an idea. We shape that idea into a visual identity, then bring it to life across the experiences and touchpoints that matter to your customers.",
+        "ctaLabel": "Start a Project",
+        "steps": [
+          {
+            "id": 1,
+            "title": "Imagine",
+            "description": "Discover the vision, audience, personality, and creative direction."
+          },
+          {
+            "id": 2,
+            "title": "Create",
+            "description": "Turn the creative direction into a distinctive, cohesive design system."
+          },
+          {
+            "id": 3,
+            "title": "Express",
+            "description": "Apply the identity consistently across physical and digital experiences."
+          }
+        ]
+      },
+      "challenge": {
+        "eyebrow": "THE CHALLENGE",
+        "titleBefore": "Great Businesses Deserve ",
+        "titleAccent": "Great Design.",
+        "description": "Your business may offer something exceptional, but if your visual identity feels outdated, inconsistent, or forgettable, customers may never recognize its true value.",
+        "before": {
+          "label": "Before",
+          "caption": "Inconsistent visuals. Unclear identity. Forgettable impressions.",
+          "alt": "Generic light-themed brand presence before redesign"
+        },
+        "after": {
+          "label": "After",
+          "caption": "Inconsistent visuals. Unclear identity. Forgettable impressions.",
+          "alt": "Modern dark-themed brand experience after redesign"
+        },
+        "ctaLabel": "Transform Your Brand"
+      },
+      "creativeTools": {
+        "bodyParagraph": "Great creative work starts with ideas, not software. We use design and production tools suited to the project—from visual identity and digital interfaces to motion and multimedia."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What design services does WOW Design offer?",
+          "answer": "WOW Design covers brand identity, graphic and marketing design, UI/UX, video, motion, and creative content—tailored to how your brand shows up across channels."
+        },
+        {
+          "id": 2,
+          "question": "Can you create a brand identity from scratch?",
+          "answer": "Yes. We develop logos, visual systems, typography, color, and core assets so new brands launch with a clear, cohesive identity."
+        },
+        {
+          "id": 3,
+          "question": "Can you redesign our existing brand?",
+          "answer": "Yes. We refresh or rebrand existing identities while preserving equity where it matters and modernizing what holds you back."
+        },
+        {
+          "id": 4,
+          "question": "Do you offer ongoing graphic design support?",
+          "answer": "Yes. Creative Partnership engagements include ongoing design support for campaigns, social, collateral, and multi-channel needs."
+        },
+        {
+          "id": 5,
+          "question": "Can you design websites and apps?",
+          "answer": "WOW Design can handle the creative and UI/UX aspects. For implementation, the team can collaborate with WOW Websites or SoftwareWOW."
+        },
+        {
+          "id": 6,
+          "question": "How long does a design project take?",
+          "answer": "Timelines depend on scope—essentials may take a few weeks; full identity and multi-channel systems take longer. We outline a realistic schedule after discovery."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleLine1": "Questions About",
+        "titleLine2Before": "Working With ",
+        "titleAccent": "WOW Design?",
+        "description": "From first concepts to final creative assets, here's what to know before starting your design project."
+      },
+      "flexibleStart": {
+        "eyebrow": "FLEXIBLE WAYS TO START",
+        "titleBefore": "Start Where Your Brand Needs It ",
+        "titleAccent": "Most",
+        "description": "Fix one critical bottleneck or build a more connected brand experience. We'll recommend the right scope around your goals, team, tools, and current creative needs.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FOUNDATION",
+            "title": "Brand Essentials",
+            "description": "For businesses creating or refreshing their visual foundation.",
+            "features": [
+              "Logo design",
+              "Color palette",
+              "Typography selection",
+              "Core brand assets",
+              "Basic usage guidance"
+            ],
+            "ctaLabel": "Get Started"
+          },
+          {
+            "id": 2,
+            "badge": "GROWTH",
+            "title": "Creative Growth",
+            "description": "For businesses building a more complete, consistent brand experience.",
+            "features": [
+              "Expanded visual identity",
+              "Brand guidelines",
+              "Marketing design assets",
+              "Social media templates",
+              "Digital brand applications"
+            ],
+            "ctaLabel": "Build My Brand"
+          },
+          {
+            "id": 3,
+            "badge": "PARTNERSHIP",
+            "title": "Creative Partnership",
+            "description": "For businesses needing ongoing or multi-channel creative expertise.",
+            "features": [
+              "Creative direction",
+              "Ongoing graphic design",
+              "Campaign creative",
+              "Motion/video assets",
+              "Cross-channel brand support"
+            ],
+            "ctaLabel": "Talk to Our Team"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Not sure what your project needs?",
+          "description": "Tell us what you're creating. We'll help determine the right combination of creative services without adding unnecessary deliverables.",
+          "ctaLabel": "Request a Creative Consultation"
+        }
+      },
+      "hero": {
+        "badgeTitle": "DESIGN",
+        "title": "Design That Makes Your Brand ",
+        "italicTitle": "Impossible to Ignore.",
+        "description": "From brand identity and graphic design to digital experiences, video, and motion, we turn ambitious ideas into powerful visuals that help businesses stand out, connect, and grow.",
+        "primaryCta": {
+          "label": "Explore Our Work"
+        },
+        "secondaryCta": {
+          "label": "Start a Project"
+        },
+        "images": [
+          {
+            "alt": "Brand identity design showcase"
+          },
+          {
+            "alt": "Creative design applications"
+          },
+          {
+            "alt": "Digital brand mockups"
+          }
+        ]
+      },
+      "howWeWork": {
+        "eyebrow": "OUR PROCESS",
+        "titleBefore": "A Creative Process Built Around Your ",
+        "titleAccent": "Vision.",
+        "description": "Great design comes from collaboration, clarity, and purposeful decisions. Our process keeps your business goals at the center while giving ideas room to develop.",
+        "steps": [
+          {
+            "step": "Step 01",
+            "title": "Discover",
+            "description": "Understand your business, audience, goals, challenges, and creative requirements."
+          },
+          {
+            "step": "Step 02",
+            "title": "Explore",
+            "description": "Research, develop creative directions, and establish the visual approach."
+          },
+          {
+            "step": "Step 03",
+            "title": "Design",
+            "description": "Transform selected concepts into thoughtful, refined creative work."
+          },
+          {
+            "step": "Step 04",
+            "title": "Refine",
+            "description": "Review feedback, make improvements, and finalize the approved direction."
+          },
+          {
+            "step": "Step 05",
+            "title": "Deliver",
+            "description": "Prepare final assets, guidelines, and production-ready materials for their intended use."
+          }
+        ],
+        "ctaLabel": "Start a Creative Project"
+      },
+      "portfolio": {
+        "eyebrow": "OUR PORTFOLIO",
+        "titleBefore": "Success stories in Digital",
+        "titleAccent": "innovation.",
+        "description": "Discover how Rivor brings brands to life with impactful digital solutions. Our portfolio showcases quality and creativity in every project.",
+        "ctaLabel": "View All Projects",
+        "projects": [
+          {
+            "title": "Inity Inc",
+            "alt": "Inity Inc case study"
+          },
+          {
+            "title": "CCG Breakthrough",
+            "alt": "CCG Breakthrough case study"
+          },
+          {
+            "title": "YoDoner",
+            "alt": "Yo Doner project"
+          },
+          {
+            "title": "Junaid the Tailor",
+            "alt": "Junaid the Tailor branding project"
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "OUR SERVICES",
+        "titleBefore": "Everything Your Brand Needs to Look Its ",
+        "titleAccent": "Best.",
+        "description": "From defining your visual identity to creating content that brings it to life, WOW Design delivers creative solutions that make your brand more distinctive, consistent, and engaging.",
+        "ctaLabel": "Explore All Design Services",
+        "items": [
+          {
+            "id": 1,
+            "title": "Brand Identity & Strategy",
+            "description": "Logo design · Visual identity · Brand guidelines · Rebranding · Brand applications",
+            "alt": "Brand identity and strategy"
+          },
+          {
+            "id": 2,
+            "title": "Graphic & Marketing Design",
+            "description": "Marketing collateral · Social creatives · Packaging · Presentations · Print design",
+            "alt": "Graphic and marketing design"
+          },
+          {
+            "id": 3,
+            "title": "UI/UX & Digital Design",
+            "description": "UX research · Wireframes · UI design · Prototypes · Design systems",
+            "alt": "UI and UX digital design"
+          },
+          {
+            "id": 4,
+            "title": "Video, Motion & Creative Content",
+            "description": "Brand videos · Motion graphics · Animation · Photography · Video creative",
+            "alt": "Video and motion creative content"
+          }
+        ]
+      }
+    },
+    "softwareWow": {
+      "metadata": {
+        "title": "SoftwareWOW! | Custom Software, Apps & Digital Products",
+        "description": "Custom software, mobile apps, and digital products built to scale with your business — not against it."
+      },
+      "challenge": {
+        "eyebrow": "THE CHALLENGE",
+        "titleBefore": "When Technology Gets in the Way, Growth",
+        "titleAccent": "Gets Harder.",
+        "description": "Disconnected tools, repetitive tasks, manual processes, and software that doesn't fit your business can make everyday work harder than it needs to be.",
+        "problemLabel": "When Your Tools Don't Work Together",
+        "solutionLabel": "When Software Works Around You",
+        "problemSteps": [
+          "Information lives in different places.",
+          "Teams repeat the same work.",
+          "Processes rely on manual steps.",
+          "Existing software limits flexibility.",
+          "Growth creates more complexity."
+        ],
+        "solutionSteps": [
+          "Information becomes easier to manage.",
+          "Workflows become more connected.",
+          "Repetitive tasks can be automated.",
+          "Systems reflect how your business operates.",
+          "Technology can evolve with your needs."
+        ],
+        "footerSummary": "Software should simplify your operations—not add another layer of complexity.",
+        "ctaLabel": "Let's Talk About Your Challenge"
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What kinds of software does SoftwareWOW! build?",
+          "answer": "We design and engineer custom web apps, mobile apps, SaaS products, internal tools, APIs, and digital platforms — from MVP to production systems that scale with your business."
+        },
+        {
+          "id": 2,
+          "question": "How long does a typical software project take?",
+          "answer": "Timelines depend on scope and complexity. A focused MVP often takes 6–12 weeks, while larger platforms can run several months. After discovery, we share a clear roadmap with milestones and delivery dates."
+        },
+        {
+          "id": 3,
+          "question": "How do you estimate cost for custom software?",
+          "answer": "Most projects are fixed-bid once requirements, scope, and deliverables are clear. We start with a discovery conversation to understand goals, then provide a transparent estimate before engineering begins."
+        },
+        {
+          "id": 4,
+          "question": "Do you handle both design and development?",
+          "answer": "Yes. Our team covers product design, UI/UX, frontend, backend, cloud infrastructure, and quality assurance — so you get one accountable partner from concept through launch."
+        },
+        {
+          "id": 5,
+          "question": "Will we own the code and intellectual property?",
+          "answer": "Yes. Upon project completion and payment, you own the source code and related IP we create for your product, unless a different arrangement is agreed in writing upfront."
+        },
+        {
+          "id": 6,
+          "question": "Can you modernize or extend an existing product?",
+          "answer": "Absolutely. We audit legacy codebases, refactor for performance and security, migrate stacks when needed, and add new features without disrupting what already works."
+        },
+        {
+          "id": 7,
+          "question": "What technologies do you work with?",
+          "answer": "We use modern stacks such as Next.js, React, Node.js, NestJS, TypeScript, cloud platforms, and AI tooling — choosing what best fits your product goals, team, and long-term maintainability."
+        },
+        {
+          "id": 8,
+          "question": "How do we get started?",
+          "answer": "Book a call or reach out through our contact form. We will discuss your goals, recommend an approach, and outline next steps — discovery, proposal, and a kickoff plan tailored to your product."
+        }
+      ],
+      "framework": {
+        "eyebrow": "OUR FRAMEWORK",
+        "titleBefore": "Built Around the Problem. Designed Around",
+        "titleAccent": "the People.",
+        "headerDescription": "Great software connects business goals with the people who use it every day—from understanding the challenge to planning for what comes next.",
+        "headerCtaLabel": "Discuss your project",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Understand",
+            "description": "Start with the business challenge, not a list of technologies."
+          },
+          {
+            "id": "02",
+            "title": "Design",
+            "description": "Make software clear, useful, and intuitive for its users."
+          },
+          {
+            "id": "03",
+            "title": "Build",
+            "description": "Prioritize the features that deliver the most practical value."
+          },
+          {
+            "id": "04",
+            "title": "Connect",
+            "description": "Consider how the product fits existing workflows and systems."
+          },
+          {
+            "id": "05",
+            "title": "Plan",
+            "description": "Make informed technical choices with future needs in mind."
+          }
+        ]
+      },
+      "industries": {
+        "eyebrow": "INDUSTRIES",
+        "titleBefore": "Software Solutions Tailored to",
+        "titleAccent": "Your Industry",
+        "description": "Every industry operates differently. We tailor software strategy, architecture, and delivery to your market, users, and business goals.",
+        "slides": [
+          {
+            "title": "Healthcare",
+            "description": "Build secure, compliant systems that support care teams and patient experiences."
+          },
+          {
+            "title": "Hospitality",
+            "description": "Streamline operations, bookings, and guest-facing digital experiences."
+          },
+          {
+            "title": "Construction",
+            "description": "Connect field teams, project data, and operational workflows in one place."
+          },
+          {
+            "title": "Professional Services",
+            "description": "Custom tools that reflect how your firm delivers expertise and manages clients."
+          },
+          {
+            "title": "Retail & eCommerce",
+            "description": "Platforms and integrations that support sales, inventory, and customer journeys."
+          },
+          {
+            "title": "Technology & SaaS",
+            "description": "Product engineering, scaling, and modernization for software-led businesses."
+          }
+        ]
+      },
+      "outcomes": {
+        "eyebrow": "MORE THAN CODE",
+        "title": "Software Built Around",
+        "accentTitle": "Business Outcomes",
+        "description": "Features matter—but they aren't the whole job. SoftwareWOW combines discovery, UX, engineering, integration, and long-term thinking to create software that works harder for your business.",
+        "ctaLabel": "Explore our approach",
+        "items": [
+          {
+            "title": "Problem-First Thinking",
+            "description": "Every build starts with the business challenge, not a list of technologies."
+          },
+          {
+            "title": "Thoughtful UX/UI",
+            "description": "Interfaces designed to make complex tasks easier for the people who use them."
+          },
+          {
+            "title": "Engineering Discipline",
+            "description": "Structured technical decisions and development practices you can rely on."
+          },
+          {
+            "title": "Integration Mindset",
+            "description": "Software that fits existing tools, data, and workflows—not the other way around."
+          },
+          {
+            "title": "Flexible Product Thinking",
+            "description": "Priorities shaped by what your business needs now and where it's heading next."
+          },
+          {
+            "title": "Built to Evolve",
+            "description": "Systems designed so you can enhance, extend, and adapt as requirements change."
+          }
+        ]
+      },
+      "platforms": {
+        "intro": "We select platforms and technologies based on your requirements, content, integrations, scalability, management needs, and long-term plans."
+      },
+      "portfolio": {
+        "eyebrow": "OUR WORK",
+        "titleBefore": "Ideas Turned Into Real",
+        "titleAccent": "Digital Experiences.",
+        "description": "Every software project starts with a challenge worth solving. Explore how thoughtful design, technology, and development come together to create practical digital solutions.",
+        "initialVisibleCount": 2,
+        "expandLabel": "See More of Our Creative Work",
+        "collapseLabel": "See Less",
+        "projects": [
+          {
+            "category": "CONSULTING & PROFESSIONAL SERVICES",
+            "year": "2020",
+            "title": "CCG Breakthrough"
+          },
+          {
+            "category": "TECHNOLOGY & SYSTEMS",
+            "year": "2025",
+            "title": "Smartek Systems Canada"
+          },
+          {
+            "category": "PRODUCT & INNOVATION",
+            "year": "2024",
+            "title": "Inity Inc"
+          },
+          {
+            "category": "HOSPITALITY & EXPERIENCE",
+            "year": "2023",
+            "title": "DaVinci Lounge"
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "HOW WE WORK",
+        "title": "A Clear Path From Idea to Launch.",
+        "ctaLabel": "Discuss Your Project",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Discover",
+            "description": "Understand your goals, users, challenges, and requirements."
+          },
+          {
+            "number": "2",
+            "title": "Define",
+            "description": "Agree on scope, priorities, features, and the development approach."
+          },
+          {
+            "number": "3",
+            "title": "Design",
+            "description": "Create workflows, wireframes, and user interface designs."
+          },
+          {
+            "number": "4",
+            "title": "Develop",
+            "description": "Build the agreed features through structured development."
+          },
+          {
+            "number": "5",
+            "title": "Test & Launch",
+            "description": "Review functionality, address issues, and prepare the release."
+          },
+          {
+            "number": "6",
+            "title": "Improve",
+            "description": "Use feedback and changing needs to guide future enhancements."
+          }
+        ]
+      },
+      "sectionShell": "bg-background transition-colors duration-300 dark:bg-background",
+      "services": {
+        "eyebrow": "OUR SERVICES",
+        "titleBefore": "From First Concept to Fully Functional",
+        "titleAccent": "Software.",
+        "description": "Whether you're creating a new product or improving the systems behind your business, SoftwareWOW brings together the capabilities needed to design, develop, and evolve your technology.",
+        "initialVisibleCount": 3,
+        "expandLabel": "See More",
+        "collapseLabel": "Show Less",
+        "items": [
+          {
+            "id": 1,
+            "title": "Custom Software Development",
+            "description": "Business applications · Internal tools · Custom platforms",
+            "alt": "Custom software development"
+          },
+          {
+            "id": 2,
+            "title": "Web & Mobile Applications",
+            "description": "Web apps · Mobile apps · Customer portals",
+            "alt": "Web and mobile applications"
+          },
+          {
+            "id": 3,
+            "title": "Business Systems & Automation",
+            "description": "CRM systems · Workflow tools · Integrations",
+            "alt": "Business systems and automation"
+          },
+          {
+            "id": 4,
+            "title": "Product Design & Prototyping",
+            "description": "Discovery · UX/UI · Interactive prototypes",
+            "alt": "Product design and prototyping"
+          },
+          {
+            "id": 5,
+            "title": "Integrations & Modernization",
+            "description": "APIs · System integrations · Platform upgrades",
+            "alt": "Integrations and modernization"
+          },
+          {
+            "id": 6,
+            "title": "Software Support & Improvement",
+            "description": "Maintenance · Enhancements · Technical support",
+            "alt": "Software support and improvement"
+          }
+        ]
+      },
+      "solutions": {
+        "eyebrow": "WORK WITH US",
+        "title": "Start Where Your Project Needs You To.",
+        "description": "Some ideas need clarity before development. Others are ready to build. And some software needs an experienced team to improve what's already there.",
+        "cta": {
+          "label": "Learn More"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "Product Discovery",
+            "tagline": "Best for businesses that need to validate ideas and plan their software before development.",
+            "description": "Best for businesses that need to validate ideas and plan their software before development.",
+            "features": [
+              "Business requirements",
+              "Product research & analysis",
+              "User journeys & workflows",
+              "Features & scope definition",
+              "Development roadmap"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Software Development",
+            "tagline": "Best for businesses ready to turn their ideas into fully functional, scalable software.",
+            "description": "Best for businesses ready to turn their ideas into fully functional, scalable software.",
+            "features": [
+              "Requirements & planning",
+              "UI/UX design",
+              "Custom software development",
+              "Database & API integrations",
+              "Quality assurance & testing",
+              "Deployment & launch"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Ongoing Development",
+            "tagline": "Best for businesses with existing software that needs continuous improvements, support, and new capabilities.",
+            "description": "Best for businesses with existing software that needs continuous improvements, support, and new capabilities.",
+            "features": [
+              "Software maintenance & support",
+              "Bug fixes & troubleshooting",
+              "Performance optimization",
+              "Feature enhancements",
+              "Security & system updates",
+              "Third-party integrations",
+              "Continuous development"
+            ]
+          }
+        ]
+      },
+      "testimonials": {
+        "eyebrow": "TESTIMONIALS",
+        "title": "What Our Clients Say About Working With Us"
+      },
+      "why": {
+        "eyebrow": "WHY SOFTWAREWOW",
+        "title": "A Software Partner That Thinks Beyond the First Release.",
+        "description": "Software becomes part of how your business operates. That's why we look beyond individual features to consider usability, maintainability, integration, and long-term value.",
+        "items": [
+          {
+            "title": "Business Understanding",
+            "description": "Solutions shaped around the challenge you're actually trying to solve."
+          },
+          {
+            "title": "Thoughtful UX/UI",
+            "description": "Interfaces designed to make complex tasks easier to complete."
+          },
+          {
+            "title": "Engineering Discipline",
+            "description": "Structured technical decisions and development practices."
+          },
+          {
+            "title": "Integration Mindset",
+            "description": "Consideration for existing tools, data, and business processes."
+          },
+          {
+            "title": "Flexible Product Thinking",
+            "description": "Priorities and solutions informed by your current and future needs."
+          },
+          {
+            "title": "Connected Expertise",
+            "description": "Access to complementary WOW specialists when projects extend beyond software."
+          }
+        ]
+      },
+      "hero": {
+        "imageAlt": "SoftwareWOW technology",
+        "title": "So, you want the tech that gives your business an edge?",
+        "titleHighlight": "Perfect",
+        "description": "We develop intelligent systems and future-ready apps that make your business more productive and more competitive."
+      }
+    },
+    "marketing": {
+      "metadata": {
+        "title": "WOW Marketing | WOW Superagency",
+        "description": "Data-driven marketing, SEO, paid ads, and automation that help small businesses attract customers and grow revenue."
+      },
+      "approach": {
+        "eyebrow": "Our Difference",
+        "title": "A Smarter Approach to Marketing",
+        "description": "Instead of chasing vanity metrics, we focus on sustainable growth that increases visibility, generates qualified leads, and improves your return on investment.",
+        "items": [
+          {
+            "title": "Data-Driven Decisions",
+            "description": "Turn audience insights and performance data into smarter marketing strategies."
+          },
+          {
+            "title": "AI-Assisted Marketing",
+            "description": "Use AI to create, optimize, and scale content and campaigns more efficiently."
+          },
+          {
+            "title": "Growth-Focused Strategy",
+            "description": "Build stronger pipelines, increase engagement, and turn attention into growth."
+          },
+          {
+            "title": "Personalized Campaigns",
+            "description": "Target the right audiences with campaigns built around your specific growth goals."
+          },
+          {
+            "title": "Marketing Automation",
+            "description": "Automate repetitive marketing tasks to save time and keep campaigns moving."
+          },
+          {
+            "title": "Dedicated Experts",
+            "description": "Get hands-on support from specialists focused on your brand, audience, and results."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What marketing services do you offer?",
+          "answer": "SEO, PPC, social media, content, email, automation, analytics, and full-funnel strategy — coordinated under one team so your channels work together."
+        },
+        {
+          "id": 2,
+          "question": "Do you work with small businesses?",
+          "answer": "Yes. We partner with ambitious small and mid-sized businesses at every stage, from first campaigns to multi-channel growth programs."
+        },
+        {
+          "id": 3,
+          "question": "Can you manage our advertising campaigns?",
+          "answer": "Yes. We plan, launch, and optimize paid campaigns on Google, Meta, LinkedIn, and other platforms with clear reporting on spend and results."
+        },
+        {
+          "id": 4,
+          "question": "Do you offer SEO services?",
+          "answer": "Yes. We provide technical SEO, content optimization, local SEO, and ongoing monitoring to improve visibility and qualified traffic."
+        },
+        {
+          "id": 5,
+          "question": "How long before we see results?",
+          "answer": "Timelines vary by channel. Paid ads can generate leads quickly; SEO and content typically build over months. We set realistic milestones in your strategy."
+        },
+        {
+          "id": 6,
+          "question": "Can you work with our existing website?",
+          "answer": "Yes. We improve conversion, tracking, and messaging on existing sites and coordinate with WOW Websites when a redesign is needed."
+        },
+        {
+          "id": 7,
+          "question": "How do you measure marketing ROI?",
+          "answer": "We tie campaigns to leads, revenue, and cost metrics you care about — with dashboards and monthly reviews so decisions stay data-driven."
+        },
+        {
+          "id": 8,
+          "question": "Do you provide content creation?",
+          "answer": "Yes. Our team produces landing pages, blogs, social assets, email copy, and ad creative aligned with your brand and strategy."
+        },
+        {
+          "id": 9,
+          "question": "What does a free strategy call include?",
+          "answer": "We learn about your goals, review your current marketing, and outline practical next steps — no obligation to proceed."
+        },
+        {
+          "id": 10,
+          "question": "Can WOW Marketing work with other WOW divisions?",
+          "answer": "Absolutely. Marketing connects with WOW Websites, SoftwareWOW, Design, and Intelligence when you need technology or creative under one roof."
+        }
+      ],
+      "framework": {
+        "eyebrow": "Our Framework",
+        "titleBefore": "A Proven Framework for",
+        "titleAccent": "Sustainable Growth",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Discover",
+            "description": "Understand your needs, systems, risks, and growth plans."
+          },
+          {
+            "id": "02",
+            "title": "Plan",
+            "description": "Design the right marketing mix and roadmap for your business."
+          },
+          {
+            "id": "03",
+            "title": "Launch",
+            "description": "Configure, launch, and track campaigns across channels."
+          },
+          {
+            "id": "04",
+            "title": "Optimize",
+            "description": "Improve performance, conversion, and efficiency over time."
+          },
+          {
+            "id": "05",
+            "title": "Scale",
+            "description": "Monitor, maintain, and expand what works as you grow."
+          }
+        ]
+      },
+      "growthPartner": {
+        "eyebrow": "Why Businesses Choose WOW",
+        "titleBefore": "More Than an Agency —",
+        "titleAccent": "A Growth Partner",
+        "description": "WOW combines expert guidance, flexible solutions, modern technology, and a results-focused approach to help businesses grow with clarity and confidence.",
+        "benefits": [
+          "Affordable Solutions",
+          "Transparent Communication",
+          "AI-Powered Insights",
+          "Flexible Packages",
+          "Results-Oriented",
+          "Dedicated Specialists"
+        ]
+      },
+      "hero": {
+        "badgeTitle": "WOW Marketing",
+        "titleBefore": "Grow Your Business with Smarter Marketing That",
+        "titleAccent": "Actually Works",
+        "description": "We help small businesses attract more customers, generate qualified leads, and increase revenue through data-driven marketing strategies, SEO, paid advertising, content marketing, and AI-powered automation.",
+        "primaryCta": "Book a free strategy call",
+        "secondaryCta": "Explore our services"
+      },
+      "holdback": {
+        "eyebrow": "Is your marketing holding you back?",
+        "titleBefore": "Marketing Should Grow Your Business",
+        "titleAccent": "— Not Drain Your Budget",
+        "description": "Many businesses invest in marketing without seeing real results. Campaigns become inconsistent, websites do not convert, and valuable opportunities are lost because there is no clear strategy connecting every channel.",
+        "painPoints": [
+          "Low Website Traffic",
+          "Wasted Advertising Budget",
+          "Poor Lead Generation",
+          "No Clear Analytics",
+          "Inconsistent Branding"
+        ]
+      },
+      "industries": {
+        "eyebrow": "Industries",
+        "titleBefore": "Marketing Solutions Tailored to",
+        "titleAccent": "Your Industry",
+        "description": "Every industry is different. We tailor strategies, campaigns, and solutions to your market, audience, and business goals to drive meaningful growth.",
+        "slides": [
+          {
+            "title": "Healthcare",
+            "description": "Build trust, reach more patients, and strengthen your digital presence."
+          },
+          {
+            "title": "Hospitality",
+            "description": "Attract more guests, increase bookings, and build lasting loyalty."
+          },
+          {
+            "title": "Construction",
+            "description": "Generate quality leads and showcase the expertise behind your projects."
+          },
+          {
+            "title": "Professional Services",
+            "description": "Position your firm as the trusted choice in a competitive market."
+          },
+          {
+            "title": "Retail & eCommerce",
+            "description": "Turn browsers into buyers with campaigns built for conversion."
+          },
+          {
+            "title": "Legal & Finance",
+            "description": "Communicate credibility while staying compliant and clear."
+          }
+        ]
+      },
+      "platformsIntro": "We leverage industry-leading marketing platforms and analytics tools to build campaigns that deliver measurable growth.",
+      "portfolio": {
+        "eyebrow": "OUR WORK",
+        "titleLine1": "Creative That Connects.",
+        "titleLine2": "Marketing That Moves",
+        "titleAccent": "Businesses Forward.",
+        "description": "Great campaigns start with a clear objective and become powerful when the right message, creative execution, and marketing channels work together.",
+        "ctaLabel": "Explore Our Marketing Work",
+        "featured": {
+          "category": "CONSULTING & PROFESSIONAL SERVICES",
+          "year": "2026",
+          "title": "CCG Breakthrough"
+        },
+        "projects": [
+          {
+            "category": "RESTAURANT & HOSPITALITY",
+            "year": "2020",
+            "title": "DaVinci Lounge"
+          },
+          {
+            "category": "BUSINESS & PROFESSIONAL SERVICES",
+            "year": "2025",
+            "title": "Sonic Group Inc."
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "How We Work",
+        "title": "Simple Process. Measurable Results.",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Discovery Call",
+            "description": "Understand your goals, challenges, audience, and opportunities."
+          },
+          {
+            "number": "2",
+            "title": "Marketing Audit",
+            "description": "Assess your channels, performance, competitors, and growth gaps."
+          },
+          {
+            "number": "3",
+            "title": "Growth Strategy",
+            "description": "Build a focused plan around the channels that can drive results."
+          },
+          {
+            "number": "4",
+            "title": "Campaign Launch",
+            "description": "Create, launch, and track campaigns built around clear objectives."
+          },
+          {
+            "number": "5",
+            "title": "Optimization",
+            "description": "Test and refine campaigns to improve performance and ROI."
+          },
+          {
+            "number": "6",
+            "title": "Monthly Reporting",
+            "description": "Review results, uncover insights, and define the next actions."
+          }
+        ],
+        "ctaLabel": "Schedule your free consultation"
+      },
+      "services": {
+        "eyebrow": "Our Difference",
+        "titleBefore": "Everything Your Business Needs to",
+        "titleAccent": "Grow",
+        "items": [
+          {
+            "title": "Search Engine Optimization",
+            "description": "Rank higher and attract qualified organic traffic."
+          },
+          {
+            "title": "Pay-Per-Click Advertising",
+            "description": "Targeted ads that drive leads and measurable ROI."
+          },
+          {
+            "title": "Social Media Marketing",
+            "description": "Build community and convert attention into action."
+          },
+          {
+            "title": "Content Marketing",
+            "description": "Stories and assets that educate, engage, and convert."
+          },
+          {
+            "title": "Email Marketing",
+            "description": "Nurture leads and customers with timely, relevant messages."
+          },
+          {
+            "title": "Marketing Automation",
+            "description": "Workflows that scale personalization without extra headcount."
+          },
+          {
+            "title": "Lead Generation",
+            "description": "Systems that fill your pipeline with qualified prospects."
+          },
+          {
+            "title": "Analytics & Reporting",
+            "description": "Clear dashboards so you know what is working."
+          },
+          {
+            "title": "Local SEO",
+            "description": "Visibility in your market when customers search nearby."
+          },
+          {
+            "title": "Digital Strategy",
+            "description": "A coordinated plan across every channel that matters."
+          }
+        ]
+      }
+    },
+    "websites": {
+      "metadata": {
+        "title": "WOW Websites | WOW Superagency",
+        "description": "High-performing websites engineered for clarity, conversion, and continuous growth."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "How much does a website cost?",
+          "answer": "Cost depends on scope, functionality, content, integrations, and timeline. After a short discovery conversation, we recommend the right solution tier and provide a clear proposal."
+        },
+        {
+          "id": 2,
+          "question": "How long does it take to build a website?",
+          "answer": "Typical timelines range from a few weeks for focused launches to several months for larger builds. We share a realistic schedule once strategy, content, and functionality are defined."
+        },
+        {
+          "id": 3,
+          "question": "Can you redesign my existing website?",
+          "answer": "Yes. We audit your current site, preserve what works, and rebuild around stronger UX, performance, conversion paths, and content structure."
+        },
+        {
+          "id": 4,
+          "question": "Do you build eCommerce websites?",
+          "answer": "Yes. We design and develop eCommerce experiences on platforms suited to your catalog, operations, and growth plans—including Shopify, WooCommerce, and custom approaches when needed."
+        },
+        {
+          "id": 5,
+          "question": "Will my website work on mobile devices?",
+          "answer": "Yes. WOW's digital standards are explicitly mobile-first and responsive."
+        },
+        {
+          "id": 6,
+          "question": "Can you help with SEO?",
+          "answer": "Yes. SEO foundations are built into our website process—technical structure, performance, content hierarchy, and launch-ready analytics— with ongoing SEO available through WOW Marketing."
+        }
+      ],
+      "framework": {
+        "eyebrow": "BEYOND THE WEBSITE",
+        "titleBefore": "A Proven Framework for",
+        "titleAccent": "Sustainable Growth",
+        "headerDescription": "A high-performing website connects every stage of the customer journey—from attracting the right visitor to creating an experience that encourages them to take action.",
+        "headerCtaLabel": "Build my growth engine",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Attract",
+            "description": "Create a strong foundation for search, campaigns, and discovery."
+          },
+          {
+            "id": "02",
+            "title": "Engage",
+            "description": "Give visitors a fast, relevant, easy-to-navigate experience."
+          },
+          {
+            "id": "03",
+            "title": "Convert",
+            "description": "Guide people toward enquiries, bookings, purchases, or other valuable actions."
+          },
+          {
+            "id": "04",
+            "title": "Retain",
+            "description": "Create connected experiences that support returning customers."
+          },
+          {
+            "id": "05",
+            "title": "Grow",
+            "description": "Use insights and optimization to continuously improve the digital experience."
+          }
+        ]
+      },
+      "hero": {
+        "titleBefore": "Your Website Should Do More Than Look Good.",
+        "titleAccent": "It Should Grow Your Business.",
+        "description": "We help small businesses attract more customers, generate qualified leads, and increase revenue through data-driven marketing strategies, SEO, paid advertising, content marketing, and AI-powered automation.",
+        "primaryCta": "Start a conversation"
+      },
+      "outcomes": {
+        "eyebrow": "MORE THAN WEB DESIGN",
+        "title": "We Build Websites Around",
+        "accentTitle": "Business Outcomes",
+        "description": "Design matters—but it isn't the whole job. WOW Websites combines strategy, user experience, technology, performance, and conversion thinking to create websites that work harder for your business.",
+        "ctaLabel": "Discover our approach",
+        "items": [
+          {
+            "title": "Strategy First",
+            "description": "Every website begins with your business, audience, and goals."
+          },
+          {
+            "title": "Purposeful Design",
+            "description": "Beautiful experiences designed around usability—not decoration alone."
+          },
+          {
+            "title": "Performance Mindset",
+            "description": "Speed and technical quality are considered from the beginning."
+          },
+          {
+            "title": "Mobile-First Thinking",
+            "description": "Experiences designed for how people actually browse today."
+          },
+          {
+            "title": "Conversion Focus",
+            "description": "Clear journeys and calls-to-action guide visitors toward the next step."
+          },
+          {
+            "title": "Built to Evolve",
+            "description": "Your website should be able to grow as your business does."
+          }
+        ]
+      },
+      "platforms": {
+        "intro": "We select website platforms and technologies based on your requirements, content, integrations, scalability, management needs, and long-term plans.",
+        "heading": "Need something beyond a traditional website?",
+        "bodyBefore": "For advanced portals, custom platforms, SaaS, apps, or complex business systems, WOW Websites can work alongside ",
+        "bodyBrand": "SoftwareWOW",
+        "bodyAfter": ".",
+        "ctaLabel": "Discuss your requirements"
+      },
+      "portfolio": {
+        "eyebrow": "SOCIAL MEDIA",
+        "titleBefore": "Websites Worth Visiting. Experiences Worth",
+        "titleAccent": "Remembering.",
+        "description": "Every business has its own personality, audience, and goals. We create digital experiences that reflect those differences while keeping usability, performance, and business outcomes at the center.",
+        "ctaLabel": "Start your project request",
+        "projects": [
+          {
+            "category": "CONSULTING & PROFESSIONAL SERVICES",
+            "year": "2020",
+            "title": "CCG Breakthrough"
+          },
+          {
+            "category": "TECHNOLOGY & SYSTEMS",
+            "year": "2025",
+            "title": "Smartek Systems Canada"
+          },
+          {
+            "category": "EDUCATION & COMMUNITY",
+            "year": "2025",
+            "title": "Habibiz on Board"
+          },
+          {
+            "category": "CREATIVE & MEDIA",
+            "year": "2025",
+            "title": "Crescendo"
+          }
+        ]
+      },
+      "problem": {
+        "eyebrow": "THE PROBLEM",
+        "titleBefore": "Your Website Might Be Costing You",
+        "titleAccent": "More Than You Think",
+        "intro": "A website that looks fine on the surface can still leak opportunities every day—through slow load times, unclear messaging, weak conversion paths, or experiences that don't match how people actually browse and buy.",
+        "listHeader": "Visitors arrive. But what happens next?",
+        "painPoints": [
+          {
+            "lead": "Slow performance",
+            "rest": " makes them impatient."
+          },
+          {
+            "lead": "Unclear messaging",
+            "rest": " leaves them unsure what you do."
+          },
+          {
+            "lead": "Weak mobile experiences",
+            "rest": " push people away on the devices they use most."
+          },
+          {
+            "lead": "Poor conversion paths",
+            "rest": " mean traffic never becomes enquiries or sales."
+          },
+          {
+            "lead": "Outdated content",
+            "rest": " makes your business look less credible than it is."
+          }
+        ],
+        "quote": "Getting people to your website is only half the job. Giving them a reason to stay—and act—is the other half.",
+        "ctaLabel": "Let's improve your website"
+      },
+      "process": {
+        "eyebrow": "HOW WE WORK",
+        "title": "A Clear Process. From First Conversation to Final Launch.",
+        "ctaLabel": "Start your project",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Discover",
+            "description": "Understand your business, audience, goals, challenges, and requirements."
+          },
+          {
+            "number": "2",
+            "title": "Strategy",
+            "description": "Define site architecture, user journeys, functionality, and conversion goals."
+          },
+          {
+            "number": "3",
+            "title": "UX & Content",
+            "description": "Structure pages and content around what visitors need to understand and do."
+          },
+          {
+            "number": "4",
+            "title": "Design",
+            "description": "Turn the strategy into a distinctive, responsive visual experience."
+          },
+          {
+            "number": "5",
+            "title": "Development",
+            "description": "Build the approved experience using the appropriate technology."
+          },
+          {
+            "number": "6",
+            "title": "Test & QA",
+            "description": "Review functionality, responsiveness, accessibility, performance, and content."
+          },
+          {
+            "number": "7",
+            "title": "Launch",
+            "description": "Prepare the website for release and move it into production."
+          },
+          {
+            "number": "8",
+            "title": "Improve",
+            "description": "Continue optimizing as the business and its customers evolve."
+          }
+        ]
+      },
+      "solutions": {
+        "eyebrow": "WEBSITE SOLUTIONS",
+        "title": "The Right Website for Where Your Business Is Going",
+        "description": "Every website has different goals and requirements. Our solutions provide a starting point, then we tailor the scope around your content, functionality, integrations, and growth plans.",
+        "cta": {
+          "label": "Learn more"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "LAUNCH",
+            "tagline": "Small businesses establishing or refreshing their digital presence.",
+            "description": "Small businesses establishing or refreshing their digital presence.",
+            "features": [
+              "Business website",
+              "Responsive design",
+              "Core page templates",
+              "Contact/enquiry functionality",
+              "SEO foundations",
+              "Analytics setup",
+              "Launch support"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "GROWTH",
+            "tagline": "Businesses that need their website to actively support marketing and customer acquisition.",
+            "description": "Businesses that need their website to actively support marketing and customer acquisition.",
+            "features": [
+              "Expanded website architecture",
+              "Custom UX/UI",
+              "Landing pages",
+              "Conversion-focused journeys",
+              "Advanced forms",
+              "Marketing integrations",
+              "Analytics",
+              "Performance optimization"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "ADVANCED",
+            "tagline": "Businesses requiring sophisticated functionality, integrations, commerce, or more complex digital experiences.",
+            "description": "Businesses requiring sophisticated functionality, integrations, commerce, or more complex digital experiences.",
+            "features": [
+              "Advanced website architecture",
+              "eCommerce",
+              "Custom functionality",
+              "Third-party integrations",
+              "Multilingual experiences",
+              "Advanced optimization",
+              "Collaboration with SoftwareWOW where custom engineering is required"
+            ]
+          }
+        ]
+      },
+      "whatWeBuild": {
+        "eyebrow": "WHAT WE BUILD",
+        "titleBefore": "From Your First Website to Your Next Digital",
+        "titleAccent": "Growth Engine",
+        "items": [
+          {
+            "title": "Business Websites"
+          },
+          {
+            "title": "eCommerce Websites"
+          },
+          {
+            "title": "Website Redesigns"
+          },
+          {
+            "title": "Landing Pages"
+          },
+          {
+            "title": "Accessible Web Experiences"
+          },
+          {
+            "title": "Multilingual Websites"
+          },
+          {
+            "title": "Conversion Optimization"
+          },
+          {
+            "title": "Website Optimization"
+          }
+        ]
+      },
+      "whyWow": {
+        "eyebrow": "WHY WOW WEBSITES",
+        "title": "A Website Partner That Thinks Beyond Launch Day",
+        "description": "Your website is an ongoing business asset. We approach it with the same attention to strategy, usability, technology, and growth that you would expect from any other important part of your business.",
+        "items": [
+          {
+            "title": "Business-First Thinking",
+            "description": "Decisions connect back to business objectives."
+          },
+          {
+            "title": "Modern UX/UI",
+            "description": "Clear experiences built around real users."
+          },
+          {
+            "title": "Performance Conscious",
+            "description": "Speed and technical performance aren't afterthoughts."
+          },
+          {
+            "title": "SEO Foundations",
+            "description": "Search-friendly structure is considered during development."
+          },
+          {
+            "title": "Accessibility Mindset",
+            "description": "Inclusive experiences are part of the build standard."
+          },
+          {
+            "title": "Connected Expertise",
+            "description": "Access specialists beyond web development when your project requires them."
+          }
+        ]
+      }
+    },
+    "intelligence": {
+      "metadata": {
+        "title": "WOW Intelligence | AI Solutions & Automation",
+        "description": "AI assistants, predictive analytics, and workflow automation that sharpen decisions, reduce manual work, and accelerate results."
+      },
+      "aiSolutions": {
+        "eyebrow": "AI SOLUTIONS",
+        "titleBefore": "AI Solutions Designed Around",
+        "titleAccent": "Real",
+        "titleSuffix": "Business Needs",
+        "description": "You don't need AI everywhere. You need it in the right places. We design practical solutions around your customers, teams, workflows, and existing systems.",
+        "pillars": [
+          {
+            "number": "01",
+            "title": "AI Assistants & Chatbots",
+            "leadIn": "Give customers and teams answers when they need them.",
+            "body": "Create intelligent assistants that can help answer questions, guide customers, retrieve information, support internal teams, and automate common conversations.",
+            "applications": "Customer support · Lead qualification · Internal knowledge · FAQs · Service enquiries"
+          },
+          {
+            "number": "02",
+            "title": "Intelligent Automation",
+            "leadIn": "Take repetitive work off your team's plate.",
+            "body": "Connect tasks, systems, information, and triggers so routine processes can happen automatically while your team focuses on higher-value work.",
+            "applications": "Lead routing · Follow-ups · Data entry · Notifications · Document workflows · CRM updates"
+          },
+          {
+            "number": "03",
+            "title": "Business Intelligence & Predictive Insights",
+            "leadIn": "Turn business data into information you can actually use.",
+            "body": "Bring relevant information together, identify patterns, surface useful insights, and help decision-makers understand what may require attention.",
+            "applications": "Performance insights · Forecasting · Customer patterns · Reporting · Operational intelligence"
+          }
+        ]
+      },
+      "clientReviews": [
+        {
+          "id": 1,
+          "reviewText": "WOW Intelligence mapped our best automation opportunities quickly. From day one, their team delivered practical AI our staff uses every day.",
+          "authorName": "Marvin McKinney",
+          "authorRole": "Customer Experience Manager, eCommerce",
+          "rating": 5
+        },
+        {
+          "id": 2,
+          "reviewText": "Lead scoring moved off spreadsheets into one smart flow. We close more deals with less admin, and reps focus on selling well each day today.",
+          "authorName": "Wade Warren",
+          "authorRole": "Sales Manager, B2B Services",
+          "rating": 5
+        },
+        {
+          "id": 3,
+          "reviewText": "They connected CRM, chat, and support into one intelligence layer. Updates sync automatically so teams see the full customer story each day.",
+          "authorName": "Arlene McCoy",
+          "authorRole": "Founder, Bright Path Consulting",
+          "rating": 5
+        },
+        {
+          "id": 4,
+          "reviewText": "Predictive insights gave leadership visibility we lacked before. Decisions are faster now because recommendations use live data across team.",
+          "authorName": "Sophia Bennett",
+          "authorRole": "COO, Bennett Health Group",
+          "rating": 4
+        },
+        {
+          "id": 5,
+          "reviewText": "Automation removed repetitive tasks that consumed hrs each week. ROI showed in month one, and productivity keeps rising with their team now.",
+          "authorName": "Sarah Johnson",
+          "authorRole": "Founder, Green Earth Services",
+          "rating": 5
+        }
+      ],
+      "clientReviewCharLength": 140,
+      "flexibleStart": {
+        "eyebrow": "FLEXIBLE WAYS TO START",
+        "title": "Start With the AI Opportunity That Matters Most",
+        "description": "You don't need to transform your entire business at once. Start with a clear problem or opportunity, prove the value, and expand from there.",
+        "cta": {
+          "label": "Learn more"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "AI DISCOVERY",
+            "description": "Best for businesses that know they want to explore AI but aren't sure where to begin.",
+            "features": [
+              "AI opportunity assessment",
+              "Workflow review",
+              "Automation opportunities",
+              "Solution recommendations",
+              "Implementation roadmap"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "AI SOLUTION",
+            "description": "Best for businesses with a clear use case such as an AI assistant, workflow automation, or data intelligence solution.",
+            "features": [
+              "Everything in AI Discovery",
+              "Solution strategy",
+              "AI configuration/development",
+              "Workflow design",
+              "Integrations",
+              "Testing & implementation"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "AI TRANSFORMATION",
+            "description": "For organizations looking at multiple workflows, departments, systems, or longer-term AI adoption.",
+            "features": [
+              "Everything in AI Solutions",
+              "Multi-workflow automation",
+              "AI assistants",
+              "System integrations",
+              "Business intelligence",
+              "Custom AI solutions",
+              "Ongoing optimization"
+            ]
+          }
+        ]
+      },
+      "howWeWork": {
+        "eyebrow": "HOW WE WORK",
+        "titleBefore": "Start With the Problem. Then Apply the",
+        "titleAccent": "Intelligence.",
+        "description": "We don't begin by forcing an AI product into your business. We first understand what you're trying to improve, then determine the right combination of AI, automation, data, and integration.",
+        "steps": [
+          {
+            "step": "Step 01",
+            "title": "Discover",
+            "description": "Understand your business, workflows, systems, bottlenecks, and goals."
+          },
+          {
+            "step": "Step 02",
+            "title": "Identify",
+            "description": "Find high-value opportunities where AI or automation can make a meaningful difference."
+          },
+          {
+            "step": "Step 03",
+            "title": "Design",
+            "description": "Define the solution, workflow, integrations, data requirements, and human involvement."
+          },
+          {
+            "step": "Step 04",
+            "title": "Build & Connect",
+            "description": "Develop the solution and connect it with the appropriate business systems."
+          },
+          {
+            "step": "Step 05",
+            "title": "Test & Improve",
+            "description": "Validate workflows and refine the solution as usage, data, and business needs evolve."
+          }
+        ],
+        "ctaLabel": "Start with an AI consultation"
+      },
+      "practicalAi": {
+        "eyebrow": "PRACTICAL AI FOR REAL BUSINESS",
+        "titleBefore": "Put AI to Work for Your",
+        "titleAccent": "Business.",
+        "description": "Turn repetitive work into automated workflows, customer conversations into intelligent experiences, and business data into better decisions—with AI solutions built around how your business actually works.",
+        "primaryCta": "Explore AI Solutions",
+        "secondaryCta": "Talk to an AI Expert",
+        "workflowSteps": [
+          {
+            "title": "Customer Enquiry",
+            "caption": "New enquiry received from website or email"
+          },
+          {
+            "title": "AI Assistant",
+            "caption": "Analyze enquiry and generate a response"
+          },
+          {
+            "title": "CRM",
+            "caption": "Create or update customer record"
+          },
+          {
+            "title": "Team",
+            "caption": "Notify the right team member"
+          },
+          {
+            "title": "Follow-Up",
+            "caption": "Send follow-up message to customer"
+          },
+          {
+            "title": "Insights & Growth",
+            "caption": "Learn from outcomes and improve over time"
+          }
+        ]
+      },
+      "problem": {
+        "eyebrow": "PROBLEM",
+        "titleBefore": "Your Business Is Already Full of Work AI Can",
+        "titleAccent": "Help With",
+        "description": "Teams spend valuable time answering the same questions, moving information between systems, following up manually, searching for answers, and making decisions from scattered data.",
+        "contextLine": "Customer asks a question",
+        "withoutAiLabel": "Without AI",
+        "withAiLabel": "With AI",
+        "withoutSteps": [
+          "Employee checks information",
+          "Updates spreadsheet",
+          "Copies data into CRM",
+          "Sends follow-up",
+          "Notifies another team member",
+          "Technology that creates friction"
+        ],
+        "withSteps": [
+          "AI understands",
+          "responds",
+          "updates",
+          "routes",
+          "follows up"
+        ],
+        "footerSummary": "We identify repetitive, time-consuming, and data-heavy processes—and determine where AI and automation can make them simpler.",
+        "ctaLabel": "Find my AI opportunities"
+      },
+      "showcase": {
+        "eyebrow": "Built for real operations",
+        "titleBefore": "See intelligence working",
+        "titleAccent": "across your business",
+        "description": "From customer-facing assistants to internal automation, WOW Intelligence sits at the center of how modern teams capture demand, serve customers, and make decisions."
+      },
+      "testimonials": {
+        "eyebrow": "TESTIMONIALS",
+        "title": "Client Experiences",
+        "clients": [
+          {
+            "id": 1,
+            "reviewText": "WOW Intelligence mapped our best automation opportunities quickly. From day one, their team delivered practical AI our staff uses every day.",
+            "authorName": "Marvin McKinney",
+            "authorRole": "Customer Experience Manager, eCommerce",
+            "rating": 5
+          },
+          {
+            "id": 2,
+            "reviewText": "Lead scoring moved off spreadsheets into one smart flow. We close more deals with less admin, and reps focus on selling well each day today.",
+            "authorName": "Wade Warren",
+            "authorRole": "Sales Manager, B2B Services",
+            "rating": 5
+          },
+          {
+            "id": 3,
+            "reviewText": "They connected CRM, chat, and support into one intelligence layer. Updates sync automatically so teams see the full customer story each day.",
+            "authorName": "Arlene McCoy",
+            "authorRole": "Founder, Bright Path Consulting",
+            "rating": 5
+          },
+          {
+            "id": 4,
+            "reviewText": "Predictive insights gave leadership visibility we lacked before. Decisions are faster now because recommendations use live data across team.",
+            "authorName": "Sophia Bennett",
+            "authorRole": "COO, Bennett Health Group",
+            "rating": 4
+          },
+          {
+            "id": 5,
+            "reviewText": "Automation removed repetitive tasks that consumed hrs each week. ROI showed in month one, and productivity keeps rising with their team now.",
+            "authorName": "Sarah Johnson",
+            "authorRole": "Founder, Green Earth Services",
+            "rating": 5
+          }
+        ]
+      }
+    },
+    "accelerate": {
+      "metadata": {
+        "title": "WOW Accelerate | WOW Superagency",
+        "description": "Lead generation, sales funnels, CRM, and automation that turn opportunities into consistent revenue."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What does WOW Accelerate do?",
+          "answer": "WOW Accelerate helps businesses build and improve sales systems—lead generation, funnels, CRM, automation, and enablement—so opportunities move toward revenue with greater consistency."
+        },
+        {
+          "id": 2,
+          "question": "Can you help us generate leads?",
+          "answer": "Yes. We design prospecting, outreach, and campaign strategies aligned with your ideal customers, then connect them to capture and follow-up workflows."
+        },
+        {
+          "id": 3,
+          "question": "Can you set up or improve our CRM?",
+          "answer": "Yes. We configure pipelines, stages, data structure, integrations, and reporting so your team has one clear view of every opportunity."
+        },
+        {
+          "id": 4,
+          "question": "Can you automate our sales follow-up?",
+          "answer": "Yes. We build sequences, routing, notifications, and workflows that reduce manual admin while keeping outreach timely and personal where it matters."
+        },
+        {
+          "id": 5,
+          "question": "Do we need to replace our existing sales tools?",
+          "answer": "Not necessarily. We should first understand your current stack and determine whether it can be improved, integrated, or whether a different solution is genuinely needed."
+        },
+        {
+          "id": 6,
+          "question": "Can you help if we already generate plenty of leads?",
+          "answer": "Often yes. Many teams need better capture, qualification, nurture, and pipeline discipline—not more volume. We focus on where opportunities stall after interest is created."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Questions Before We",
+        "titleAccent": "Accelerate?",
+        "description": "Every sales operation is different. We start by understanding your current process before recommending what needs to change."
+      },
+      "flexibleStart": {
+        "eyebrow": "FLEXIBLE WAYS TO START",
+        "titleBefore": "Start Where Your Sales System Needs It",
+        "titleAccent": "Most",
+        "description": "Fix one critical bottleneck or build a more connected revenue system. We'll recommend the right scope around your goals, team, tools, and current sales process.",
+        "cta": {
+          "label": "Learn more"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "SALES FOUNDATION",
+            "description": "Best for businesses that need more structure around their existing sales process.",
+            "features": [
+              "Sales process audit",
+              "Pipeline strategy",
+              "CRM setup/optimization",
+              "Lead stages",
+              "Basic automation",
+              "Sales reporting foundations"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "GROWTH ENGINE",
+            "description": "Best for businesses ready to create a more consistent acquisition and sales process.",
+            "features": [
+              "Everything in Sales Foundation",
+              "Lead generation",
+              "Outbound campaigns",
+              "Sales funnels",
+              "Follow-up automation",
+              "Sales enablement",
+              "Performance reporting"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "REVENUE SYSTEM",
+            "description": "Best for growing businesses that need a more sophisticated, integrated sales operation.",
+            "features": [
+              "Multi-channel lead generation",
+              "Advanced CRM architecture",
+              "Complex automation",
+              "Sales integrations",
+              "Pipeline optimization",
+              "Reporting and intelligence",
+              "Cross-division solutions"
+            ]
+          }
+        ]
+      },
+      "framework": {
+        "eyebrow": "BEYOND THE WEBSITE",
+        "titleBefore": "Sales Growth Is a System, Not a",
+        "titleAccent": "Single Tactic",
+        "headerDescription": "Generating leads is only the beginning. Sustainable growth comes from connecting every stage of the journey and continuously improving how opportunities move toward revenue.",
+        "headerCtaLabel": "Build my revenue engine",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Attract",
+            "description": "Find and reach potential customers."
+          },
+          {
+            "id": "02",
+            "title": "Capture",
+            "description": "Turn interest into identifiable opportunities."
+          },
+          {
+            "id": "03",
+            "title": "Qualify",
+            "description": "Focus attention on the right prospects."
+          },
+          {
+            "id": "04",
+            "title": "Nurture",
+            "description": "Build trust and maintain momentum."
+          },
+          {
+            "id": "05",
+            "title": "Convert",
+            "description": "Move qualified opportunities toward a decision."
+          },
+          {
+            "id": "06",
+            "title": "Retain & Expand",
+            "description": "Continue building customer value after the initial sale."
+          }
+        ]
+      },
+      "hero": {
+        "eyebrow": "BUILD A BETTER SALES ENGINE",
+        "titleBefore": "Turn More Opportunities Into",
+        "titleAccent": "Revenue.",
+        "description": "Build a smarter, more consistent sales system with lead generation, optimized funnels, CRM, automation, and sales enablement designed around how your business sells.",
+        "primaryCta": "Start a conversation"
+      },
+      "howWeWork": {
+        "eyebrow": "HOW WE WORK",
+        "titleBefore": "We Start With How You Sell",
+        "titleAccent": "Today",
+        "description": "Before recommending tools, campaigns, or automation, we look at your existing sales journey to understand what's working, where opportunities are getting stuck, and what needs to change.",
+        "featuredStep": "Step 03",
+        "steps": [
+          {
+            "step": "Step 01",
+            "title": "Diagnose",
+            "description": "Review your sales process, pipeline, tools, lead sources, and bottlenecks."
+          },
+          {
+            "step": "Step 02",
+            "title": "Design",
+            "description": "Define the improved sales journey, stages, responsibilities, systems, and automation."
+          },
+          {
+            "step": "Step 03",
+            "title": "Build",
+            "description": "Implement the funnels, CRM structure, workflows, campaigns, and supporting assets."
+          },
+          {
+            "step": "Step 04",
+            "title": "Launch",
+            "description": "Put the new system into operation and align the appropriate team members."
+          },
+          {
+            "step": "Step 05",
+            "title": "Optimize",
+            "description": "Use pipeline and performance data to identify opportunities for improvement."
+          }
+        ],
+        "ctaLabel": "Start with an AI consultation"
+      },
+      "problem": {
+        "eyebrow": "PROBLEM VS SOLUTION",
+        "titleBefore": "More Leads Won't Fix a Broken",
+        "titleAccent": "Sales Process",
+        "titleSuffix": "",
+        "description": "Many businesses don't necessarily have a lead problem. They have gaps between generating interest, following up, managing opportunities, and turning those opportunities into customers.",
+        "leftContextLine": "100 Prospects",
+        "rightContextLine": "Customer asks a question",
+        "withoutAiLabel": "Leaky Pipeline",
+        "withAiLabel": "CONNECTED PIPELINE",
+        "withoutSteps": [
+          "Leads aren't captured consistently",
+          "Follow-ups happen too late",
+          "Opportunities aren't properly tracked",
+          "Prospects go cold",
+          "Lost Revenue"
+        ],
+        "withSteps": [
+          "Generate",
+          "Capture",
+          "Qualify",
+          "Nurture",
+          "Sell",
+          "Measure"
+        ],
+        "footerSummary": "WOW Accelerate helps connect the people, processes, and systems behind your sales operation so opportunities can move forward with greater consistency.",
+        "ctaLabel": "Fix my sales process"
+      },
+      "salesTools": [
+        {
+          "id": 1,
+          "name": "Salesforce"
+        },
+        {
+          "id": 2,
+          "name": "Zapier"
+        },
+        {
+          "id": 3,
+          "name": "Make",
+          "color": "#6D00CC"
+        },
+        {
+          "id": 4,
+          "name": "n8n",
+          "color": "#EA4B71"
+        },
+        {
+          "id": 5,
+          "name": "monday.com"
+        },
+        {
+          "id": 6,
+          "name": "Trello"
+        },
+        {
+          "id": 7,
+          "name": "ClickUp",
+          "color": "#7B68EE"
+        },
+        {
+          "id": 8,
+          "name": "HubSpot"
+        },
+        {
+          "id": 9,
+          "name": "Pipedrive",
+          "color": "#017737"
+        }
+      ],
+      "services": {
+        "eyebrow": "SERVICES",
+        "titleBefore": "Everything your sales engine needs to",
+        "titleAccent": "perform",
+        "items": [
+          {
+            "title": "Lead Generation"
+          },
+          {
+            "title": "Appointment Setting & Outreach"
+          },
+          {
+            "title": "Sales Funnel Development"
+          },
+          {
+            "title": "Lead Qualification & Nurturing"
+          },
+          {
+            "title": "CRM Setup & Optimization"
+          },
+          {
+            "title": "Sales Automation"
+          },
+          {
+            "title": "Sales Analytics & Reporting"
+          },
+          {
+            "title": "Sales Process Optimization"
+          }
+        ]
+      },
+      "solutions": {
+        "eyebrow": "SOLUTIONS",
+        "title": "Build the System Behind Your Sales ",
+        "accentTitle": "Growth",
+        "description": "From generating opportunities to managing pipelines and automating follow-up, we help strengthen the systems your team relies on to turn interest into revenue.",
+        "items": [
+          {
+            "title": "Lead Generation & Outbound",
+            "description": "Reach ideal prospects, spark conversations, and create a steady flow of opportunities."
+          },
+          {
+            "title": "Sales Funnels & Conversion",
+            "description": "Turn more prospects into customers with smarter funnels and optimized conversion journeys."
+          },
+          {
+            "title": "CRM & Sales Systems",
+            "description": "Bring customer data, sales activities, and pipeline management into one connected system."
+          },
+          {
+            "title": "Sales Automation & Enablement",
+            "description": "Equip your sales team with smarter tools, automated workflows, and better selling processes."
+          }
+        ]
+      },
+      "stats": {
+        "heading": "Join in the journey",
+        "bodyParagraph": "From CRM platforms and prospecting tools to automation and analytics, we help businesses connect the technology behind their sales operations—making it easier to manage leads, streamline workflows, and track opportunities.",
+        "stats": [
+          {
+            "value": 78,
+            "label": "",
+            "suffix": "%",
+            "description": "of buyers choose the company that responds first."
+          },
+          {
+            "value": 50,
+            "label": "",
+            "suffix": "%",
+            "description": "of leads may never receive proper follow-up."
+          },
+          {
+            "value": 30,
+            "label": "",
+            "suffix": "%",
+            "description": "of sales time can be lost to repetitive administrative work."
+          }
+        ]
+      }
+    },
+    "social": {
+      "metadata": {
+        "title": "WOW Social | Social Media Strategy & Community Growth",
+        "description": "Create social strategies, ads, and influencer campaigns that convert engagement into sales."
+      },
+      "approach": {
+        "eyebrow": "OUR APPROACH",
+        "titleBefore": "Social Growth Is More Than ",
+        "titleAccent": "a Great Post.",
+        "description": "The strongest social presence connects the right message, the right audience, consistent engagement, and ongoing learning. We bring those pieces together into a connected approach.",
+        "ctaLabel": "Start a Conversation",
+        "steps": [
+          {
+            "id": 1,
+            "title": "Strategy",
+            "description": "Clear goals, audience understanding, content pillars, and channel direction"
+          },
+          {
+            "id": 2,
+            "title": "Create",
+            "description": "Platform-ready content, storytelling, and compelling campaign creative"
+          },
+          {
+            "id": 3,
+            "title": "Publish",
+            "description": "Consistent distribution and scheduling around an intentional content calendar"
+          },
+          {
+            "id": 4,
+            "title": "Engage",
+            "description": "Conversations, community interaction, and stronger audience relationships"
+          },
+          {
+            "id": 5,
+            "title": "Optimize",
+            "description": "Performance insights that inform future content and campaign decisions"
+          }
+        ],
+        "footerLine": "Every post has a purpose. Every interaction is an opportunity to build a stronger connection."
+      },
+      "challenge": {
+        "eyebrow": "THE CHALLENGE",
+        "titleBefore": "Posting More ",
+        "titleAccent": "Isn’t the Same",
+        "titleAfter": " as Growing More.",
+        "description": "A busy social feed doesn’t automatically create an engaged audience. Without a clear strategy, consistent creative direction, and meaningful engagement, even great content can get lost in the scroll.",
+        "before": {
+          "label": "Without a Strategy",
+          "caption": "Random posts, inconsistent branding, unclear goals, limited engagement, and disconnected results.",
+          "alt": "Disorganized social feed examples without strategy"
+        },
+        "after": {
+          "labelBefore": "With",
+          "labelAfter": "Social",
+          "caption": "Purposeful content, consistent storytelling, audience engagement, campaign planning, and ongoing performance optimization.",
+          "alt": "Cohesive WOW Social content grid"
+        },
+        "ctaLabel": "Build My Social Strategy"
+      },
+      "clientResults": {
+        "eyebrow": "CLIENT RESULTS",
+        "titleBefore": "Proven success",
+        "titleAccent": "satisfied clients",
+        "description": "We believe social media should be measured by more than how good the feed looks. The right metrics help connect content performance, audience engagement, and business objectives.",
+        "stats": [
+          {
+            "value": 100,
+            "suffix": "+",
+            "label": "Reach"
+          },
+          {
+            "value": 5,
+            "suffix": "+",
+            "label": "Engagement"
+          },
+          {
+            "value": 4.9,
+            "suffix": "",
+            "label": "Conversions",
+            "isDecimal": true
+          }
+        ]
+      },
+      "creativeTools": {
+        "bodyParagraph": "Different platforms serve different audiences and business goals. We help select the right channels, creative formats, and management tools for your social strategy."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Which social media platforms do you manage?",
+          "answer": "We support the platforms that fit your audience and goals—commonly Instagram, Facebook, LinkedIn, TikTok, YouTube, Pinterest, and X—with strategy tailored to each channel."
+        },
+        {
+          "id": 2,
+          "question": "Can you create content for our business?",
+          "answer": "Yes. We produce social graphics, short-form video, campaign creative, and creator-style content aligned with your brand voice and platform requirements."
+        },
+        {
+          "id": 3,
+          "question": "Do you offer social media management?",
+          "answer": "Yes. Management includes content calendars, publishing, community engagement, and reporting based on the scope we agree with your team."
+        },
+        {
+          "id": 4,
+          "question": "Can you run paid social advertising campaigns?",
+          "answer": "Yes. We plan, build, and optimize paid campaigns across major platforms, including audience targeting, creative testing, and performance reviews."
+        },
+        {
+          "id": 5,
+          "question": "How often will you post on our accounts?",
+          "answer": "Posting frequency depends on the selected service package, platforms, content requirements, and agreed strategy."
+        },
+        {
+          "id": 6,
+          "question": "Do you work with influencers and content creators?",
+          "answer": "Yes. We can support creator collaborations, UGC-style campaigns, and influencer partnerships as part of a broader social strategy."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Everything You Want to Know About ",
+        "titleAccent": "WOW Social.",
+        "description": "From content creation and platform management to advertising and reporting, here’s what to expect when working with us."
+      },
+      "flexibleStart": {
+        "eyebrow": "OUR PACKAGES",
+        "titleBefore": "Social Support That Fits Your ",
+        "titleAccent": "Ambitions.",
+        "description": "Whether you’re establishing your presence, building momentum, or scaling campaigns across platforms, we can shape a social media engagement around your business priorities.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FOUNDATION",
+            "title": "Social Essentials",
+            "description": "For businesses that need a more consistent and professional social presence.",
+            "features": [
+              "Social strategy foundation",
+              "Content calendar",
+              "Branded social graphics",
+              "Publishing support",
+              "Basic performance reporting"
+            ],
+            "ctaLabel": "Get Started"
+          },
+          {
+            "id": 2,
+            "badge": "GROWTH",
+            "title": "Social Growth",
+            "description": "For businesses ready to create more engaging content and grow their community.",
+            "features": [
+              "Multi-platform strategy",
+              "Expanded content production",
+              "Reels and short-form creative",
+              "Community engagement support",
+              "Monthly optimization"
+            ],
+            "ctaLabel": "Build My Brand"
+          },
+          {
+            "id": 3,
+            "badge": "PARTNERSHIP",
+            "title": "Social Performance",
+            "description": "For businesses looking for integrated organic, paid, and campaign support.",
+            "features": [
+              "Integrated social strategy",
+              "Paid social campaigns",
+              "Creative testing",
+              "Creator collaboration support",
+              "Performance reviews"
+            ],
+            "ctaLabel": "Talk to Our Team"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Need a different combination of services?",
+          "description": "We can tailor content, management, advertising, and creator support around your actual priorities.",
+          "ctaLabel": "Request a Creative Consultation"
+        }
+      },
+      "galleryStaticImages": [
+        {
+          "alt": "Social creative showcase"
+        },
+        {
+          "alt": "Campaign visual grid"
+        },
+        {
+          "alt": "Brand mockup in feed"
+        },
+        {
+          "alt": "Lifestyle brand social"
+        },
+        {
+          "alt": "Story-style social content"
+        },
+        {
+          "alt": "Paid social creative"
+        }
+      ],
+      "portfolio": {
+        "eyebrow": "SOCIAL MEDIA",
+        "titleBefore": "Content Worth ",
+        "titleAccent": "Stopping the Scroll For.",
+        "description": "Every brand has a story worth sharing. We bring those stories to life through creative social content, engaging campaigns, and platform-ready experiences designed to capture attention and encourage interaction.",
+        "ctaLabel": "Explore Our Creative Work",
+        "filters": [
+          {
+            "label": "ALL",
+            "slug": "ALL"
+          },
+          {
+            "label": "SOCIAL POSTS",
+            "slug": "SOCIAL_POSTS"
+          },
+          {
+            "label": "SHORT FORM VIDEOS",
+            "slug": "SHORT_FORM_VIDEOS"
+          },
+          {
+            "label": "CAMPAIGNS",
+            "slug": "CAMPAIGNS"
+          },
+          {
+            "label": "CREATOR CONTENT",
+            "slug": "CREATOR_CONTENT"
+          }
+        ],
+        "projects": [
+          {
+            "id": 1,
+            "title": "CCG Breakthrough",
+            "industryLabel": "CONSULTING & PROFESSIONAL SERVICES",
+            "year": "2025",
+            "category": "CAMPAIGNS",
+            "alt": "CCG Breakthrough social campaign showcase"
+          },
+          {
+            "id": 2,
+            "title": "YoDoner",
+            "industryLabel": "FAST FOOD",
+            "year": "2024",
+            "category": "SOCIAL_POSTS",
+            "alt": "YoDoner social content grid"
+          },
+          {
+            "id": 3,
+            "title": "Inity",
+            "industryLabel": "COACHING & PERFORMANCE",
+            "year": "2025",
+            "category": "CREATOR_CONTENT",
+            "alt": "Inity social coaching content"
+          },
+          {
+            "id": 4,
+            "title": "Junaid The Tailor",
+            "industryLabel": "FASHION & APPAREL",
+            "year": "2026",
+            "category": "SHORT_FORM_VIDEOS",
+            "alt": "Junaid The Tailor social presence"
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "OUR PROCESS",
+        "title": "From First Idea to Lasting Engagement",
+        "ctaLabel": "Start My Social Journey",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Discover",
+            "description": "Understand your brand, audience, competitors, goals, and existing social presence."
+          },
+          {
+            "number": "2",
+            "title": "Plan",
+            "description": "Define the platform strategy, content pillars, campaign priorities, and publishing schedule."
+          },
+          {
+            "number": "3",
+            "title": "Create",
+            "description": "Develop content, visuals, copy, videos, and campaign assets for review."
+          },
+          {
+            "number": "4",
+            "title": "Launch",
+            "description": "Publish approved content, activate campaigns, and manage agreed engagement activities."
+          },
+          {
+            "number": "5",
+            "title": "Improve",
+            "description": "Review content performance, audience response, and campaign outcomes to refine the approach."
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "OUR SERVICES",
+        "titleBefore": "Everything You Need to Make ",
+        "titleAccent": "Social Work.",
+        "description": "From the first content idea to the conversations that follow, WOW Social brings strategy, creativity, advertising, and community management together to help your business build a stronger social presence.",
+        "ctaLabel": "Explore All Social Services",
+        "items": [
+          {
+            "id": 1,
+            "title": "Social Media Strategy & Management",
+            "description": "Channel strategy • Content calendars • Publishing • Account management • Reporting",
+            "alt": "Social media analytics on tablet"
+          },
+          {
+            "id": 2,
+            "title": "Social & Influencer Content Creation",
+            "description": "Reels • Short-form video • Social graphics • Creator campaigns • UGC-style content",
+            "alt": "Influencer content creation"
+          },
+          {
+            "id": 3,
+            "title": "Paid Social Advertising & Community Management",
+            "description": "Campaign setup • Audience targeting • Ad creative • Community engagement • Performance optimization",
+            "alt": "Paid social advertising creative"
+          }
+        ]
+      },
+      "hero": {
+        "titleBefore": "This is where content becomes",
+        "titleAccent": "community.",
+        "description": "Create social strategies, ads, and influencer campaigns that convert engagement into sales.",
+        "primaryCta": {
+          "label": "Start Growing Socially"
+        },
+        "secondaryCta": {
+          "label": "Book a Strategy Call"
+        },
+        "imageAlt": "Social media content and community mockup"
+      }
+    },
+    "host": {
+      "metadata": {
+        "title": "WOW Host | WOW Superagency",
+        "description": "Reliable hosting, domains, email, and security—your digital foundation in one place."
+      },
+      "essentialsServices": {
+        "eyebrow": "OUR SERVICES",
+        "titleBefore": "More Than Hosting. Your Digital ",
+        "titleAccent": "Essentials, Connected.",
+        "description": "A professional online presence requires more than server space. WOW Host brings together the services businesses need to establish, protect, and manage their digital foundation.",
+        "ctaLabel": "Explore Security Solutions",
+        "items": [
+          {
+            "id": 1,
+            "title": "Your Name. Your Digital Identity.",
+            "description": "Domain registration · Domain transfers · DNS configuration · Renewals",
+            "alt": "Domain extensions and registration"
+          },
+          {
+            "id": 2,
+            "title": "Professional Email for Your Business.",
+            "description": "Custom-domain email · Mailbox setup · Email configuration · Account management",
+            "alt": "Business email on custom domain"
+          },
+          {
+            "id": 3,
+            "title": "Protect What Keeps You Online.",
+            "description": "SSL/TLS · Backups · Access controls · CDN options · Security configurations",
+            "alt": "Security shield protecting online services"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What types of hosting does WOW Host offer?",
+          "answer": "We help businesses compare shared web hosting, VPS, dedicated servers, and cloud hosting options based on website requirements, traffic expectations, and technical needs."
+        },
+        {
+          "id": 2,
+          "question": "Can I register a domain through WOW Host?",
+          "answer": "Domain registration, transfers, DNS configuration, and renewals can be included as part of your hosting and digital foundation setup."
+        },
+        {
+          "id": 3,
+          "question": "Can you move my existing website to WOW Host?",
+          "answer": "Migration support can be coordinated as part of launch or transition planning, including testing and checks appropriate to your site and applications."
+        },
+        {
+          "id": 4,
+          "question": "Do hosting plans include business email?",
+          "answer": "Custom-domain email, mailbox setup, and account management can be configured alongside hosting when included in your agreed scope."
+        },
+        {
+          "id": 5,
+          "question": "Will my website have an SSL certificate?",
+          "answer": "SSL/TLS configuration can be included or offered as an option. Certificate type, installation, renewal, and management arrangements should be confirmed for each plan."
+        },
+        {
+          "id": 6,
+          "question": "Do you provide website backups?",
+          "answer": "Backup and recovery options can be discussed during planning so file, database, and configuration restoration aligns with your risk and uptime requirements."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Everything You Need to Know About ",
+        "titleAccent": "WOW Host.",
+        "description": "From choosing the right hosting environment to moving an existing website, here are answers to common questions."
+      },
+      "hero": {
+        "badgeTitle": "WEB HOSTING",
+        "titleBefore": "Power Your Online Presence With Hosting ",
+        "titleAccent": "Built for Growth.",
+        "description": "Your website, business email, and digital infrastructure deserve a dependable foundation. From domains and website hosting to cloud solutions, backups, and security, WOW Host brings your essential online services together.",
+        "primaryCta": "Explore Hosting Plans",
+        "secondaryCta": "Talk to a Hosting Expert",
+        "images": [
+          {
+            "alt": "Modern data center with server racks"
+          }
+        ]
+      },
+      "hostingSolutions": {
+        "eyebrow": "HOSTING SOLUTIONS",
+        "title": "The Right Hosting for Every Stage of Your Business.",
+        "description": "Whether you’re launching your first website, managing a growing online store, or running demanding applications, WOW! Host helps you choose an infrastructure solution that fits your needs.",
+        "services": [
+          {
+            "slug": "shared-web-hosting",
+            "title": "Shared Web Hosting",
+            "number": "01",
+            "description": "A practical starting point for business websites, blogs, and smaller online projects that don’t require dedicated server resources. Best suited for: Small websites and new businesses."
+          },
+          {
+            "slug": "vps-hosting",
+            "title": "VPS Hosting",
+            "number": "02",
+            "description": "Greater control and allocated virtual server resources for websites and applications with more demanding requirements. Best suited for: Growing websites and custom applications."
+          },
+          {
+            "slug": "dedicated-servers",
+            "title": "Dedicated Servers",
+            "number": "03",
+            "description": "Dedicated infrastructure for projects requiring greater control over server configuration, resources, and operating environments. Best suited for: Resource-intensive workloads."
+          },
+          {
+            "slug": "cloud-hosting",
+            "title": "Cloud Hosting",
+            "number": "04",
+            "description": "Flexible infrastructure options for businesses seeking adaptable resources and more sophisticated deployment environments. Best suited for: Scalable digital products and evolving workloads."
+          }
+        ]
+      },
+      "infrastructure": {
+        "eyebrow": "INFRASTRUCTURE",
+        "titleBefore": "A Stronger Foundation Behind ",
+        "titleAccent": "Every Website.",
+        "description": "Behind every website is an infrastructure environment that affects how it operates. We help businesses consider the essential building blocks of hosting—from resource allocation and connectivity to security and recoverability.",
+        "ctaLabel": "Discuss My Hosting Requirements",
+        "items": [
+          {
+            "title": "Server Resources",
+            "description": "Determines the computing and storage capacity available to the website or application"
+          },
+          {
+            "title": "Domain & DNS",
+            "description": "Connects visitors to the correct online services"
+          },
+          {
+            "title": "Security",
+            "description": "Helps reduce exposure through encryption, access controls, and configuration practices"
+          },
+          {
+            "title": "Backups",
+            "description": "Supports recovery when files, databases, or configurations need restoration"
+          },
+          {
+            "title": "CDN & Delivery",
+            "description": "Can help distribute content more efficiently to geographically dispersed visitors"
+          },
+          {
+            "title": "Monitoring",
+            "description": "Helps identify performance and availability issues when monitoring is included"
+          }
+        ]
+      },
+      "packages": {
+        "eyebrow": "OUR PACKAGES",
+        "titleBefore": "Hosting Support That Fits Your ",
+        "titleAccent": "Requirements.",
+        "description": "Whether you’re launching a first website, scaling traffic, or planning complex infrastructure, we can shape a hosting engagement around your technical and business priorities.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "ESSENTIAL",
+            "title": "Web Hosting",
+            "description": "For small business websites, blogs, and new online projects.",
+            "features": [
+              "Shared hosting resources",
+              "Website storage",
+              "Domain connection",
+              "SSL/TLS configuration",
+              "Optional email and backups"
+            ],
+            "ctaLabel": "Explore Web Hosting"
+          },
+          {
+            "id": 2,
+            "badge": "ADVANCED",
+            "title": "VPS Hosting",
+            "description": "For growing websites and applications requiring greater resource control.",
+            "features": [
+              "Virtual server resources",
+              "Configurable environments",
+              "Expanded resource options",
+              "Security configuration",
+              "Optional management services"
+            ],
+            "ctaLabel": "Explore VPS Hosting"
+          },
+          {
+            "id": 3,
+            "badge": "CUSTOM",
+            "title": "Cloud & Dedicated",
+            "description": "For businesses with more complex infrastructure and deployment requirements.",
+            "features": [
+              "Dedicated or cloud resources",
+              "Custom infrastructure planning",
+              "Scalability options",
+              "Backup and recovery planning",
+              "Agreed technical support"
+            ],
+            "ctaLabel": "Request a Quote"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Not sure which hosting environment you need?",
+          "description": "Tell us about your website, expected traffic, and technical requirements. We’ll help you compare the available options.",
+          "ctaLabel": "Get Hosting Advice"
+        }
+      },
+      "problem": {
+        "eyebrow": "THE CHALLENGE",
+        "titleBefore": "Your Business Shouldn't Be Held Back by Its",
+        "titleAccent": "Hosting.",
+        "titleSuffix": "",
+        "description": "Slow websites, complicated management, unreliable configurations, and disconnected services can make maintaining your online presence harder than it needs to be.",
+        "withoutAiLabel": "When Hosting Gets Complicated",
+        "withAiLabel": "When Everything Is Connected",
+        "leftContextLine": "Customer asks a question",
+        "rightContextLine": "Customer asks a question",
+        "withoutSteps": [
+          "Scattered services",
+          "Confusing dashboards",
+          "Resource limitations",
+          "Unclear backups",
+          "Difficult troubleshooting"
+        ],
+        "withSteps": [
+          "Clearer management",
+          "Appropriately selected infrastructure",
+          "Organized essential services",
+          "Support for ongoing maintenance"
+        ],
+        "footerSummary": "Your infrastructure should support your business—not become another problem to manage.",
+        "ctaLabel": "Find My Hosting Solution"
+      },
+      "process": {
+        "eyebrow": "OUR PROCESS",
+        "title": "From Setup to Ongoing Support.",
+        "ctaLabel": "Talk to a Hosting Expert",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Assess",
+            "description": "Understand your website, application, expected traffic, storage needs, and technical requirements."
+          },
+          {
+            "number": "2",
+            "title": "Recommend",
+            "description": "Identify the hosting environment and supporting services that best match your needs."
+          },
+          {
+            "number": "3",
+            "title": "Configure",
+            "description": "Set up the agreed hosting environment, domains, email, and relevant security options."
+          },
+          {
+            "number": "4",
+            "title": "Launch or Migrate",
+            "description": "Coordinate deployment or migration, with testing and checks appropriate to the project."
+          },
+          {
+            "number": "5",
+            "title": "Maintain",
+            "description": "Provide the monitoring, maintenance, and support included in your selected service agreement."
+          }
+        ]
+      },
+      "tools": {
+        "bodyParagraph": "Hosting should be manageable with tools suited to your website and technical requirements. Depending on the environment, hosting solutions may involve established control panels, web server software, and content management platforms.",
+        "icons": [
+          {
+            "id": 1,
+            "name": "Cloud"
+          },
+          {
+            "id": 2,
+            "name": "cPanel"
+          },
+          {
+            "id": 3,
+            "name": "Plesk"
+          },
+          {
+            "id": 4,
+            "name": "Linux"
+          },
+          {
+            "id": 5,
+            "name": "Security"
+          },
+          {
+            "id": 6,
+            "name": "Nginx"
+          },
+          {
+            "id": 7,
+            "name": "WordPress"
+          }
+        ]
+      }
+    },
+    "impact": {
+      "metadata": {
+        "title": "WOW Impact | WOW Superagency",
+        "description": "Build your personal brand, thought leadership, and professional presence with WOW Impact."
+      },
+      "approach": {
+        "eyebrow": "OUR APPROACH",
+        "titleBefore": "Influence Begins With ",
+        "titleAccent": "Clarity.",
+        "description": "A meaningful personal brand is built through connected elements. We help align your identity, message, visibility, and credibility so your professional presence reflects the value you bring.",
+        "ctaLabel": "Build My Personal Brand",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Identity",
+            "description": "Define your values, strengths, expertise, audience, and positioning"
+          },
+          {
+            "id": "02",
+            "title": "Voice",
+            "description": "Develop the message, perspective, and communication style that sound like you"
+          },
+          {
+            "id": "03",
+            "title": "Visibility",
+            "description": "Build a consistent presence across relevant professional channels"
+          },
+          {
+            "id": "04",
+            "title": "Credibility",
+            "description": "Demonstrate expertise through useful content, experience, and authentic evidence"
+          },
+          {
+            "id": "05",
+            "title": "Opportunity",
+            "description": "Create clearer pathways to conversations, collaborations, speaking, and business opportunities"
+          }
+        ]
+      },
+      "challenge": {
+        "eyebrow": "THE CHALLENGE",
+        "titleBefore": "Being Great at What You Do Isn’t Always Enough to ",
+        "titleAccent": "Be Recognized.",
+        "titleAfter": "",
+        "description": "You may have valuable expertise, a compelling story, and years of experience. But without a clear personal brand, the people who could benefit from your knowledge may never discover it.",
+        "before": {
+          "label": "When Your Expertise Stays Hidden",
+          "caption": "An unclear professional identity, inconsistent messaging, limited visibility, and missed opportunities to share your perspective.",
+          "alt": "Professional overwhelmed by disorganized workspace"
+        },
+        "after": {
+          "label": "When Your Personal Brand Has Direction",
+          "caption": "A distinctive professional story, consistent communication, stronger visibility, and a clearer way for people to understand your value.",
+          "alt": "Professional with clear personal brand at organized workspace"
+        },
+        "ctaLabel": "Define My Personal Brand"
+      },
+      "channels": {
+        "bodyParagraph": "The right professional presence isn’t about being everywhere. It’s about choosing the channels and formats where your ideas can reach relevant audiences and support your goals."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What is personal branding?",
+          "answer": "Personal branding is the intentional presentation of your professional identity—how you communicate your expertise, values, and perspective so the right audiences understand your value."
+        },
+        {
+          "id": 2,
+          "question": "Who is WOW Impact for?",
+          "answer": "WOW Impact supports founders, executives, experts, and speakers who want a clearer, more visible professional presence aligned with their goals."
+        },
+        {
+          "id": 3,
+          "question": "Do I need a personal brand if I already have a business brand?",
+          "answer": "Business and personal brands can work together. A personal brand helps people connect with the human perspective behind your organization, especially for leadership, expertise, and trust."
+        },
+        {
+          "id": 4,
+          "question": "Can you help with LinkedIn and other professional profiles?",
+          "answer": "Yes. Profile optimization, biography development, and platform-specific guidance can be included based on your agreed scope."
+        },
+        {
+          "id": 5,
+          "question": "Do you create thought leadership content?",
+          "answer": "Thought leadership services can include editorial planning, article development, professional posts, messaging, and content guidance based on your expertise."
+        },
+        {
+          "id": 6,
+          "question": "Can you help me prepare for speaking engagements or interviews?",
+          "answer": "Speaking and media support can include positioning, media kits, interview preparation, and presentation coaching aligned with your personal brand."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Questions About Building Your ",
+        "titleAccent": "Personal Brand?",
+        "description": "Whether you’re starting from scratch or refining an established professional presence, here’s what to know before working with WOW Impact."
+      },
+      "hero": {
+        "badgeTitle": "PERSONAL BRANDING",
+        "title": "Your Story. Your Voice. Your Impact.",
+        "description": "You have the experience, ideas, and ambition. Let’s make sure the world sees them. From personal branding and thought leadership to reputation and media presence, WOW Impact helps you build a professional identity that reflects who you are and where you want to go.",
+        "primaryCta": "Build My Personal Brand",
+        "secondaryCta": "Explore Our Services",
+        "images": [
+          {
+            "alt": "Personal branding magazine cover ASCEND"
+          }
+        ]
+      },
+      "packages": {
+        "eyebrow": "OUR PACKAGES",
+        "titleBefore": "The Right Support for Your ",
+        "titleAccent": "Next Chapter.",
+        "description": "Whether you’re defining your professional identity, becoming more visible in your industry, or developing a long-term thought leadership presence, we can tailor an engagement around your ambitions.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FOUNDATION",
+            "title": "Personal Brand Essentials",
+            "description": "For professionals who want a clear and consistent personal brand foundation.",
+            "features": [
+              "Personal brand discovery",
+              "Professional positioning",
+              "Personal brand narrative",
+              "Biography development",
+              "Profile recommendations"
+            ],
+            "ctaLabel": "Get Started"
+          },
+          {
+            "id": 2,
+            "badge": "GROWTH",
+            "title": "Authority Builder",
+            "description": "For founders, executives, and experts ready to develop a more visible professional voice.",
+            "features": [
+              "Expanded brand strategy",
+              "Profile optimization",
+              "Thought leadership planning",
+              "Content direction",
+              "Professional visibility support"
+            ],
+            "ctaLabel": "Build My Authority"
+          },
+          {
+            "id": 3,
+            "badge": "PARTNERSHIP",
+            "title": "Executive Influence",
+            "description": "For leaders seeking an ongoing, coordinated personal brand and communications partnership.",
+            "features": [
+              "Personal brand direction",
+              "Executive communications",
+              "Thought leadership content",
+              "Media and speaker positioning",
+              "Ongoing strategic support"
+            ],
+            "ctaLabel": "Request a Quote"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Your story doesn’t fit into a standard package?",
+          "description": "Tell us about your goals, audience, and professional ambitions. We’ll help you shape a personal brand engagement that fits.",
+          "ctaLabel": "Request a Personal Brand Consultation"
+        }
+      },
+      "process": {
+        "eyebrow": "OUR PROCESS",
+        "titleBefore": "Your Story, Shaped With ",
+        "titleAccent": "Purpose.",
+        "ctaLabel": "Start My Personal Brand Journey",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Discover",
+            "description": "Explore your background, experience, strengths, goals, audience, and professional aspirations."
+          },
+          {
+            "number": "2",
+            "title": "Position",
+            "description": "Define your personal brand direction, differentiators, core messages, and areas of expertise."
+          },
+          {
+            "number": "3",
+            "title": "Develop",
+            "description": "Create your brand narrative, visual assets, profiles, and agreed communication materials."
+          },
+          {
+            "number": "4",
+            "title": "Activate",
+            "description": "Apply your personal brand across selected platforms, content, media, or speaking opportunities."
+          },
+          {
+            "number": "5",
+            "title": "Evolve",
+            "description": "Review your professional presence, refine messaging, and adapt the strategy as your goals develop."
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "OUR SERVICES",
+        "titleBefore": "Everything You Need to Build a Powerful ",
+        "titleAccent": "Professional Presence.",
+        "description": "From defining who you are to communicating your expertise and expanding your visibility, WOW Impact brings personal brand strategy, storytelling, content, and professional presence together.",
+        "items": [
+          {
+            "index": "01",
+            "title": "Personal Branding",
+            "tagline": "Build a Brand That’s Unmistakably You.",
+            "description": "Personal brand strategy · Positioning · Professional biography · Visual identity · Profile development",
+            "button": "Explore"
+          },
+          {
+            "index": "02",
+            "title": "Thought Leadership",
+            "tagline": "Turn Your Expertise Into a Recognizable Voice.",
+            "description": "Thought leadership strategy · Editorial planning · Articles · Professional content · Executive communications",
+            "button": "Explore"
+          },
+          {
+            "index": "03",
+            "title": "Reputation & Visibility",
+            "tagline": "Shape How You’re Seen and Remembered.",
+            "description": "Reputation strategy · Online presence review · Profile optimization · Professional visibility · Communications guidance",
+            "button": "Explore"
+          },
+          {
+            "index": "04",
+            "title": "Speaking & Media Presence",
+            "tagline": "Make Your Voice Count Beyond the Screen.",
+            "description": "Speaker positioning · Media kits · Interview preparation · Speaking content · Presentation coaching",
+            "button": "Explore"
+          }
+        ]
+      },
+      "work": {
+        "eyebrow": "OUR WORK",
+        "titleBefore": "Every Person Has a Story ",
+        "titleAccent": "Worth Telling.",
+        "description": "A strong personal brand doesn’t make everyone look the same. It brings forward what makes each person distinctive—their perspective, expertise, values, and professional ambitions.",
+        "ctaLabel": "Explore Personal Branding Solutions",
+        "filters": [
+          {
+            "label": "ALL",
+            "slug": "ALL"
+          },
+          {
+            "label": "FOUNDERS",
+            "slug": "FOUNDERS"
+          },
+          {
+            "label": "EXECUTIVES",
+            "slug": "EXECUTIVES"
+          },
+          {
+            "label": "EXPERTS",
+            "slug": "EXPERTS"
+          },
+          {
+            "label": "SPEAKERS",
+            "slug": "SPEAKERS"
+          }
+        ],
+        "cards": [
+          {
+            "id": 1,
+            "category": "FOUNDERS",
+            "title": "The Founder",
+            "description": "An identity built around vision, entrepreneurship, and leadership.",
+            "bullets": "Personal positioning · Founder story · Professional content"
+          },
+          {
+            "id": 2,
+            "category": "EXECUTIVES",
+            "title": "The Executive",
+            "description": "A professional presence that communicates leadership, credibility, and perspective.",
+            "bullets": "Executive profile · Leadership narrative · Reputation"
+          },
+          {
+            "id": 3,
+            "category": "EXPERTS",
+            "title": "The Expert",
+            "description": "A recognizable voice built around specialist knowledge and useful insights.",
+            "bullets": "Thought leadership · Content strategy · Expert positioning"
+          },
+          {
+            "id": 4,
+            "category": "SPEAKERS",
+            "title": "The Speaker",
+            "description": "A compelling public-facing identity for speaking, interviews, and professional visibility.",
+            "bullets": "Speaker profile · Media kit · Presentation identity"
+          }
+        ]
+      }
+    },
+    "events": {
+      "metadata": {
+        "title": "WOW Events | WOW Superagency",
+        "description": "Corporate conferences, brand launches, networking, and hybrid events—experiences that connect people and leave a lasting impression."
+      },
+      "approach": {
+        "eyebrow": "OUR APPROACH",
+        "titleBefore": "Every Great Experience Starts With a ",
+        "titleAccent": "Purpose.",
+        "description": "A successful event is built through connected elements. We help align your vision, creative direction, logistics, and guest experience so every detail supports the outcome you want.",
+        "ctaLabel": "Plan Your Event",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Imagine",
+            "description": "Define the purpose, audience, objectives, and creative vision behind the event."
+          },
+          {
+            "id": "02",
+            "title": "Design",
+            "description": "Shape the visual identity, atmosphere, content, and guest experience."
+          },
+          {
+            "id": "03",
+            "title": "Produce",
+            "description": "Coordinate the production elements, logistics, suppliers, and delivery plan."
+          },
+          {
+            "id": "04",
+            "title": "Connect",
+            "description": "Create opportunities for attendees to participate, engage, and build relationships."
+          },
+          {
+            "id": "05",
+            "title": "Amplify",
+            "description": "Extend the value of the event through content, follow-up, and post-event review."
+          }
+        ]
+      },
+      "challenge": {
+        "eyebrow": "THE CHALLENGE",
+        "titleBefore": "A Great Event Takes More Than a ",
+        "titleAccent": "Great Idea.",
+        "titleSuffix": "",
+        "description": "Behind every memorable experience are countless decisions, moving parts, and details. Without a clear plan, even an exciting event concept can become complicated, inconsistent, or difficult to execute.",
+        "leftContextLine": "",
+        "rightContextLine": "",
+        "withoutAiLabel": "When Planning Is Disconnected",
+        "withAiLabel": "When Everything Comes Together",
+        "withoutSteps": [
+          "Unclear priorities",
+          "Disconnected vendors",
+          "Inconsistent communication",
+          "Last-minute changes",
+          "Limited visibility",
+          "Experience that feels fragmented"
+        ],
+        "withSteps": [
+          "A clear event vision",
+          "Coordinated planning",
+          "Consistent creative direction",
+          "Thoughtful guest experiences",
+          "Organized execution"
+        ],
+        "footerSummary": "",
+        "ctaLabel": "Let's Plan Your Event"
+      },
+      "clientReviews": [
+        {
+          "id": 1,
+          "name": "Wade Warren",
+          "position": "Product Designer",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Feb 03, 2024"
+        },
+        {
+          "id": 2,
+          "name": "Marvin McKinney",
+          "position": "Manager at Lattice",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Feb 10, 2024"
+        },
+        {
+          "id": 3,
+          "name": "Arlene McCoy",
+          "position": "General Manager at Lattice",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Feb 17, 2024"
+        },
+        {
+          "id": 4,
+          "name": "Eleanor Pena",
+          "position": "Software Engineer at TechCorp",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Feb 24, 2024"
+        },
+        {
+          "id": 5,
+          "name": "Theresa Webb",
+          "position": "UX Specialist at Designify",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Mar 03, 2024"
+        },
+        {
+          "id": 6,
+          "name": "Darlene Robertson",
+          "position": "Marketing Lead at InnovateHub",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Mar 10, 2024"
+        },
+        {
+          "id": 7,
+          "name": "Courtney Henry",
+          "position": "Data Scientist at InsightsPro",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Mar 17, 2024"
+        },
+        {
+          "id": 8,
+          "name": "Ronald Richards",
+          "position": "Project Manager at BuildMaster",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "Mar 24, 2024"
+        }
+      ],
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What types of events does WOW Events organize?",
+          "answer": "WOW Events planned services include corporate conferences, summits, business gatherings, brand and product launches, networking events, and hybrid or virtual experiences."
+        },
+        {
+          "id": 2,
+          "question": "Can you plan an event from start to finish?",
+          "answer": "Yes. We can support the full journey—from concept and creative direction through coordination, production, and event-day delivery—based on your agreed scope."
+        },
+        {
+          "id": 3,
+          "question": "Can you help with only part of an event?",
+          "answer": "Absolutely. Many clients engage us for specific phases such as planning, creative direction, vendor coordination, or event-day support."
+        },
+        {
+          "id": 4,
+          "question": "Do you handle venues and suppliers?",
+          "answer": "We help coordinate venue requirements, vendors, and production partners as part of planning and delivery, aligned with your goals and budget."
+        },
+        {
+          "id": 5,
+          "question": "Can you promote our event?",
+          "answer": "Marketing integration can be included in broader engagements—such as communications, registration flows, and post-event content—when it fits your project scope."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Everything You Need to Know About Planning With ",
+        "titleAccent": "WOW Events.",
+        "description": "From the first idea to event-day coordination, here are answers to common questions about working with us."
+      },
+      "hero": {
+        "badgeTitle": "EVENTS",
+        "title": "We Don't Just Create Events. We Create Experiences That ",
+        "italicTitle": "Matter.",
+        "description": "From corporate conferences and brand launches to networking experiences and hybrid events, WOW Events brings strategy, creativity, and execution together to create moments that connect people, inspire audiences, and leave a lasting impression.",
+        "primaryCta": "Plan Your Event",
+        "secondaryCta": "Explore Our Services",
+        "images": [
+          {
+            "alt": "Modern event auditorium with stage lighting"
+          }
+        ]
+      },
+      "packages": {
+        "eyebrow": "OUR PACKAGES",
+        "titleBefore": "The Right Support for ",
+        "titleAccent": "Every Kind of Event.",
+        "description": "Whether you need help shaping an event concept, coordinating production, or managing a complete experience, we can tailor our involvement to your goals, requirements, and budget.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FOUNDATION",
+            "title": "Event Essentials",
+            "description": "For businesses needing a clear event plan and focused coordination support.",
+            "features": [
+              "Event discovery",
+              "Concept development",
+              "Event timeline",
+              "Planning guidance",
+              "Basic coordination"
+            ],
+            "ctaLabel": "Get Started"
+          },
+          {
+            "id": 2,
+            "badge": "PRODUCTION",
+            "title": "Event Experience",
+            "description": "For businesses creating a coordinated, branded event with multiple moving parts.",
+            "features": [
+              "Event strategy and planning",
+              "Creative direction",
+              "Vendor coordination",
+              "Guest experience planning",
+              "Event-day support"
+            ],
+            "ctaLabel": "Plan My Event"
+          },
+          {
+            "id": 3,
+            "badge": "FULL SERVICE",
+            "title": "Signature Events",
+            "description": "For organizations planning larger, more complex, or highly customized experiences.",
+            "features": [
+              "Full event planning",
+              "Experience design",
+              "Production coordination",
+              "Marketing integration",
+              "Post-event support"
+            ],
+            "ctaLabel": "Request a Proposal"
+          }
+        ],
+        "footer": {
+          "titleBefore": "Planning something ",
+          "titleAccent": "different?",
+          "description": "From intimate business gatherings to complex hybrid experiences, we’ll help define the right scope around your vision.",
+          "ctaLabel": "Request an Event Consultation"
+        }
+      },
+      "process": {
+        "eyebrow": "OUR PROCESS",
+        "titleBefore": "From Planning to ",
+        "titleAccent": "Showtime.",
+        "description": "We take a structured, collaborative approach to event delivery so your goals, creative vision, logistics, and guest experience stay aligned throughout the project.",
+        "ctaLabel": "Start Planning Your Event",
+        "steps": [
+          {
+            "title": "Discover",
+            "description": "Understand the purpose, audience, scale, budget, location, and desired outcomes of your event."
+          },
+          {
+            "title": "Plan",
+            "description": "Develop the event concept, program, timeline, venue requirements, and delivery plan."
+          },
+          {
+            "title": "Design",
+            "description": "Create the event identity, visual experience, communications, and production direction."
+          },
+          {
+            "title": "Coordinate",
+            "description": "Align vendors, technical requirements, registration, logistics, and event operations."
+          },
+          {
+            "title": "Deliver",
+            "description": "Manage the agreed event-day responsibilities, guest experience, and production activities."
+          },
+          {
+            "title": "Review",
+            "description": "Evaluate feedback, capture highlights, and identify follow-up opportunities."
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "OUR SERVICES",
+        "titleBefore": "From First Concept to ",
+        "titleAccent": "Final Applause.",
+        "description": "Whether you’re bringing a small group together or planning a larger experience, WOW Events combines creative thinking, event planning, production coordination, and audience engagement to bring your vision to life.",
+        "items": [
+          {
+            "index": "01",
+            "title": "Conferences & Corporate Events",
+            "tagline": "Bring People Together Around What Matters.",
+            "description": "Conferences · Summits · Corporate gatherings · Awards · Business events",
+            "button": "Explore"
+          },
+          {
+            "index": "02",
+            "title": "Brand & Product Launches",
+            "tagline": "Turn Your Big Announcement Into a Memorable Moment.",
+            "description": "Product launches · Brand activations · Press events · Experiential campaigns",
+            "button": "Explore"
+          },
+          {
+            "index": "03",
+            "title": "Networking & Community Events",
+            "tagline": "Create Space for Meaningful Connections.",
+            "description": "Networking events · Meetups · Community experiences · Partner gatherings",
+            "button": "Explore"
+          },
+          {
+            "index": "04",
+            "title": "Hybrid & Virtual Experiences",
+            "tagline": "Bring Your Audience Together, Wherever They Are.",
+            "description": "Hybrid events · Virtual conferences · Live streaming · Online audience experiences",
+            "button": "Explore"
+          }
+        ]
+      },
+      "tools": {
+        "bodyParagraph": "From registrations and ticketing to virtual participation and attendee communication, the right tools can help make events easier to organize and more accessible to audiences."
+      },
+      "work": {
+        "eyebrow": "OUR EVENTS",
+        "titleBefore": "Every Event Has a Story ",
+        "titleAccent": "Worth Telling.",
+        "description": "Every gathering has a purpose. Whether it’s bringing an industry together, introducing something new, or creating stronger relationships, we help shape experiences around the people and moments that matter.",
+        "ctaLabel": "Explore Event Solutions",
+        "filters": [
+          {
+            "label": "ALL",
+            "slug": "ALL"
+          },
+          {
+            "label": "CONFERENCES",
+            "slug": "CONFERENCES"
+          },
+          {
+            "label": "LAUNCHES",
+            "slug": "LAUNCHES"
+          },
+          {
+            "label": "CORPORATE",
+            "slug": "CORPORATE"
+          },
+          {
+            "label": "NETWORKING",
+            "slug": "NETWORKING"
+          },
+          {
+            "label": "HYBRID",
+            "slug": "HYBRID"
+          }
+        ],
+        "cards": [
+          {
+            "id": 1,
+            "category": "CONFERENCES",
+            "title": "Conferences & Summits",
+            "description": "Thought leadership gatherings that bring industries together around ideas that matter.",
+            "bullets": "Thought leadership · Industry gatherings · Business conferences"
+          },
+          {
+            "id": 2,
+            "category": "LAUNCHES",
+            "title": "Brand & Product Launches",
+            "description": "Launch experiences designed to introduce new products and stories with impact.",
+            "bullets": "Brand activations · Product reveals · Launch experiences"
+          },
+          {
+            "id": 3,
+            "category": "CORPORATE",
+            "title": "Corporate Experiences",
+            "description": "Company celebrations, awards, and internal gatherings with clear purpose and polish.",
+            "bullets": "Company celebrations · Awards · Internal gatherings"
+          },
+          {
+            "id": 4,
+            "category": "NETWORKING",
+            "title": "Networking & Community",
+            "description": "Spaces and programs that help people connect, collaborate, and build relationships.",
+            "bullets": "Professional networking · Community gatherings · Industry meetups"
+          },
+          {
+            "id": 5,
+            "category": "HYBRID",
+            "title": "Hybrid & Virtual Events",
+            "description": "Experiences that unite in-person and online audiences with thoughtful production.",
+            "bullets": "Live streaming · Virtual audiences · Hybrid experiences"
+          }
+        ]
+      }
+    },
+    "hub": {
+      "metadata": {
+        "title": "WOW Hub | WOW Superagency",
+        "description": "Learn more, grow smarter, and achieve bigger with courses, workshops, resources, and a community built for practical skill development."
+      },
+      "challenge": {
+        "eyebrow": "THE CHALLENGE",
+        "titleBefore": "Information Is Everywhere. Knowing What to Do With It Is the ",
+        "titleAccent": "Hard Part.",
+        "description": "It's easy to watch another tutorial, save another article, or collect another list of tips. Real progress begins when learning becomes something you can practice and apply.",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Collecting",
+            "description": "Endless videos, tabs, tips, and saved resources."
+          },
+          {
+            "id": "02",
+            "title": "Understanding",
+            "description": "Clear lessons and a direction to follow."
+          },
+          {
+            "id": "03",
+            "title": "Applying",
+            "description": "Practical exercises and progress you can demonstrate."
+          }
+        ]
+      },
+      "community": {
+        "eyebrow": "OUR COMMUNITY",
+        "titleBefore": "Good Ideas Grow When ",
+        "titleAccent": "People Share Them.",
+        "description": "Learning doesn't have to happen alone. WOW Hub aims to bring together curious professionals, entrepreneurs, creators, and business owners who want to exchange ideas, ask questions, and keep growing.",
+        "bannerAlt": "Community learning and collaboration",
+        "items": [
+          {
+            "title": "Ask & Discuss",
+            "description": "Explore questions, share ideas, and learn from different perspectives."
+          },
+          {
+            "title": "Live Sessions",
+            "description": "Join proposed workshops, learning sessions, and expert discussions."
+          },
+          {
+            "title": "Meet & Connect",
+            "description": "Build relationships with people who share your professional interests."
+          },
+          {
+            "title": "Share Your Work",
+            "description": "Exchange projects, ideas, and practical learning experiences."
+          }
+        ]
+      },
+      "explore": {
+        "id": "explore",
+        "eyebrow": "EXPLORE LEARNING",
+        "titleBefore": "Follow Your Curiosity. Find Your ",
+        "titleAccent": "Next Skill.",
+        "description": "Whatever you want to achieve, there's something new worth learning. Explore practical topics across business, creativity, technology, and personal development—and discover the skills that can help you move forward.",
+        "topics": [
+          {
+            "slug": "marketing-growth",
+            "title": "Marketing & Growth",
+            "description": "Learn how to understand your audience, build campaigns, create content, and grow your business."
+          },
+          {
+            "slug": "design-creativity",
+            "title": "Design & Creativity",
+            "description": "Explore visual design, brand identity, and creative thinking."
+          },
+          {
+            "slug": "technology-ai",
+            "title": "Technology & AI",
+            "description": "Discover websites, software, AI, and practical digital tools."
+          },
+          {
+            "slug": "sales-business",
+            "title": "Sales & Business",
+            "description": "Build skills in sales, entrepreneurship, and business development."
+          },
+          {
+            "slug": "leadership-branding",
+            "title": "Leadership & Personal Branding",
+            "description": "Develop your professional voice, confidence, and leadership presence."
+          },
+          {
+            "slug": "community-collaboration",
+            "title": "Community & Collaboration",
+            "description": "Explore shared learning, teamwork, networking, and meaningful professional connections."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What is WOW Hub?",
+          "answer": "WOW Hub is a learning-focused space within WOW Superagency where professionals can explore courses, workshops, resources, and community experiences designed to build practical skills."
+        },
+        {
+          "id": 2,
+          "question": "Who is WOW Hub for?",
+          "answer": "WOW Hub is for entrepreneurs, creators, professionals, and business owners who want to keep learning, improve their skills, and connect with others on similar paths."
+        },
+        {
+          "id": 3,
+          "question": "Do I need previous experience?",
+          "answer": "No. Programs and resources can be designed for different experience levels—from foundational learning to more advanced professional development."
+        },
+        {
+          "id": 4,
+          "question": "What can I learn?",
+          "answer": "Topics may include marketing, design, technology, AI, sales, business development, leadership, personal branding, and collaborative professional skills."
+        },
+        {
+          "id": 5,
+          "question": "Will courses be self-paced or live?",
+          "answer": "WOW Hub's proposed learning formats include self-paced courses, live workshops, masterclasses, and guided learning. Availability will depend on the published program catalog."
+        },
+        {
+          "id": 6,
+          "question": "Will there be free resources?",
+          "answer": "Yes. WOW Hub aims to include useful guides, templates, and introductory resources alongside structured programs and live learning experiences."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Curious? That’s a Great Place to ",
+        "titleAccent": "Start.",
+        "description": "Here are answers to common questions about learning with WOW Hub."
+      },
+      "hero": {
+        "badgeTitle": "PERSONAL BRANDING",
+        "title": "Learn More. Grow Smarter. Achieve Bigger.",
+        "description": "Big ambitions start with curiosity. Explore practical learning experiences, expert knowledge, useful resources, and a community designed to help you develop skills and put them to work.",
+        "primaryCta": "Explore Learning",
+        "secondaryCta": "Find My Learning Path",
+        "images": [
+          {
+            "alt": "Learner with headphones studying in a library"
+          }
+        ]
+      },
+      "howItWorks": {
+        "eyebrow": "HOW IT WORKS",
+        "titleBefore": "Learning That Fits Into ",
+        "titleAccent": "Real Life.",
+        "steps": [
+          {
+            "id": 1,
+            "title": "Find Your Topic",
+            "description": "Explore the skills, subjects, and learning experiences that interest you."
+          },
+          {
+            "id": 2,
+            "title": "Build Your Understanding",
+            "description": "Follow practical lessons, demonstrations, and expert guidance."
+          },
+          {
+            "id": 3,
+            "title": "Put It Into Action",
+            "description": "Use exercises, projects, and resources to apply what you've learned."
+          },
+          {
+            "id": 4,
+            "title": "Keep Moving Forward",
+            "description": "Reflect on your work, discover the next skill, and continue developing."
+          }
+        ]
+      },
+      "learningOptions": {
+        "eyebrow": "LEARNING OPTIONS",
+        "titleBefore": "Start Small. Learn More. ",
+        "titleAccent": "Keep Growing.",
+        "description": "Learning should have different entry points. Explore useful resources, join focused programs, or choose a more connected learning experience when available.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "EXPLORE",
+            "title": "Free Resources",
+            "description": "Discover introductory guides, useful articles, checklists, and selected educational materials.",
+            "ctaLabel": "Explore Free Resources"
+          },
+          {
+            "id": 2,
+            "badge": "DEVELOP",
+            "title": "Courses & Workshops",
+            "description": "Go deeper with structured lessons, focused workshops, and practical learning experiences.",
+            "ctaLabel": "Explore Programs"
+          },
+          {
+            "id": 3,
+            "badge": "CONNECT",
+            "title": "WOW Hub Membership",
+            "description": "A proposed ongoing learning experience bringing together selected resources, community participation, and member activities.",
+            "ctaLabel": "Learn About Membership"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Not sure where to start?",
+          "description": "Begin with a topic that interests you, and explore the learning format that suits your goals.",
+          "ctaLabel": "Find My Learning Path"
+        }
+      },
+      "learningPathways": {
+        "eyebrow": "LEARNING PATHWAYS",
+        "titleBefore": "Your Goals Are Different. ",
+        "titleAccent": "Your Learning Should Be Too.",
+        "description": "",
+        "items": [
+          {
+            "title": "Grow My Business"
+          },
+          {
+            "title": "Develop creative skills"
+          },
+          {
+            "title": "Social Media Marketing"
+          },
+          {
+            "title": "Improve Sales skills"
+          },
+          {
+            "title": "Explore Technology & AI"
+          }
+        ]
+      },
+      "programs": {
+        "eyebrow": "OUR PROGRAMS",
+        "title": "Different Ways to Learn.",
+        "accentTitle": "One Goal: Move Forward.",
+        "description": "Some skills are best learned through a structured course. Others need a live conversation, hands-on practice, or a useful resource at exactly the right moment. WOW Hub brings these learning experiences together.",
+        "items": [
+          {
+            "title": "Courses & Learning Programs",
+            "description": "Self-paced lessons · Guided exercises · Learning modules"
+          },
+          {
+            "title": "Workshops & Masterclasses",
+            "description": "Live sessions · Expert discussions · Interactive workshops"
+          },
+          {
+            "title": "Coaching & Guidance",
+            "description": "Coaching sessions · Practical guidance · Goal setting"
+          },
+          {
+            "title": "Resources & Toolkits",
+            "description": "Templates · Guides · Checklists · Business resources"
+          }
+        ]
+      },
+      "sectionInner": "container flex flex-col gap-6",
+      "sectionShell": "bg-background transition-colors duration-300 dark:bg-background"
+    }
   }
 }

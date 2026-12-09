@@ -5,6 +5,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ACCELERATE_SERVICES } from './accelerate-content'
+import type { LocalizedAccelerateContent } from './localize-accelerate-content'
 
 const IconBars = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={61} height={60} viewBox="0 0 61 60" fill="none" aria-hidden className="shrink-0">
@@ -72,8 +73,11 @@ function ServiceRow({
   )
 }
 
-export default function AccelerateServicesGrid() {
-  const content = ACCELERATE_SERVICES
+export default function AccelerateServicesGrid({
+  content = ACCELERATE_SERVICES,
+}: {
+  content?: LocalizedAccelerateContent['services']
+}) {
   const items = [...content.items]
 
   return (

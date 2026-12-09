@@ -3,6 +3,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { HUB_PROGRAMS, HUB_SECTION_INNER, HUB_SECTION_SHELL } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
 const DocIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={42} height={50} viewBox="0 0 42 50" fill="none" aria-hidden>
@@ -47,8 +48,11 @@ const ProgramFlipCard = ({ item, className }: { item: ProgramItem; className?: s
   </RevealWrapper>
 )
 
-export default function HubProgramsSection() {
-  const content = HUB_PROGRAMS
+type HubProgramsSectionProps = {
+  content?: LocalizedHubContent['programs']
+}
+
+export default function HubProgramsSection({ content = HUB_PROGRAMS }: HubProgramsSectionProps = {}) {
 
   return (
     <section id="programs" className={`scroll-mt-28 ${HUB_SECTION_SHELL}`}>

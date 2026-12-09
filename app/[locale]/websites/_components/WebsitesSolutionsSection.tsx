@@ -4,6 +4,11 @@ import ButtonComponent from '@/components/wow/shared/ButtonComponent'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { WEBSITES_SOLUTIONS } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
+
+type WebsitesSolutionsSectionProps = {
+  content?: LocalizedWebsitesContent['solutions']
+}
 
 type Plan = {
   id: number
@@ -34,8 +39,9 @@ const CheckmarkIcon = () => (
 )
 
 /** Layout copied from HostingThatFits — website solution tiers. */
-export default function WebsitesSolutionsSection() {
-  const section = WEBSITES_SOLUTIONS
+export default function WebsitesSolutionsSection({
+  content: section = WEBSITES_SOLUTIONS,
+}: WebsitesSolutionsSectionProps = {}) {
   const pricingPlans: Plan[] = section.plans.map((plan) => ({
     id: plan.id,
     title: plan.title,

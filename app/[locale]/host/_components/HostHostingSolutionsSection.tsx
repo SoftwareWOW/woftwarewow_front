@@ -9,10 +9,12 @@ import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landi
 import Image from 'next/image'
 import Link from 'next/link'
 import { HOST_HOSTING_SOLUTIONS } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
-type HostingService = (typeof HOST_HOSTING_SOLUTIONS.services)[number]
+type HostingService = LocalizedHostContent['hostingSolutions']['services'][number]
 
 type HostHostingSolutionsSectionProps = {
+  content?: LocalizedHostContent['hostingSolutions']
   services?: readonly HostingService[]
 }
 
@@ -36,8 +38,11 @@ const WhiteArrowIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
-export default function HostHostingSolutionsSection({ services: servicesFromCms }: HostHostingSolutionsSectionProps) {
-  const section = HOST_HOSTING_SOLUTIONS
+export default function HostHostingSolutionsSection({
+  content = HOST_HOSTING_SOLUTIONS,
+  services: servicesFromCms,
+}: HostHostingSolutionsSectionProps = {}) {
+  const section = content
   const imageMap = useDivisionLandingImages()
   const useCmsServices = Boolean(servicesFromCms)
   const services = servicesFromCms ?? section.services

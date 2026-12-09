@@ -2152,5 +2152,3426 @@
   },
   "common": {
     "loading": "Chargement..."
+  },
+  "divisionLandings": {
+    "design": {
+      "metadata": {
+        "title": "WOW Design | WOW Superagency",
+        "description": "Du design de produit, de marque et d'expérience qui rend le numérique haut de gamme et humain."
+      },
+      "approach": {
+        "eyebrow": "NOTRE APPROCHE",
+        "titleBefore": "De l'imagination à ",
+        "titleAccent": "l'identité.",
+        "description": "Toute marque mémorable commence par une idée. Nous donnons à cette idée une identité visuelle, puis nous la faisons vivre dans les expériences et les points de contact qui comptent pour vos clients.",
+        "ctaLabel": "Lancer un projet",
+        "steps": [
+          {
+            "id": 1,
+            "title": "Imaginer",
+            "description": "Cerner la vision, le public, la personnalité et l'orientation créative."
+          },
+          {
+            "id": 2,
+            "title": "Créer",
+            "description": "Transformer l'orientation créative en un système de design distinctif et cohérent."
+          },
+          {
+            "id": 3,
+            "title": "Exprimer",
+            "description": "Appliquer l'identité de façon uniforme dans les expériences physiques et numériques."
+          }
+        ]
+      },
+      "challenge": {
+        "eyebrow": "LE DÉFI",
+        "titleBefore": "Les grandes entreprises méritent ",
+        "titleAccent": "un grand design.",
+        "description": "Votre entreprise offre peut-être quelque chose d'exceptionnel, mais si votre identité visuelle paraît désuète, incohérente ou banale, vos clients risquent de ne jamais en reconnaître la vraie valeur.",
+        "before": {
+          "label": "Avant",
+          "caption": "Visuels incohérents. Identité floue. Impressions oubliables.",
+          "alt": "Image de marque générique à thème clair avant la refonte"
+        },
+        "after": {
+          "label": "Après",
+          "caption": "Visuels incohérents. Identité floue. Impressions oubliables.",
+          "alt": "Expérience de marque moderne à thème sombre après la refonte"
+        },
+        "ctaLabel": "Transformez votre marque"
+      },
+      "creativeTools": {
+        "bodyParagraph": "Les grandes idées créatives précèdent les logiciels. Nous utilisons les outils de design et de production adaptés au projet, de l'identité visuelle aux interfaces numériques, en passant par l'animation et le multimédia."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Quels services de design WOW Design offre-t-elle?",
+          "answer": "WOW Design couvre l'identité de marque, le design graphique et marketing, l'UI/UX, la vidéo, l'animation et le contenu créatif, le tout adapté à la présence de votre marque sur chaque canal."
+        },
+        {
+          "id": 2,
+          "question": "Pouvez-vous créer une identité de marque à partir de zéro?",
+          "answer": "Oui. Nous concevons logos, systèmes visuels, typographie, couleurs et actifs de base pour que les nouvelles marques se lancent avec une identité claire et cohérente."
+        },
+        {
+          "id": 3,
+          "question": "Pouvez-vous refaire notre marque actuelle?",
+          "answer": "Oui. Nous rafraîchissons ou redéfinissons les identités existantes en préservant la notoriété là où elle compte et en modernisant ce qui vous freine."
+        },
+        {
+          "id": 4,
+          "question": "Offrez-vous un soutien continu en design graphique?",
+          "answer": "Oui. Les mandats de partenariat créatif comprennent un soutien continu en design pour les campagnes, les médias sociaux, les documents promotionnels et les besoins multicanaux."
+        },
+        {
+          "id": 5,
+          "question": "Pouvez-vous concevoir des sites Web et des applications?",
+          "answer": "WOW Design peut s'occuper des volets créatif et UI/UX. Pour la mise en œuvre, l'équipe peut collaborer avec WOW Websites ou SoftwareWOW."
+        },
+        {
+          "id": 6,
+          "question": "Combien de temps dure un projet de design?",
+          "answer": "Les échéanciers dépendent de la portée : l'essentiel peut prendre quelques semaines, alors qu'une identité complète et des systèmes multicanaux demandent plus de temps. Nous établissons un calendrier réaliste après la phase de découverte."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleLine1": "Questions sur",
+        "titleLine2Before": "le travail avec ",
+        "titleAccent": "WOW Design?",
+        "description": "Des premiers concepts aux livrables créatifs finaux, voici ce qu'il faut savoir avant de lancer votre projet de design."
+      },
+      "flexibleStart": {
+        "eyebrow": "DES FAÇONS SOUPLES DE DÉMARRER",
+        "titleBefore": "Commencez là où votre marque en a ",
+        "titleAccent": "le plus besoin",
+        "description": "Réglez un goulot d'étranglement critique ou bâtissez une expérience de marque plus cohérente. Nous vous recommanderons la portée idéale selon vos objectifs, votre équipe, vos outils et vos besoins créatifs actuels.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FONDATION",
+            "title": "Essentiels de la marque",
+            "description": "Pour les entreprises qui créent ou rafraîchissent leur base visuelle.",
+            "features": [
+              "Conception de logo",
+              "Palette de couleurs",
+              "Choix typographiques",
+              "Actifs de marque de base",
+              "Consignes d'utilisation de base"
+            ],
+            "ctaLabel": "Commencer"
+          },
+          {
+            "id": 2,
+            "badge": "CROISSANCE",
+            "title": "Croissance créative",
+            "description": "Pour les entreprises qui bâtissent une expérience de marque plus complète et cohérente.",
+            "features": [
+              "Identité visuelle élargie",
+              "Guide de marque",
+              "Actifs de design marketing",
+              "Modèles pour médias sociaux",
+              "Applications numériques de la marque"
+            ],
+            "ctaLabel": "Bâtir ma marque"
+          },
+          {
+            "id": 3,
+            "badge": "PARTENARIAT",
+            "title": "Partenariat créatif",
+            "description": "Pour les entreprises qui ont besoin d'une expertise créative continue ou multicanale.",
+            "features": [
+              "Direction créative",
+              "Design graphique continu",
+              "Créatifs de campagne",
+              "Actifs animés et vidéo",
+              "Soutien de marque multicanal"
+            ],
+            "ctaLabel": "Parler à notre équipe"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Vous ne savez pas ce dont votre projet a besoin?",
+          "description": "Dites-nous ce que vous créez. Nous vous aiderons à déterminer la bonne combinaison de services créatifs, sans livrables superflus.",
+          "ctaLabel": "Demander une consultation créative"
+        }
+      },
+      "hero": {
+        "badgeTitle": "DESIGN",
+        "title": "Un design qui rend votre marque ",
+        "italicTitle": "impossible à ignorer.",
+        "description": "De l'identité de marque au design graphique, en passant par les expériences numériques, la vidéo et l'animation, nous transformons les idées ambitieuses en visuels percutants qui aident les entreprises à se démarquer, à créer des liens et à croître.",
+        "primaryCta": {
+          "label": "Découvrir nos réalisations"
+        },
+        "secondaryCta": {
+          "label": "Lancer un projet"
+        },
+        "images": [
+          {
+            "alt": "Vitrine de design d'identité de marque"
+          },
+          {
+            "alt": "Applications de design créatif"
+          },
+          {
+            "alt": "Maquettes numériques de marque"
+          }
+        ]
+      },
+      "howWeWork": {
+        "eyebrow": "NOTRE PROCESSUS",
+        "titleBefore": "Un processus créatif centré sur votre ",
+        "titleAccent": "vision.",
+        "description": "Le bon design naît de la collaboration, de la clarté et de décisions réfléchies. Notre processus place vos objectifs d'affaires au cœur de la démarche tout en laissant de la place au développement des idées.",
+        "steps": [
+          {
+            "step": "Étape 01",
+            "title": "Découvrir",
+            "description": "Comprendre votre entreprise, votre public, vos objectifs, vos défis et vos exigences créatives."
+          },
+          {
+            "step": "Étape 02",
+            "title": "Explorer",
+            "description": "Faire de la recherche, élaborer des orientations créatives et établir l'approche visuelle."
+          },
+          {
+            "step": "Étape 03",
+            "title": "Concevoir",
+            "description": "Transformer les concepts retenus en un travail créatif réfléchi et soigné."
+          },
+          {
+            "step": "Étape 04",
+            "title": "Peaufiner",
+            "description": "Examiner les commentaires, apporter des améliorations et finaliser l'orientation approuvée."
+          },
+          {
+            "step": "Étape 05",
+            "title": "Livrer",
+            "description": "Préparer les actifs finaux, les guides et les documents prêts pour la production selon leur usage."
+          }
+        ],
+        "ctaLabel": "Lancer un projet créatif"
+      },
+      "portfolio": {
+        "eyebrow": "NOTRE PORTFOLIO",
+        "titleBefore": "Des histoires de réussite en innovation",
+        "titleAccent": "numérique.",
+        "description": "Découvrez comment Rivor donne vie aux marques grâce à des solutions numériques percutantes. Notre portfolio témoigne de qualité et de créativité dans chaque projet.",
+        "ctaLabel": "Voir tous les projets",
+        "projects": [
+          {
+            "title": "Inity Inc",
+            "alt": "Étude de cas Inity Inc"
+          },
+          {
+            "title": "CCG Breakthrough",
+            "alt": "Étude de cas CCG Breakthrough"
+          },
+          {
+            "title": "YoDoner",
+            "alt": "Projet Yo Doner"
+          },
+          {
+            "title": "Junaid the Tailor",
+            "alt": "Projet de marque Junaid the Tailor"
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "NOS SERVICES",
+        "titleBefore": "Tout ce dont votre marque a besoin pour se montrer sous son ",
+        "titleAccent": "meilleur jour.",
+        "description": "De la définition de votre identité visuelle à la création de contenu qui lui donne vie, WOW Design propose des solutions créatives qui rendent votre marque plus distinctive, cohérente et engageante.",
+        "ctaLabel": "Découvrir tous les services de design",
+        "items": [
+          {
+            "id": 1,
+            "title": "Identité et stratégie de marque",
+            "description": "Conception de logo · Identité visuelle · Guides de marque · Refonte de marque · Applications de marque",
+            "alt": "Identité et stratégie de marque"
+          },
+          {
+            "id": 2,
+            "title": "Design graphique et marketing",
+            "description": "Documents promotionnels · Créatifs pour médias sociaux · Emballage · Présentations · Design imprimé",
+            "alt": "Design graphique et marketing"
+          },
+          {
+            "id": 3,
+            "title": "Design UI/UX et numérique",
+            "description": "Recherche UX · Maquettes filaires · Design d'interface · Prototypes · Systèmes de design",
+            "alt": "Design numérique UI et UX"
+          },
+          {
+            "id": 4,
+            "title": "Vidéo, animation et contenu créatif",
+            "description": "Vidéos de marque · Animation graphique · Animation · Photographie · Créatifs vidéo",
+            "alt": "Contenu créatif vidéo et animation"
+          }
+        ]
+      }
+    },
+    "softwareWow": {
+      "metadata": {
+        "title": "SoftwareWOW! | Logiciels sur mesure, applications et produits numériques",
+        "description": "Des logiciels sur mesure, des applications mobiles et des produits numériques conçus pour croître avec votre entreprise, et non à contre-courant."
+      },
+      "challenge": {
+        "eyebrow": "LE DÉFI",
+        "titleBefore": "Quand la technologie fait obstacle, la croissance",
+        "titleAccent": "devient plus difficile.",
+        "description": "Des outils déconnectés, des tâches répétitives, des processus manuels et des logiciels mal adaptés à votre entreprise peuvent compliquer le travail au quotidien plus que nécessaire.",
+        "problemLabel": "Quand vos outils ne fonctionnent pas ensemble",
+        "solutionLabel": "Quand les logiciels travaillent autour de vous",
+        "problemSteps": [
+          "L'information est dispersée à différents endroits.",
+          "Les équipes répètent le même travail.",
+          "Les processus reposent sur des étapes manuelles.",
+          "Les logiciels existants limitent la flexibilité.",
+          "La croissance engendre plus de complexité."
+        ],
+        "solutionSteps": [
+          "L'information devient plus facile à gérer.",
+          "Les flux de travail deviennent plus connectés.",
+          "Les tâches répétitives peuvent être automatisées.",
+          "Les systèmes reflètent le fonctionnement de votre entreprise.",
+          "La technologie peut évoluer avec vos besoins."
+        ],
+        "footerSummary": "Un logiciel devrait simplifier vos opérations, et non ajouter une couche de complexité.",
+        "ctaLabel": "Parlons de votre défi"
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Quels types de logiciels SoftwareWOW! développe-t-elle?",
+          "answer": "Nous concevons et développons des applications Web et mobiles sur mesure, des produits SaaS, des outils internes, des API et des plateformes numériques, du MVP jusqu'aux systèmes de production qui évoluent avec votre entreprise."
+        },
+        {
+          "id": 2,
+          "question": "Combien de temps dure un projet logiciel typique?",
+          "answer": "Les échéanciers dépendent de la portée et de la complexité. Un MVP ciblé prend souvent de 6 à 12 semaines, tandis que les plateformes plus vastes peuvent s'échelonner sur plusieurs mois. Après la phase de découverte, nous vous remettons une feuille de route claire avec des jalons et des dates de livraison."
+        },
+        {
+          "id": 3,
+          "question": "Comment estimez-vous le coût d'un logiciel sur mesure?",
+          "answer": "La plupart des projets sont réalisés à prix fixe une fois les exigences, la portée et les livrables bien définis. Nous commençons par une discussion de découverte pour comprendre vos objectifs, puis nous fournissons une estimation transparente avant le début du développement."
+        },
+        {
+          "id": 4,
+          "question": "Prenez-vous en charge à la fois le design et le développement?",
+          "answer": "Oui. Notre équipe couvre le design de produit, l'UI/UX, le frontend, le backend, l'infrastructure infonuagique et l'assurance qualité, pour que vous ayez un seul partenaire responsable du concept jusqu'au lancement."
+        },
+        {
+          "id": 5,
+          "question": "Serons-nous propriétaires du code et de la propriété intellectuelle?",
+          "answer": "Oui. À la fin du projet et après paiement, vous êtes propriétaire du code source et de la propriété intellectuelle connexe que nous créons pour votre produit, sauf entente différente convenue par écrit au préalable."
+        },
+        {
+          "id": 6,
+          "question": "Pouvez-vous moderniser ou faire évoluer un produit existant?",
+          "answer": "Absolument. Nous auditons les bases de code héritées, les remanions pour la performance et la sécurité, migrons les technologies au besoin et ajoutons de nouvelles fonctionnalités sans perturber ce qui fonctionne déjà."
+        },
+        {
+          "id": 7,
+          "question": "Avec quelles technologies travaillez-vous?",
+          "answer": "Nous utilisons des technologies modernes comme Next.js, React, Node.js, NestJS, TypeScript, des plateformes infonuagiques et des outils d'IA, en choisissant ce qui convient le mieux aux objectifs de votre produit, à votre équipe et à la maintenabilité à long terme."
+        },
+        {
+          "id": 8,
+          "question": "Comment commencer?",
+          "answer": "Réservez un appel ou joignez-nous par le formulaire de contact. Nous discuterons de vos objectifs, recommanderons une approche et définirons les prochaines étapes : découverte, proposition et plan de démarrage adaptés à votre produit."
+        }
+      ],
+      "framework": {
+        "eyebrow": "NOTRE CADRE DE TRAVAIL",
+        "titleBefore": "Bâti autour du problème. Conçu autour",
+        "titleAccent": "des gens.",
+        "headerDescription": "Un bon logiciel relie les objectifs d'affaires aux personnes qui l'utilisent chaque jour, de la compréhension du défi à la planification de la suite.",
+        "headerCtaLabel": "Discuter de votre projet",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Comprendre",
+            "description": "Partir du défi d'affaires, et non d'une liste de technologies."
+          },
+          {
+            "id": "02",
+            "title": "Concevoir",
+            "description": "Rendre le logiciel clair, utile et intuitif pour ses utilisateurs."
+          },
+          {
+            "id": "03",
+            "title": "Développer",
+            "description": "Prioriser les fonctionnalités qui apportent le plus de valeur concrète."
+          },
+          {
+            "id": "04",
+            "title": "Connecter",
+            "description": "Tenir compte de la façon dont le produit s'intègre aux flux de travail et aux systèmes existants."
+          },
+          {
+            "id": "05",
+            "title": "Planifier",
+            "description": "Faire des choix techniques éclairés en pensant aux besoins futurs."
+          }
+        ]
+      },
+      "industries": {
+        "eyebrow": "INDUSTRIES",
+        "titleBefore": "Des solutions logicielles adaptées à",
+        "titleAccent": "votre industrie",
+        "description": "Chaque industrie fonctionne différemment. Nous adaptons la stratégie logicielle, l'architecture et la livraison à votre marché, à vos utilisateurs et à vos objectifs d'affaires.",
+        "slides": [
+          {
+            "title": "Santé",
+            "description": "Bâtissez des systèmes sécurisés et conformes qui soutiennent les équipes de soins et l'expérience des patients."
+          },
+          {
+            "title": "Hôtellerie",
+            "description": "Simplifiez les opérations, les réservations et les expériences numériques destinées aux clients."
+          },
+          {
+            "title": "Construction",
+            "description": "Réunissez en un seul endroit les équipes sur le terrain, les données de projet et les flux de travail opérationnels."
+          },
+          {
+            "title": "Services professionnels",
+            "description": "Des outils sur mesure qui reflètent la façon dont votre firme livre son expertise et gère ses clients."
+          },
+          {
+            "title": "Commerce de détail et commerce électronique",
+            "description": "Des plateformes et des intégrations qui soutiennent les ventes, les stocks et les parcours clients."
+          },
+          {
+            "title": "Technologie et SaaS",
+            "description": "Ingénierie de produit, mise à l'échelle et modernisation pour les entreprises axées sur le logiciel."
+          }
+        ]
+      },
+      "outcomes": {
+        "eyebrow": "PLUS QUE DU CODE",
+        "title": "Des logiciels bâtis autour des",
+        "accentTitle": "résultats d'affaires",
+        "description": "Les fonctionnalités comptent, mais elles ne sont pas tout. SoftwareWOW allie découverte, UX, ingénierie, intégration et vision à long terme pour créer des logiciels qui travaillent plus fort pour votre entreprise.",
+        "ctaLabel": "Découvrir notre approche",
+        "items": [
+          {
+            "title": "Réflexion axée sur le problème",
+            "description": "Chaque projet commence par le défi d'affaires, et non par une liste de technologies."
+          },
+          {
+            "title": "UX/UI réfléchie",
+            "description": "Des interfaces conçues pour faciliter les tâches complexes de ceux qui les utilisent."
+          },
+          {
+            "title": "Rigueur d'ingénierie",
+            "description": "Des décisions techniques structurées et des pratiques de développement sur lesquelles vous pouvez compter."
+          },
+          {
+            "title": "Esprit d'intégration",
+            "description": "Des logiciels qui s'adaptent aux outils, aux données et aux flux de travail existants, et non l'inverse."
+          },
+          {
+            "title": "Réflexion produit flexible",
+            "description": "Des priorités façonnées par les besoins actuels de votre entreprise et sa direction future."
+          },
+          {
+            "title": "Conçu pour évoluer",
+            "description": "Des systèmes conçus pour que vous puissiez les améliorer, les étendre et les adapter au fil de l'évolution des besoins."
+          }
+        ]
+      },
+      "platforms": {
+        "intro": "Nous choisissons les plateformes et les technologies selon vos exigences, votre contenu, vos intégrations, l'évolutivité, vos besoins de gestion et vos plans à long terme."
+      },
+      "portfolio": {
+        "eyebrow": "NOS RÉALISATIONS",
+        "titleBefore": "Des idées transformées en",
+        "titleAccent": "expériences numériques concrètes.",
+        "description": "Chaque projet logiciel commence par un défi qui vaut la peine d'être relevé. Découvrez comment le design réfléchi, la technologie et le développement se conjuguent pour créer des solutions numériques pratiques.",
+        "initialVisibleCount": 2,
+        "expandLabel": "Voir plus de nos réalisations créatives",
+        "collapseLabel": "Voir moins",
+        "projects": [
+          {
+            "category": "CONSEIL ET SERVICES PROFESSIONNELS",
+            "year": "2020",
+            "title": "CCG Breakthrough"
+          },
+          {
+            "category": "TECHNOLOGIE ET SYSTÈMES",
+            "year": "2025",
+            "title": "Smartek Systems Canada"
+          },
+          {
+            "category": "PRODUIT ET INNOVATION",
+            "year": "2024",
+            "title": "Inity Inc"
+          },
+          {
+            "category": "HÔTELLERIE ET EXPÉRIENCE",
+            "year": "2023",
+            "title": "DaVinci Lounge"
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "NOTRE FAÇON DE TRAVAILLER",
+        "title": "Un chemin clair de l'idée au lancement.",
+        "ctaLabel": "Discuter de votre projet",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Découvrir",
+            "description": "Comprendre vos objectifs, vos utilisateurs, vos défis et vos exigences."
+          },
+          {
+            "number": "2",
+            "title": "Définir",
+            "description": "Convenir de la portée, des priorités, des fonctionnalités et de l'approche de développement."
+          },
+          {
+            "number": "3",
+            "title": "Concevoir",
+            "description": "Créer les flux de travail, les maquettes filaires et les designs d'interface."
+          },
+          {
+            "number": "4",
+            "title": "Développer",
+            "description": "Construire les fonctionnalités convenues grâce à un développement structuré."
+          },
+          {
+            "number": "5",
+            "title": "Tester et lancer",
+            "description": "Vérifier les fonctionnalités, corriger les problèmes et préparer la mise en production."
+          },
+          {
+            "number": "6",
+            "title": "Améliorer",
+            "description": "Utiliser les commentaires et l'évolution des besoins pour orienter les améliorations futures."
+          }
+        ]
+      },
+      "sectionShell": "bg-background transition-colors duration-300 dark:bg-background",
+      "services": {
+        "eyebrow": "NOS SERVICES",
+        "titleBefore": "Du premier concept à un logiciel",
+        "titleAccent": "pleinement fonctionnel.",
+        "description": "Que vous créiez un nouveau produit ou amélioriez les systèmes derrière votre entreprise, SoftwareWOW réunit les capacités nécessaires pour concevoir, développer et faire évoluer votre technologie.",
+        "initialVisibleCount": 3,
+        "expandLabel": "Voir plus",
+        "collapseLabel": "Voir moins",
+        "items": [
+          {
+            "id": 1,
+            "title": "Développement de logiciels sur mesure",
+            "description": "Applications d'affaires · Outils internes · Plateformes sur mesure",
+            "alt": "Développement de logiciels sur mesure"
+          },
+          {
+            "id": 2,
+            "title": "Applications Web et mobiles",
+            "description": "Applications Web · Applications mobiles · Portails clients",
+            "alt": "Applications Web et mobiles"
+          },
+          {
+            "id": 3,
+            "title": "Systèmes d'affaires et automatisation",
+            "description": "Systèmes CRM · Outils de flux de travail · Intégrations",
+            "alt": "Systèmes d'affaires et automatisation"
+          },
+          {
+            "id": 4,
+            "title": "Design de produit et prototypage",
+            "description": "Découverte · UX/UI · Prototypes interactifs",
+            "alt": "Design de produit et prototypage"
+          },
+          {
+            "id": 5,
+            "title": "Intégrations et modernisation",
+            "description": "API · Intégrations de systèmes · Mises à niveau de plateformes",
+            "alt": "Intégrations et modernisation"
+          },
+          {
+            "id": 6,
+            "title": "Soutien et amélioration de logiciels",
+            "description": "Maintenance · Améliorations · Soutien technique",
+            "alt": "Soutien et amélioration de logiciels"
+          }
+        ]
+      },
+      "solutions": {
+        "eyebrow": "TRAVAILLEZ AVEC NOUS",
+        "title": "Commencez là où votre projet en a besoin.",
+        "description": "Certaines idées demandent de la clarté avant le développement. D'autres sont prêtes à être construites. Et certains logiciels ont besoin d'une équipe d'expérience pour améliorer ce qui existe déjà.",
+        "cta": {
+          "label": "En savoir plus"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "Découverte de produit",
+            "tagline": "Idéal pour les entreprises qui doivent valider leurs idées et planifier leur logiciel avant le développement.",
+            "description": "Idéal pour les entreprises qui doivent valider leurs idées et planifier leur logiciel avant le développement.",
+            "features": [
+              "Exigences d'affaires",
+              "Recherche et analyse de produit",
+              "Parcours utilisateurs et flux de travail",
+              "Définition des fonctionnalités et de la portée",
+              "Feuille de route de développement"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Développement de logiciels",
+            "tagline": "Idéal pour les entreprises prêtes à transformer leurs idées en logiciels pleinement fonctionnels et évolutifs.",
+            "description": "Idéal pour les entreprises prêtes à transformer leurs idées en logiciels pleinement fonctionnels et évolutifs.",
+            "features": [
+              "Exigences et planification",
+              "Design UI/UX",
+              "Développement de logiciels sur mesure",
+              "Intégrations de bases de données et d'API",
+              "Assurance qualité et tests",
+              "Déploiement et lancement"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "Développement continu",
+            "tagline": "Idéal pour les entreprises dont les logiciels existants nécessitent des améliorations continues, du soutien et de nouvelles capacités.",
+            "description": "Idéal pour les entreprises dont les logiciels existants nécessitent des améliorations continues, du soutien et de nouvelles capacités.",
+            "features": [
+              "Maintenance et soutien de logiciels",
+              "Correction de bogues et dépannage",
+              "Optimisation de la performance",
+              "Améliorations de fonctionnalités",
+              "Mises à jour de sécurité et de systèmes",
+              "Intégrations de tiers",
+              "Développement continu"
+            ]
+          }
+        ]
+      },
+      "testimonials": {
+        "eyebrow": "TÉMOIGNAGES",
+        "title": "Ce que nos clients disent de leur collaboration avec nous"
+      },
+      "why": {
+        "eyebrow": "POURQUOI SOFTWAREWOW",
+        "title": "Un partenaire logiciel qui voit au-delà de la première version.",
+        "description": "Le logiciel devient partie intégrante du fonctionnement de votre entreprise. C'est pourquoi nous regardons au-delà des fonctionnalités individuelles pour considérer la facilité d'utilisation, la maintenabilité, l'intégration et la valeur à long terme.",
+        "items": [
+          {
+            "title": "Compréhension de l'entreprise",
+            "description": "Des solutions façonnées autour du défi que vous cherchez réellement à résoudre."
+          },
+          {
+            "title": "UX/UI réfléchie",
+            "description": "Des interfaces conçues pour faciliter l'exécution de tâches complexes."
+          },
+          {
+            "title": "Rigueur d'ingénierie",
+            "description": "Des décisions techniques et des pratiques de développement structurées."
+          },
+          {
+            "title": "Esprit d'intégration",
+            "description": "Prise en compte des outils, des données et des processus d'affaires existants."
+          },
+          {
+            "title": "Réflexion produit flexible",
+            "description": "Des priorités et des solutions éclairées par vos besoins actuels et futurs."
+          },
+          {
+            "title": "Expertise connectée",
+            "description": "Accès à des spécialistes WOW complémentaires lorsque les projets dépassent le logiciel."
+          }
+        ]
+      },
+      "hero": {
+        "imageAlt": "Technologie SoftwareWOW",
+        "title": "Vous voulez la techno qui donne un avantage à votre entreprise?",
+        "titleHighlight": "Parfait",
+        "description": "Nous développons des systèmes intelligents et des applications prêtes pour l’avenir qui rendent votre entreprise plus productive et plus compétitive."
+      }
+    },
+    "marketing": {
+      "metadata": {
+        "title": "WOW Marketing | WOW Superagency",
+        "description": "Du marketing axé sur les données, du SEO, de la publicité payante et de l'automatisation pour aider les petites entreprises à attirer des clients et à faire croître leurs revenus."
+      },
+      "approach": {
+        "eyebrow": "Notre différence",
+        "title": "Une approche plus intelligente du marketing",
+        "description": "Plutôt que de courir après les mesures de vanité, nous misons sur une croissance durable qui accroît la visibilité, génère des pistes qualifiées et améliore votre rendement du capital investi.",
+        "items": [
+          {
+            "title": "Décisions fondées sur les données",
+            "description": "Transformez les connaissances sur votre public et les données de performance en stratégies marketing plus intelligentes."
+          },
+          {
+            "title": "Marketing assisté par l'IA",
+            "description": "Utilisez l'IA pour créer, optimiser et déployer du contenu et des campagnes plus efficacement."
+          },
+          {
+            "title": "Stratégie axée sur la croissance",
+            "description": "Bâtissez des entonnoirs plus solides, augmentez l'engagement et transformez l'attention en croissance."
+          },
+          {
+            "title": "Campagnes personnalisées",
+            "description": "Ciblez les bons publics avec des campagnes conçues autour de vos objectifs de croissance précis."
+          },
+          {
+            "title": "Automatisation du marketing",
+            "description": "Automatisez les tâches marketing répétitives pour gagner du temps et garder vos campagnes en mouvement."
+          },
+          {
+            "title": "Experts dédiés",
+            "description": "Bénéficiez d'un soutien concret de spécialistes concentrés sur votre marque, votre public et vos résultats."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Quels services de marketing offrez-vous?",
+          "answer": "SEO, PPC, médias sociaux, contenu, courriel, automatisation, analytique et stratégie sur tout l'entonnoir, coordonnés par une seule équipe pour que vos canaux travaillent de concert."
+        },
+        {
+          "id": 2,
+          "question": "Travaillez-vous avec de petites entreprises?",
+          "answer": "Oui. Nous nous associons à des petites et moyennes entreprises ambitieuses à chaque étape, des premières campagnes aux programmes de croissance multicanaux."
+        },
+        {
+          "id": 3,
+          "question": "Pouvez-vous gérer nos campagnes publicitaires?",
+          "answer": "Oui. Nous planifions, lançons et optimisons des campagnes payantes sur Google, Meta, LinkedIn et d'autres plateformes, avec des rapports clairs sur les dépenses et les résultats."
+        },
+        {
+          "id": 4,
+          "question": "Offrez-vous des services de SEO?",
+          "answer": "Oui. Nous offrons du SEO technique, de l'optimisation de contenu, du SEO local et un suivi continu pour améliorer la visibilité et le trafic qualifié."
+        },
+        {
+          "id": 5,
+          "question": "Combien de temps avant de voir des résultats?",
+          "answer": "Les délais varient selon le canal. La publicité payante peut générer des pistes rapidement; le SEO et le contenu se bâtissent généralement sur plusieurs mois. Nous fixons des jalons réalistes dans votre stratégie."
+        },
+        {
+          "id": 6,
+          "question": "Pouvez-vous travailler avec notre site Web actuel?",
+          "answer": "Oui. Nous améliorons la conversion, le suivi et le message de vos sites existants et nous coordonnons avec WOW Websites lorsqu'une refonte est nécessaire."
+        },
+        {
+          "id": 7,
+          "question": "Comment mesurez-vous le RCI du marketing?",
+          "answer": "Nous relions les campagnes aux pistes, aux revenus et aux mesures de coûts qui vous importent, avec des tableaux de bord et des revues mensuelles pour que les décisions restent fondées sur les données."
+        },
+        {
+          "id": 8,
+          "question": "Offrez-vous la création de contenu?",
+          "answer": "Oui. Notre équipe produit des pages d'atterrissage, des articles de blogue, des visuels pour médias sociaux, des textes de courriel et des créatifs publicitaires alignés sur votre marque et votre stratégie."
+        },
+        {
+          "id": 9,
+          "question": "Que comprend un appel stratégique gratuit?",
+          "answer": "Nous apprenons à connaître vos objectifs, examinons votre marketing actuel et proposons des prochaines étapes concrètes, sans obligation de poursuivre."
+        },
+        {
+          "id": 10,
+          "question": "WOW Marketing peut-elle travailler avec d'autres divisions de WOW?",
+          "answer": "Absolument. Le marketing se combine avec WOW Websites, SoftwareWOW, Design et Intelligence lorsque vous avez besoin de technologie ou de création sous un même toit."
+        }
+      ],
+      "framework": {
+        "eyebrow": "Notre cadre de travail",
+        "titleBefore": "Un cadre éprouvé pour une",
+        "titleAccent": "croissance durable",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Découvrir",
+            "description": "Comprendre vos besoins, vos systèmes, vos risques et vos plans de croissance."
+          },
+          {
+            "id": "02",
+            "title": "Planifier",
+            "description": "Concevoir le bon mix marketing et la bonne feuille de route pour votre entreprise."
+          },
+          {
+            "id": "03",
+            "title": "Lancer",
+            "description": "Configurer, lancer et suivre les campagnes sur tous les canaux."
+          },
+          {
+            "id": "04",
+            "title": "Optimiser",
+            "description": "Améliorer la performance, la conversion et l'efficacité au fil du temps."
+          },
+          {
+            "id": "05",
+            "title": "Faire croître",
+            "description": "Surveiller, maintenir et étendre ce qui fonctionne à mesure que vous grandissez."
+          }
+        ]
+      },
+      "growthPartner": {
+        "eyebrow": "Pourquoi les entreprises choisissent WOW",
+        "titleBefore": "Plus qu'une agence :",
+        "titleAccent": "un partenaire de croissance",
+        "description": "WOW allie accompagnement d'experts, solutions flexibles, technologie moderne et approche axée sur les résultats pour aider les entreprises à croître avec clarté et confiance.",
+        "benefits": [
+          "Solutions abordables",
+          "Communication transparente",
+          "Analyses propulsées par l'IA",
+          "Forfaits flexibles",
+          "Axé sur les résultats",
+          "Spécialistes dédiés"
+        ]
+      },
+      "hero": {
+        "badgeTitle": "WOW Marketing",
+        "titleBefore": "Faites croître votre entreprise grâce à un marketing plus intelligent qui",
+        "titleAccent": "fonctionne vraiment",
+        "description": "Nous aidons les petites entreprises à attirer plus de clients, à générer des pistes qualifiées et à augmenter leurs revenus grâce à des stratégies marketing axées sur les données, au SEO, à la publicité payante, au marketing de contenu et à l'automatisation propulsée par l'IA.",
+        "primaryCta": "Réserver un appel stratégique gratuit",
+        "secondaryCta": "Découvrir nos services"
+      },
+      "holdback": {
+        "eyebrow": "Votre marketing vous freine-t-il?",
+        "titleBefore": "Le marketing devrait faire croître votre entreprise",
+        "titleAccent": ", et non drainer votre budget",
+        "description": "Bien des entreprises investissent en marketing sans voir de vrais résultats. Les campagnes deviennent irrégulières, les sites Web ne convertissent pas et de précieuses occasions se perdent faute d'une stratégie claire reliant chaque canal.",
+        "painPoints": [
+          "Faible trafic sur le site Web",
+          "Budget publicitaire gaspillé",
+          "Génération de pistes déficiente",
+          "Aucune analytique claire",
+          "Image de marque incohérente"
+        ]
+      },
+      "industries": {
+        "eyebrow": "Industries",
+        "titleBefore": "Des solutions marketing adaptées à",
+        "titleAccent": "votre industrie",
+        "description": "Chaque industrie est différente. Nous adaptons stratégies, campagnes et solutions à votre marché, à votre public et à vos objectifs d'affaires pour générer une croissance significative.",
+        "slides": [
+          {
+            "title": "Santé",
+            "description": "Bâtissez la confiance, joignez plus de patients et renforcez votre présence numérique."
+          },
+          {
+            "title": "Hôtellerie",
+            "description": "Attirez plus de clients, augmentez les réservations et bâtissez une fidélité durable."
+          },
+          {
+            "title": "Construction",
+            "description": "Générez des pistes de qualité et mettez en valeur l'expertise derrière vos projets."
+          },
+          {
+            "title": "Services professionnels",
+            "description": "Positionnez votre firme comme le choix de confiance dans un marché concurrentiel."
+          },
+          {
+            "title": "Commerce de détail et commerce électronique",
+            "description": "Transformez les visiteurs en acheteurs grâce à des campagnes conçues pour la conversion."
+          },
+          {
+            "title": "Droit et finance",
+            "description": "Communiquez de la crédibilité tout en restant conforme et clair."
+          }
+        ]
+      },
+      "platformsIntro": "Nous tirons parti de plateformes marketing et d'outils d'analytique de pointe pour bâtir des campagnes qui génèrent une croissance mesurable.",
+      "portfolio": {
+        "eyebrow": "NOS RÉALISATIONS",
+        "titleLine1": "Une créativité qui crée des liens.",
+        "titleLine2": "Un marketing qui fait avancer",
+        "titleAccent": "les entreprises.",
+        "description": "Les grandes campagnes commencent par un objectif clair et deviennent puissantes lorsque le bon message, l'exécution créative et les canaux marketing travaillent ensemble.",
+        "ctaLabel": "Découvrir nos réalisations en marketing",
+        "featured": {
+          "category": "CONSEIL ET SERVICES PROFESSIONNELS",
+          "year": "2026",
+          "title": "CCG Breakthrough"
+        },
+        "projects": [
+          {
+            "category": "RESTAURATION ET HÔTELLERIE",
+            "year": "2020",
+            "title": "DaVinci Lounge"
+          },
+          {
+            "category": "SERVICES AUX ENTREPRISES ET PROFESSIONNELS",
+            "year": "2025",
+            "title": "Sonic Group Inc."
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "Notre façon de travailler",
+        "title": "Un processus simple. Des résultats mesurables.",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Appel de découverte",
+            "description": "Comprendre vos objectifs, vos défis, votre public et vos occasions."
+          },
+          {
+            "number": "2",
+            "title": "Audit marketing",
+            "description": "Évaluer vos canaux, votre performance, vos concurrents et vos lacunes de croissance."
+          },
+          {
+            "number": "3",
+            "title": "Stratégie de croissance",
+            "description": "Bâtir un plan ciblé autour des canaux susceptibles de produire des résultats."
+          },
+          {
+            "number": "4",
+            "title": "Lancement de campagne",
+            "description": "Créer, lancer et suivre des campagnes conçues autour d'objectifs clairs."
+          },
+          {
+            "number": "5",
+            "title": "Optimisation",
+            "description": "Tester et peaufiner les campagnes pour améliorer la performance et le RCI."
+          },
+          {
+            "number": "6",
+            "title": "Rapports mensuels",
+            "description": "Examiner les résultats, dégager des constats et définir les prochaines actions."
+          }
+        ],
+        "ctaLabel": "Planifier votre consultation gratuite"
+      },
+      "services": {
+        "eyebrow": "Notre différence",
+        "titleBefore": "Tout ce dont votre entreprise a besoin pour",
+        "titleAccent": "croître",
+        "items": [
+          {
+            "title": "Optimisation pour les moteurs de recherche",
+            "description": "Obtenez un meilleur classement et attirez du trafic organique qualifié."
+          },
+          {
+            "title": "Publicité au clic",
+            "description": "Des publicités ciblées qui génèrent des pistes et un RCI mesurable."
+          },
+          {
+            "title": "Marketing des médias sociaux",
+            "description": "Bâtissez une communauté et transformez l'attention en action."
+          },
+          {
+            "title": "Marketing de contenu",
+            "description": "Des histoires et des actifs qui informent, engagent et convertissent."
+          },
+          {
+            "title": "Marketing par courriel",
+            "description": "Cultivez vos pistes et vos clients avec des messages pertinents et opportuns."
+          },
+          {
+            "title": "Automatisation du marketing",
+            "description": "Des flux de travail qui étendent la personnalisation sans embauche supplémentaire."
+          },
+          {
+            "title": "Génération de pistes",
+            "description": "Des systèmes qui remplissent votre entonnoir de prospects qualifiés."
+          },
+          {
+            "title": "Analytique et rapports",
+            "description": "Des tableaux de bord clairs pour savoir ce qui fonctionne."
+          },
+          {
+            "title": "SEO local",
+            "description": "De la visibilité sur votre marché quand les clients cherchent à proximité."
+          },
+          {
+            "title": "Stratégie numérique",
+            "description": "Un plan coordonné sur tous les canaux qui comptent."
+          }
+        ]
+      }
+    },
+    "websites": {
+      "metadata": {
+        "title": "WOW Websites | WOW Superagency",
+        "description": "Des sites Web performants, conçus pour la clarté, la conversion et une croissance continue."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Combien coûte un site Web?",
+          "answer": "Le coût dépend de la portée, des fonctionnalités, du contenu, des intégrations et de l'échéancier. Après une courte discussion de découverte, nous recommandons le bon niveau de solution et fournissons une proposition claire."
+        },
+        {
+          "id": 2,
+          "question": "Combien de temps faut-il pour construire un site Web?",
+          "answer": "Les échéanciers vont de quelques semaines pour les lancements ciblés à plusieurs mois pour les projets plus vastes. Nous présentons un calendrier réaliste une fois la stratégie, le contenu et les fonctionnalités définis."
+        },
+        {
+          "id": 3,
+          "question": "Pouvez-vous refaire mon site Web actuel?",
+          "answer": "Oui. Nous auditons votre site actuel, conservons ce qui fonctionne et le reconstruisons autour d'une meilleure UX, d'une meilleure performance, de parcours de conversion plus solides et d'une structure de contenu optimisée."
+        },
+        {
+          "id": 4,
+          "question": "Créez-vous des sites de commerce électronique?",
+          "answer": "Oui. Nous concevons et développons des expériences de commerce électronique sur des plateformes adaptées à votre catalogue, à vos activités et à vos plans de croissance, y compris Shopify, WooCommerce et des approches sur mesure au besoin."
+        },
+        {
+          "id": 5,
+          "question": "Mon site Web fonctionnera-t-il sur les appareils mobiles?",
+          "answer": "Oui. Les normes numériques de WOW sont explicitement axées sur le mobile d'abord et adaptatives."
+        },
+        {
+          "id": 6,
+          "question": "Pouvez-vous m'aider avec le SEO?",
+          "answer": "Oui. Les bases du SEO sont intégrées à notre processus de création de sites : structure technique, performance, hiérarchie du contenu et analytique prête pour le lancement. Un SEO continu est offert par l'entremise de WOW Marketing."
+        }
+      ],
+      "framework": {
+        "eyebrow": "AU-DELÀ DU SITE WEB",
+        "titleBefore": "Un cadre éprouvé pour une",
+        "titleAccent": "croissance durable",
+        "headerDescription": "Un site Web performant relie chaque étape du parcours client, de l'attraction du bon visiteur à la création d'une expérience qui l'incite à passer à l'action.",
+        "headerCtaLabel": "Bâtir mon moteur de croissance",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Attirer",
+            "description": "Créer une base solide pour la recherche, les campagnes et la découverte."
+          },
+          {
+            "id": "02",
+            "title": "Engager",
+            "description": "Offrir aux visiteurs une expérience rapide, pertinente et facile à parcourir."
+          },
+          {
+            "id": "03",
+            "title": "Convertir",
+            "description": "Guider les gens vers des demandes de renseignements, des réservations, des achats ou d'autres actions de valeur."
+          },
+          {
+            "id": "04",
+            "title": "Fidéliser",
+            "description": "Créer des expériences connectées qui soutiennent le retour des clients."
+          },
+          {
+            "id": "05",
+            "title": "Croître",
+            "description": "Utiliser les constats et l'optimisation pour améliorer continuellement l'expérience numérique."
+          }
+        ]
+      },
+      "hero": {
+        "titleBefore": "Votre site Web doit faire plus que bien paraître.",
+        "titleAccent": "Il doit faire croître votre entreprise.",
+        "description": "Nous aidons les petites entreprises à attirer plus de clients, à générer des pistes qualifiées et à augmenter leurs revenus grâce à des stratégies marketing axées sur les données, au SEO, à la publicité payante, au marketing de contenu et à l'automatisation propulsée par l'IA.",
+        "primaryCta": "Lancer la conversation"
+      },
+      "outcomes": {
+        "eyebrow": "PLUS QUE DU DESIGN WEB",
+        "title": "Nous bâtissons des sites Web autour des",
+        "accentTitle": "résultats d'affaires",
+        "description": "Le design compte, mais il n'est pas tout. WOW Websites allie stratégie, expérience utilisateur, technologie, performance et réflexion axée sur la conversion pour créer des sites qui travaillent plus fort pour votre entreprise.",
+        "ctaLabel": "Découvrir notre approche",
+        "items": [
+          {
+            "title": "La stratégie d'abord",
+            "description": "Chaque site Web commence par votre entreprise, votre public et vos objectifs."
+          },
+          {
+            "title": "Un design réfléchi",
+            "description": "De belles expériences conçues pour la facilité d'utilisation, et pas seulement pour la décoration."
+          },
+          {
+            "title": "Souci de performance",
+            "description": "La vitesse et la qualité technique sont prises en compte dès le départ."
+          },
+          {
+            "title": "Réflexion mobile d'abord",
+            "description": "Des expériences conçues pour la façon dont les gens naviguent réellement aujourd'hui."
+          },
+          {
+            "title": "Axé sur la conversion",
+            "description": "Des parcours clairs et des appels à l'action guident les visiteurs vers la prochaine étape."
+          },
+          {
+            "title": "Conçu pour évoluer",
+            "description": "Votre site Web devrait pouvoir grandir au rythme de votre entreprise."
+          }
+        ]
+      },
+      "platforms": {
+        "intro": "Nous choisissons les plateformes et les technologies de sites Web selon vos exigences, votre contenu, vos intégrations, l'évolutivité, vos besoins de gestion et vos plans à long terme.",
+        "heading": "Besoin de plus qu'un site Web traditionnel?",
+        "bodyBefore": "Pour les portails avancés, les plateformes sur mesure, le SaaS, les applications ou les systèmes d'affaires complexes, WOW Websites peut collaborer avec ",
+        "bodyBrand": "SoftwareWOW",
+        "bodyAfter": ".",
+        "ctaLabel": "Discuter de vos exigences"
+      },
+      "portfolio": {
+        "eyebrow": "MÉDIAS SOCIAUX",
+        "titleBefore": "Des sites qui valent le détour. Des expériences qui valent d'être",
+        "titleAccent": "retenues.",
+        "description": "Chaque entreprise a sa propre personnalité, son public et ses objectifs. Nous créons des expériences numériques qui reflètent ces différences tout en gardant la facilité d'utilisation, la performance et les résultats d'affaires au centre.",
+        "ctaLabel": "Lancer votre demande de projet",
+        "projects": [
+          {
+            "category": "CONSEIL ET SERVICES PROFESSIONNELS",
+            "year": "2020",
+            "title": "CCG Breakthrough"
+          },
+          {
+            "category": "TECHNOLOGIE ET SYSTÈMES",
+            "year": "2025",
+            "title": "Smartek Systems Canada"
+          },
+          {
+            "category": "ÉDUCATION ET COMMUNAUTÉ",
+            "year": "2025",
+            "title": "Habibiz on Board"
+          },
+          {
+            "category": "CRÉATION ET MÉDIAS",
+            "year": "2025",
+            "title": "Crescendo"
+          }
+        ]
+      },
+      "problem": {
+        "eyebrow": "LE PROBLÈME",
+        "titleBefore": "Votre site Web vous coûte peut-être",
+        "titleAccent": "plus cher que vous ne le pensez",
+        "intro": "Un site qui semble correct en surface peut quand même laisser filer des occasions chaque jour : temps de chargement lents, message flou, parcours de conversion faibles ou expériences qui ne correspondent pas à la façon dont les gens naviguent et achètent réellement.",
+        "listHeader": "Les visiteurs arrivent. Mais que se passe-t-il ensuite?",
+        "painPoints": [
+          {
+            "lead": "Une performance lente",
+            "rest": " les rend impatients."
+          },
+          {
+            "lead": "Un message flou",
+            "rest": " les laisse incertains de ce que vous faites."
+          },
+          {
+            "lead": "Des expériences mobiles faibles",
+            "rest": " éloignent les gens sur les appareils qu'ils utilisent le plus."
+          },
+          {
+            "lead": "Des parcours de conversion faibles",
+            "rest": " signifient que le trafic ne se transforme jamais en demandes ou en ventes."
+          },
+          {
+            "lead": "Du contenu désuet",
+            "rest": " rend votre entreprise moins crédible qu'elle ne l'est."
+          }
+        ],
+        "quote": "Amener les gens sur votre site n'est que la moitié du travail. Leur donner une raison de rester, et d'agir, est l'autre moitié.",
+        "ctaLabel": "Améliorons votre site Web"
+      },
+      "process": {
+        "eyebrow": "NOTRE FAÇON DE TRAVAILLER",
+        "title": "Un processus clair. De la première conversation au lancement final.",
+        "ctaLabel": "Lancer votre projet",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Découvrir",
+            "description": "Comprendre votre entreprise, votre public, vos objectifs, vos défis et vos exigences."
+          },
+          {
+            "number": "2",
+            "title": "Stratégie",
+            "description": "Définir l'architecture du site, les parcours utilisateurs, les fonctionnalités et les objectifs de conversion."
+          },
+          {
+            "number": "3",
+            "title": "UX et contenu",
+            "description": "Structurer les pages et le contenu autour de ce que les visiteurs doivent comprendre et faire."
+          },
+          {
+            "number": "4",
+            "title": "Design",
+            "description": "Transformer la stratégie en une expérience visuelle distinctive et adaptative."
+          },
+          {
+            "number": "5",
+            "title": "Développement",
+            "description": "Construire l'expérience approuvée avec la technologie appropriée."
+          },
+          {
+            "number": "6",
+            "title": "Tests et AQ",
+            "description": "Vérifier les fonctionnalités, l'adaptabilité, l'accessibilité, la performance et le contenu."
+          },
+          {
+            "number": "7",
+            "title": "Lancement",
+            "description": "Préparer le site pour sa mise en ligne et le déployer en production."
+          },
+          {
+            "number": "8",
+            "title": "Améliorer",
+            "description": "Continuer d'optimiser à mesure que l'entreprise et ses clients évoluent."
+          }
+        ]
+      },
+      "solutions": {
+        "eyebrow": "SOLUTIONS WEB",
+        "title": "Le bon site Web pour la direction que prend votre entreprise",
+        "description": "Chaque site Web a des objectifs et des exigences différents. Nos solutions offrent un point de départ, puis nous adaptons la portée à votre contenu, vos fonctionnalités, vos intégrations et vos plans de croissance.",
+        "cta": {
+          "label": "En savoir plus"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "LANCEMENT",
+            "tagline": "Petites entreprises qui établissent ou rafraîchissent leur présence numérique.",
+            "description": "Petites entreprises qui établissent ou rafraîchissent leur présence numérique.",
+            "features": [
+              "Site Web d'entreprise",
+              "Design adaptatif",
+              "Modèles de pages de base",
+              "Fonctionnalité de contact et de demande",
+              "Bases du SEO",
+              "Configuration de l'analytique",
+              "Soutien au lancement"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "CROISSANCE",
+            "tagline": "Entreprises dont le site doit soutenir activement le marketing et l'acquisition de clients.",
+            "description": "Entreprises dont le site doit soutenir activement le marketing et l'acquisition de clients.",
+            "features": [
+              "Architecture de site élargie",
+              "UX/UI sur mesure",
+              "Pages d'atterrissage",
+              "Parcours axés sur la conversion",
+              "Formulaires avancés",
+              "Intégrations marketing",
+              "Analytique",
+              "Optimisation de la performance"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "AVANCÉ",
+            "tagline": "Entreprises nécessitant des fonctionnalités sophistiquées, des intégrations, du commerce ou des expériences numériques plus complexes.",
+            "description": "Entreprises nécessitant des fonctionnalités sophistiquées, des intégrations, du commerce ou des expériences numériques plus complexes.",
+            "features": [
+              "Architecture de site avancée",
+              "Commerce électronique",
+              "Fonctionnalités sur mesure",
+              "Intégrations de tiers",
+              "Expériences multilingues",
+              "Optimisation avancée",
+              "Collaboration avec SoftwareWOW lorsque de l'ingénierie sur mesure est requise"
+            ]
+          }
+        ]
+      },
+      "whatWeBuild": {
+        "eyebrow": "CE QUE NOUS BÂTISSONS",
+        "titleBefore": "De votre premier site Web à votre prochain",
+        "titleAccent": "moteur de croissance numérique",
+        "items": [
+          {
+            "title": "Sites Web d'entreprise"
+          },
+          {
+            "title": "Sites de commerce électronique"
+          },
+          {
+            "title": "Refontes de sites Web"
+          },
+          {
+            "title": "Pages d'atterrissage"
+          },
+          {
+            "title": "Expériences Web accessibles"
+          },
+          {
+            "title": "Sites Web multilingues"
+          },
+          {
+            "title": "Optimisation de la conversion"
+          },
+          {
+            "title": "Optimisation de site Web"
+          }
+        ]
+      },
+      "whyWow": {
+        "eyebrow": "POURQUOI WOW WEBSITES",
+        "title": "Un partenaire Web qui voit au-delà du jour du lancement",
+        "description": "Votre site Web est un actif d'affaires continu. Nous l'abordons avec la même attention à la stratégie, à la facilité d'utilisation, à la technologie et à la croissance que vous attendriez de toute autre composante importante de votre entreprise.",
+        "items": [
+          {
+            "title": "Réflexion axée sur l'entreprise",
+            "description": "Les décisions se rattachent aux objectifs d'affaires."
+          },
+          {
+            "title": "UX/UI moderne",
+            "description": "Des expériences claires bâties autour de vrais utilisateurs."
+          },
+          {
+            "title": "Souci de performance",
+            "description": "La vitesse et la performance technique ne sont pas des détails secondaires."
+          },
+          {
+            "title": "Bases du SEO",
+            "description": "Une structure favorable à la recherche est prise en compte pendant le développement."
+          },
+          {
+            "title": "Esprit d'accessibilité",
+            "description": "Les expériences inclusives font partie de la norme de développement."
+          },
+          {
+            "title": "Expertise connectée",
+            "description": "Accédez à des spécialistes au-delà du développement Web lorsque votre projet l'exige."
+          }
+        ]
+      }
+    },
+    "intelligence": {
+      "metadata": {
+        "title": "WOW Intelligence | Solutions d'IA et automatisation",
+        "description": "Des assistants IA, de l'analytique prédictive et de l'automatisation des flux de travail qui affinent les décisions, réduisent le travail manuel et accélèrent les résultats."
+      },
+      "aiSolutions": {
+        "eyebrow": "SOLUTIONS D'IA",
+        "titleBefore": "Des solutions d'IA conçues autour de",
+        "titleAccent": "vrais",
+        "titleSuffix": "besoins d'affaires",
+        "description": "Vous n'avez pas besoin d'IA partout. Vous en avez besoin aux bons endroits. Nous concevons des solutions pratiques autour de vos clients, de vos équipes, de vos flux de travail et de vos systèmes existants.",
+        "pillars": [
+          {
+            "number": "01",
+            "title": "Assistants IA et agents conversationnels",
+            "leadIn": "Donnez aux clients et aux équipes des réponses au moment où ils en ont besoin.",
+            "body": "Créez des assistants intelligents capables de répondre aux questions, de guider les clients, de récupérer de l'information, de soutenir les équipes internes et d'automatiser les conversations courantes.",
+            "applications": "Soutien à la clientèle · Qualification de pistes · Connaissances internes · FAQ · Demandes de service"
+          },
+          {
+            "number": "02",
+            "title": "Automatisation intelligente",
+            "leadIn": "Libérez votre équipe des tâches répétitives.",
+            "body": "Connectez les tâches, les systèmes, l'information et les déclencheurs pour que les processus courants s'exécutent automatiquement pendant que votre équipe se concentre sur un travail à plus forte valeur.",
+            "applications": "Acheminement de pistes · Suivis · Saisie de données · Notifications · Flux de documents · Mises à jour du CRM"
+          },
+          {
+            "number": "03",
+            "title": "Intelligence d'affaires et analyses prédictives",
+            "leadIn": "Transformez vos données d'affaires en information réellement utile.",
+            "body": "Rassemblez l'information pertinente, repérez les tendances, faites ressortir des constats utiles et aidez les décideurs à comprendre ce qui peut nécessiter leur attention.",
+            "applications": "Constats de performance · Prévisions · Tendances de la clientèle · Rapports · Intelligence opérationnelle"
+          }
+        ]
+      },
+      "clientReviews": [
+        {
+          "id": 1,
+          "reviewText": "WOW Intelligence a rapidement cerné nos meilleures occasions d'automatisation. Dès le premier jour, son équipe a livré une IA pratique que notre personnel utilise chaque jour.",
+          "authorName": "Marvin McKinney",
+          "authorRole": "Directeur de l'expérience client, commerce électronique",
+          "rating": 5
+        },
+        {
+          "id": 2,
+          "reviewText": "La notation des pistes a quitté les chiffriers pour un seul flux intelligent. Nous concluons plus de ventes avec moins d'administration, et les représentants se concentrent sur la vente chaque jour.",
+          "authorName": "Wade Warren",
+          "authorRole": "Directeur des ventes, services interentreprises",
+          "rating": 5
+        },
+        {
+          "id": 3,
+          "reviewText": "Ils ont relié le CRM, le clavardage et le soutien en une seule couche d'intelligence. Les mises à jour se synchronisent automatiquement pour que les équipes voient l'histoire complète du client chaque jour.",
+          "authorName": "Arlene McCoy",
+          "authorRole": "Fondatrice, Bright Path Consulting",
+          "rating": 5
+        },
+        {
+          "id": 4,
+          "reviewText": "Les analyses prédictives ont donné à la direction une visibilité qui nous manquait. Les décisions se prennent maintenant plus vite, car les recommandations s'appuient sur des données en direct à l'échelle de l'équipe.",
+          "authorName": "Sophia Bennett",
+          "authorRole": "DG des opérations, Bennett Health Group",
+          "rating": 4
+        },
+        {
+          "id": 5,
+          "reviewText": "L'automatisation a éliminé des tâches répétitives qui accaparaient des heures chaque semaine. Le RCI s'est manifesté dès le premier mois, et la productivité continue de grimper avec leur équipe.",
+          "authorName": "Sarah Johnson",
+          "authorRole": "Fondatrice, Green Earth Services",
+          "rating": 5
+        }
+      ],
+      "clientReviewCharLength": 140,
+      "flexibleStart": {
+        "eyebrow": "DES FAÇONS SOUPLES DE DÉMARRER",
+        "title": "Commencez par l'occasion d'IA qui compte le plus",
+        "description": "Vous n'avez pas à transformer toute votre entreprise d'un coup. Partez d'un problème ou d'une occasion bien défini, prouvez la valeur, puis élargissez à partir de là.",
+        "cta": {
+          "label": "En savoir plus"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "DÉCOUVERTE IA",
+            "description": "Idéal pour les entreprises qui souhaitent explorer l'IA mais ne savent pas par où commencer.",
+            "features": [
+              "Évaluation des occasions d'IA",
+              "Revue des flux de travail",
+              "Occasions d'automatisation",
+              "Recommandations de solutions",
+              "Feuille de route de mise en œuvre"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "SOLUTION IA",
+            "description": "Idéal pour les entreprises avec un cas d'usage clair, comme un assistant IA, l'automatisation de flux de travail ou une solution d'intelligence des données.",
+            "features": [
+              "Tout ce qui est inclus dans la Découverte IA",
+              "Stratégie de solution",
+              "Configuration et développement de l'IA",
+              "Conception des flux de travail",
+              "Intégrations",
+              "Tests et mise en œuvre"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "TRANSFORMATION IA",
+            "description": "Pour les organisations qui envisagent plusieurs flux de travail, services ou systèmes, ou une adoption de l'IA à plus long terme.",
+            "features": [
+              "Tout ce qui est inclus dans Solutions IA",
+              "Automatisation multiflux",
+              "Assistants IA",
+              "Intégrations de systèmes",
+              "Intelligence d'affaires",
+              "Solutions d'IA sur mesure",
+              "Optimisation continue"
+            ]
+          }
+        ]
+      },
+      "howWeWork": {
+        "eyebrow": "NOTRE FAÇON DE TRAVAILLER",
+        "titleBefore": "Partez du problème. Appliquez ensuite",
+        "titleAccent": "l'intelligence.",
+        "description": "Nous ne commençons pas par imposer un produit d'IA à votre entreprise. Nous comprenons d'abord ce que vous cherchez à améliorer, puis nous déterminons la bonne combinaison d'IA, d'automatisation, de données et d'intégration.",
+        "steps": [
+          {
+            "step": "Étape 01",
+            "title": "Découvrir",
+            "description": "Comprendre votre entreprise, vos flux de travail, vos systèmes, vos goulots d'étranglement et vos objectifs."
+          },
+          {
+            "step": "Étape 02",
+            "title": "Cerner",
+            "description": "Trouver les occasions à forte valeur où l'IA ou l'automatisation peut faire une réelle différence."
+          },
+          {
+            "step": "Étape 03",
+            "title": "Concevoir",
+            "description": "Définir la solution, le flux de travail, les intégrations, les exigences en matière de données et l'intervention humaine."
+          },
+          {
+            "step": "Étape 04",
+            "title": "Bâtir et connecter",
+            "description": "Développer la solution et la relier aux systèmes d'affaires appropriés."
+          },
+          {
+            "step": "Étape 05",
+            "title": "Tester et améliorer",
+            "description": "Valider les flux de travail et peaufiner la solution à mesure que l'utilisation, les données et les besoins d'affaires évoluent."
+          }
+        ],
+        "ctaLabel": "Commencer par une consultation en IA"
+      },
+      "practicalAi": {
+        "eyebrow": "L'IA PRATIQUE POUR LES VRAIES ENTREPRISES",
+        "titleBefore": "Mettez l'IA au travail pour votre",
+        "titleAccent": "entreprise.",
+        "description": "Transformez le travail répétitif en flux automatisés, les conversations avec les clients en expériences intelligentes et les données d'affaires en meilleures décisions, grâce à des solutions d'IA bâties autour de la façon dont votre entreprise fonctionne réellement.",
+        "primaryCta": "Découvrir les solutions d'IA",
+        "secondaryCta": "Parler à un expert en IA",
+        "workflowSteps": [
+          {
+            "title": "Demande d'un client",
+            "caption": "Nouvelle demande reçue du site Web ou par courriel"
+          },
+          {
+            "title": "Assistant IA",
+            "caption": "Analyser la demande et générer une réponse"
+          },
+          {
+            "title": "CRM",
+            "caption": "Créer ou mettre à jour la fiche client"
+          },
+          {
+            "title": "Équipe",
+            "caption": "Avertir le bon membre de l'équipe"
+          },
+          {
+            "title": "Suivi",
+            "caption": "Envoyer un message de suivi au client"
+          },
+          {
+            "title": "Constats et croissance",
+            "caption": "Tirer des leçons des résultats et s'améliorer au fil du temps"
+          }
+        ]
+      },
+      "problem": {
+        "eyebrow": "PROBLÈME",
+        "titleBefore": "Votre entreprise regorge déjà de travail où l'IA peut",
+        "titleAccent": "aider",
+        "description": "Les équipes passent un temps précieux à répondre aux mêmes questions, à déplacer l'information entre les systèmes, à faire des suivis manuels, à chercher des réponses et à prendre des décisions à partir de données dispersées.",
+        "contextLine": "Le client pose une question",
+        "withoutAiLabel": "Sans IA",
+        "withAiLabel": "Avec l'IA",
+        "withoutSteps": [
+          "L'employé vérifie l'information",
+          "Met à jour le chiffrier",
+          "Copie les données dans le CRM",
+          "Envoie un suivi",
+          "Avertit un autre membre de l'équipe",
+          "Une technologie qui crée de la friction"
+        ],
+        "withSteps": [
+          "L'IA comprend",
+          "répond",
+          "met à jour",
+          "achemine",
+          "assure le suivi"
+        ],
+        "footerSummary": "Nous repérons les processus répétitifs, chronophages et riches en données, et déterminons où l'IA et l'automatisation peuvent les simplifier.",
+        "ctaLabel": "Trouver mes occasions d'IA"
+      },
+      "showcase": {
+        "eyebrow": "Conçu pour les vraies opérations",
+        "titleBefore": "Voyez l'intelligence à l'œuvre",
+        "titleAccent": "dans toute votre entreprise",
+        "description": "Des assistants destinés aux clients à l'automatisation interne, WOW Intelligence est au cœur de la façon dont les équipes modernes captent la demande, servent leurs clients et prennent leurs décisions."
+      },
+      "testimonials": {
+        "eyebrow": "TÉMOIGNAGES",
+        "title": "Expériences de clients",
+        "clients": [
+          {
+            "id": 1,
+            "reviewText": "WOW Intelligence a rapidement cerné nos meilleures occasions d'automatisation. Dès le premier jour, son équipe a livré une IA pratique que notre personnel utilise chaque jour.",
+            "authorName": "Marvin McKinney",
+            "authorRole": "Directeur de l'expérience client, commerce électronique",
+            "rating": 5
+          },
+          {
+            "id": 2,
+            "reviewText": "La notation des pistes a quitté les chiffriers pour un seul flux intelligent. Nous concluons plus de ventes avec moins d'administration, et les représentants se concentrent sur la vente chaque jour.",
+            "authorName": "Wade Warren",
+            "authorRole": "Directeur des ventes, services interentreprises",
+            "rating": 5
+          },
+          {
+            "id": 3,
+            "reviewText": "Ils ont relié le CRM, le clavardage et le soutien en une seule couche d'intelligence. Les mises à jour se synchronisent automatiquement pour que les équipes voient l'histoire complète du client chaque jour.",
+            "authorName": "Arlene McCoy",
+            "authorRole": "Fondatrice, Bright Path Consulting",
+            "rating": 5
+          },
+          {
+            "id": 4,
+            "reviewText": "Les analyses prédictives ont donné à la direction une visibilité qui nous manquait. Les décisions se prennent maintenant plus vite, car les recommandations s'appuient sur des données en direct à l'échelle de l'équipe.",
+            "authorName": "Sophia Bennett",
+            "authorRole": "DG des opérations, Bennett Health Group",
+            "rating": 4
+          },
+          {
+            "id": 5,
+            "reviewText": "L'automatisation a éliminé des tâches répétitives qui accaparaient des heures chaque semaine. Le RCI s'est manifesté dès le premier mois, et la productivité continue de grimper avec leur équipe.",
+            "authorName": "Sarah Johnson",
+            "authorRole": "Fondatrice, Green Earth Services",
+            "rating": 5
+          }
+        ]
+      }
+    },
+    "accelerate": {
+      "metadata": {
+        "title": "WOW Accelerate | WOW Superagency",
+        "description": "Génération de pistes, entonnoirs de vente, CRM et automatisation qui transforment les occasions en revenus constants."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Que fait WOW Accelerate?",
+          "answer": "WOW Accelerate aide les entreprises à bâtir et à améliorer leurs systèmes de vente (génération de pistes, entonnoirs, CRM, automatisation et habilitation des ventes) pour que les occasions se transforment en revenus avec plus de constance."
+        },
+        {
+          "id": 2,
+          "question": "Pouvez-vous nous aider à générer des pistes?",
+          "answer": "Oui. Nous concevons des stratégies de prospection, de sollicitation et de campagne alignées sur vos clients idéaux, puis nous les relions à des flux de capture et de suivi."
+        },
+        {
+          "id": 3,
+          "question": "Pouvez-vous mettre en place ou améliorer notre CRM?",
+          "answer": "Oui. Nous configurons les entonnoirs, les étapes, la structure des données, les intégrations et les rapports pour que votre équipe ait une vue claire de chaque occasion."
+        },
+        {
+          "id": 4,
+          "question": "Pouvez-vous automatiser notre suivi des ventes?",
+          "answer": "Oui. Nous bâtissons des séquences, de l'acheminement, des notifications et des flux de travail qui réduisent l'administration manuelle tout en gardant les communications opportunes et personnalisées là où c'est important."
+        },
+        {
+          "id": 5,
+          "question": "Devons-nous remplacer nos outils de vente actuels?",
+          "answer": "Pas nécessairement. Nous devons d'abord comprendre votre environnement actuel et déterminer s'il peut être amélioré, intégré, ou si une autre solution est vraiment nécessaire."
+        },
+        {
+          "id": 6,
+          "question": "Pouvez-vous nous aider si nous générons déjà beaucoup de pistes?",
+          "answer": "Souvent, oui. Bien des équipes ont besoin d'une meilleure capture, qualification, culture des pistes et discipline d'entonnoir, et non de plus de volume. Nous nous concentrons sur l'endroit où les occasions s'enlisent après l'éveil de l'intérêt."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Des questions avant de",
+        "titleAccent": "passer à la vitesse supérieure?",
+        "description": "Chaque opération de vente est différente. Nous commençons par comprendre votre processus actuel avant de recommander ce qui doit changer."
+      },
+      "flexibleStart": {
+        "eyebrow": "DES FAÇONS SOUPLES DE DÉMARRER",
+        "titleBefore": "Commencez là où votre système de vente en a",
+        "titleAccent": "le plus besoin",
+        "description": "Réglez un goulot d'étranglement critique ou bâtissez un système de revenus plus connecté. Nous vous recommanderons la portée idéale selon vos objectifs, votre équipe, vos outils et votre processus de vente actuel.",
+        "cta": {
+          "label": "En savoir plus"
+        },
+        "plans": [
+          {
+            "id": 1,
+            "title": "FONDATION DES VENTES",
+            "description": "Idéal pour les entreprises qui ont besoin de plus de structure autour de leur processus de vente actuel.",
+            "features": [
+              "Audit du processus de vente",
+              "Stratégie d'entonnoir",
+              "Configuration et optimisation du CRM",
+              "Étapes des pistes",
+              "Automatisation de base",
+              "Bases des rapports de ventes"
+            ]
+          },
+          {
+            "id": 2,
+            "title": "MOTEUR DE CROISSANCE",
+            "description": "Idéal pour les entreprises prêtes à mettre en place un processus d'acquisition et de vente plus constant.",
+            "features": [
+              "Tout ce qui est inclus dans Fondation des ventes",
+              "Génération de pistes",
+              "Campagnes sortantes",
+              "Entonnoirs de vente",
+              "Automatisation des suivis",
+              "Habilitation des ventes",
+              "Rapports de performance"
+            ]
+          },
+          {
+            "id": 3,
+            "title": "SYSTÈME DE REVENUS",
+            "description": "Idéal pour les entreprises en croissance qui ont besoin d'une opération de vente plus sophistiquée et intégrée.",
+            "features": [
+              "Génération de pistes multicanale",
+              "Architecture CRM avancée",
+              "Automatisation complexe",
+              "Intégrations de ventes",
+              "Optimisation de l'entonnoir",
+              "Rapports et intelligence",
+              "Solutions interdivisions"
+            ]
+          }
+        ]
+      },
+      "framework": {
+        "eyebrow": "AU-DELÀ DU SITE WEB",
+        "titleBefore": "La croissance des ventes est un système, pas une",
+        "titleAccent": "tactique unique",
+        "headerDescription": "Générer des pistes n'est que le début. Une croissance durable vient de la connexion de chaque étape du parcours et de l'amélioration continue de la façon dont les occasions progressent vers les revenus.",
+        "headerCtaLabel": "Bâtir mon moteur de revenus",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Attirer",
+            "description": "Trouver et joindre les clients potentiels."
+          },
+          {
+            "id": "02",
+            "title": "Capter",
+            "description": "Transformer l'intérêt en occasions identifiables."
+          },
+          {
+            "id": "03",
+            "title": "Qualifier",
+            "description": "Concentrer l'attention sur les bons prospects."
+          },
+          {
+            "id": "04",
+            "title": "Cultiver",
+            "description": "Bâtir la confiance et maintenir l'élan."
+          },
+          {
+            "id": "05",
+            "title": "Convertir",
+            "description": "Amener les occasions qualifiées vers une décision."
+          },
+          {
+            "id": "06",
+            "title": "Fidéliser et élargir",
+            "description": "Continuer à créer de la valeur client après la vente initiale."
+          }
+        ]
+      },
+      "hero": {
+        "eyebrow": "BÂTISSEZ UN MEILLEUR MOTEUR DE VENTE",
+        "titleBefore": "Transformez plus d'occasions en",
+        "titleAccent": "revenus.",
+        "description": "Bâtissez un système de vente plus intelligent et plus constant grâce à la génération de pistes, à des entonnoirs optimisés, au CRM, à l'automatisation et à l'habilitation des ventes, conçus autour de votre façon de vendre.",
+        "primaryCta": "Lancer la conversation"
+      },
+      "howWeWork": {
+        "eyebrow": "NOTRE FAÇON DE TRAVAILLER",
+        "titleBefore": "Nous partons de votre façon de vendre",
+        "titleAccent": "Aujourd'hui",
+        "description": "Avant de recommander des outils, des campagnes ou de l'automatisation, nous examinons votre parcours de vente actuel pour comprendre ce qui fonctionne, où les occasions s'enlisent et ce qui doit changer.",
+        "featuredStep": "Étape 03",
+        "steps": [
+          {
+            "step": "Étape 01",
+            "title": "Diagnostiquer",
+            "description": "Examiner votre processus de vente, votre entonnoir, vos outils, vos sources de pistes et vos goulots d'étranglement."
+          },
+          {
+            "step": "Étape 02",
+            "title": "Concevoir",
+            "description": "Définir le parcours de vente amélioré, les étapes, les responsabilités, les systèmes et l'automatisation."
+          },
+          {
+            "step": "Étape 03",
+            "title": "Bâtir",
+            "description": "Mettre en œuvre les entonnoirs, la structure du CRM, les flux de travail, les campagnes et les actifs de soutien."
+          },
+          {
+            "step": "Étape 04",
+            "title": "Lancer",
+            "description": "Mettre le nouveau système en service et mobiliser les bons membres de l'équipe."
+          },
+          {
+            "step": "Étape 05",
+            "title": "Optimiser",
+            "description": "Utiliser les données de l'entonnoir et de performance pour repérer les occasions d'amélioration."
+          }
+        ],
+        "ctaLabel": "Commencer par une consultation en IA"
+      },
+      "problem": {
+        "eyebrow": "PROBLÈME VS SOLUTION",
+        "titleBefore": "Plus de pistes ne réparera pas un",
+        "titleAccent": "processus de vente défaillant",
+        "titleSuffix": "",
+        "description": "Bien des entreprises n'ont pas forcément un problème de pistes. Elles ont des écarts entre la création d'intérêt, le suivi, la gestion des occasions et leur transformation en clients.",
+        "leftContextLine": "100 prospects",
+        "rightContextLine": "Le client pose une question",
+        "withoutAiLabel": "Entonnoir qui fuit",
+        "withAiLabel": "ENTONNOIR CONNECTÉ",
+        "withoutSteps": [
+          "Les pistes ne sont pas captées de façon constante",
+          "Les suivis se font trop tard",
+          "Les occasions ne sont pas suivies adéquatement",
+          "Les prospects se refroidissent",
+          "Revenus perdus"
+        ],
+        "withSteps": [
+          "Générer",
+          "Capter",
+          "Qualifier",
+          "Cultiver",
+          "Vendre",
+          "Mesurer"
+        ],
+        "footerSummary": "WOW Accelerate aide à relier les gens, les processus et les systèmes derrière votre opération de vente pour que les occasions avancent avec plus de constance.",
+        "ctaLabel": "Réparer mon processus de vente"
+      },
+      "salesTools": [
+        {
+          "id": 1,
+          "name": "Salesforce"
+        },
+        {
+          "id": 2,
+          "name": "Zapier"
+        },
+        {
+          "id": 3,
+          "name": "Make",
+          "color": "#6D00CC"
+        },
+        {
+          "id": 4,
+          "name": "n8n",
+          "color": "#EA4B71"
+        },
+        {
+          "id": 5,
+          "name": "monday.com"
+        },
+        {
+          "id": 6,
+          "name": "Trello"
+        },
+        {
+          "id": 7,
+          "name": "ClickUp",
+          "color": "#7B68EE"
+        },
+        {
+          "id": 8,
+          "name": "HubSpot"
+        },
+        {
+          "id": 9,
+          "name": "Pipedrive",
+          "color": "#017737"
+        }
+      ],
+      "services": {
+        "eyebrow": "SERVICES",
+        "titleBefore": "Tout ce dont votre moteur de vente a besoin pour",
+        "titleAccent": "performer",
+        "items": [
+          {
+            "title": "Génération de pistes"
+          },
+          {
+            "title": "Prise de rendez-vous et sollicitation"
+          },
+          {
+            "title": "Développement d'entonnoirs de vente"
+          },
+          {
+            "title": "Qualification et culture des pistes"
+          },
+          {
+            "title": "Configuration et optimisation du CRM"
+          },
+          {
+            "title": "Automatisation des ventes"
+          },
+          {
+            "title": "Analytique et rapports de ventes"
+          },
+          {
+            "title": "Optimisation du processus de vente"
+          }
+        ]
+      },
+      "solutions": {
+        "eyebrow": "SOLUTIONS",
+        "title": "Bâtissez le système derrière la croissance de vos ",
+        "accentTitle": "ventes",
+        "description": "De la génération d'occasions à la gestion des entonnoirs et à l'automatisation des suivis, nous aidons à renforcer les systèmes sur lesquels votre équipe s'appuie pour transformer l'intérêt en revenus.",
+        "items": [
+          {
+            "title": "Génération de pistes et sollicitation sortante",
+            "description": "Joignez les prospects idéaux, lancez des conversations et créez un flux constant d'occasions."
+          },
+          {
+            "title": "Entonnoirs de vente et conversion",
+            "description": "Transformez plus de prospects en clients grâce à des entonnoirs plus intelligents et à des parcours de conversion optimisés."
+          },
+          {
+            "title": "CRM et systèmes de vente",
+            "description": "Réunissez les données clients, les activités de vente et la gestion de l'entonnoir dans un système connecté."
+          },
+          {
+            "title": "Automatisation et habilitation des ventes",
+            "description": "Dotez votre équipe de vente d'outils plus intelligents, de flux de travail automatisés et de meilleurs processus de vente."
+          }
+        ]
+      },
+      "stats": {
+        "heading": "Joignez-vous au parcours",
+        "bodyParagraph": "Des plateformes CRM et des outils de prospection à l'automatisation et à l'analytique, nous aidons les entreprises à relier la technologie derrière leurs opérations de vente, pour faciliter la gestion des pistes, simplifier les flux de travail et suivre les occasions.",
+        "stats": [
+          {
+            "value": 78,
+            "label": "",
+            "suffix": "%",
+            "description": "des acheteurs choisissent l'entreprise qui répond en premier."
+          },
+          {
+            "value": 50,
+            "label": "",
+            "suffix": "%",
+            "description": "des pistes pourraient ne jamais recevoir un suivi adéquat."
+          },
+          {
+            "value": 30,
+            "label": "",
+            "suffix": "%",
+            "description": "du temps de vente peut être perdu en tâches administratives répétitives."
+          }
+        ]
+      }
+    },
+    "social": {
+      "metadata": {
+        "title": "WOW Social | Stratégie des médias sociaux et croissance de communauté",
+        "description": "Une stratégie sociale, du contenu et la croissance de communauté qui aident les marques à rester visibles et à bâtir un engagement durable."
+      },
+      "approach": {
+        "eyebrow": "NOTRE APPROCHE",
+        "titleBefore": "La croissance sociale, c'est plus qu' ",
+        "titleAccent": "une belle publication.",
+        "description": "Les présences sociales les plus solides réunissent le bon message, le bon public, un engagement constant et un apprentissage continu. Nous assemblons ces éléments dans une approche cohérente.",
+        "ctaLabel": "Lancer la conversation",
+        "steps": [
+          {
+            "id": 1,
+            "title": "Stratégie",
+            "description": "Objectifs clairs, compréhension du public, piliers de contenu et orientation des canaux"
+          },
+          {
+            "id": 2,
+            "title": "Créer",
+            "description": "Contenu prêt pour chaque plateforme, narration et créatifs de campagne percutants"
+          },
+          {
+            "id": 3,
+            "title": "Publier",
+            "description": "Diffusion et planification constantes autour d'un calendrier de contenu réfléchi"
+          },
+          {
+            "id": 4,
+            "title": "Engager",
+            "description": "Conversations, interactions avec la communauté et relations plus solides avec le public"
+          },
+          {
+            "id": 5,
+            "title": "Optimiser",
+            "description": "Constats de performance qui éclairent les décisions futures sur le contenu et les campagnes"
+          }
+        ],
+        "footerLine": "Chaque publication a un but. Chaque interaction est une occasion de bâtir un lien plus solide."
+      },
+      "challenge": {
+        "eyebrow": "LE DÉFI",
+        "titleBefore": "Publier plus ",
+        "titleAccent": "n'est pas la même chose",
+        "titleAfter": " que croître plus.",
+        "description": "Un fil social bien rempli ne crée pas automatiquement un public engagé. Sans stratégie claire, direction créative cohérente et engagement significatif, même un excellent contenu peut se perdre dans le défilement.",
+        "before": {
+          "label": "Sans stratégie",
+          "caption": "Publications aléatoires, image de marque incohérente, objectifs flous, engagement limité et résultats déconnectés.",
+          "alt": "Exemples de fil social désorganisé sans stratégie"
+        },
+        "after": {
+          "labelBefore": "Avec",
+          "labelAfter": "Social",
+          "caption": "Contenu réfléchi, narration cohérente, engagement du public, planification de campagnes et optimisation continue de la performance.",
+          "alt": "Grille de contenu WOW Social cohérente"
+        },
+        "ctaLabel": "Bâtir ma stratégie sociale"
+      },
+      "clientResults": {
+        "eyebrow": "RÉSULTATS CLIENTS",
+        "titleBefore": "Une réussite éprouvée",
+        "titleAccent": "clients satisfaits",
+        "description": "Nous croyons que les médias sociaux devraient se mesurer à plus que la beauté du fil. Les bons indicateurs aident à relier la performance du contenu, l'engagement du public et les objectifs d'affaires.",
+        "stats": [
+          {
+            "value": 100,
+            "suffix": "+",
+            "label": "Portée"
+          },
+          {
+            "value": 5,
+            "suffix": "+",
+            "label": "Engagement"
+          },
+          {
+            "value": 4.9,
+            "suffix": "",
+            "label": "Conversions",
+            "isDecimal": true
+          }
+        ]
+      },
+      "creativeTools": {
+        "bodyParagraph": "Chaque plateforme sert des publics et des objectifs d'affaires différents. Nous vous aidons à choisir les bons canaux, les bons formats créatifs et les bons outils de gestion pour votre stratégie sociale."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Quelles plateformes de médias sociaux gérez-vous?",
+          "answer": "Nous soutenons les plateformes qui conviennent à votre public et à vos objectifs (généralement Instagram, Facebook, LinkedIn, TikTok, YouTube, Pinterest et X), avec une stratégie adaptée à chaque canal."
+        },
+        {
+          "id": 2,
+          "question": "Pouvez-vous créer du contenu pour notre entreprise?",
+          "answer": "Oui. Nous produisons des visuels sociaux, de la vidéo format court, des créatifs de campagne et du contenu de style créateur, alignés sur le ton de votre marque et les exigences de chaque plateforme."
+        },
+        {
+          "id": 3,
+          "question": "Offrez-vous la gestion des médias sociaux?",
+          "answer": "Oui. La gestion comprend les calendriers de contenu, la publication, l'engagement communautaire et les rapports, selon la portée convenue avec votre équipe."
+        },
+        {
+          "id": 4,
+          "question": "Pouvez-vous mener des campagnes de publicité sociale payante?",
+          "answer": "Oui. Nous planifions, bâtissons et optimisons des campagnes payantes sur les grandes plateformes, y compris le ciblage d'audience, les tests de créatifs et les revues de performance."
+        },
+        {
+          "id": 5,
+          "question": "À quelle fréquence publierez-vous sur nos comptes?",
+          "answer": "La fréquence de publication dépend du forfait de service choisi, des plateformes, des besoins en contenu et de la stratégie convenue."
+        },
+        {
+          "id": 6,
+          "question": "Travaillez-vous avec des influenceurs et des créateurs de contenu?",
+          "answer": "Oui. Nous pouvons soutenir des collaborations avec des créateurs, des campagnes de style UGC et des partenariats avec des influenceurs dans le cadre d'une stratégie sociale plus large."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Tout ce que vous voulez savoir sur ",
+        "titleAccent": "WOW Social.",
+        "description": "De la création de contenu à la gestion des plateformes, en passant par la publicité et les rapports, voici à quoi vous attendre en travaillant avec nous."
+      },
+      "flexibleStart": {
+        "eyebrow": "NOS FORFAITS",
+        "titleBefore": "Un soutien social à la mesure de vos ",
+        "titleAccent": "ambitions.",
+        "description": "Que vous établissiez votre présence, preniez de l'élan ou déployiez des campagnes sur plusieurs plateformes, nous pouvons façonner un accompagnement en médias sociaux autour de vos priorités d'affaires.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FONDATION",
+            "title": "Essentiels sociaux",
+            "description": "Pour les entreprises qui ont besoin d'une présence sociale plus constante et professionnelle.",
+            "features": [
+              "Fondation de la stratégie sociale",
+              "Calendrier de contenu",
+              "Visuels sociaux aux couleurs de la marque",
+              "Soutien à la publication",
+              "Rapports de performance de base"
+            ],
+            "ctaLabel": "Commencer"
+          },
+          {
+            "id": 2,
+            "badge": "CROISSANCE",
+            "title": "Croissance sociale",
+            "description": "Pour les entreprises prêtes à créer du contenu plus engageant et à faire croître leur communauté.",
+            "features": [
+              "Stratégie multiplateforme",
+              "Production de contenu élargie",
+              "Reels et créatifs format court",
+              "Soutien à l'engagement communautaire",
+              "Optimisation mensuelle"
+            ],
+            "ctaLabel": "Bâtir ma marque"
+          },
+          {
+            "id": 3,
+            "badge": "PARTENARIAT",
+            "title": "Performance sociale",
+            "description": "Pour les entreprises qui recherchent un soutien intégré organique, payant et de campagne.",
+            "features": [
+              "Stratégie sociale intégrée",
+              "Campagnes sociales payantes",
+              "Tests de créatifs",
+              "Soutien aux collaborations avec des créateurs",
+              "Revues de performance"
+            ],
+            "ctaLabel": "Parler à notre équipe"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Besoin d'une autre combinaison de services?",
+          "description": "Nous pouvons adapter le contenu, la gestion, la publicité et le soutien aux créateurs à vos véritables priorités.",
+          "ctaLabel": "Demander une consultation créative"
+        }
+      },
+      "galleryStaticImages": [
+        {
+          "alt": "Vitrine de créatifs sociaux"
+        },
+        {
+          "alt": "Grille visuelle de campagne"
+        },
+        {
+          "alt": "Maquette de marque dans le fil"
+        },
+        {
+          "alt": "Marque lifestyle sur les médias sociaux"
+        },
+        {
+          "alt": "Contenu social de style story"
+        },
+        {
+          "alt": "Créatif de publicité sociale payante"
+        }
+      ],
+      "portfolio": {
+        "eyebrow": "MÉDIAS SOCIAUX",
+        "titleBefore": "Du contenu qui vaut qu'on arrête de ",
+        "titleAccent": "défiler.",
+        "description": "Chaque marque a une histoire qui mérite d'être partagée. Nous donnons vie à ces histoires grâce à du contenu social créatif, des campagnes engageantes et des expériences prêtes pour chaque plateforme, conçus pour capter l'attention et favoriser l'interaction.",
+        "ctaLabel": "Découvrir nos réalisations créatives",
+        "filters": [
+          {
+            "label": "TOUT",
+            "slug": "ALL"
+          },
+          {
+            "label": "PUBLICATIONS SOCIALES",
+            "slug": "SOCIAL_POSTS"
+          },
+          {
+            "label": "VIDÉOS FORMAT COURT",
+            "slug": "SHORT_FORM_VIDEOS"
+          },
+          {
+            "label": "CAMPAGNES",
+            "slug": "CAMPAIGNS"
+          },
+          {
+            "label": "CONTENU DE CRÉATEURS",
+            "slug": "CREATOR_CONTENT"
+          }
+        ],
+        "projects": [
+          {
+            "id": 1,
+            "title": "CCG Breakthrough",
+            "industryLabel": "CONSEIL ET SERVICES PROFESSIONNELS",
+            "year": "2025",
+            "category": "CAMPAIGNS",
+            "alt": "Vitrine de campagne sociale CCG Breakthrough"
+          },
+          {
+            "id": 2,
+            "title": "YoDoner",
+            "industryLabel": "RESTAURATION RAPIDE",
+            "year": "2024",
+            "category": "SOCIAL_POSTS",
+            "alt": "Grille de contenu social YoDoner"
+          },
+          {
+            "id": 3,
+            "title": "Inity",
+            "industryLabel": "COACHING ET PERFORMANCE",
+            "year": "2025",
+            "category": "CREATOR_CONTENT",
+            "alt": "Contenu de coaching social Inity"
+          },
+          {
+            "id": 4,
+            "title": "Junaid The Tailor",
+            "industryLabel": "MODE ET VÊTEMENTS",
+            "year": "2026",
+            "category": "SHORT_FORM_VIDEOS",
+            "alt": "Présence sociale de Junaid The Tailor"
+          }
+        ]
+      },
+      "process": {
+        "eyebrow": "NOTRE PROCESSUS",
+        "title": "De la première idée à un engagement durable",
+        "ctaLabel": "Lancer mon parcours social",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Découvrir",
+            "description": "Comprendre votre marque, votre public, vos concurrents, vos objectifs et votre présence sociale actuelle."
+          },
+          {
+            "number": "2",
+            "title": "Planifier",
+            "description": "Définir la stratégie par plateforme, les piliers de contenu, les priorités de campagne et le calendrier de publication."
+          },
+          {
+            "number": "3",
+            "title": "Créer",
+            "description": "Développer le contenu, les visuels, les textes, les vidéos et les actifs de campagne pour approbation."
+          },
+          {
+            "number": "4",
+            "title": "Lancer",
+            "description": "Publier le contenu approuvé, activer les campagnes et gérer les activités d'engagement convenues."
+          },
+          {
+            "number": "5",
+            "title": "Améliorer",
+            "description": "Examiner la performance du contenu, la réaction du public et les résultats des campagnes pour affiner l'approche."
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "NOS SERVICES",
+        "titleBefore": "Tout ce qu'il faut pour que le social ",
+        "titleAccent": "fonctionne.",
+        "description": "De la première idée de contenu aux conversations qui suivent, WOW Social réunit stratégie, créativité, publicité et gestion de communauté pour aider votre entreprise à bâtir une présence sociale plus solide.",
+        "ctaLabel": "Découvrir tous les services sociaux",
+        "items": [
+          {
+            "id": 1,
+            "title": "Stratégie et gestion des médias sociaux",
+            "description": "Stratégie par canal • Calendriers de contenu • Publication • Gestion de comptes • Rapports",
+            "alt": "Analytique des médias sociaux sur tablette"
+          },
+          {
+            "id": 2,
+            "title": "Création de contenu social et d'influenceurs",
+            "description": "Reels • Vidéo format court • Visuels sociaux • Campagnes de créateurs • Contenu de style UGC",
+            "alt": "Création de contenu d'influenceurs"
+          },
+          {
+            "id": 3,
+            "title": "Publicité sociale payante et gestion de communauté",
+            "description": "Mise en place de campagnes • Ciblage d'audience • Créatifs publicitaires • Engagement communautaire • Optimisation de la performance",
+            "alt": "Créatif de publicité sociale payante"
+          }
+        ]
+      },
+      "hero": {
+        "titleBefore": "C’est ici que le contenu devient",
+        "titleAccent": "communauté.",
+        "description": "Créez des stratégies sociales, des publicités et des campagnes d’influenceurs qui transforment l’engagement en ventes.",
+        "primaryCta": {
+          "label": "Commencer à croître sur les réseaux"
+        },
+        "secondaryCta": {
+          "label": "Réserver un appel stratégique"
+        },
+        "imageAlt": "Maquette de contenu et de communauté sur les réseaux sociaux"
+      }
+    },
+    "host": {
+      "metadata": {
+        "title": "WOW Host | WOW Superagency",
+        "description": "De l'hébergement fiable, des domaines, du courriel et de l'infrastructure qui gardent votre entreprise sécurisée et en ligne."
+      },
+      "essentialsServices": {
+        "eyebrow": "NOS SERVICES",
+        "titleBefore": "Plus que de l'hébergement. Vos essentiels ",
+        "titleAccent": "numériques, connectés.",
+        "description": "Une présence en ligne professionnelle exige plus que de l'espace serveur. WOW Host réunit les services dont les entreprises ont besoin pour établir, protéger et gérer leur fondation numérique.",
+        "ctaLabel": "Découvrir les solutions de sécurité",
+        "items": [
+          {
+            "id": 1,
+            "title": "Votre nom. Votre identité numérique.",
+            "description": "Enregistrement de domaines · Transferts de domaines · Configuration DNS · Renouvellements",
+            "alt": "Extensions de domaine et enregistrement"
+          },
+          {
+            "id": 2,
+            "title": "Un courriel professionnel pour votre entreprise.",
+            "description": "Courriel à domaine personnalisé · Configuration de boîtes aux lettres · Configuration du courriel · Gestion de comptes",
+            "alt": "Courriel d'entreprise sur domaine personnalisé"
+          },
+          {
+            "id": 3,
+            "title": "Protégez ce qui vous garde en ligne.",
+            "description": "SSL/TLS · Sauvegardes · Contrôles d'accès · Options de CDN · Configurations de sécurité",
+            "alt": "Bouclier de sécurité protégeant les services en ligne"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Quels types d'hébergement WOW Host offre-t-elle?",
+          "answer": "Nous aidons les entreprises à comparer l'hébergement Web partagé, les VPS, les serveurs dédiés et les options d'hébergement infonuagique selon les exigences du site, le trafic prévu et les besoins techniques."
+        },
+        {
+          "id": 2,
+          "question": "Puis-je enregistrer un domaine par l'entremise de WOW Host?",
+          "answer": "L'enregistrement de domaines, les transferts, la configuration DNS et les renouvellements peuvent être inclus dans la mise en place de votre hébergement et de votre fondation numérique."
+        },
+        {
+          "id": 3,
+          "question": "Pouvez-vous transférer mon site Web actuel chez WOW Host?",
+          "answer": "Le soutien à la migration peut être coordonné dans le cadre de la planification du lancement ou de la transition, y compris des tests et des vérifications adaptés à votre site et à vos applications."
+        },
+        {
+          "id": 4,
+          "question": "Les forfaits d'hébergement incluent-ils un courriel d'entreprise?",
+          "answer": "Le courriel à domaine personnalisé, la configuration de boîtes aux lettres et la gestion de comptes peuvent être configurés avec l'hébergement lorsqu'ils sont inclus dans la portée convenue."
+        },
+        {
+          "id": 5,
+          "question": "Mon site Web aura-t-il un certificat SSL?",
+          "answer": "La configuration SSL/TLS peut être incluse ou offerte en option. Le type de certificat, l'installation, le renouvellement et les modalités de gestion doivent être confirmés pour chaque forfait."
+        },
+        {
+          "id": 6,
+          "question": "Offrez-vous des sauvegardes de sites Web?",
+          "answer": "Les options de sauvegarde et de récupération peuvent être discutées pendant la planification afin que la restauration des fichiers, des bases de données et de la configuration réponde à vos exigences de risque et de disponibilité."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Tout ce qu'il faut savoir sur ",
+        "titleAccent": "WOW Host.",
+        "description": "Du choix du bon environnement d'hébergement au transfert d'un site existant, voici des réponses aux questions courantes."
+      },
+      "hero": {
+        "badgeTitle": "HÉBERGEMENT WEB",
+        "titleBefore": "Propulsez votre présence en ligne avec un hébergement ",
+        "titleAccent": "conçu pour la croissance.",
+        "description": "Votre site Web, votre courriel d'entreprise et votre infrastructure numérique méritent une fondation fiable. Des domaines et de l'hébergement Web aux solutions infonuagiques, aux sauvegardes et à la sécurité, WOW Host réunit vos services en ligne essentiels.",
+        "primaryCta": "Découvrir les forfaits d'hébergement",
+        "secondaryCta": "Parler à un expert en hébergement",
+        "images": [
+          {
+            "alt": "Centre de données moderne avec baies de serveurs"
+          }
+        ]
+      },
+      "hostingSolutions": {
+        "eyebrow": "SOLUTIONS D'HÉBERGEMENT",
+        "title": "Le bon hébergement pour chaque étape de votre entreprise.",
+        "description": "Que vous lanciez votre premier site, gériez une boutique en ligne en croissance ou exploitiez des applications exigeantes, WOW! Host vous aide à choisir une solution d'infrastructure adaptée à vos besoins.",
+        "services": [
+          {
+            "slug": "shared-web-hosting",
+            "title": "Hébergement Web partagé",
+            "number": "01",
+            "description": "Un point de départ pratique pour les sites d'entreprise, les blogues et les petits projets en ligne qui n'exigent pas de ressources serveur dédiées. Idéal pour : petits sites Web et nouvelles entreprises."
+          },
+          {
+            "slug": "vps-hosting",
+            "title": "Hébergement VPS",
+            "number": "02",
+            "description": "Un meilleur contrôle et des ressources de serveur virtuel allouées pour les sites et les applications plus exigeants. Idéal pour : sites en croissance et applications sur mesure."
+          },
+          {
+            "slug": "dedicated-servers",
+            "title": "Serveurs dédiés",
+            "number": "03",
+            "description": "Une infrastructure dédiée pour les projets nécessitant un meilleur contrôle de la configuration du serveur, des ressources et des environnements d'exploitation. Idéal pour : charges de travail gourmandes en ressources."
+          },
+          {
+            "slug": "cloud-hosting",
+            "title": "Hébergement infonuagique",
+            "number": "04",
+            "description": "Des options d'infrastructure flexibles pour les entreprises qui recherchent des ressources adaptables et des environnements de déploiement plus sophistiqués. Idéal pour : produits numériques évolutifs et charges de travail changeantes."
+          }
+        ]
+      },
+      "infrastructure": {
+        "eyebrow": "INFRASTRUCTURE",
+        "titleBefore": "Une fondation plus solide derrière ",
+        "titleAccent": "chaque site Web.",
+        "description": "Derrière chaque site se trouve un environnement d'infrastructure qui influe sur son fonctionnement. Nous aidons les entreprises à considérer les éléments essentiels de l'hébergement, de l'allocation des ressources et de la connectivité à la sécurité et à la capacité de récupération.",
+        "ctaLabel": "Discuter de mes besoins d'hébergement",
+        "items": [
+          {
+            "title": "Ressources serveur",
+            "description": "Détermine la capacité de calcul et de stockage disponible pour le site ou l'application"
+          },
+          {
+            "title": "Domaine et DNS",
+            "description": "Relie les visiteurs aux bons services en ligne"
+          },
+          {
+            "title": "Sécurité",
+            "description": "Aide à réduire l'exposition grâce au chiffrement, aux contrôles d'accès et aux bonnes pratiques de configuration"
+          },
+          {
+            "title": "Sauvegardes",
+            "description": "Permet la récupération lorsque des fichiers, des bases de données ou des configurations doivent être restaurés"
+          },
+          {
+            "title": "CDN et diffusion",
+            "description": "Peut aider à distribuer le contenu plus efficacement aux visiteurs dispersés géographiquement"
+          },
+          {
+            "title": "Surveillance",
+            "description": "Aide à repérer les problèmes de performance et de disponibilité lorsque la surveillance est incluse"
+          }
+        ]
+      },
+      "packages": {
+        "eyebrow": "NOS FORFAITS",
+        "titleBefore": "Un soutien d'hébergement adapté à vos ",
+        "titleAccent": "exigences.",
+        "description": "Que vous lanciez un premier site, augmentiez votre trafic ou planifiiez une infrastructure complexe, nous pouvons façonner un accompagnement en hébergement autour de vos priorités techniques et d'affaires.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "ESSENTIEL",
+            "title": "Hébergement Web",
+            "description": "Pour les sites de petites entreprises, les blogues et les nouveaux projets en ligne.",
+            "features": [
+              "Ressources d'hébergement partagées",
+              "Espace de stockage du site",
+              "Connexion du domaine",
+              "Configuration SSL/TLS",
+              "Courriel et sauvegardes en option"
+            ],
+            "ctaLabel": "Découvrir l'hébergement Web"
+          },
+          {
+            "id": 2,
+            "badge": "AVANCÉ",
+            "title": "Hébergement VPS",
+            "description": "Pour les sites et les applications en croissance qui exigent un meilleur contrôle des ressources.",
+            "features": [
+              "Ressources de serveur virtuel",
+              "Environnements configurables",
+              "Options de ressources étendues",
+              "Configuration de la sécurité",
+              "Services de gestion en option"
+            ],
+            "ctaLabel": "Découvrir l'hébergement VPS"
+          },
+          {
+            "id": 3,
+            "badge": "SUR MESURE",
+            "title": "Infonuagique et dédié",
+            "description": "Pour les entreprises ayant des exigences d'infrastructure et de déploiement plus complexes.",
+            "features": [
+              "Ressources dédiées ou infonuagiques",
+              "Planification d'infrastructure sur mesure",
+              "Options d'évolutivité",
+              "Planification de la sauvegarde et de la récupération",
+              "Soutien technique convenu"
+            ],
+            "ctaLabel": "Demander une soumission"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Vous ne savez pas de quel environnement d'hébergement vous avez besoin?",
+          "description": "Parlez-nous de votre site Web, du trafic prévu et de vos exigences techniques. Nous vous aiderons à comparer les options disponibles.",
+          "ctaLabel": "Obtenir des conseils en hébergement"
+        }
+      },
+      "problem": {
+        "eyebrow": "LE DÉFI",
+        "titleBefore": "Votre entreprise ne devrait pas être freinée par son",
+        "titleAccent": "hébergement.",
+        "titleSuffix": "",
+        "description": "Des sites lents, une gestion compliquée, des configurations peu fiables et des services déconnectés peuvent rendre l'entretien de votre présence en ligne plus difficile que nécessaire.",
+        "withoutAiLabel": "Quand l'hébergement se complique",
+        "withAiLabel": "Quand tout est connecté",
+        "leftContextLine": "Le client pose une question",
+        "rightContextLine": "Le client pose une question",
+        "withoutSteps": [
+          "Services dispersés",
+          "Tableaux de bord confus",
+          "Limites de ressources",
+          "Sauvegardes floues",
+          "Dépannage difficile"
+        ],
+        "withSteps": [
+          "Gestion plus claire",
+          "Infrastructure bien choisie",
+          "Services essentiels organisés",
+          "Soutien pour la maintenance continue"
+        ],
+        "footerSummary": "Votre infrastructure devrait soutenir votre entreprise, et non devenir un autre problème à gérer.",
+        "ctaLabel": "Trouver ma solution d'hébergement"
+      },
+      "process": {
+        "eyebrow": "NOTRE PROCESSUS",
+        "title": "De la mise en place au soutien continu.",
+        "ctaLabel": "Parler à un expert en hébergement",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Évaluer",
+            "description": "Comprendre votre site Web, votre application, le trafic prévu, vos besoins de stockage et vos exigences techniques."
+          },
+          {
+            "number": "2",
+            "title": "Recommander",
+            "description": "Cerner l'environnement d'hébergement et les services complémentaires qui répondent le mieux à vos besoins."
+          },
+          {
+            "number": "3",
+            "title": "Configurer",
+            "description": "Mettre en place l'environnement d'hébergement convenu, les domaines, le courriel et les options de sécurité pertinentes."
+          },
+          {
+            "number": "4",
+            "title": "Lancer ou migrer",
+            "description": "Coordonner le déploiement ou la migration, avec des tests et des vérifications adaptés au projet."
+          },
+          {
+            "number": "5",
+            "title": "Maintenir",
+            "description": "Fournir la surveillance, la maintenance et le soutien inclus dans votre entente de service."
+          }
+        ]
+      },
+      "tools": {
+        "bodyParagraph": "L'hébergement devrait être gérable avec des outils adaptés à votre site Web et à vos exigences techniques. Selon l'environnement, les solutions d'hébergement peuvent faire appel à des panneaux de contrôle établis, à des logiciels de serveur Web et à des plateformes de gestion de contenu.",
+        "icons": [
+          {
+            "id": 1,
+            "name": "Infonuagique"
+          },
+          {
+            "id": 2,
+            "name": "cPanel"
+          },
+          {
+            "id": 3,
+            "name": "Plesk"
+          },
+          {
+            "id": 4,
+            "name": "Linux"
+          },
+          {
+            "id": 5,
+            "name": "Sécurité"
+          },
+          {
+            "id": 6,
+            "name": "Nginx"
+          },
+          {
+            "id": 7,
+            "name": "WordPress"
+          }
+        ]
+      }
+    },
+    "impact": {
+      "metadata": {
+        "title": "WOW Impact | WOW Superagency",
+        "description": "Image de marque personnelle, leadership d'opinion et visibilité qui aident les leaders à se faire entendre et à rester dans les mémoires."
+      },
+      "approach": {
+        "eyebrow": "NOTRE APPROCHE",
+        "titleBefore": "L'influence commence par la ",
+        "titleAccent": "clarté.",
+        "description": "Une image de marque personnelle significative se bâtit à partir d'éléments connectés. Nous alignons votre identité, votre message, votre visibilité et votre crédibilité pour que votre présence professionnelle reflète la valeur que vous apportez.",
+        "ctaLabel": "Bâtir mon image de marque personnelle",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Identité",
+            "description": "Définir vos valeurs, vos forces, votre expertise, votre public et votre positionnement"
+          },
+          {
+            "id": "02",
+            "title": "Voix",
+            "description": "Développer le message, la perspective et le style de communication qui vous ressemblent"
+          },
+          {
+            "id": "03",
+            "title": "Visibilité",
+            "description": "Bâtir une présence constante sur les canaux professionnels pertinents"
+          },
+          {
+            "id": "04",
+            "title": "Crédibilité",
+            "description": "Démontrer votre expertise par du contenu utile, de l'expérience et des preuves authentiques"
+          },
+          {
+            "id": "05",
+            "title": "Occasions",
+            "description": "Créer des voies plus claires vers des conversations, des collaborations, des conférences et des occasions d'affaires"
+          }
+        ]
+      },
+      "challenge": {
+        "eyebrow": "LE DÉFI",
+        "titleBefore": "Être excellent dans ce que l'on fait ne suffit pas toujours à ",
+        "titleAccent": "être reconnu.",
+        "titleAfter": "",
+        "description": "Vous avez peut-être une expertise précieuse, une histoire captivante et des années d'expérience. Mais sans image de marque personnelle claire, les gens qui pourraient bénéficier de vos connaissances risquent de ne jamais les découvrir.",
+        "before": {
+          "label": "Quand votre expertise reste cachée",
+          "caption": "Une identité professionnelle floue, des messages incohérents, une visibilité limitée et des occasions manquées de partager votre point de vue.",
+          "alt": "Professionnel dépassé par un espace de travail désorganisé"
+        },
+        "after": {
+          "label": "Quand votre image de marque personnelle a une direction",
+          "caption": "Une histoire professionnelle distinctive, une communication cohérente, une meilleure visibilité et une façon plus claire pour les gens de comprendre votre valeur.",
+          "alt": "Professionnel avec une image de marque personnelle claire dans un espace de travail organisé"
+        },
+        "ctaLabel": "Définir mon image de marque personnelle"
+      },
+      "channels": {
+        "bodyParagraph": "La bonne présence professionnelle ne consiste pas à être partout. Il s'agit de choisir les canaux et les formats où vos idées peuvent joindre les publics pertinents et appuyer vos objectifs."
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Qu'est-ce que l'image de marque personnelle?",
+          "answer": "L'image de marque personnelle est la présentation réfléchie de votre identité professionnelle : la façon dont vous communiquez votre expertise, vos valeurs et votre perspective pour que les bons publics comprennent votre valeur."
+        },
+        {
+          "id": 2,
+          "question": "À qui s'adresse WOW Impact?",
+          "answer": "WOW Impact soutient les fondateurs, les dirigeants, les experts et les conférenciers qui souhaitent une présence professionnelle plus claire et plus visible, alignée sur leurs objectifs."
+        },
+        {
+          "id": 3,
+          "question": "Ai-je besoin d'une image de marque personnelle si j'ai déjà une marque d'entreprise?",
+          "answer": "Les marques d'entreprise et personnelle peuvent travailler ensemble. Une image de marque personnelle aide les gens à se connecter à la perspective humaine derrière votre organisation, surtout en matière de leadership, d'expertise et de confiance."
+        },
+        {
+          "id": 4,
+          "question": "Pouvez-vous m'aider avec LinkedIn et d'autres profils professionnels?",
+          "answer": "Oui. L'optimisation de profil, la rédaction de biographie et des conseils propres à chaque plateforme peuvent être inclus selon la portée convenue."
+        },
+        {
+          "id": 5,
+          "question": "Créez-vous du contenu de leadership d'opinion?",
+          "answer": "Les services de leadership d'opinion peuvent comprendre la planification éditoriale, la rédaction d'articles, des publications professionnelles, la définition de messages et des conseils sur le contenu, selon votre expertise."
+        },
+        {
+          "id": 6,
+          "question": "Pouvez-vous m'aider à me préparer à des conférences ou à des entrevues?",
+          "answer": "Le soutien aux conférences et aux médias peut comprendre le positionnement, des dossiers de presse, la préparation aux entrevues et le coaching de présentation, alignés sur votre image de marque personnelle."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Des questions sur la création de votre ",
+        "titleAccent": "image de marque personnelle?",
+        "description": "Que vous partiez de zéro ou peaufiniez une présence professionnelle établie, voici ce qu'il faut savoir avant de travailler avec WOW Impact."
+      },
+      "hero": {
+        "badgeTitle": "IMAGE DE MARQUE PERSONNELLE",
+        "title": "Votre histoire. Votre voix. Votre impact.",
+        "description": "Vous avez l'expérience, les idées et l'ambition. Faisons en sorte que le monde les voie. De l'image de marque personnelle et du leadership d'opinion à la réputation et à la présence médiatique, WOW Impact vous aide à bâtir une identité professionnelle qui reflète qui vous êtes et où vous voulez aller.",
+        "primaryCta": "Bâtir mon image de marque personnelle",
+        "secondaryCta": "Découvrir nos services",
+        "images": [
+          {
+            "alt": "Couverture de magazine sur l'image de marque personnelle ASCEND"
+          }
+        ]
+      },
+      "packages": {
+        "eyebrow": "NOS FORFAITS",
+        "titleBefore": "Le bon soutien pour votre ",
+        "titleAccent": "prochain chapitre.",
+        "description": "Que vous définissiez votre identité professionnelle, gagniez en visibilité dans votre secteur ou développiez une présence de leadership d'opinion à long terme, nous pouvons adapter un accompagnement à vos ambitions.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FONDATION",
+            "title": "Essentiels de l'image de marque personnelle",
+            "description": "Pour les professionnels qui veulent une base d'image de marque personnelle claire et cohérente.",
+            "features": [
+              "Découverte de l'image de marque personnelle",
+              "Positionnement professionnel",
+              "Récit de l'image de marque personnelle",
+              "Rédaction de biographie",
+              "Recommandations de profils"
+            ],
+            "ctaLabel": "Commencer"
+          },
+          {
+            "id": 2,
+            "badge": "CROISSANCE",
+            "title": "Bâtisseur d'autorité",
+            "description": "Pour les fondateurs, les dirigeants et les experts prêts à développer une voix professionnelle plus visible.",
+            "features": [
+              "Stratégie de marque élargie",
+              "Optimisation de profils",
+              "Planification du leadership d'opinion",
+              "Orientation du contenu",
+              "Soutien à la visibilité professionnelle"
+            ],
+            "ctaLabel": "Bâtir mon autorité"
+          },
+          {
+            "id": 3,
+            "badge": "PARTENARIAT",
+            "title": "Influence de dirigeant",
+            "description": "Pour les leaders qui recherchent un partenariat continu et coordonné en image de marque personnelle et en communications.",
+            "features": [
+              "Direction de l'image de marque personnelle",
+              "Communications de dirigeants",
+              "Contenu de leadership d'opinion",
+              "Positionnement médiatique et conférencier",
+              "Soutien stratégique continu"
+            ],
+            "ctaLabel": "Demander une soumission"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Votre histoire ne rentre pas dans un forfait standard?",
+          "description": "Parlez-nous de vos objectifs, de votre public et de vos ambitions professionnelles. Nous vous aiderons à façonner un accompagnement en image de marque personnelle qui vous convient.",
+          "ctaLabel": "Demander une consultation en image de marque personnelle"
+        }
+      },
+      "process": {
+        "eyebrow": "NOTRE PROCESSUS",
+        "titleBefore": "Votre histoire, façonnée avec ",
+        "titleAccent": "intention.",
+        "ctaLabel": "Lancer mon parcours d'image de marque personnelle",
+        "steps": [
+          {
+            "number": "1",
+            "title": "Découvrir",
+            "description": "Explorer votre parcours, votre expérience, vos forces, vos objectifs, votre public et vos aspirations professionnelles."
+          },
+          {
+            "number": "2",
+            "title": "Positionner",
+            "description": "Définir la direction de votre image de marque personnelle, vos différenciateurs, vos messages clés et vos domaines d'expertise."
+          },
+          {
+            "number": "3",
+            "title": "Développer",
+            "description": "Créer votre récit de marque, vos actifs visuels, vos profils et les documents de communication convenus."
+          },
+          {
+            "number": "4",
+            "title": "Activer",
+            "description": "Appliquer votre image de marque personnelle sur les plateformes, le contenu, les médias ou les occasions de conférence choisis."
+          },
+          {
+            "number": "5",
+            "title": "Évoluer",
+            "description": "Examiner votre présence professionnelle, peaufiner les messages et adapter la stratégie à mesure que vos objectifs évoluent."
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "NOS SERVICES",
+        "titleBefore": "Tout ce qu'il faut pour bâtir une puissante ",
+        "titleAccent": "présence professionnelle.",
+        "description": "De la définition de qui vous êtes à la communication de votre expertise et à l'élargissement de votre visibilité, WOW Impact réunit stratégie d'image de marque personnelle, narration, contenu et présence professionnelle.",
+        "items": [
+          {
+            "index": "01",
+            "title": "Image de marque personnelle",
+            "tagline": "Bâtissez une marque qui vous ressemble sans l'ombre d'un doute.",
+            "description": "Stratégie d'image de marque personnelle · Positionnement · Biographie professionnelle · Identité visuelle · Développement de profils",
+            "button": "Découvrir"
+          },
+          {
+            "index": "02",
+            "title": "Leadership d'opinion",
+            "tagline": "Transformez votre expertise en une voix reconnaissable.",
+            "description": "Stratégie de leadership d'opinion · Planification éditoriale · Articles · Contenu professionnel · Communications de dirigeants",
+            "button": "Découvrir"
+          },
+          {
+            "index": "03",
+            "title": "Réputation et visibilité",
+            "tagline": "Façonnez la façon dont on vous voit et dont on se souvient de vous.",
+            "description": "Stratégie de réputation · Examen de la présence en ligne · Optimisation de profils · Visibilité professionnelle · Conseils en communications",
+            "button": "Découvrir"
+          },
+          {
+            "index": "04",
+            "title": "Conférences et présence médiatique",
+            "tagline": "Faites compter votre voix au-delà de l'écran.",
+            "description": "Positionnement de conférencier · Dossiers de presse · Préparation aux entrevues · Contenu de conférence · Coaching de présentation",
+            "button": "Découvrir"
+          }
+        ]
+      },
+      "work": {
+        "eyebrow": "NOS RÉALISATIONS",
+        "titleBefore": "Chaque personne a une histoire ",
+        "titleAccent": "qui mérite d'être racontée.",
+        "description": "Une image de marque personnelle solide ne rend pas tout le monde pareil. Elle met de l'avant ce qui rend chaque personne distinctive : sa perspective, son expertise, ses valeurs et ses ambitions professionnelles.",
+        "ctaLabel": "Découvrir les solutions d'image de marque personnelle",
+        "filters": [
+          {
+            "label": "TOUS",
+            "slug": "ALL"
+          },
+          {
+            "label": "FONDATEURS",
+            "slug": "FOUNDERS"
+          },
+          {
+            "label": "DIRIGEANTS",
+            "slug": "EXECUTIVES"
+          },
+          {
+            "label": "EXPERTS",
+            "slug": "EXPERTS"
+          },
+          {
+            "label": "CONFÉRENCIERS",
+            "slug": "SPEAKERS"
+          }
+        ],
+        "cards": [
+          {
+            "id": 1,
+            "category": "FOUNDERS",
+            "title": "Le fondateur",
+            "description": "Une identité bâtie autour de la vision, de l'entrepreneuriat et du leadership.",
+            "bullets": "Positionnement personnel · Histoire du fondateur · Contenu professionnel"
+          },
+          {
+            "id": 2,
+            "category": "EXECUTIVES",
+            "title": "Le dirigeant",
+            "description": "Une présence professionnelle qui communique leadership, crédibilité et perspective.",
+            "bullets": "Profil de dirigeant · Récit de leadership · Réputation"
+          },
+          {
+            "id": 3,
+            "category": "EXPERTS",
+            "title": "L'expert",
+            "description": "Une voix reconnaissable bâtie autour d'un savoir spécialisé et de constats utiles.",
+            "bullets": "Leadership d'opinion · Stratégie de contenu · Positionnement d'expert"
+          },
+          {
+            "id": 4,
+            "category": "SPEAKERS",
+            "title": "Le conférencier",
+            "description": "Une identité publique convaincante pour les conférences, les entrevues et la visibilité professionnelle.",
+            "bullets": "Profil de conférencier · Dossier de presse · Identité de présentation"
+          }
+        ]
+      }
+    },
+    "events": {
+      "metadata": {
+        "title": "WOW Events | WOW Superagency",
+        "description": "Conférences d'entreprise, lancements de marque, réseautage et événements hybrides : des expériences qui rassemblent les gens et laissent une impression durable."
+      },
+      "approach": {
+        "eyebrow": "NOTRE APPROCHE",
+        "titleBefore": "Toute grande expérience commence par une ",
+        "titleAccent": "intention.",
+        "description": "Un événement réussi se bâtit à partir d'éléments connectés. Nous alignons votre vision, votre direction créative, la logistique et l'expérience des invités pour que chaque détail soutienne le résultat souhaité.",
+        "ctaLabel": "Planifier votre événement",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Imaginer",
+            "description": "Définir l'objectif, le public, les cibles et la vision créative de l'événement."
+          },
+          {
+            "id": "02",
+            "title": "Concevoir",
+            "description": "Façonner l'identité visuelle, l'ambiance, le contenu et l'expérience des invités."
+          },
+          {
+            "id": "03",
+            "title": "Produire",
+            "description": "Coordonner les éléments de production, la logistique, les fournisseurs et le plan de livraison."
+          },
+          {
+            "id": "04",
+            "title": "Connecter",
+            "description": "Créer des occasions pour les participants de s'impliquer, d'échanger et de tisser des liens."
+          },
+          {
+            "id": "05",
+            "title": "Amplifier",
+            "description": "Prolonger la valeur de l'événement par du contenu, du suivi et un bilan après l'événement."
+          }
+        ]
+      },
+      "challenge": {
+        "eyebrow": "LE DÉFI",
+        "titleBefore": "Un grand événement exige plus qu'une ",
+        "titleAccent": "bonne idée.",
+        "titleSuffix": "",
+        "description": "Derrière chaque expérience mémorable se cachent d'innombrables décisions, éléments mobiles et détails. Sans plan clair, même un concept d'événement emballant peut devenir compliqué, incohérent ou difficile à exécuter.",
+        "leftContextLine": "",
+        "rightContextLine": "",
+        "withoutAiLabel": "Quand la planification est déconnectée",
+        "withAiLabel": "Quand tout s'harmonise",
+        "withoutSteps": [
+          "Priorités floues",
+          "Fournisseurs déconnectés",
+          "Communication incohérente",
+          "Changements de dernière minute",
+          "Visibilité limitée",
+          "Une expérience qui semble fragmentée"
+        ],
+        "withSteps": [
+          "Une vision d'événement claire",
+          "Une planification coordonnée",
+          "Une direction créative cohérente",
+          "Des expériences d'invités réfléchies",
+          "Une exécution organisée"
+        ],
+        "footerSummary": "",
+        "ctaLabel": "Planifions votre événement"
+      },
+      "clientReviews": [
+        {
+          "id": 1,
+          "name": "Wade Warren",
+          "position": "Designer de produits",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "3 févr. 2024"
+        },
+        {
+          "id": 2,
+          "name": "Marvin McKinney",
+          "position": "Gestionnaire chez Lattice",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "10 févr. 2024"
+        },
+        {
+          "id": 3,
+          "name": "Arlene McCoy",
+          "position": "Directrice générale chez Lattice",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "17 févr. 2024"
+        },
+        {
+          "id": 4,
+          "name": "Eleanor Pena",
+          "position": "Ingénieure logiciel chez TechCorp",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "24 févr. 2024"
+        },
+        {
+          "id": 5,
+          "name": "Theresa Webb",
+          "position": "Spécialiste UX chez Designify",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "3 mars 2024"
+        },
+        {
+          "id": 6,
+          "name": "Darlene Robertson",
+          "position": "Responsable marketing chez InnovateHub",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "10 mars 2024"
+        },
+        {
+          "id": 7,
+          "name": "Courtney Henry",
+          "position": "Spécialiste des données chez InsightsPro",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "17 mars 2024"
+        },
+        {
+          "id": 8,
+          "name": "Ronald Richards",
+          "position": "Gestionnaire de projet chez BuildMaster",
+          "quote": "Sed rem perspiciatis unde omnis iste natus quae ab illo inventore veritatis et quasi.",
+          "date": "24 mars 2024"
+        }
+      ],
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Quels types d'événements WOW Events organise-t-elle?",
+          "answer": "Les services prévus de WOW Events comprennent les conférences d'entreprise, les sommets, les rencontres d'affaires, les lancements de marque et de produit, les événements de réseautage et les expériences hybrides ou virtuelles."
+        },
+        {
+          "id": 2,
+          "question": "Pouvez-vous planifier un événement du début à la fin?",
+          "answer": "Oui. Nous pouvons soutenir tout le parcours, du concept et de la direction créative à la coordination, à la production et à la livraison le jour de l'événement, selon la portée convenue."
+        },
+        {
+          "id": 3,
+          "question": "Pouvez-vous m'aider pour une partie seulement d'un événement?",
+          "answer": "Absolument. Bien des clients nous mandatent pour des phases précises, comme la planification, la direction créative, la coordination des fournisseurs ou le soutien le jour de l'événement."
+        },
+        {
+          "id": 4,
+          "question": "Vous occupez-vous des lieux et des fournisseurs?",
+          "answer": "Nous aidons à coordonner les exigences du lieu, les fournisseurs et les partenaires de production dans le cadre de la planification et de la livraison, en phase avec vos objectifs et votre budget."
+        },
+        {
+          "id": 5,
+          "question": "Pouvez-vous promouvoir notre événement?",
+          "answer": "L'intégration marketing peut être incluse dans des mandats plus larges, comme les communications, les parcours d'inscription et le contenu après l'événement, lorsque cela cadre avec la portée de votre projet."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Tout ce qu'il faut savoir sur la planification avec ",
+        "titleAccent": "WOW Events.",
+        "description": "De la première idée à la coordination le jour de l'événement, voici des réponses aux questions courantes sur la façon de travailler avec nous."
+      },
+      "hero": {
+        "badgeTitle": "ÉVÉNEMENTS",
+        "title": "Nous ne créons pas que des événements. Nous créons des expériences qui ",
+        "italicTitle": "comptent.",
+        "description": "Des conférences d'entreprise et lancements de marque aux expériences de réseautage et aux événements hybrides, WOW Events réunit stratégie, créativité et exécution pour créer des moments qui rassemblent les gens, inspirent les publics et laissent une impression durable.",
+        "primaryCta": "Planifier votre événement",
+        "secondaryCta": "Découvrir nos services",
+        "images": [
+          {
+            "alt": "Auditorium d'événements moderne avec éclairage de scène"
+          }
+        ]
+      },
+      "packages": {
+        "eyebrow": "NOS FORFAITS",
+        "titleBefore": "Le bon soutien pour ",
+        "titleAccent": "chaque type d'événement.",
+        "description": "Que vous ayez besoin d'aide pour définir un concept d'événement, coordonner la production ou gérer une expérience complète, nous pouvons adapter notre participation à vos objectifs, à vos exigences et à votre budget.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "FONDATION",
+            "title": "Essentiels de l'événement",
+            "description": "Pour les entreprises qui ont besoin d'un plan d'événement clair et d'un soutien de coordination ciblé.",
+            "features": [
+              "Découverte de l'événement",
+              "Développement du concept",
+              "Échéancier de l'événement",
+              "Conseils de planification",
+              "Coordination de base"
+            ],
+            "ctaLabel": "Commencer"
+          },
+          {
+            "id": 2,
+            "badge": "PRODUCTION",
+            "title": "Expérience événementielle",
+            "description": "Pour les entreprises qui créent un événement coordonné et aux couleurs de leur marque, avec de nombreux éléments mobiles.",
+            "features": [
+              "Stratégie et planification de l'événement",
+              "Direction créative",
+              "Coordination des fournisseurs",
+              "Planification de l'expérience des invités",
+              "Soutien le jour de l'événement"
+            ],
+            "ctaLabel": "Planifier mon événement"
+          },
+          {
+            "id": 3,
+            "badge": "SERVICE COMPLET",
+            "title": "Événements signature",
+            "description": "Pour les organisations qui planifient des expériences plus vastes, plus complexes ou très personnalisées.",
+            "features": [
+              "Planification complète de l'événement",
+              "Conception de l'expérience",
+              "Coordination de la production",
+              "Intégration marketing",
+              "Soutien après l'événement"
+            ],
+            "ctaLabel": "Demander une proposition"
+          }
+        ],
+        "footer": {
+          "titleBefore": "Vous planifiez quelque chose de ",
+          "titleAccent": "différent?",
+          "description": "Des rencontres d'affaires intimes aux expériences hybrides complexes, nous vous aiderons à définir la bonne portée autour de votre vision.",
+          "ctaLabel": "Demander une consultation pour événement"
+        }
+      },
+      "process": {
+        "eyebrow": "NOTRE PROCESSUS",
+        "titleBefore": "De la planification au ",
+        "titleAccent": "grand moment.",
+        "description": "Nous adoptons une approche structurée et collaborative de la livraison d'événements pour que vos objectifs, votre vision créative, la logistique et l'expérience des invités restent alignés tout au long du projet.",
+        "ctaLabel": "Commencer à planifier votre événement",
+        "steps": [
+          {
+            "title": "Découvrir",
+            "description": "Comprendre l'objectif, le public, l'envergure, le budget, le lieu et les résultats souhaités de votre événement."
+          },
+          {
+            "title": "Planifier",
+            "description": "Élaborer le concept de l'événement, le programme, l'échéancier, les exigences du lieu et le plan de livraison."
+          },
+          {
+            "title": "Concevoir",
+            "description": "Créer l'identité de l'événement, l'expérience visuelle, les communications et la direction de production."
+          },
+          {
+            "title": "Coordonner",
+            "description": "Aligner les fournisseurs, les exigences techniques, les inscriptions, la logistique et les opérations de l'événement."
+          },
+          {
+            "title": "Livrer",
+            "description": "Gérer les responsabilités convenues le jour de l'événement, l'expérience des invités et les activités de production."
+          },
+          {
+            "title": "Faire le bilan",
+            "description": "Évaluer les commentaires, saisir les moments forts et cerner les occasions de suivi."
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "NOS SERVICES",
+        "titleBefore": "Du premier concept aux ",
+        "titleAccent": "derniers applaudissements.",
+        "description": "Que vous rassembliez un petit groupe ou planifiiez une expérience de plus grande envergure, WOW Events allie réflexion créative, planification d'événements, coordination de la production et engagement du public pour concrétiser votre vision.",
+        "items": [
+          {
+            "index": "01",
+            "title": "Conférences et événements d'entreprise",
+            "tagline": "Rassemblez les gens autour de ce qui compte.",
+            "description": "Conférences · Sommets · Rencontres d'entreprise · Remises de prix · Événements d'affaires",
+            "button": "Découvrir"
+          },
+          {
+            "index": "02",
+            "title": "Lancements de marque et de produit",
+            "tagline": "Faites de votre grande annonce un moment mémorable.",
+            "description": "Lancements de produits · Activations de marque · Événements de presse · Campagnes expérientielles",
+            "button": "Découvrir"
+          },
+          {
+            "index": "03",
+            "title": "Réseautage et événements communautaires",
+            "tagline": "Créez un espace pour des liens significatifs.",
+            "description": "Événements de réseautage · Rencontres · Expériences communautaires · Rencontres de partenaires",
+            "button": "Découvrir"
+          },
+          {
+            "index": "04",
+            "title": "Expériences hybrides et virtuelles",
+            "tagline": "Rassemblez votre public, où qu'il soit.",
+            "description": "Événements hybrides · Conférences virtuelles · Diffusion en direct · Expériences en ligne pour le public",
+            "button": "Découvrir"
+          }
+        ]
+      },
+      "tools": {
+        "bodyParagraph": "Des inscriptions et de la billetterie à la participation virtuelle et à la communication avec les participants, les bons outils peuvent faciliter l'organisation des événements et les rendre plus accessibles au public."
+      },
+      "work": {
+        "eyebrow": "NOS ÉVÉNEMENTS",
+        "titleBefore": "Chaque événement a une histoire ",
+        "titleAccent": "qui mérite d'être racontée.",
+        "description": "Chaque rassemblement a un but. Qu'il s'agisse de réunir une industrie, de présenter une nouveauté ou de créer des relations plus solides, nous façonnons des expériences autour des gens et des moments qui comptent.",
+        "ctaLabel": "Découvrir les solutions événementielles",
+        "filters": [
+          {
+            "label": "TOUS",
+            "slug": "ALL"
+          },
+          {
+            "label": "CONFÉRENCES",
+            "slug": "CONFERENCES"
+          },
+          {
+            "label": "LANCEMENTS",
+            "slug": "LAUNCHES"
+          },
+          {
+            "label": "ENTREPRISE",
+            "slug": "CORPORATE"
+          },
+          {
+            "label": "RÉSEAUTAGE",
+            "slug": "NETWORKING"
+          },
+          {
+            "label": "HYBRIDE",
+            "slug": "HYBRID"
+          }
+        ],
+        "cards": [
+          {
+            "id": 1,
+            "category": "CONFERENCES",
+            "title": "Conférences et sommets",
+            "description": "Des rencontres de leadership d'opinion qui réunissent les industries autour d'idées qui comptent.",
+            "bullets": "Leadership d'opinion · Rencontres sectorielles · Conférences d'affaires"
+          },
+          {
+            "id": 2,
+            "category": "LAUNCHES",
+            "title": "Lancements de marque et de produit",
+            "description": "Des expériences de lancement conçues pour présenter de nouveaux produits et de nouvelles histoires avec impact.",
+            "bullets": "Activations de marque · Dévoilements de produits · Expériences de lancement"
+          },
+          {
+            "id": 3,
+            "category": "CORPORATE",
+            "title": "Expériences d'entreprise",
+            "description": "Fêtes d'entreprise, remises de prix et rencontres internes avec un but clair et du panache.",
+            "bullets": "Fêtes d'entreprise · Remises de prix · Rencontres internes"
+          },
+          {
+            "id": 4,
+            "category": "NETWORKING",
+            "title": "Réseautage et communauté",
+            "description": "Des espaces et des programmes qui aident les gens à se connecter, à collaborer et à tisser des liens.",
+            "bullets": "Réseautage professionnel · Rencontres communautaires · Rencontres sectorielles"
+          },
+          {
+            "id": 5,
+            "category": "HYBRID",
+            "title": "Événements hybrides et virtuels",
+            "description": "Des expériences qui unissent les publics en personne et en ligne grâce à une production soignée.",
+            "bullets": "Diffusion en direct · Publics virtuels · Expériences hybrides"
+          }
+        ]
+      }
+    },
+    "hub": {
+      "metadata": {
+        "title": "WOW Hub | WOW Superagency",
+        "description": "Apprenez davantage, grandissez plus intelligemment et visez plus haut grâce à des cours, des ateliers, des ressources et une communauté conçus pour le développement de compétences concrètes."
+      },
+      "challenge": {
+        "eyebrow": "LE DÉFI",
+        "titleBefore": "L'information est partout. Savoir quoi en faire, c'est la ",
+        "titleAccent": "partie difficile.",
+        "description": "Il est facile de regarder un autre tutoriel, d'enregistrer un autre article ou d'accumuler une autre liste de conseils. Le vrai progrès commence quand l'apprentissage devient quelque chose que l'on peut pratiquer et appliquer.",
+        "steps": [
+          {
+            "id": "01",
+            "title": "Accumuler",
+            "description": "Des vidéos, des onglets, des conseils et des ressources enregistrées à n'en plus finir."
+          },
+          {
+            "id": "02",
+            "title": "Comprendre",
+            "description": "Des leçons claires et une direction à suivre."
+          },
+          {
+            "id": "03",
+            "title": "Appliquer",
+            "description": "Des exercices pratiques et des progrès que vous pouvez démontrer."
+          }
+        ]
+      },
+      "community": {
+        "eyebrow": "NOTRE COMMUNAUTÉ",
+        "titleBefore": "Les bonnes idées grandissent quand ",
+        "titleAccent": "les gens les partagent.",
+        "description": "Apprendre ne doit pas se faire seul. WOW Hub vise à rassembler des professionnels curieux, des entrepreneurs, des créateurs et des propriétaires d'entreprise qui veulent échanger des idées, poser des questions et continuer à grandir.",
+        "bannerAlt": "Apprentissage et collaboration en communauté",
+        "items": [
+          {
+            "title": "Demander et discuter",
+            "description": "Explorez des questions, partagez des idées et apprenez de points de vue différents."
+          },
+          {
+            "title": "Séances en direct",
+            "description": "Participez aux ateliers, aux séances d'apprentissage et aux discussions d'experts proposés."
+          },
+          {
+            "title": "Rencontrer et se connecter",
+            "description": "Tissez des liens avec des gens qui partagent vos intérêts professionnels."
+          },
+          {
+            "title": "Partager votre travail",
+            "description": "Échangez des projets, des idées et des expériences d'apprentissage concrètes."
+          }
+        ]
+      },
+      "explore": {
+        "id": "explorer",
+        "eyebrow": "EXPLORER L'APPRENTISSAGE",
+        "titleBefore": "Suivez votre curiosité. Trouvez votre ",
+        "titleAccent": "prochaine compétence.",
+        "description": "Peu importe ce que vous voulez accomplir, il y a toujours quelque chose de nouveau à apprendre. Explorez des sujets concrets en affaires, en créativité, en technologie et en développement personnel, et découvrez les compétences qui peuvent vous faire avancer.",
+        "topics": [
+          {
+            "slug": "marketing-growth",
+            "title": "Marketing et croissance",
+            "description": "Apprenez à comprendre votre public, à bâtir des campagnes, à créer du contenu et à faire croître votre entreprise."
+          },
+          {
+            "slug": "design-creativity",
+            "title": "Design et créativité",
+            "description": "Explorez le design visuel, l'identité de marque et la pensée créative."
+          },
+          {
+            "slug": "technology-ai",
+            "title": "Technologie et IA",
+            "description": "Découvrez les sites Web, les logiciels, l'IA et les outils numériques pratiques."
+          },
+          {
+            "slug": "sales-business",
+            "title": "Ventes et affaires",
+            "description": "Développez des compétences en vente, en entrepreneuriat et en développement des affaires."
+          },
+          {
+            "slug": "leadership-branding",
+            "title": "Leadership et image de marque personnelle",
+            "description": "Développez votre voix professionnelle, votre confiance et votre présence de leader."
+          },
+          {
+            "slug": "community-collaboration",
+            "title": "Communauté et collaboration",
+            "description": "Explorez l'apprentissage partagé, le travail d'équipe, le réseautage et les liens professionnels significatifs."
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "id": 1,
+          "question": "Qu'est-ce que WOW Hub?",
+          "answer": "WOW Hub est un espace axé sur l'apprentissage au sein de WOW Superagency, où les professionnels peuvent explorer des cours, des ateliers, des ressources et des expériences communautaires conçus pour développer des compétences concrètes."
+        },
+        {
+          "id": 2,
+          "question": "À qui s'adresse WOW Hub?",
+          "answer": "WOW Hub s'adresse aux entrepreneurs, aux créateurs, aux professionnels et aux propriétaires d'entreprise qui veulent continuer à apprendre, améliorer leurs compétences et échanger avec d'autres sur des parcours semblables."
+        },
+        {
+          "id": 3,
+          "question": "Ai-je besoin d'expérience préalable?",
+          "answer": "Non. Les programmes et les ressources peuvent être conçus pour différents niveaux d'expérience, de l'apprentissage de base au perfectionnement professionnel plus avancé."
+        },
+        {
+          "id": 4,
+          "question": "Que puis-je apprendre?",
+          "answer": "Les sujets peuvent inclure le marketing, le design, la technologie, l'IA, les ventes, le développement des affaires, le leadership, l'image de marque personnelle et les compétences professionnelles de collaboration."
+        },
+        {
+          "id": 5,
+          "question": "Les cours seront-ils à votre rythme ou en direct?",
+          "answer": "Les formats d'apprentissage proposés par WOW Hub comprennent des cours à votre rythme, des ateliers en direct, des classes de maître et un apprentissage guidé. La disponibilité dépendra du catalogue de programmes publié."
+        },
+        {
+          "id": 6,
+          "question": "Y aura-t-il des ressources gratuites?",
+          "answer": "Oui. WOW Hub vise à inclure des guides utiles, des modèles et des ressources d'introduction en plus de programmes structurés et d'expériences d'apprentissage en direct."
+        }
+      ],
+      "faqHeader": {
+        "sectionLabel": "FAQ",
+        "titleBefore": "Curieux? C'est un excellent point de ",
+        "titleAccent": "départ.",
+        "description": "Voici des réponses aux questions courantes sur l'apprentissage avec WOW Hub."
+      },
+      "hero": {
+        "badgeTitle": "IMAGE DE MARQUE PERSONNELLE",
+        "title": "Apprenez davantage. Grandissez plus intelligemment. Visez plus haut.",
+        "description": "Les grandes ambitions commencent par la curiosité. Explorez des expériences d'apprentissage concrètes, des connaissances d'experts, des ressources utiles et une communauté conçue pour vous aider à développer des compétences et à les mettre en pratique.",
+        "primaryCta": "Explorer l'apprentissage",
+        "secondaryCta": "Trouver mon parcours d'apprentissage",
+        "images": [
+          {
+            "alt": "Apprenant avec des écouteurs qui étudie dans une bibliothèque"
+          }
+        ]
+      },
+      "howItWorks": {
+        "eyebrow": "COMMENT ÇA FONCTIONNE",
+        "titleBefore": "Un apprentissage qui s'intègre à la ",
+        "titleAccent": "vraie vie.",
+        "steps": [
+          {
+            "id": 1,
+            "title": "Trouvez votre sujet",
+            "description": "Explorez les compétences, les sujets et les expériences d'apprentissage qui vous intéressent."
+          },
+          {
+            "id": 2,
+            "title": "Bâtissez votre compréhension",
+            "description": "Suivez des leçons pratiques, des démonstrations et les conseils d'experts."
+          },
+          {
+            "id": 3,
+            "title": "Passez à l'action",
+            "description": "Utilisez des exercices, des projets et des ressources pour appliquer ce que vous avez appris."
+          },
+          {
+            "id": 4,
+            "title": "Continuez d'avancer",
+            "description": "Faites le point sur votre travail, découvrez la prochaine compétence et poursuivez votre développement."
+          }
+        ]
+      },
+      "learningOptions": {
+        "eyebrow": "OPTIONS D'APPRENTISSAGE",
+        "titleBefore": "Commencez petit. Apprenez davantage. ",
+        "titleAccent": "Continuez de grandir.",
+        "description": "L'apprentissage devrait avoir différents points d'entrée. Explorez des ressources utiles, joignez-vous à des programmes ciblés ou choisissez une expérience d'apprentissage plus connectée lorsqu'elle sera offerte.",
+        "plans": [
+          {
+            "id": 1,
+            "badge": "EXPLORER",
+            "title": "Ressources gratuites",
+            "description": "Découvrez des guides d'introduction, des articles utiles, des listes de vérification et du matériel pédagogique choisi.",
+            "ctaLabel": "Explorer les ressources gratuites"
+          },
+          {
+            "id": 2,
+            "badge": "DÉVELOPPER",
+            "title": "Cours et ateliers",
+            "description": "Allez plus loin avec des leçons structurées, des ateliers ciblés et des expériences d'apprentissage concrètes.",
+            "ctaLabel": "Explorer les programmes"
+          },
+          {
+            "id": 3,
+            "badge": "SE CONNECTER",
+            "title": "Adhésion à WOW Hub",
+            "description": "Une expérience d'apprentissage continue proposée, réunissant des ressources choisies, la participation à la communauté et des activités pour les membres.",
+            "ctaLabel": "En savoir plus sur l'adhésion"
+          }
+        ],
+        "footer": {
+          "titleAccent": "Vous ne savez pas par où commencer?",
+          "description": "Commencez par un sujet qui vous intéresse et explorez le format d'apprentissage qui convient à vos objectifs.",
+          "ctaLabel": "Trouver mon parcours d'apprentissage"
+        }
+      },
+      "learningPathways": {
+        "eyebrow": "PARCOURS D'APPRENTISSAGE",
+        "titleBefore": "Vos objectifs sont différents. ",
+        "titleAccent": "Votre apprentissage devrait l'être aussi.",
+        "description": "",
+        "items": [
+          {
+            "title": "Faire croître mon entreprise"
+          },
+          {
+            "title": "Développer mes compétences créatives"
+          },
+          {
+            "title": "Marketing des médias sociaux"
+          },
+          {
+            "title": "Améliorer mes compétences en vente"
+          },
+          {
+            "title": "Explorer la technologie et l'IA"
+          }
+        ]
+      },
+      "programs": {
+        "eyebrow": "NOS PROGRAMMES",
+        "title": "Différentes façons d'apprendre.",
+        "accentTitle": "Un seul objectif : avancer.",
+        "description": "Certaines compétences s'apprennent mieux dans un cours structuré. D'autres exigent une conversation en direct, de la pratique concrète ou une ressource utile au moment exact. WOW Hub réunit ces expériences d'apprentissage.",
+        "items": [
+          {
+            "title": "Cours et programmes d'apprentissage",
+            "description": "Leçons à votre rythme · Exercices guidés · Modules d'apprentissage"
+          },
+          {
+            "title": "Ateliers et classes de maître",
+            "description": "Séances en direct · Discussions d'experts · Ateliers interactifs"
+          },
+          {
+            "title": "Coaching et accompagnement",
+            "description": "Séances de coaching · Conseils pratiques · Définition d'objectifs"
+          },
+          {
+            "title": "Ressources et trousses d'outils",
+            "description": "Modèles · Guides · Listes de vérification · Ressources d'affaires"
+          }
+        ]
+      },
+      "sectionInner": "container flex flex-col gap-6",
+      "sectionShell": "bg-background transition-colors duration-300 dark:bg-background"
+    }
   }
 }

@@ -38,56 +38,31 @@ import ImpactServicesSection from './_components/ImpactServicesSection'
 
 import ImpactWorkSection from './_components/ImpactWorkSection'
 
-import { IMPACT_SERVICES } from './_components/impact-content'
+import { localizeImpactContent } from './_components/localize-impact-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
-
-
 export const revalidate = 60
 
-
-
 type Props = {
-
   params: Promise<{ locale: string }>
-
 }
-
-
 
 export async function generateMetadata({ params }: Props) {
-
   const { locale } = await params
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.impact.metadata
 
-  return divisionPageMetadata(
-
-    locale,
-
-    '/impact',
-
-    'WOW Impact | WOW Superagency',
-
-    'Build your personal brand, thought leadership, and professional presence with WOW Impact.',
-
-  )
-
+  return divisionPageMetadata(locale, '/impact', title, description)
 }
 
-
-
 export default async function WowImpactPage({ params }: Props) {
-
   const { locale } = await params
-
   setRequestLocale(locale as Locale)
 
-
-
   const typedLocale = locale as Locale
-
   const dictionary = await getDictionary(typedLocale)
-
+  const copy = localizeImpactContent(dictionary.divisionLandings.impact)
   const [{ imageMap, content }, homepageCms] = await Promise.all([
     loadDivisionLandingBundles('wowImpact', typedLocale),
     getSuperagencyHomepage(typedLocale),
@@ -98,60 +73,47 @@ export default async function WowImpactPage({ params }: Props) {
   )
   const workExplorer = landingContentWork(content, 'work')
   const serviceItems = mergeServiceItemsWithAlt(
-    IMPACT_SERVICES.items,
+    copy.services.items,
     landingContentCards(content, 'services'),
   )
 
-
-
   return (
-
     <DivisionLandingImageProvider imageMap={imageMap}>
+      <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
+        <ImpactHero content={copy.hero} />
 
-    <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
+        <ImpactWorkSection content={copy.work} workExplorer={workExplorer} />
 
-      <ImpactHero />
+        <WowDivisionsMarquee />
 
-      <ImpactWorkSection workExplorer={workExplorer} />
+        <ImpactChallengeSection content={copy.challenge} />
 
-       <WowDivisionsMarquee />
+        <ImpactServicesSection content={copy.services} items={serviceItems} />
 
-      <ImpactChallengeSection />
+        <ImpactApproachSection content={copy.approach} />
 
-      <ImpactServicesSection items={serviceItems} />
+        <ImpactProcessSection content={copy.process} />
 
-      <ImpactApproachSection />
+        <div className="-mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20">
+          <WowSuperAgencyClient {...superAgencyClientSection} />
+        </div>
 
-      <ImpactProcessSection />
+        <ImpactPackagesSection content={copy.packages} />
 
-      <div className="-mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20">
+        <ImpactChannelsSection content={copy.channels} />
 
-        <WowSuperAgencyClient {...superAgencyClientSection} />
+        <WowEcosystem ecosystem={dictionary.ecosystem} />
 
+        <ImpactFaqSection header={copy.faqHeader} faqs={copy.faqs} />
+
+        <div className="-mb-5 sm:-mb-10 md:-mb-15 lg:-mb-20">
+          <WowGrowthCta
+            leadingText={dictionary.growthCta.impact.leadingText}
+            instrumentText={dictionary.growthCta.impact.instrumentText}
+            ariaLabel={dictionary.growthCta.impact.ariaLabel}
+          />
+        </div>
       </div>
-
-      <ImpactPackagesSection />
-
-      <ImpactChannelsSection />
-
-      <WowEcosystem ecosystem={dictionary.ecosystem} />
-
-      <ImpactFaqSection />
-
-   <div className="-mb-5 sm:-mb-10 md:-mb-15 lg:-mb-20">
-
-        <WowGrowthCta
-          leadingText={dictionary.growthCta.impact.leadingText}
-          instrumentText={dictionary.growthCta.impact.instrumentText}
-          ariaLabel={dictionary.growthCta.impact.ariaLabel}
-        />
-
-      </div>
-
-    </div>
-
     </DivisionLandingImageProvider>
-
   )
-
 }

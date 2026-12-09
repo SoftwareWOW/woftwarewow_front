@@ -4,10 +4,14 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { INTELLIGENCE_HOW_WE_WORK } from './intelligence-content'
+import type { LocalizedIntelligenceContent } from './localize-intelligence-content'
 
 /** Layout: finance LeadToCustomer / Home-19 ProcessV10 — 5 step cards + CTA. */
-export default function IntelligenceHowWeWorkSection() {
-  const content = INTELLIGENCE_HOW_WE_WORK
+export default function IntelligenceHowWeWorkSection({
+  content = INTELLIGENCE_HOW_WE_WORK,
+}: {
+  content?: LocalizedIntelligenceContent['howWeWork']
+}) {
 
   return (
     <section>

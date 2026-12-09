@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { useMemo } from 'react'
 import { INTELLIGENCE_PRACTICAL_AI } from './intelligence-content'
+import type { LocalizedIntelligenceContent } from './localize-intelligence-content'
 
 const iconMap: Record<(typeof INTELLIGENCE_PRACTICAL_AI.workflowSteps)[number]['icon'], LucideIcon> = {
   message: MessageCircleQuestion,
@@ -30,8 +31,11 @@ const iconMap: Record<(typeof INTELLIGENCE_PRACTICAL_AI.workflowSteps)[number]['
   trending: TrendingUp,
 }
 
-export default function IntelligencePracticalAiHeroSection() {
-  const content = INTELLIGENCE_PRACTICAL_AI
+export default function IntelligencePracticalAiHeroSection({
+  content = INTELLIGENCE_PRACTICAL_AI,
+}: {
+  content?: LocalizedIntelligenceContent['practicalAi']
+}) {
 
   const { workflowSteps, rowLayouts } = useMemo(() => {
     const workflowSteps: WorkflowStep[] = content.workflowSteps.map((step, index) => ({

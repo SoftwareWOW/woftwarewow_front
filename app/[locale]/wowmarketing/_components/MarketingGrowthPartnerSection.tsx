@@ -8,6 +8,7 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { MARKETING_GROWTH_PARTNER } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
 const CheckIcon = () => (
   <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary sm:size-6 dark:bg-backgroundBody">
@@ -23,8 +24,13 @@ const CheckIcon = () => (
   </span>
 )
 
-export default function MarketingGrowthPartnerSection() {
-  const content = MARKETING_GROWTH_PARTNER
+type MarketingGrowthPartnerSectionProps = {
+  content?: LocalizedMarketingContent['growthPartner']
+}
+
+export default function MarketingGrowthPartnerSection({
+  content = MARKETING_GROWTH_PARTNER,
+}: MarketingGrowthPartnerSectionProps = {}) {
   const imageSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowMarketing.growthPartner,
     0,

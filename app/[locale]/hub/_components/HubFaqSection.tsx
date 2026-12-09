@@ -8,14 +8,21 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
 import { HUB_FAQ_HEADER, HUB_FAQS, HUB_SECTION_INNER, HUB_SECTION_SHELL } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
-export default function HubFaqSection() {
-  const faqItems = HUB_FAQS
-  const header = HUB_FAQ_HEADER
+type HubFaqSectionProps = {
+  header?: LocalizedHubContent['faqHeader']
+  faqs?: LocalizedHubContent['faqs']
+}
+
+export default function HubFaqSection({
+  header = HUB_FAQ_HEADER,
+  faqs: faqItems = HUB_FAQS,
+}: HubFaqSectionProps = {}) {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null)
 
   const faqColumns = useMemo(() => {
-    const columns: Array<Array<(typeof HUB_FAQS)[number]>> = [[], [], []]
+    const columns: Array<Array<(typeof faqItems)[number]>> = [[], [], []]
     faqItems.forEach((faq, index) => {
       columns[index % 3].push(faq)
     })

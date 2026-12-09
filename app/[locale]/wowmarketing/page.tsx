@@ -5,7 +5,7 @@ import { mergeIndustrySlides } from '@/lib/strapi/division-landing/merge-landing
 import { loadDivisionLandingBundles, mergeDivisionPortfolioImages } from '@/lib/strapi/division-landing/prepare-division-landing'
 import { getSuperagencyProjectsForPortfolio } from '@/lib/strapi/fetchers/superagency-projects'
 import { landingContentCards } from '@/lib/strapi/mappers/division-landing'
-import { localizedAlternates } from '@/lib/seo/localized-alternates'
+import { divisionPageMetadata } from '@/lib/seo/division-page-metadata'
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import MarketingHero from './_components/MarketingHero'
@@ -13,7 +13,7 @@ import MarketingPlatformsIntro from './_components/MarketingPlatformsIntro'
 import MarketingPortfolioSection from './_components/MarketingPortfolioSection'
 import { SOFTWAREWOW_INDUSTRIES } from '@/app/[locale]/softwarewow/_components/softwarewow-content'
 import SoftwareWowIndustriesCarousel from '@/app/[locale]/softwarewow/_components/SoftwareWowIndustriesCarousel'
-import { MARKETING_FAQS, MARKETING_PORTFOLIO } from './_components/marketing-content'
+import { localizeMarketingContent } from './_components/localize-marketing-content'
 
 
 
@@ -35,12 +35,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return {
-    title: 'WOW Marketing | WOW Superagency',
-    description:
-      'Data-driven marketing, SEO, paid ads, and automation that help small businesses attract customers and grow revenue.',
-    alternates: localizedAlternates(locale, '/marketing'),
-  }
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.marketing.metadata
+
+  return divisionPageMetadata(locale, '/marketing', title, description)
 }
 
 export default async function WowMarketingPage({ params }: Props) {
@@ -49,6 +47,7 @@ export default async function WowMarketingPage({ params }: Props) {
 
   const typedLocale = locale as Locale
   const dictionary = await getDictionary(typedLocale)
+  const copy = localizeMarketingContent(dictionary.divisionLandings.marketing)
   const [{ imageMap }, softwareWowLanding, cmsProjects] = await Promise.all([
     loadDivisionLandingBundles('wowMarketing', typedLocale),
     loadDivisionLandingBundles('softwareWow', typedLocale),
@@ -59,28 +58,29 @@ export default async function WowMarketingPage({ params }: Props) {
     landingContentCards(softwareWowLanding.content, 'industries'),
   )
   const portfolioMerged = mergeDivisionPortfolioImages(
-    [MARKETING_PORTFOLIO.featured, ...MARKETING_PORTFOLIO.projects],
+    [copy.portfolio.featured, ...copy.portfolio.projects],
     cmsProjects,
   )
   return (
     <DivisionLandingImageProvider imageMap={imageMap}>
     <div className="flex flex-col gap-12 bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
-      <MarketingHero />
-      <MarketingPlatformsIntro />
+      <MarketingHero content={copy.hero} />
+      <MarketingPlatformsIntro intro={copy.platformsIntro} />
       <MarketingPortfolioSection
+        content={copy.portfolio}
         featured={portfolioMerged[0]}
         projects={portfolioMerged.slice(1)}
       />
       <WowDivisionsMarquee />
-      <MarketingHoldbackSection />
-      <MarketingApproachGrid />
-      <MarketingServicesGrid />
-      <MarketingFrameworkSection />
-      <MarketingProcessSection />
-      <MarketingGrowthPartnerSection />
+      <MarketingHoldbackSection content={copy.holdback} />
+      <MarketingApproachGrid content={copy.approach} />
+      <MarketingServicesGrid content={copy.services} />
+      <MarketingFrameworkSection content={copy.framework} />
+      <MarketingProcessSection content={copy.process} />
+      <MarketingGrowthPartnerSection content={copy.growthPartner} />
       <SoftwareWowIndustriesCarousel slides={industrySlides} />
       <WowEcosystem ecosystem={dictionary.ecosystem} />
-      <Faq faqs={[...MARKETING_FAQS]} />
+      <Faq faqs={[...copy.faqs]} />
       <div className="mb-3">
         <WowGrowthCta
           leadingText={dictionary.growthCta.marketing.leadingText}

@@ -12,15 +12,20 @@ import { useDivisionLandingImages } from '@/lib/strapi/division-landing/Division
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import { SOFTWAREWOW_SECTION_SHELL, SOFTWAREWOW_SERVICES } from './softwarewow-content'
 
-type ServiceItem = (typeof SOFTWAREWOW_SERVICES.items)[number]
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
+
+type ServiceItem = LocalizedSoftwareWowContent['services']['items'][number]
 
 type SoftwareWowServicesSectionProps = {
+  content?: LocalizedSoftwareWowContent['services']
   items?: readonly ServiceItem[]
 }
 
-export default function SoftwareWowServicesSection({ items: itemsFromCms }: SoftwareWowServicesSectionProps) {
+export default function SoftwareWowServicesSection({
+  content = SOFTWAREWOW_SERVICES,
+  items: itemsFromCms,
+}: SoftwareWowServicesSectionProps) {
   const imageMap = useDivisionLandingImages()
-  const content = SOFTWAREWOW_SERVICES
   const useCmsItems = Boolean(itemsFromCms)
   const [showAll, setShowAll] = useState(false)
   const allItems = itemsFromCms ?? content.items

@@ -4,6 +4,7 @@ import ButtonComponent from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import { INTELLIGENCE_FLEXIBLE_START } from './intelligence-content'
+import type { LocalizedIntelligenceContent } from './localize-intelligence-content'
 
 const CheckmarkIcon = () => (
   <span>
@@ -22,8 +23,11 @@ const CheckmarkIcon = () => (
   </span>
 )
 
-export default function IntelligenceFlexibleStartSection() {
-  const section = INTELLIGENCE_FLEXIBLE_START
+export default function IntelligenceFlexibleStartSection({
+  content: section = INTELLIGENCE_FLEXIBLE_START,
+}: {
+  content?: LocalizedIntelligenceContent['flexibleStart']
+}) {
   const defaultCtaText = section.cta.label
   const defaultCtaHref = section.cta.href
 

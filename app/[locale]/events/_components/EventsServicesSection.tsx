@@ -11,15 +11,20 @@ import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landi
 import Image from 'next/image'
 import Link from 'next/link'
 import { EVENTS_SERVICES } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
 
-type ServiceItem = (typeof EVENTS_SERVICES.items)[number]
+type ServiceItem = LocalizedEventsContent['services']['items'][number]
 
 type EventsServicesSectionProps = {
+  content?: LocalizedEventsContent['services']
   items?: readonly ServiceItem[]
 }
 
-export default function EventsServicesSection({ items: itemsFromCms }: EventsServicesSectionProps) {
-  const section = EVENTS_SERVICES
+export default function EventsServicesSection({
+  content = EVENTS_SERVICES,
+  items: itemsFromCms,
+}: EventsServicesSectionProps = {}) {
+  const section = content
   const imageMap = useDivisionLandingImages()
   const useCmsItems = Boolean(itemsFromCms)
   const displayItems = itemsFromCms ?? section.items

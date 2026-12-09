@@ -4,6 +4,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import type { ReactNode } from 'react'
 import { WEBSITES_WHAT_WE_BUILD } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
 
 const IconBars = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={61} height={60} viewBox="0 0 61 60" fill="none" aria-hidden className="shrink-0">
@@ -60,9 +61,14 @@ function ServiceRow({ items, startIndex, wide }: { items: { title: string }[]; s
   )
 }
 
+type WebsitesWhatWeBuildSectionProps = {
+  content?: LocalizedWebsitesContent['whatWeBuild']
+}
+
 /** Layout copied from MarketingServicesGrid — 8-item mosaic for websites. */
-export default function WebsitesWhatWeBuildSection() {
-  const content = WEBSITES_WHAT_WE_BUILD
+export default function WebsitesWhatWeBuildSection({
+  content = WEBSITES_WHAT_WE_BUILD,
+}: WebsitesWhatWeBuildSectionProps = {}) {
   const items = [...content.items]
 
   const rows = [

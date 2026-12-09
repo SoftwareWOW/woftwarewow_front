@@ -8,9 +8,14 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { WEBSITES_HERO } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
 
-export default function WebsitesHero() {
-  const hero = WEBSITES_HERO
+type WebsitesHeroProps = {
+  content?: LocalizedWebsitesContent['hero']
+}
+
+export default function WebsitesHero({ content = WEBSITES_HERO }: WebsitesHeroProps = {}) {
+  const hero = content
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowWebsites.hero, 0, hero.image.src)
 
   return (

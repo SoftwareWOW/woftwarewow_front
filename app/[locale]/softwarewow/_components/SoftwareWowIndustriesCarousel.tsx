@@ -18,19 +18,23 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { SOFTWAREWOW_INDUSTRIES, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
-type IndustrySlide = (typeof SOFTWAREWOW_INDUSTRIES.slides)[number]
+type IndustrySlide = LocalizedSoftwareWowContent['industries']['slides'][number]
 
 type SoftwareWowIndustriesCarouselProps = {
+  content?: LocalizedSoftwareWowContent['industries']
   slides?: readonly IndustrySlide[]
 }
 
 const glassNavButtonClass =
   'absolute top-[42%] z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-radius-sm border border-white/50 bg-white/25 text-[#0D0D0D] backdrop-blur-md transition-colors duration-300 hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:border-white/20 dark:bg-white/10 dark:text-[#F2F2F2] dark:hover:bg-white/20 sm:size-12 md:size-14'
 
-export default function SoftwareWowIndustriesCarousel({ slides: slidesFromCms }: SoftwareWowIndustriesCarouselProps) {
+export default function SoftwareWowIndustriesCarousel({
+  content = SOFTWAREWOW_INDUSTRIES,
+  slides: slidesFromCms,
+}: SoftwareWowIndustriesCarouselProps) {
   const imageMap = useDivisionLandingImages()
-  const content = SOFTWAREWOW_INDUSTRIES
   const useCmsSlides = Boolean(slidesFromCms)
   const slides = slidesFromCms ?? content.slides
   const [api, setApi] = useState<CarouselApi>()

@@ -2,10 +2,16 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { WEBSITES_WHY_WOW } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
+
+type WebsitesWhyWowSectionProps = {
+  content?: LocalizedWebsitesContent['whyWow']
+}
 
 /** Why WOW Websites — numbered rows with balanced title/description scale on hover. */
-export default function WebsitesWhyWowSection() {
-  const content = WEBSITES_WHY_WOW
+export default function WebsitesWhyWowSection({
+  content = WEBSITES_WHY_WOW,
+}: WebsitesWhyWowSectionProps = {}) {
   const rowItems = content.items.map((item, index) => ({
     id: index + 1,
     title: item.title,

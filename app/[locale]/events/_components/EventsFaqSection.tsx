@@ -8,10 +8,17 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useState } from 'react'
 import { EVENTS_FAQ_HEADER, EVENTS_FAQS } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
 
-export default function EventsFaqSection() {
-  const faqItems = EVENTS_FAQS
-  const header = EVENTS_FAQ_HEADER
+type EventsFaqSectionProps = {
+  header?: LocalizedEventsContent['faqHeader']
+  faqs?: LocalizedEventsContent['faqs']
+}
+
+export default function EventsFaqSection({
+  header = EVENTS_FAQ_HEADER,
+  faqs: faqItems = EVENTS_FAQS,
+}: EventsFaqSectionProps = {}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   const toggleAccordion = (index: number) => {

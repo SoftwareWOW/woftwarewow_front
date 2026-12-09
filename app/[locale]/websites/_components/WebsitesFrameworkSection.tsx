@@ -9,10 +9,16 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { WEBSITES_FRAMEWORK } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
+
+type WebsitesFrameworkSectionProps = {
+  content?: LocalizedWebsitesContent['framework']
+}
 
 /** Layout copied from MarketingFrameworkSection with split header row. */
-export default function WebsitesFrameworkSection() {
-  const content = WEBSITES_FRAMEWORK
+export default function WebsitesFrameworkSection({
+  content = WEBSITES_FRAMEWORK,
+}: WebsitesFrameworkSectionProps = {}) {
   const frameworkSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowWebsites.framework,
     0,

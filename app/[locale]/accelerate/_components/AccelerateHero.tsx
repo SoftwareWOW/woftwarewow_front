@@ -9,9 +9,13 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { ACCELERATE_HERO } from './accelerate-content'
+import type { LocalizedAccelerateContent } from './localize-accelerate-content'
 
-export default function AccelerateHero() {
-  const hero = ACCELERATE_HERO
+export default function AccelerateHero({
+  content: hero = ACCELERATE_HERO,
+}: {
+  content?: LocalizedAccelerateContent['hero']
+}) {
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowAccelerate.hero, 0, hero.image.src)
 
   return (

@@ -10,10 +10,12 @@ import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-lan
 import { resolveLandingImageList } from '@/lib/strapi/division-landing/resolve-landing-image'
 import DesignHeroHoverImages from './DesignHeroHoverImages'
 import { DESIGN_HERO } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
 type DesignHeroImage = { src: string; alt: string }
 
 type DesignHeroProps = {
+  content?: LocalizedDesignContent['hero']
   badgeTitle?: string
   title?: string
   italicTitle?: string
@@ -27,18 +29,19 @@ type DesignHeroProps = {
 }
 
 export default function DesignHero({
-  badgeTitle = DESIGN_HERO.badgeTitle,
-  title = DESIGN_HERO.title,
-  italicTitle = DESIGN_HERO.italicTitle,
-  description = DESIGN_HERO.description,
-  primaryCta = DESIGN_HERO.primaryCta,
-  secondaryCta = DESIGN_HERO.secondaryCta,
+  content = DESIGN_HERO,
+  badgeTitle = content.badgeTitle,
+  title = content.title,
+  italicTitle = content.italicTitle,
+  description = content.description,
+  primaryCta = content.primaryCta,
+  secondaryCta = content.secondaryCta,
   images,
   headingId = 'wow-design-heading',
   useStaticImages = false,
 }: DesignHeroProps = {}) {
   const imageMap = useDivisionLandingImages()
-  const sourceImages = images?.length ? images : DESIGN_HERO.images
+  const sourceImages = images?.length ? images : content.images
   const heroFallbacks = sourceImages.map((image) => image.src)
   const resolvedSrcs = useStaticImages
     ? heroFallbacks

@@ -4,10 +4,15 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import CounterAnimation from '@/utils/CounterAnimation'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_CLIENT_RESULTS } from './social-content'
 
-export default function SocialClientResultsSection() {
-  const { eyebrow, titleBefore, titleAccent, description, stats } = SOCIAL_CLIENT_RESULTS
+export default function SocialClientResultsSection({
+  content = SOCIAL_CLIENT_RESULTS,
+}: {
+  content?: LocalizedSocialContent['clientResults']
+}) {
+  const { eyebrow, titleBefore, titleAccent, description, stats } = content
 
   return (
     <section className="about relative bg-background transition-colors duration-300">

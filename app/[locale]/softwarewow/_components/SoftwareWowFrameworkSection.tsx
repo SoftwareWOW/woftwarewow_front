@@ -9,9 +9,13 @@ import Image from 'next/image'
 import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingImageContext'
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import { SOFTWAREWOW_FRAMEWORK, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
-export default function SoftwareWowFrameworkSection() {
-  const content = SOFTWAREWOW_FRAMEWORK
+type SoftwareWowFrameworkSectionProps = {
+  content?: LocalizedSoftwareWowContent['framework']
+}
+
+export default function SoftwareWowFrameworkSection({ content = SOFTWAREWOW_FRAMEWORK }: SoftwareWowFrameworkSectionProps) {
   const frameworkSrc = useLandingImage(
     LANDING_SECTION_KEYS.softwareWow.framework,
     0,

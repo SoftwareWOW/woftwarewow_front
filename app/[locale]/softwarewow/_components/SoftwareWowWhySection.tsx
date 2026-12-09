@@ -2,9 +2,13 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { SOFTWAREWOW_SECTION_SHELL, SOFTWAREWOW_WHY } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
-export default function SoftwareWowWhySection() {
-  const content = SOFTWAREWOW_WHY
+type SoftwareWowWhySectionProps = {
+  content?: LocalizedSoftwareWowContent['why']
+}
+
+export default function SoftwareWowWhySection({ content = SOFTWAREWOW_WHY }: SoftwareWowWhySectionProps) {
   const rowItems = content.items.map((item, index) => ({
     id: index + 1,
     title: item.title,

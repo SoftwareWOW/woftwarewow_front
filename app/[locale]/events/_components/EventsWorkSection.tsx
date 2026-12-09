@@ -12,6 +12,7 @@ import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-lan
 import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landing-image'
 import type { CmsLandingWorkExplorer } from '@/lib/strapi/types/division-landing'
 import { EVENTS_WORK } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
 
 function cardColSpan(index: number) {
   if (index < 3) return 'lg:col-span-2'
@@ -19,17 +20,17 @@ function cardColSpan(index: number) {
 }
 
 type EventsWorkSectionProps = {
+  content?: LocalizedEventsContent['work']
   workExplorer?: CmsLandingWorkExplorer
 }
 
-export default function EventsWorkSection({ workExplorer }: EventsWorkSectionProps) {
-  const staticContent = EVENTS_WORK
+export default function EventsWorkSection({ content: staticContent = EVENTS_WORK, workExplorer }: EventsWorkSectionProps = {}) {
   const imageMap = useDivisionLandingImages()
   const useCmsWork = Boolean(workExplorer?.cards.length)
   const content = useCmsWork
     ? {
         ...staticContent,
-        filters: [{ label: 'ALL', slug: 'ALL' as const }, ...workExplorer!.filters],
+        filters: [{ ...staticContent.filters[0] }, ...workExplorer!.filters],
         cards: workExplorer!.cards.map((card) => ({
           id: card.id,
           category: card.category,

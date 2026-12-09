@@ -9,9 +9,13 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { DESIGN_CHALLENGE } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
-export default function DesignChallengeSection() {
-  const content = DESIGN_CHALLENGE
+export default function DesignChallengeSection({
+  content = DESIGN_CHALLENGE,
+}: {
+  content?: LocalizedDesignContent['challenge']
+}) {
   const beforeSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowDesign.challenge,
     0,

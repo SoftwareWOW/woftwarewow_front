@@ -18,7 +18,7 @@ import EventsProcessSection from './_components/EventsProcessSection'
 import EventsServicesSection from './_components/EventsServicesSection'
 import EventsToolsSection from './_components/EventsToolsSection'
 import EventsWorkSection from './_components/EventsWorkSection'
-import { EVENTS_CLIENT_REVIEWS, EVENTS_SERVICES } from './_components/events-content'
+import { localizeEventsContent } from './_components/localize-events-content'
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
 export const revalidate = 60
@@ -29,12 +29,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
-  return divisionPageMetadata(
-    locale,
-    '/events',
-    'WOW Events | WOW Superagency',
-    'Corporate conferences, brand launches, networking, and hybrid events—experiences that connect people and leave a lasting impression.',
-  )
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.events.metadata
+
+  return divisionPageMetadata(locale, '/events', title, description)
 }
 
 export default async function WowEventsPage({ params }: Props) {
@@ -43,28 +41,29 @@ export default async function WowEventsPage({ params }: Props) {
 
   const typedLocale = locale as Locale
   const dictionary = await getDictionary(typedLocale)
+  const copy = localizeEventsContent(dictionary.divisionLandings.events)
   const { imageMap, content } = await loadDivisionLandingBundles('wowEvents', typedLocale)
   const workExplorer = landingContentWork(content, 'work')
   const serviceItems = mergeServiceItemsWithAlt(
-    EVENTS_SERVICES.items,
+    copy.services.items,
     landingContentCards(content, 'services'),
   )
 
   return (
     <DivisionLandingImageProvider imageMap={imageMap}>
     <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
-      <EventsHero />
-      <EventsWorkSection workExplorer={workExplorer} />
+      <EventsHero content={copy.hero} />
+      <EventsWorkSection content={copy.work} workExplorer={workExplorer} />
       <WowDivisionsMarquee />
-      <EventsChallengeSection />
-      <EventsServicesSection items={serviceItems} />
-      <EventsApproachSection />
-      <EventsProcessSection />
-      <TestimonialV2 reviews={[...EVENTS_CLIENT_REVIEWS]} />
-      <EventsPackagesSection />
-      <EventsToolsSection />
+      <EventsChallengeSection content={copy.challenge} />
+      <EventsServicesSection content={copy.services} items={serviceItems} />
+      <EventsApproachSection content={copy.approach} />
+      <EventsProcessSection content={copy.process} />
+      <TestimonialV2 reviews={[...copy.clientReviews]} />
+      <EventsPackagesSection content={copy.packages} />
+      <EventsToolsSection content={copy.tools} />
       <WowEcosystem ecosystem={dictionary.ecosystem} />
-      <EventsFaqSection />
+      <EventsFaqSection header={copy.faqHeader} faqs={copy.faqs} />
       <div className="mb-3">
         <WowGrowthCta
           leadingText={dictionary.growthCta.events.leadingText}

@@ -7,9 +7,14 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { HUB_HERO } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
-export default function HubHero() {
-  const hero = HUB_HERO
+type HubHeroProps = {
+  content?: LocalizedHubContent['hero']
+}
+
+export default function HubHero({ content = HUB_HERO }: HubHeroProps = {}) {
+  const hero = content
   const heroImage = hero.images[0]
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowHub.hero, 0, heroImage.src)
 

@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ArrowDown, CircleX, TriangleAlert } from 'lucide-react'
 import { ACCELERATE_PROBLEM } from './accelerate-content'
+import type { LocalizedAccelerateContent } from './localize-accelerate-content'
 
 const cardClassName =
   'relative rounded-radius-md border border-secondary/15 bg-background px-[30px] pb-[30px] pt-8 dark:border-backgroundBody/25 dark:bg-background md:pt-12'
@@ -44,8 +45,11 @@ const SolutionSteps = ({ steps }: { steps: readonly string[] }) => (
   </div>
 )
 
-export default function AccelerateProblemSection() {
-  const content = ACCELERATE_PROBLEM
+export default function AccelerateProblemSection({
+  content = ACCELERATE_PROBLEM,
+}: {
+  content?: LocalizedAccelerateContent['problem']
+}) {
 
   return (
     <section className="relative overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

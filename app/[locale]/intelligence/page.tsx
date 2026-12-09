@@ -17,10 +17,7 @@ import IntelligenceHowWeWorkSection from './_components/IntelligenceHowWeWorkSec
 import IntelligencePracticalAiHeroSection from './_components/IntelligencePracticalAiHeroSection'
 import IntelligenceProblemSection from './_components/IntelligenceProblemSection'
 import IntelligenceShowcaseSection from './_components/IntelligenceShowcaseSection'
-import {
-  INTELLIGENCE_CLIENT_REVIEWS,
-  INTELLIGENCE_TESTIMONIALS,
-} from './_components/intelligence-content'
+import { localizeIntelligenceContent } from './_components/localize-intelligence-content'
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
 export const revalidate = 60
@@ -31,12 +28,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
-  return divisionPageMetadata(
-    locale,
-    '/intelligence',
-    'WOW Intelligence | AI Solutions & Automation',
-    'AI assistants, predictive analytics, and workflow automation that sharpen decisions, reduce manual work, and accelerate results.',
-  )
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.intelligence.metadata
+
+  return divisionPageMetadata(locale, '/intelligence', title, description)
 }
 
 export default async function WowIntelligencePage({ params }: Props) {
@@ -45,28 +40,29 @@ export default async function WowIntelligencePage({ params }: Props) {
 
   const typedLocale = locale as Locale
   const dictionary = await getDictionary(typedLocale)
+  const copy = localizeIntelligenceContent(dictionary.divisionLandings.intelligence)
   const { imageMap, content } = await loadDivisionLandingBundles('wowIntelligence', typedLocale)
   const clientReviews = mergeClientReviews(
-    INTELLIGENCE_CLIENT_REVIEWS,
+    copy.clientReviews,
     landingContentClients(content, 'clients'),
   )
 
   return (
     <DivisionLandingImageProvider imageMap={imageMap}>
     <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
-      <IntelligencePracticalAiHeroSection />
-      <IntelligenceProblemSection />
+      <IntelligencePracticalAiHeroSection content={copy.practicalAi} />
+      <IntelligenceProblemSection content={copy.problem} />
       <WowDivisionsMarquee />
-      <IntelligenceShowcaseSection />
-      <IntelligenceAiSolutionsSection />
+      <IntelligenceShowcaseSection content={copy.showcase} />
+      <IntelligenceAiSolutionsSection content={copy.aiSolutions} />
       <BusinessProblems />
-      <IntelligenceHowWeWorkSection />
+      <IntelligenceHowWeWorkSection content={copy.howWeWork} />
       <IntelligenceClients
-        eyebrow={INTELLIGENCE_TESTIMONIALS.eyebrow}
-        title={INTELLIGENCE_TESTIMONIALS.title}
+        eyebrow={copy.testimonials.eyebrow}
+        title={copy.testimonials.title}
         clients={[...clientReviews]}
       />
-      <IntelligenceFlexibleStartSection />
+      <IntelligenceFlexibleStartSection content={copy.flexibleStart} />
       <IntelligenceRfq />
       <WowGrowthCta
         leadingText={dictionary.growthCta.intelligence.leadingText}

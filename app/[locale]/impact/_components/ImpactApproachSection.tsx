@@ -9,9 +9,13 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { IMPACT_APPROACH } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
-export default function ImpactApproachSection() {
-  const content = IMPACT_APPROACH
+type ImpactApproachSectionProps = {
+  content?: LocalizedImpactContent['approach']
+}
+
+export default function ImpactApproachSection({ content = IMPACT_APPROACH }: ImpactApproachSectionProps = {}) {
   const approachSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowImpact.approach,
     0,

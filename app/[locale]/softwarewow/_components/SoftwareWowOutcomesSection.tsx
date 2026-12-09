@@ -4,6 +4,7 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { SOFTWAREWOW_OUTCOMES, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
 const DocIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={42} height={50} viewBox="0 0 42 50" fill="none" aria-hidden>
@@ -14,7 +15,11 @@ const DocIcon = () => (
   </svg>
 )
 
-type OutcomeItem = (typeof SOFTWAREWOW_OUTCOMES.items)[number]
+type OutcomeItem = LocalizedSoftwareWowContent['outcomes']['items'][number]
+
+type SoftwareWowOutcomesSectionProps = {
+  content?: LocalizedSoftwareWowContent['outcomes']
+}
 
 const OutcomeFlipCard = ({ item, className }: { item: OutcomeItem; className?: string }) => (
   <RevealWrapper
@@ -41,9 +46,7 @@ const OutcomeFlipCard = ({ item, className }: { item: OutcomeItem; className?: s
   </RevealWrapper>
 )
 
-export default function SoftwareWowOutcomesSection() {
-  const content = SOFTWAREWOW_OUTCOMES
-
+export default function SoftwareWowOutcomesSection({ content = SOFTWAREWOW_OUTCOMES }: SoftwareWowOutcomesSectionProps) {
   return (
     <section className={SOFTWAREWOW_SECTION_SHELL}>
       <div className="container">

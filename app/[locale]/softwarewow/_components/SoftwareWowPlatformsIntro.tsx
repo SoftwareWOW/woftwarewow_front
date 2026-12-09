@@ -1,9 +1,14 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import { SOFTWAREWOW_PLATFORMS, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
 import SoftwareWowPlatformIcons from './SoftwareWowPlatformIcons'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
-export default function SoftwareWowPlatformsIntro() {
-  const copy = SOFTWAREWOW_PLATFORMS
+type SoftwareWowPlatformsIntroProps = {
+  content?: LocalizedSoftwareWowContent['platforms']
+}
+
+export default function SoftwareWowPlatformsIntro({ content = SOFTWAREWOW_PLATFORMS }: SoftwareWowPlatformsIntroProps) {
+  const copy = content
 
   return (
     <section className={`${SOFTWAREWOW_SECTION_SHELL} relative`}>

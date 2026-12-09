@@ -7,10 +7,15 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingImageContext'
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import { EVENTS_HERO } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
+
+type EventsHeroProps = {
+  content?: LocalizedEventsContent['hero']
+}
 
 /** Layout: HospitalityHero — full-bleed image hero + dual CTAs. */
-export default function EventsHero() {
-  const hero = EVENTS_HERO
+export default function EventsHero({ content = EVENTS_HERO }: EventsHeroProps = {}) {
+  const hero = content
   const heroImage = hero.images[0]
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowEvents.hero, 0, heroImage.src)
 

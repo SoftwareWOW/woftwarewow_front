@@ -8,9 +8,16 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { HOST_INFRASTRUCTURE } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
-export default function HostInfrastructureSection() {
-  const section = HOST_INFRASTRUCTURE
+type HostInfrastructureSectionProps = {
+  content?: LocalizedHostContent['infrastructure']
+}
+
+export default function HostInfrastructureSection({
+  content = HOST_INFRASTRUCTURE,
+}: HostInfrastructureSectionProps = {}) {
+  const section = content
   const imageSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowHost.infrastructure,
     0,

@@ -8,14 +8,19 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
 import { DESIGN_FAQ_HEADER, DESIGN_FAQS } from './design-content'
+import type { LocalizedDesignContent } from './localize-design-content'
 
-export default function DesignFaqSection() {
-  const faqItems = DESIGN_FAQS
-  const header = DESIGN_FAQ_HEADER
+export default function DesignFaqSection({
+  header = DESIGN_FAQ_HEADER,
+  faqs: faqItems = DESIGN_FAQS,
+}: {
+  header?: LocalizedDesignContent['faqHeader']
+  faqs?: LocalizedDesignContent['faqs']
+}) {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null)
 
   const faqColumns = useMemo(() => {
-    const columns: Array<Array<(typeof DESIGN_FAQS)[number]>> = [[], [], []]
+    const columns: Array<Array<(typeof faqItems)[number]>> = [[], [], []]
     faqItems.forEach((faq, index) => {
       columns[index % 3].push(faq)
     })

@@ -1,10 +1,14 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_PROCESS } from './social-content'
 
-export default function SocialProcessSection() {
-  const content = SOCIAL_PROCESS
+export default function SocialProcessSection({
+  content = SOCIAL_PROCESS,
+}: {
+  content?: LocalizedSocialContent['process']
+}) {
 
   return (
     <section className="bg-background transition-colors duration-300 dark:bg-background">

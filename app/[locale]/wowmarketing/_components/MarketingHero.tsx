@@ -8,9 +8,14 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { MARKETING_HERO } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
-export default function MarketingHero() {
-  const hero = MARKETING_HERO
+type MarketingHeroProps = {
+  content?: LocalizedMarketingContent['hero']
+}
+
+export default function MarketingHero({ content = MARKETING_HERO }: MarketingHeroProps = {}) {
+  const hero = content
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowMarketing.hero, 0, hero.image.src)
 
   return (

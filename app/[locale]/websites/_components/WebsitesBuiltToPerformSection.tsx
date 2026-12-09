@@ -4,6 +4,7 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { WEBSITES_OUTCOMES } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
 
 const DocIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={42} height={50} viewBox="0 0 42 50" fill="none" aria-hidden>
@@ -42,8 +43,13 @@ const OutcomeFlipCard = ({ item, className }: { item: OutcomeItem; className?: s
 )
 
 /** Business outcomes grid — flip-card hover matches AiCapabilities (ServicesV12). */
-export default function WebsitesBuiltToPerformSection() {
-  const content = WEBSITES_OUTCOMES
+type WebsitesBuiltToPerformSectionProps = {
+  content?: LocalizedWebsitesContent['outcomes']
+}
+
+export default function WebsitesBuiltToPerformSection({
+  content = WEBSITES_OUTCOMES,
+}: WebsitesBuiltToPerformSectionProps = {}) {
 
   return (
     <section className="bg-background transition-colors duration-300 dark:bg-background">

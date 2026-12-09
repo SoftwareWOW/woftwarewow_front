@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { Check, CircleX } from 'lucide-react'
 import { EVENTS_CHALLENGE } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
 
 const cardClassName =
   'relative rounded-radius-md border border-secondary/15 bg-background px-[30px] pb-[30px] pt-8 dark:border-backgroundBody/25 dark:bg-background md:pt-12'
@@ -31,8 +32,11 @@ const SolutionSteps = ({ steps }: { steps: readonly string[] }) => (
   </div>
 )
 
-export default function EventsChallengeSection() {
-  const content = EVENTS_CHALLENGE
+type EventsChallengeSectionProps = {
+  content?: LocalizedEventsContent['challenge']
+}
+
+export default function EventsChallengeSection({ content = EVENTS_CHALLENGE }: EventsChallengeSectionProps = {}) {
 
   return (
     <section className="relative overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

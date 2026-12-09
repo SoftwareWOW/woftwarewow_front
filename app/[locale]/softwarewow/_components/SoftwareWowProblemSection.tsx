@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { Check, CircleX } from 'lucide-react'
 import { SOFTWAREWOW_CHALLENGE, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
 
 const cardClassName =
   'relative rounded-radius-md border border-secondary/15 bg-background px-[30px] pb-[30px] pt-8 dark:border-backgroundBody/25 dark:bg-background md:pt-12'
@@ -31,9 +32,11 @@ const SolutionSteps = ({ steps }: { steps: readonly string[] }) => (
   </div>
 )
 
-export default function SoftwareWowProblemSection() {
-  const content = SOFTWAREWOW_CHALLENGE
+type SoftwareWowProblemSectionProps = {
+  content?: LocalizedSoftwareWowContent['challenge']
+}
 
+export default function SoftwareWowProblemSection({ content = SOFTWAREWOW_CHALLENGE }: SoftwareWowProblemSectionProps) {
   return (
     <section className={`${SOFTWAREWOW_SECTION_SHELL} relative overflow-hidden`}>
       <div className="container">

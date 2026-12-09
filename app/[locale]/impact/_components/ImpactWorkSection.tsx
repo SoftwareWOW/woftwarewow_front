@@ -12,19 +12,20 @@ import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-lan
 import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landing-image'
 import type { CmsLandingWorkExplorer } from '@/lib/strapi/types/division-landing'
 import { IMPACT_WORK } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
 type ImpactWorkSectionProps = {
+  content?: LocalizedImpactContent['work']
   workExplorer?: CmsLandingWorkExplorer
 }
 
-export default function ImpactWorkSection({ workExplorer }: ImpactWorkSectionProps) {
-  const staticContent = IMPACT_WORK
+export default function ImpactWorkSection({ content: staticContent = IMPACT_WORK, workExplorer }: ImpactWorkSectionProps = {}) {
   const imageMap = useDivisionLandingImages()
   const useCmsWork = Boolean(workExplorer?.cards.length)
   const content = useCmsWork
     ? {
         ...staticContent,
-        filters: [{ label: 'ALL', slug: 'ALL' as const }, ...workExplorer!.filters],
+        filters: [{ ...staticContent.filters[0] }, ...workExplorer!.filters],
         cards: workExplorer!.cards.map((card) => ({
           id: card.id,
           category: card.category,

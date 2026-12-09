@@ -2,9 +2,13 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { HOST_PROCESS } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
-export default function HostProcessSection() {
-  const content = HOST_PROCESS
+type HostProcessSectionProps = {
+  content?: LocalizedHostContent['process']
+}
+
+export default function HostProcessSection({ content = HOST_PROCESS }: HostProcessSectionProps = {}) {
 
   return (
     <section className="bg-background transition-colors duration-300 dark:bg-background">

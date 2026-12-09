@@ -8,9 +8,14 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { HOST_HERO } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
-const HostHero = () => {
-  const hero = HOST_HERO
+type HostHeroProps = {
+  content?: LocalizedHostContent['hero']
+}
+
+const HostHero = ({ content = HOST_HERO }: HostHeroProps = {}) => {
+  const hero = content
   const heroImage = hero.images[0]
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowHost.hero, 0, heroImage.src)
 

@@ -9,6 +9,7 @@ import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-lan
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { HUB_COMMUNITY, HUB_SECTION_INNER, HUB_SECTION_SHELL } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
 const IconBars = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={61} height={60} viewBox="0 0 61 60" fill="none" aria-hidden className="shrink-0">
@@ -49,8 +50,11 @@ function CommunityCard({ title, description, icon }: { title: string; descriptio
   )
 }
 
-export default function HubCommunitySection() {
-  const content = HUB_COMMUNITY
+type HubCommunitySectionProps = {
+  content?: LocalizedHubContent['community']
+}
+
+export default function HubCommunitySection({ content = HUB_COMMUNITY }: HubCommunitySectionProps = {}) {
   const bannerSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowHub.community,
     0,

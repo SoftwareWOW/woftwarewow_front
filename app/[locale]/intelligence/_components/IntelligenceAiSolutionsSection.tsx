@@ -3,9 +3,13 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { INTELLIGENCE_AI_SOLUTIONS } from './intelligence-content'
+import type { LocalizedIntelligenceContent } from './localize-intelligence-content'
 
-export default function IntelligenceAiSolutionsSection() {
-  const content = INTELLIGENCE_AI_SOLUTIONS
+export default function IntelligenceAiSolutionsSection({
+  content = INTELLIGENCE_AI_SOLUTIONS,
+}: {
+  content?: LocalizedIntelligenceContent['aiSolutions']
+}) {
 
   return (
     <section

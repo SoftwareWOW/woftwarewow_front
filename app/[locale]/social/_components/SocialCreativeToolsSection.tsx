@@ -1,9 +1,14 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import SocialPlatformIcons from './SocialPlatformIcons'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_CREATIVE_TOOLS } from './social-content'
 
-export default function SocialCreativeToolsSection() {
-  const { bodyParagraph } = SOCIAL_CREATIVE_TOOLS
+export default function SocialCreativeToolsSection({
+  content = SOCIAL_CREATIVE_TOOLS,
+}: {
+  content?: LocalizedSocialContent['creativeTools']
+}) {
+  const { bodyParagraph } = content
 
   return (
     <section className="about relative bg-background transition-colors duration-300 dark:bg-background">

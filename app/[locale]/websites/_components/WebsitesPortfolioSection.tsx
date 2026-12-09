@@ -8,15 +8,19 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Image from 'next/image'
 import Link from 'next/link'
 import { WEBSITES_PORTFOLIO } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
 
 type PortfolioProject = (typeof WEBSITES_PORTFOLIO.projects)[number]
 
 type WebsitesPortfolioSectionProps = {
+  content?: LocalizedWebsitesContent['portfolio']
   projects?: readonly PortfolioProject[]
 }
 
-export default function WebsitesPortfolioSection({ projects }: WebsitesPortfolioSectionProps) {
-  const content = WEBSITES_PORTFOLIO
+export default function WebsitesPortfolioSection({
+  content = WEBSITES_PORTFOLIO,
+  projects,
+}: WebsitesPortfolioSectionProps) {
   const projectList = projects ?? content.projects
 
   return (

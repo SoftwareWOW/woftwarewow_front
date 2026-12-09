@@ -9,9 +9,13 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { IMPACT_CHALLENGE } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
-export default function ImpactChallengeSection() {
-  const content = IMPACT_CHALLENGE
+type ImpactChallengeSectionProps = {
+  content?: LocalizedImpactContent['challenge']
+}
+
+export default function ImpactChallengeSection({ content = IMPACT_CHALLENGE }: ImpactChallengeSectionProps = {}) {
   const beforeSrc = useLandingImage(LANDING_SECTION_KEYS.wowImpact.challenge, 0, content.before.image)
   const afterSrc = useLandingImage(LANDING_SECTION_KEYS.wowImpact.challenge, 1, content.after.image)
 

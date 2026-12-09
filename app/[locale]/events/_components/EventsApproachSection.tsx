@@ -9,9 +9,13 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { EVENTS_APPROACH } from './events-content'
+import type { LocalizedEventsContent } from './localize-events-content'
 
-export default function EventsApproachSection() {
-  const content = EVENTS_APPROACH
+type EventsApproachSectionProps = {
+  content?: LocalizedEventsContent['approach']
+}
+
+export default function EventsApproachSection({ content = EVENTS_APPROACH }: EventsApproachSectionProps = {}) {
   const approachSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowEvents.approach,
     0,

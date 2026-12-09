@@ -9,10 +9,14 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingImageContext'
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_CHALLENGE } from './social-content'
 
-export default function SocialChallengeSection() {
-  const content = SOCIAL_CHALLENGE
+export default function SocialChallengeSection({
+  content = SOCIAL_CHALLENGE,
+}: {
+  content?: LocalizedSocialContent['challenge']
+}) {
   const beforeSrc = useLandingImage(
     LANDING_SECTION_KEYS.wowSocial.challenge,
     0,

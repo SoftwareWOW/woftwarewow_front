@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import { IMPACT_PACKAGES } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
 const CheckmarkIcon = () => (
   <span>
@@ -23,8 +24,12 @@ const CheckmarkIcon = () => (
   </span>
 )
 
-export default function ImpactPackagesSection() {
-  const section = IMPACT_PACKAGES
+type ImpactPackagesSectionProps = {
+  content?: LocalizedImpactContent['packages']
+}
+
+export default function ImpactPackagesSection({ content = IMPACT_PACKAGES }: ImpactPackagesSectionProps = {}) {
+  const section = content
 
   return (
     <section id="packages" className="scroll-mt-28 overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

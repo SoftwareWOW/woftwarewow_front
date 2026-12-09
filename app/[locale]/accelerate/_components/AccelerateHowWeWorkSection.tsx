@@ -4,9 +4,13 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ACCELERATE_HOW_WE_WORK } from './accelerate-content'
+import type { LocalizedAccelerateContent } from './localize-accelerate-content'
 
-export default function AccelerateHowWeWorkSection() {
-  const content = ACCELERATE_HOW_WE_WORK
+export default function AccelerateHowWeWorkSection({
+  content = ACCELERATE_HOW_WE_WORK,
+}: {
+  content?: LocalizedAccelerateContent['howWeWork']
+}) {
 
   return (
     <section>

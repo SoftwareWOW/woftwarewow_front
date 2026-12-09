@@ -10,14 +10,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { SOFTWAREWOW_PORTFOLIO, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
 
-type PortfolioProject = (typeof SOFTWAREWOW_PORTFOLIO.projects)[number]
+import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'
+
+type PortfolioProject = LocalizedSoftwareWowContent['portfolio']['projects'][number]
 
 type Props = {
+  content?: LocalizedSoftwareWowContent['portfolio']
   projects?: readonly PortfolioProject[]
 }
 
-export default function SoftwareWowPortfolioSection({ projects }: Props) {
-  const content = SOFTWAREWOW_PORTFOLIO
+export default function SoftwareWowPortfolioSection({ content = SOFTWAREWOW_PORTFOLIO, projects }: Props) {
   const projectList = projects ?? content.projects
   const [showAll, setShowAll] = useState(false)
   const visibleProjects = showAll

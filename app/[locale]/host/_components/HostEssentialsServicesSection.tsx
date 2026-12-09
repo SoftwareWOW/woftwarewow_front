@@ -10,15 +10,19 @@ import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-lan
 import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landing-image'
 import Image from 'next/image'
 import { HOST_ESSENTIALS_SERVICES } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
-type EssentialItem = (typeof HOST_ESSENTIALS_SERVICES.items)[number]
+type EssentialItem = LocalizedHostContent['essentialsServices']['items'][number]
 
 type HostEssentialsServicesSectionProps = {
+  content?: LocalizedHostContent['essentialsServices']
   items?: readonly EssentialItem[]
 }
 
-export default function HostEssentialsServicesSection({ items: itemsFromCms }: HostEssentialsServicesSectionProps) {
-  const content = HOST_ESSENTIALS_SERVICES
+export default function HostEssentialsServicesSection({
+  content = HOST_ESSENTIALS_SERVICES,
+  items: itemsFromCms,
+}: HostEssentialsServicesSectionProps = {}) {
   const imageMap = useDivisionLandingImages()
   const useCmsItems = Boolean(itemsFromCms)
   const displayItems = itemsFromCms ?? content.items

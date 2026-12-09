@@ -7,9 +7,14 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { IMPACT_HERO } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
-export default function ImpactHero() {
-  const hero = IMPACT_HERO
+type ImpactHeroProps = {
+  content?: LocalizedImpactContent['hero']
+}
+
+export default function ImpactHero({ content = IMPACT_HERO }: ImpactHeroProps = {}) {
+  const hero = content
   const heroImage = hero.images[0]
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.wowImpact.hero, 0, heroImage.src)
 

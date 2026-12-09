@@ -4,6 +4,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import type { ReactNode } from 'react'
 import { MARKETING_SERVICES } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
 const IconBars = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width={61} height={60} viewBox="0 0 61 60" fill="none" aria-hidden className="shrink-0">
@@ -60,8 +61,13 @@ function ServiceRow({ items, startIndex, wide }: { items: { title: string }[]; s
   )
 }
 
-export default function MarketingServicesGrid() {
-  const content = MARKETING_SERVICES
+type MarketingServicesGridProps = {
+  content?: LocalizedMarketingContent['services']
+}
+
+export default function MarketingServicesGrid({
+  content = MARKETING_SERVICES,
+}: MarketingServicesGridProps = {}) {
   const items = content.items
 
   return (

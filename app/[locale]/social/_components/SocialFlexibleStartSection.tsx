@@ -4,6 +4,7 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
+import type { LocalizedSocialContent } from './localize-social-content'
 import { SOCIAL_FLEXIBLE_START } from './social-content'
 
 const CheckmarkIcon = () => (
@@ -23,8 +24,11 @@ const CheckmarkIcon = () => (
   </span>
 )
 
-export default function SocialFlexibleStartSection() {
-  const section = SOCIAL_FLEXIBLE_START
+export default function SocialFlexibleStartSection({
+  content: section = SOCIAL_FLEXIBLE_START,
+}: {
+  content?: LocalizedSocialContent['flexibleStart']
+}) {
 
   return (
     <section className="overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

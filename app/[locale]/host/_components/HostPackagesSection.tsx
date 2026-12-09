@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import { HOST_PACKAGES } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
 const CheckmarkIcon = () => (
   <span>
@@ -23,8 +24,12 @@ const CheckmarkIcon = () => (
   </span>
 )
 
-export default function HostPackagesSection() {
-  const section = HOST_PACKAGES
+type HostPackagesSectionProps = {
+  content?: LocalizedHostContent['packages']
+}
+
+export default function HostPackagesSection({ content = HOST_PACKAGES }: HostPackagesSectionProps = {}) {
+  const section = content
 
   return (
     <section id="packages" className="scroll-mt-28 overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

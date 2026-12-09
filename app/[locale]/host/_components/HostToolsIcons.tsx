@@ -3,11 +3,15 @@
 import { Icon, addCollection } from '@iconify/react'
 import simpleIcons from '@iconify-json/simple-icons/icons.json'
 import { HOST_TOOLS } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
 addCollection(simpleIcons)
 
-export default function HostToolsIcons() {
-  const icons = HOST_TOOLS.icons
+type HostToolsIconsProps = {
+  icons?: LocalizedHostContent['tools']['icons']
+}
+
+export default function HostToolsIcons({ icons = HOST_TOOLS.icons }: HostToolsIconsProps = {}) {
 
   return (
     <div className="mt-10 flex flex-wrap items-center justify-center gap-6 sm:gap-8 md:mt-14 md:gap-12">

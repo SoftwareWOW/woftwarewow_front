@@ -8,17 +8,19 @@ import useReveal from '@/hooks/useReveal'
 import useScrollingMarquee from '@/hooks/useScrollingMarquee'
 import { cn } from '@/utils/cn'
 import { WEBSITES_PLATFORMS } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
 
 type LogoItem = { id: number; logo: string; darkLogo: string; alt: string }
 
 type Props = {
   logos?: LogoItem[]
+  content?: LocalizedWebsitesContent['platforms']
 }
 
 /** Layout copied from MarketingPlatformsIntro — websites copy and footer block. */
-export default function WebsitesPlatformsIntro({ logos: logosProp }: Props) {
+export default function WebsitesPlatformsIntro({ logos: logosProp, content = WEBSITES_PLATFORMS }: Props) {
   const logos = logosProp?.length ? logosProp : defaultLogoData
-  const copy = WEBSITES_PLATFORMS
+  const copy = content
   const { revealRef } = useReveal()
   const { marqueeRef, pauseMarquee, resumeMarquee } = useScrollingMarquee()
 

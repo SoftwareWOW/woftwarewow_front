@@ -8,14 +8,21 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
 import { IMPACT_FAQ_HEADER, IMPACT_FAQS } from './impact-content'
+import type { LocalizedImpactContent } from './localize-impact-content'
 
-export default function ImpactFaqSection() {
-  const faqItems = IMPACT_FAQS
-  const header = IMPACT_FAQ_HEADER
+type ImpactFaqSectionProps = {
+  header?: LocalizedImpactContent['faqHeader']
+  faqs?: LocalizedImpactContent['faqs']
+}
+
+export default function ImpactFaqSection({
+  header = IMPACT_FAQ_HEADER,
+  faqs: faqItems = IMPACT_FAQS,
+}: ImpactFaqSectionProps = {}) {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null)
 
   const faqColumns = useMemo(() => {
-    const columns: Array<Array<(typeof IMPACT_FAQS)[number]>> = [[], [], []]
+    const columns: Array<Array<(typeof faqItems)[number]>> = [[], [], []]
     faqItems.forEach((faq, index) => {
       columns[index % 3].push(faq)
     })

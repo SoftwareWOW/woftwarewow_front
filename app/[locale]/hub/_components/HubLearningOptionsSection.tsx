@@ -5,9 +5,16 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
 import { HUB_LEARNING_OPTIONS, HUB_SECTION_INNER, HUB_SECTION_SHELL } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
-export default function HubLearningOptionsSection() {
-  const section = HUB_LEARNING_OPTIONS
+type HubLearningOptionsSectionProps = {
+  content?: LocalizedHubContent['learningOptions']
+}
+
+export default function HubLearningOptionsSection({
+  content = HUB_LEARNING_OPTIONS,
+}: HubLearningOptionsSectionProps = {}) {
+  const section = content
 
   return (
     <section className={`overflow-hidden ${HUB_SECTION_SHELL}`}>

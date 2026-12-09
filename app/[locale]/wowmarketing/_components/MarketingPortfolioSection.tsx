@@ -5,6 +5,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Image from 'next/image'
 import Link from 'next/link'
 import { MARKETING_PORTFOLIO } from './marketing-content'
+import type { LocalizedMarketingContent } from './localize-marketing-content'
 
 type MarketingPortfolioProject = {
   category: string
@@ -15,6 +16,7 @@ type MarketingPortfolioProject = {
 }
 
 type MarketingPortfolioSectionProps = {
+  content?: LocalizedMarketingContent['portfolio']
   featured?: MarketingPortfolioProject
   projects?: readonly MarketingPortfolioProject[]
 }
@@ -72,10 +74,10 @@ function ProjectCard({
 }
 
 export default function MarketingPortfolioSection({
+  content = MARKETING_PORTFOLIO,
   featured,
   projects,
 }: MarketingPortfolioSectionProps) {
-  const content = MARKETING_PORTFOLIO
   const featuredProject = featured ?? content.featured
   const projectList = projects ?? content.projects
 

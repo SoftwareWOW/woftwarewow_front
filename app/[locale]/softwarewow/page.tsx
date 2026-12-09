@@ -51,11 +51,7 @@ import SoftwareWowTestimonialsSection from './_components/SoftwareWowTestimonial
 
 import SoftwareWowWhySection from './_components/SoftwareWowWhySection'
 
-import {
-  SOFTWAREWOW_INDUSTRIES,
-  SOFTWAREWOW_PORTFOLIO,
-  SOFTWAREWOW_SERVICES,
-} from './_components/softwarewow-content'
+import { localizeSoftwareWowContent } from './_components/localize-softwarewow-content'
 
 import SoftwareRfq from '@/components/wow/softwarewow/SoftwareRfq'
 
@@ -79,17 +75,11 @@ export async function generateMetadata({ params }: Props) {
 
   const { locale } = await params
 
-  return divisionPageMetadata(
+  const dictionary = await getDictionary(locale as Locale)
 
-    locale,
+  const { title, description } = dictionary.divisionLandings.softwareWow.metadata
 
-    '/software',
-
-    'SoftwareWOW! | Custom Software, Apps & Digital Products',
-
-    'Custom software, mobile apps, and digital products built to scale with your business — not against it.',
-
-  )
+  return divisionPageMetadata(locale, '/software', title, description)
 
 }
 
@@ -107,18 +97,20 @@ export default async function SoftwareWowPage({ params }: Props) {
 
   const dictionary = await getDictionary(typedLocale)
 
+  const copy = localizeSoftwareWowContent(dictionary.divisionLandings.softwareWow)
+
   const [{ imageMap, content }, cmsProjects] = await Promise.all([
     loadDivisionLandingBundles('softwareWow', typedLocale),
     getSuperagencyProjectsForPortfolio(typedLocale),
   ])
 
-  const portfolioProjects = mergeDivisionPortfolioImages(SOFTWAREWOW_PORTFOLIO.projects, cmsProjects)
+  const portfolioProjects = mergeDivisionPortfolioImages(copy.portfolio.projects, cmsProjects)
   const serviceItems = mergeServiceItemsWithAlt(
-    SOFTWAREWOW_SERVICES.items,
+    copy.services.items,
     landingContentCards(content, 'services'),
   )
   const industrySlides = mergeIndustrySlides(
-    SOFTWAREWOW_INDUSTRIES.slides,
+    copy.industries.slides,
     landingContentCards(content, 'industries'),
   )
 
@@ -130,35 +122,35 @@ export default async function SoftwareWowPage({ params }: Props) {
 
     <div className="flex flex-col gap-12 bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
 
-      <SoftwareWowHero />
+      <SoftwareWowHero content={copy.hero} />
 
-      <SoftwareWowPortfolioSection projects={portfolioProjects} />
+      <SoftwareWowPortfolioSection content={copy.portfolio} projects={portfolioProjects} />
 
       <WowDivisionsMarquee />
 
-      <SoftwareWowProblemSection />
+      <SoftwareWowProblemSection content={copy.challenge} />
 
-      <SoftwareWowServicesSection items={serviceItems} />
+      <SoftwareWowServicesSection content={copy.services} items={serviceItems} />
 
-      <SoftwareWowOutcomesSection />
+      <SoftwareWowOutcomesSection content={copy.outcomes} />
 
-      <SoftwareWowFrameworkSection />
+      <SoftwareWowFrameworkSection content={copy.framework} />
 
-      <SoftwareWowProcessSection />
+      <SoftwareWowProcessSection content={copy.process} />
 
-      <SoftwareWowWhySection />
+      <SoftwareWowWhySection content={copy.why} />
 
-      <SoftwareWowIndustriesCarousel slides={industrySlides} />
+      <SoftwareWowIndustriesCarousel content={copy.industries} slides={industrySlides} />
 
-      <SoftwareWowTestimonialsSection superAgencyClient={dictionary.superAgencyClient} />
+      <SoftwareWowTestimonialsSection content={copy.testimonials} superAgencyClient={dictionary.superAgencyClient} />
 
-      <SoftwareWowPlatformsIntro />
+      <SoftwareWowPlatformsIntro content={copy.platforms} />
 
-      <SoftwareWowSolutionsSection />
+      <SoftwareWowSolutionsSection content={copy.solutions} />
 
       <WowEcosystem ecosystem={dictionary.ecosystem} />
 
-       <SoftwareRfq/>
+       <SoftwareRfq faqs={copy.faqs} />
 
       <div className="mb-3">
 

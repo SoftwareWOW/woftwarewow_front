@@ -47,7 +47,7 @@ import SocialProcessSection from './_components/SocialProcessSection'
 
 import SocialServicesSection from './_components/SocialServicesSection'
 
-import { SOCIAL_PORTFOLIO, SOCIAL_SERVICES } from './_components/social-content'
+import { localizeSocialContent } from './_components/localize-social-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
@@ -69,17 +69,11 @@ export async function generateMetadata({ params }: Props) {
 
   const { locale } = await params
 
-  return divisionPageMetadata(
+  const dictionary = await getDictionary(locale as Locale)
 
-    locale,
+  const { title, description } = dictionary.divisionLandings.social.metadata
 
-    '/social',
-
-    'WOW Social | Social Media Strategy & Community Growth',
-
-    'Create social strategies, ads, and influencer campaigns that convert engagement into sales.',
-
-  )
+  return divisionPageMetadata(locale, '/social', title, description)
 
 }
 
@@ -97,6 +91,8 @@ export default async function WowSocialPage({ params }: Props) {
 
   const dictionary = await getDictionary(typedLocale)
 
+  const copy = localizeSocialContent(dictionary.divisionLandings.social)
+
   const [{ imageMap, content }, cmsProjects, socialAndCommunityPage, homepageCms] = await Promise.all([
     loadDivisionLandingBundles('wowSocial', typedLocale),
     getSuperagencyProjectsForPortfolio(typedLocale),
@@ -112,9 +108,9 @@ export default async function WowSocialPage({ params }: Props) {
   const workExplorer = landingContentWork(content, 'work')
   const portfolioProjects = workExplorer
     ? undefined
-    : mergeDivisionPortfolioImages(SOCIAL_PORTFOLIO.projects, cmsProjects)
+    : mergeDivisionPortfolioImages(copy.portfolio.projects, cmsProjects)
   const serviceItems = mergeServiceItemsWithAlt(
-    SOCIAL_SERVICES.items,
+    copy.services.items,
     landingContentCards(content, 'services'),
   )
 
@@ -124,23 +120,30 @@ export default async function WowSocialPage({ params }: Props) {
 
     <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
 
-      <SocialHero />
+      <SocialHero
+        titleBefore={copy.hero.titleBefore}
+        titleAccent={copy.hero.titleAccent}
+        description={copy.hero.description}
+        primaryCta={copy.hero.primaryCta}
+        secondaryCta={copy.hero.secondaryCta}
+        imageAlt={copy.hero.imageAlt}
+      />
 
-      <SocialPortfolioSection workExplorer={workExplorer} projects={portfolioProjects} />
+      <SocialPortfolioSection content={copy.portfolio} workExplorer={workExplorer} projects={portfolioProjects} />
 
       <WowDivisionsMarquee />
 
-      <SocialChallengeSection />
+      <SocialChallengeSection content={copy.challenge} />
 
       <SocialGallery {...(socialAndCommunitySections.socialGallery ?? {})} />
 
-      <SocialServicesSection items={serviceItems} />
+      <SocialServicesSection content={copy.services} items={serviceItems} />
 
-      <SocialApproachSection />
+      <SocialApproachSection content={copy.approach} />
 
-      <SocialProcessSection />
+      <SocialProcessSection content={copy.process} />
 
-      <SocialClientResultsSection />
+      <SocialClientResultsSection content={copy.clientResults} />
 
       <div className="-mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20">
 
@@ -148,13 +151,13 @@ export default async function WowSocialPage({ params }: Props) {
 
       </div>
 
-      <SocialFlexibleStartSection />
+      <SocialFlexibleStartSection content={copy.flexibleStart} />
 
-      <SocialCreativeToolsSection />
+      <SocialCreativeToolsSection content={copy.creativeTools} />
 
       <WowEcosystem ecosystem={dictionary.ecosystem} />
 
-      <SocialFaqSection />
+      <SocialFaqSection header={copy.faqHeader} faqs={copy.faqs} />
 
       <div className="mb-3">
 

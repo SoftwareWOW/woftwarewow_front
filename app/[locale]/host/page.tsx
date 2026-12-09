@@ -41,56 +41,31 @@ import HostProcessSection from './_components/HostProcessSection'
 
 import HostToolsSection from './_components/HostToolsSection'
 
-import { HOST_ESSENTIALS_SERVICES, HOST_HOSTING_SOLUTIONS } from './_components/host-content'
+import { localizeHostContent } from './_components/localize-host-content'
 
 import WowDivisionsMarquee from '@/components/wow/LandascapComponets/WowDivisionsMarquee'
 
-
-
 export const revalidate = 60
 
-
-
 type Props = {
-
   params: Promise<{ locale: string }>
-
 }
-
-
 
 export async function generateMetadata({ params }: Props) {
-
   const { locale } = await params
+  const dictionary = await getDictionary(locale as Locale)
+  const { title, description } = dictionary.divisionLandings.host.metadata
 
-  return divisionPageMetadata(
-
-    locale,
-
-    '/host',
-
-    'WOW Host | WOW Superagency',
-
-    'Reliable hosting, domains, email, and security—your digital foundation in one place.',
-
-  )
-
+  return divisionPageMetadata(locale, '/host', title, description)
 }
 
-
-
 export default async function WowHostPage({ params }: Props) {
-
   const { locale } = await params
-
   setRequestLocale(locale as Locale)
 
-
-
   const typedLocale = locale as Locale
-
   const dictionary = await getDictionary(typedLocale)
-
+  const copy = localizeHostContent(dictionary.divisionLandings.host)
   const [{ imageMap, content }, homepageCms] = await Promise.all([
     loadDivisionLandingBundles('wowHost', typedLocale),
     getSuperagencyHomepage(typedLocale),
@@ -100,64 +75,51 @@ export default async function WowHostPage({ params }: Props) {
     dictionary.superAgencyClient,
   )
   const hostingServices = mergeHostingOfferings(
-    HOST_HOSTING_SOLUTIONS.services,
+    copy.hostingSolutions.services,
     landingContentCards(content, 'hostingSolutions'),
   )
   const essentialItems = mergeServiceItemsWithAlt(
-    HOST_ESSENTIALS_SERVICES.items,
+    copy.essentialsServices.items,
     landingContentCards(content, 'essentials'),
   )
 
-
-
   return (
-
     <DivisionLandingImageProvider imageMap={imageMap}>
+      <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
+        <HostHero content={copy.hero} />
 
-    <div className="flex w-full min-w-0 flex-col gap-12 overflow-x-clip bg-background transition-colors duration-300 dark:bg-background sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
+        <HostHostingSolutionsSection content={copy.hostingSolutions} services={hostingServices} />
 
-      <HostHero />
+        <WowDivisionsMarquee />
 
-      <HostHostingSolutionsSection services={hostingServices} />
+        <HostProblemSection content={copy.problem} />
 
-      <WowDivisionsMarquee />
+        <HostEssentialsServicesSection content={copy.essentialsServices} items={essentialItems} />
 
-      <HostProblemSection />
+        <HostInfrastructureSection content={copy.infrastructure} />
 
-      <HostEssentialsServicesSection items={essentialItems} />
+        <HostProcessSection content={copy.process} />
 
-      <HostInfrastructureSection />
+        <div className="-mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20">
+          <WowSuperAgencyClient {...superAgencyClientSection} />
+        </div>
 
-      <HostProcessSection />
+        <HostPackagesSection content={copy.packages} />
 
-      <div className="-mt-10 sm:-mt-12 md:-mt-16 lg:-mt-20">
+        <HostToolsSection content={copy.tools} />
 
-        <WowSuperAgencyClient {...superAgencyClientSection} />
+        <WowEcosystem ecosystem={dictionary.ecosystem} />
 
+        <HostFaqSection header={copy.faqHeader} faqs={copy.faqs} />
+
+        <div className="mb-3">
+          <WowGrowthCta
+            leadingText={dictionary.growthCta.host.leadingText}
+            instrumentText={dictionary.growthCta.host.instrumentText}
+            ariaLabel={dictionary.growthCta.host.ariaLabel}
+          />
+        </div>
       </div>
-
-      <HostPackagesSection />
-
-      <HostToolsSection />
-
-      <WowEcosystem ecosystem={dictionary.ecosystem} />
-
-      <HostFaqSection />
-
-      <div className="mb-3">
-
-        <WowGrowthCta
-          leadingText={dictionary.growthCta.host.leadingText}
-          instrumentText={dictionary.growthCta.host.instrumentText}
-          ariaLabel={dictionary.growthCta.host.ariaLabel}
-        />
-
-      </div>
-
-    </div>
-
     </DivisionLandingImageProvider>
-
   )
-
 }

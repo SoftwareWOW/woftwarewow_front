@@ -8,21 +8,23 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 
+import { SOFTWAREWOW_HERO } from '@/app/[locale]/softwarewow/_components/softwarewow-content'
+import type { LocalizedSoftwareWowContent } from '@/app/[locale]/softwarewow/_components/localize-softwarewow-content'
+
 const HERO_IMAGE = '/images/wow/hero-banner.jpg'
-const HERO_IMAGE_ALT = 'SoftwareWOW technology'
-
-const HERO_TITLE =
-  'So, you want the tech that gives your business an edge?'
-
-const HERO_TITLE_HIGHLIGHT = 'Perfect'
-
-const HERO_DESCRIPTION =
-  'We develop intelligent systems and future-ready apps that make your business more productive and more competitive.'
 
 const notchGradient = (color: string) =>
   `radial-gradient(circle at 100% 100%, transparent calc(var(--radius-md, 20px) - 0.5px), ${color} calc(var(--radius-md, 20px) + 1px))`
 
-export default function SoftwareWowHero() {
+type SoftwareWowHeroProps = {
+  content?: LocalizedSoftwareWowContent['hero']
+}
+
+export default function SoftwareWowHero({ content = SOFTWAREWOW_HERO }: SoftwareWowHeroProps) {
+  const HERO_IMAGE_ALT = content.imageAlt
+  const HERO_TITLE = content.title
+  const HERO_TITLE_HIGHLIGHT = content.titleHighlight
+  const HERO_DESCRIPTION = content.description
   const heroSrc = useLandingImage(LANDING_SECTION_KEYS.softwareWow.hero, 0, HERO_IMAGE)
   const panelBg = 'bg-backgroundBody dark:bg-dark'
   const notchLight = '#ededed'

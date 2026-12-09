@@ -2,10 +2,16 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { WEBSITES_PROCESS } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
+
+type WebsitesProcessSectionProps = {
+  content?: LocalizedWebsitesContent['process']
+}
 
 /** Layout copied from MarketingProcessSection — 4-column grid, 8 steps. */
-export default function WebsitesProcessSection() {
-  const content = WEBSITES_PROCESS
+export default function WebsitesProcessSection({
+  content = WEBSITES_PROCESS,
+}: WebsitesProcessSectionProps = {}) {
 
   return (
     <section className="bg-background transition-colors duration-300 dark:bg-background">

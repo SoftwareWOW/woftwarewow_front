@@ -8,10 +8,15 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
 import { ACCELERATE_FAQ_HEADER, ACCELERATE_FAQS } from './accelerate-content'
+import type { LocalizedAccelerateContent } from './localize-accelerate-content'
 
-export default function AccelerateFaqSection() {
-  const faqItems = ACCELERATE_FAQS
-  const header = ACCELERATE_FAQ_HEADER
+export default function AccelerateFaqSection({
+  header = ACCELERATE_FAQ_HEADER,
+  faqs: faqItems = ACCELERATE_FAQS,
+}: {
+  header?: LocalizedAccelerateContent['faqHeader']
+  faqs?: LocalizedAccelerateContent['faqs']
+}) {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null)
 
   const faqColumns = useMemo(() => {

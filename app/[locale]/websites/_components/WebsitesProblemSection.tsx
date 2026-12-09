@@ -9,14 +9,20 @@ import { useLandingImage } from '@/lib/strapi/division-landing/DivisionLandingIm
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import Image from 'next/image'
 import { WEBSITES_PROBLEM } from './websites-content'
+import type { LocalizedWebsitesContent } from './localize-websites-content'
+
+type WebsitesProblemSectionProps = {
+  content?: LocalizedWebsitesContent['problem']
+}
 
 const DotBullet = () => (
   <span className="mt-[0.45em] inline-block size-1.5 shrink-0 rounded-full bg-secondary dark:bg-backgroundBody" aria-hidden />
 )
 
 /** Layout copied from MarketingHoldbackSection — websites-specific content and bullets. */
-export default function WebsitesProblemSection() {
-  const content = WEBSITES_PROBLEM
+export default function WebsitesProblemSection({
+  content = WEBSITES_PROBLEM,
+}: WebsitesProblemSectionProps = {}) {
   const imageSrc = useLandingImage(LANDING_SECTION_KEYS.wowWebsites.problem, 0, content.image.src)
 
   return (

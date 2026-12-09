@@ -8,14 +8,21 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
 import { HOST_FAQ_HEADER, HOST_FAQS } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
-export default function HostFaqSection() {
-  const faqItems = HOST_FAQS
-  const header = HOST_FAQ_HEADER
+type HostFaqSectionProps = {
+  header?: LocalizedHostContent['faqHeader']
+  faqs?: LocalizedHostContent['faqs']
+}
+
+export default function HostFaqSection({
+  header = HOST_FAQ_HEADER,
+  faqs: faqItems = HOST_FAQS,
+}: HostFaqSectionProps = {}) {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null)
 
   const faqColumns = useMemo(() => {
-    const columns: Array<Array<(typeof HOST_FAQS)[number]>> = [[], [], []]
+    const columns: Array<Array<(typeof faqItems)[number]>> = [[], [], []]
     faqItems.forEach((faq, index) => {
       columns[index % 3].push(faq)
     })

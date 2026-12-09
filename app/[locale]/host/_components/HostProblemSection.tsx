@@ -5,6 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ArrowDown } from 'lucide-react'
 import { HOST_PROBLEM } from './host-content'
+import type { LocalizedHostContent } from './localize-host-content'
 
 const cardClassName =
   'relative rounded-radius-md border border-secondary/15 bg-background px-[30px] pb-[30px] pt-8 dark:border-backgroundBody/25 dark:bg-background md:pt-12'
@@ -20,8 +21,11 @@ const ArrowSteps = ({ steps }: { steps: readonly string[] }) => (
   </div>
 )
 
-export default function HostProblemSection() {
-  const content = HOST_PROBLEM
+type HostProblemSectionProps = {
+  content?: LocalizedHostContent['problem']
+}
+
+export default function HostProblemSection({ content = HOST_PROBLEM }: HostProblemSectionProps = {}) {
 
   return (
     <section className="relative overflow-hidden bg-background transition-colors duration-300 dark:bg-background">

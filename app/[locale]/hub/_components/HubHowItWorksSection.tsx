@@ -2,9 +2,13 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { HUB_HOW_IT_WORKS, HUB_SECTION_INNER, HUB_SECTION_SHELL } from './hub-content'
+import type { LocalizedHubContent } from './localize-hub-content'
 
-export default function HubHowItWorksSection() {
-  const content = HUB_HOW_IT_WORKS
+type HubHowItWorksSectionProps = {
+  content?: LocalizedHubContent['howItWorks']
+}
+
+export default function HubHowItWorksSection({ content = HUB_HOW_IT_WORKS }: HubHowItWorksSectionProps = {}) {
 
   return (
     <section className={HUB_SECTION_SHELL}>
