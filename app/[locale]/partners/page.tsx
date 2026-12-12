@@ -45,7 +45,7 @@ export default async function PartnersPage({ params }: Props) {
   return (
     <LayoutOne>
       <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40">
-        {/* 1. Hero — Home-06 HeroV6 / FinanceHero */}
+        {/* 1. Hero — Home-06 HeroV6 / FinanceHero page */}
         <PartnersHero {...hero} images={hero.images} />
         {/* 2. Our Partner Network — Home-21 ClientsV4 categorized grids */}
         <PartnerNetwork {...(sections.partnerNetwork ?? {})} />
