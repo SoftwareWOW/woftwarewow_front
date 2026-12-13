@@ -22,10 +22,10 @@
       "layout": "classic",
       "design": null,
       "theme": {
-        "background": "#F3F1F9",
+        "background": "#EDEDED",
         "accent": "#615CCE",
         "tone": "neutral",
-        "hero": "glow",
+        "hero": "flat",
         "underCards": true,
         "tints": [
           "lavender",

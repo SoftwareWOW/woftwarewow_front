@@ -12,21 +12,29 @@ export default function SupportPage() {
 
   return (
     <main className="support-page">
+      <div className="support-page__chrome">
+        <header className="support-page__nav">
+          <a className="support-page__logo" href={siteUrl}>
+            Software WOW
+          </a>
+          <div className="support-page__nav-actions">
+            <a className="support-page__link" href={helpUrl}>
+              Help
+            </a>
+            <a className="support-page__link support-page__link--primary" href={siteUrl}>
+              Website
+            </a>
+          </div>
+        </header>
+      </div>
+
       <header className="support-page__header">
-        <p className="support-page__brand">Software WOW</p>
-        <h1 className="support-page__title">Support</h1>
+        <p className="support-page__brand">Support</p>
+        <h1 className="support-page__title">How can we help?</h1>
         <p className="support-page__lede">
           Submit a request, report an issue, or continue an existing conversation with the Software
           WOW support team.
         </p>
-        <div className="support-page__actions">
-          <a className="support-page__link support-page__link--primary" href={helpUrl}>
-            Browse Help Center
-          </a>
-          <a className="support-page__link" href={siteUrl}>
-            Back to website
-          </a>
-        </div>
       </header>
 
       <section className="support-page__panel" aria-label="Support conversations">
@@ -34,9 +42,7 @@ export default function SupportPage() {
       </section>
 
       <p className="support-page__footnote">
-        Looking for guides and FAQs instead? Visit the{' '}
-        <a href={helpUrl}>Help Center</a>. Ticket history for signed-in customers follows your
-        identity configuration; anonymous visitors can still open a public support request.
+        Looking for guides and FAQs instead? Visit the <a href={helpUrl}>Help Center</a>.
       </p>
     </main>
   )

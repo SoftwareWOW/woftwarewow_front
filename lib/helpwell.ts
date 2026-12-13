@@ -43,6 +43,58 @@ function isAdmin(request: Request): boolean {
 
 const DOCS = join(process.cwd(), 'docs')
 
+/** Scoped Help Center skin — Superagency bg/header, no shadows. Does not affect the main site. */
+const WOW_HELP_SKIN = `<style id="wow-help-skin">
+:root{
+  --hw-ground:#EDEDED !important;
+  --hw-surface:#FFFFFF !important;
+  --hw-shadow-card:none !important;
+  --hw-shadow:none !important;
+}
+html,body,.hc-page,.hc-shell{background:#EDEDED !important;box-shadow:none !important}
+.hc-header{
+  background:transparent !important;
+  backdrop-filter:none !important;
+  border-bottom:0 !important;
+  box-shadow:none !important;
+  padding:8px 12px 0 !important;
+}
+.hc-header__inner{
+  max-width:1370px !important;
+  margin:0 auto !important;
+  padding:10px !important;
+  border-radius:8px !important;
+  background:#FFFFFF !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.hc-search,.hc-card,.hc-ucard,.hc-hero,.hc-hub-hero .hc-search{
+  box-shadow:none !important;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --hw-ground:#171717 !important;
+    --hw-surface:#1F1F1F !important;
+  }
+  html,body,.hc-page,.hc-shell{background:#171717 !important}
+  .hc-header__inner{background:#1F1F1F !important}
+}
+</style>`
+
+async function withWowHelpSkin(response: Response): Promise<Response> {
+  const type = response.headers.get('content-type') ?? ''
+  if (!type.includes('text/html')) return response
+
+  const html = await response.text()
+  const next = html.includes('</head>')
+    ? html.replace('</head>', `${WOW_HELP_SKIN}</head>`)
+    : `${WOW_HELP_SKIN}${html}`
+
+  const headers = new Headers(response.headers)
+  headers.delete('content-length')
+  return new Response(next, { status: response.status, statusText: response.statusText, headers })
+}
+
 async function writeArticle(path: string, markdown: string) {
   const file = join(DOCS, path)
   await mkdir(dirname(file), { recursive: true })
@@ -118,5 +170,6 @@ export function getHelpWell(): ReturnType<typeof start> {
 }
 
 export const api = async (request: Request) => (await getHelpWell()).api(request)
-export const help = async (request: Request) => (await getHelpWell()).help(request)
+export const help = async (request: Request) =>
+  withWowHelpSkin(await (await getHelpWell()).help(request))
 export const dashboard = async (request: Request) => (await getHelpWell()).dashboard(request)
