@@ -4,7 +4,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import Image from 'next/image'
+import NavCmsImage from '@/lib/strapi/division-nav/NavCmsImage'
 
 const steps = [
   {
@@ -34,7 +34,7 @@ const OurProcess = () => {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute left-1/2 top-1/2 -z-30 -translate-x-1/2 -translate-y-1/2 scale-x-[2.2] max-lg:scale-y-[2.8]">
-        <Image src={gradientBg} alt="" aria-hidden />
+        <NavCmsImage src={gradientBg} alt="" aria-hidden />
       </div>
       <div className="container">
         <div className="mb-16 flex flex-col items-start justify-center gap-x-10 gap-y-4 md:flex-row lg:mb-24 lg:justify-between">

@@ -9,6 +9,11 @@ import BrandIdentityHero from '../brand-identity-strategy/_components/BrandIdent
 import BrandIdentityWorkSection from '../brand-identity-strategy/_components/BrandIdentityWorkSection'
 import CreativeProcessSection from '../brand-identity-strategy/_components/CreativeProcessSection'
 import { CONTENT, VIDEO_MOTION_CREATIVE_CONTENT_PAGE_METADATA } from './_content/page-content'
+import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
+import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'design.services.video-motion-creative-content' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -32,6 +37,8 @@ export default async function VideoMotionCreativeContentPage({ params }: Props) 
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
+
+  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
   const {
     hero,
     whatWeCreate,
@@ -40,7 +47,7 @@ export default async function VideoMotionCreativeContentPage({ params }: Props) 
     creativeToolkit,
     ourWork,
     cta,
-  } = CONTENT
+  } = applyNavPageImages(CONTENT, navImageUrls)
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">

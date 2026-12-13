@@ -1,6 +1,7 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import HeroGradientAnimation from '@/components/shared/HeroGradientAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -73,7 +74,7 @@ const ServeMyCustomersHero = () => {
               key={image.src}
               className={`hero-corner-image absolute w-[220px] overflow-hidden rounded-radius-md 2xl:w-[280px] ${image.position}`}
             >
-              <img src={image.src} alt={image.alt} className="aspect-[4/3] h-full w-full object-cover" />
+              <NavResolvedImg src={image.src} alt={image.alt} className="aspect-[4/3] h-full w-full object-cover" />
             </figure>
           ))}
         </div>

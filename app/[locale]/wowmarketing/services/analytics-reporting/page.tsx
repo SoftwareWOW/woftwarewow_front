@@ -12,6 +12,11 @@ import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
+import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
+import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'marketing.services.analytics-reporting' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -34,8 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
-  const { hero, theGap, transformationPlan, beforeAfterGap, transformationPriorities, modernizationPath, cta } =
-    CONTENT
+
+  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
+  const { hero, theGap, transformationPlan, beforeAfterGap, transformationPriorities, modernizationPath, cta } = applyNavPageImages(CONTENT, navImageUrls)
   const {
     primaryCtaLabel,
     secondaryCtaLabel,

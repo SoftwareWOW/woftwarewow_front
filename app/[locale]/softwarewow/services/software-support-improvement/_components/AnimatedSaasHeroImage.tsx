@@ -1,11 +1,12 @@
 'use client'
 
-import saasHeroVisual from '@/public/images/wow/Hero/devision/Mockup 2 Dark.png'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/all'
-import Image from 'next/image'
+import NavCmsImage from '@/lib/strapi/division-nav/NavCmsImage'
 import { useRef } from 'react'
+
+const SAAS_HERO_SRC = '/images/wow/Hero/devision/Mockup 2 Dark.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -36,8 +37,8 @@ const AnimatedSaasHeroImage = () => {
 
   return (
     <figure className="mx-auto w-[97%] overflow-hidden sm:w-full rounded-radius-sm md:rounded-radius-md" ref={imageRef}>
-      <Image
-        src={saasHeroVisual}
+      <NavCmsImage
+        src={SAAS_HERO_SRC}
         alt="SaaS product dashboard interface"
         className="mx-auto w-[97%] sm:w-full"
         priority

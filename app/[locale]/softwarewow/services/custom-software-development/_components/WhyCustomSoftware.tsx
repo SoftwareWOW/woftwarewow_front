@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -68,7 +69,7 @@ const WhyCustomSoftware = () => {
             ))}
           </div>
           <RevealWrapper as="figure" className="reveal-me overflow-hidden rounded-radius-md md:w-1/2">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg"
               alt="Custom software built around business workflows"
               className="h-full w-full rounded-radius-md object-cover"

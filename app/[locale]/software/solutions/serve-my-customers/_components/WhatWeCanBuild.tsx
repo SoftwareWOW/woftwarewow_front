@@ -1,6 +1,7 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -74,7 +75,7 @@ const WhatWeCanBuild = () => {
             {solutions.map((item) => (
               <SwiperSlide key={item.title}>
                 <figure className="relative overflow-hidden rounded-radius-md">
-                  <img
+                  <NavResolvedImg
                     src={item.image}
                     alt={item.title}
                     width={1280}

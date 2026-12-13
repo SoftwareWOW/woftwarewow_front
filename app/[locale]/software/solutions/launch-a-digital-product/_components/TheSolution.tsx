@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -56,7 +57,7 @@ const TheSolution = () => {
           </TextAppearAnimation>
           <RevealWrapper className="reveal-me flex flex-col gap-x-16 gap-y-10 lg:flex-row">
             <figure className="overflow-hidden rounded-radius-md lg:w-1/2">
-              <img
+              <NavResolvedImg
                 src="/images/wow/LandingPageNaveBare/ux-graphic-designer-planning-application-process-d-2026-03-11-00-50-35-utc%202.svg"
                 alt="Product wireframes evolving into a working application"
                 className="h-full w-full object-cover"

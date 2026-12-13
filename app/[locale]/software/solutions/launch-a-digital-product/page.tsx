@@ -10,6 +10,11 @@ import TheChallenge from './_components/TheChallenge'
 import TheDifference from './_components/TheDifference'
 import TheSolution from './_components/TheSolution'
 import WhatWeCanBuild from './_components/WhatWeCanBuild'
+import { DivisionNavImageProvider } from '@/lib/strapi/division-nav/DivisionNavImageContext'
+import { loadNavImageBundle } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'software.solutions.launch-a-digital-product' as const
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -48,7 +53,10 @@ export default async function LaunchDigitalProductSolutionPage({ params }: Props
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
+
+  const { fallbackUrls } = await loadNavImageBundle(NAV_PAGE_ID, locale as Locale)
   return (
+    <DivisionNavImageProvider fallbackUrls={fallbackUrls}>
     <LayoutOne>
       <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
         {/* 1. Hero — homepage-09/HeroV9 */}
@@ -80,5 +88,7 @@ export default async function LaunchDigitalProductSolutionPage({ params }: Props
         />
       </div>
     </LayoutOne>
+
+    </DivisionNavImageProvider>
   )
 }

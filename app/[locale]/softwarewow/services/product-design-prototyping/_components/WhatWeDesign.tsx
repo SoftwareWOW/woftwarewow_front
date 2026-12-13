@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -110,7 +111,7 @@ const WhatWeDesign = ({
             <div className="md:flex-1">{headerBlock}</div>
             {featureImage ? (
               <RevealWrapper as="figure" className="reveal-me w-full shrink-0 lg:max-w-[42%]">
-                <img
+                <NavResolvedImg
                   src={featureImage.src}
                   alt={featureImage.alt}
                   className="h-auto w-full rounded-radius-md object-cover"
@@ -181,7 +182,7 @@ const WhatWeDesign = ({
               >
                 {image ? (
                   <figure className="mb-6 overflow-hidden rounded-radius-sm">
-                    <img
+                    <NavResolvedImg
                       src={image.src}
                       alt={image.alt}
                       className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"

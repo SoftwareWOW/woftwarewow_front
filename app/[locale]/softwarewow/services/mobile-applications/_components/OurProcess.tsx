@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 
@@ -41,7 +42,7 @@ const OurProcess = () => {
 
         <RevealWrapper className="flex flex-col gap-12 md:flex-row md:items-stretch md:gap-[30px]">
           <figure className="relative min-h-[320px] w-full overflow-hidden rounded-radius-md min-w-0 flex-1 md:w-auto">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg"
               alt="Mobile app development process"
               className="h-full min-h-[320px] w-full rounded-radius-md object-cover md:absolute md:inset-0 md:min-h-0"

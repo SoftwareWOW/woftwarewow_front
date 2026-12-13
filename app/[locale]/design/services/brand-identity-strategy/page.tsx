@@ -9,6 +9,11 @@ import CreativeProcessSection from './_components/CreativeProcessSection'
 import CreativeToolkit from './_components/CreativeToolkit'
 import WhatWeCreate from './_components/WhatWeCreate'
 import { BRAND_IDENTITY_STRATEGY_PAGE_METADATA, CONTENT } from './_content/page-content'
+import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
+import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'design.services.brand-identity-strategy' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -32,7 +37,9 @@ export default async function BrandIdentityStrategyPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
-  const { hero, whatWeCreate, brandExperience, creativeProcess, creativeToolkit, ourWork, cta } = CONTENT
+
+  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
+  const { hero, whatWeCreate, brandExperience, creativeProcess, creativeToolkit, ourWork, cta } = applyNavPageImages(CONTENT, navImageUrls)
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">

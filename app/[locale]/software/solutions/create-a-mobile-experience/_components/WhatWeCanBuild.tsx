@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -53,7 +54,7 @@ const WhatWeCanBuild = () => {
         {gridItems.map((item) => (
           <RevealWrapper key={item.title} className="reveal-me group w-full">
             <figure className="w-full overflow-hidden rounded-radius-sm">
-              <img
+              <NavResolvedImg
                 src={item.image}
                 alt={item.title}
                 className="aspect-[16/10] h-full w-full object-cover transition-all duration-500 group-hover:rotate-3 group-hover:scale-125"
@@ -67,7 +68,7 @@ const WhatWeCanBuild = () => {
 
       <RevealWrapper className="reveal-me group mx-auto mt-10 max-w-[1500px] px-5 md:mt-[60px]">
         <figure className="w-full overflow-hidden rounded-radius-sm">
-          <img
+          <NavResolvedImg
             src={fullWidthItem.image}
             alt={fullWidthItem.title}
             className="aspect-[16/9] h-full w-full object-cover transition-all duration-500 group-hover:rotate-3 group-hover:scale-125 md:aspect-[21/7]"

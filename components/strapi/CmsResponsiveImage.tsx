@@ -4,6 +4,7 @@ import Image, { type ImageProps } from 'next/image';
 
 import { isAllowedNextImageSrc } from '@/lib/strapi/client';
 import type { CmsHeroImage } from '@/lib/strapi/cms-image';
+import { useNavSrc } from '@/lib/strapi/division-nav/DivisionNavImageContext';
 import {
   createStrapiImageLoader,
   hasResponsiveStrapiFormats,
@@ -32,7 +33,10 @@ export default function CmsResponsiveImage({
   priority,
   ...rest
 }: CmsResponsiveImageProps) {
-  const src = image?.src ?? fallbackSrc;
+  const rawSrc = image?.src ?? fallbackSrc;
+  // No-op outside DivisionNavImageProvider; swaps static paths when nav CMS URLs exist.
+  const navResolved = useNavSrc(typeof rawSrc === 'string' ? rawSrc : '');
+  const src = typeof rawSrc === 'string' ? navResolved : rawSrc;
   if (!src) return null;
 
   const isSvg = src.toLowerCase().endsWith('.svg');

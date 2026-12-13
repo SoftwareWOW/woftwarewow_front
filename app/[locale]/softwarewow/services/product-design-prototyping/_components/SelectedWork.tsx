@@ -1,6 +1,7 @@
 'use client'
 
 import {
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
   publishedPortfolioProjects,
   type PortfolioProject,
 } from '@/app/[locale]/portfolio/_data/projects'
@@ -73,7 +74,7 @@ const SelectedWork = () => {
               >
                 <figure className="-z-30 max-w-[870px] overflow-hidden">
                   <Link href={`/case-study/${project.slug}`} className="block">
-                    <img
+                    <NavResolvedImg
                       src={project.image}
                       className="h-full w-full transition-all duration-500 group-hover:rotate-3 group-hover:scale-125"
                       alt={project.alt}

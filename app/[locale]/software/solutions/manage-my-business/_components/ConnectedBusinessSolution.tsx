@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -51,7 +52,7 @@ const ConnectedBusinessSolution = () => {
 
         <div className="grid grid-cols-12 items-stretch gap-y-16 lg:gap-x-16">
           <RevealWrapper as="figure" className="reveal-me col-span-12 overflow-hidden rounded-radius-md lg:col-span-6">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/Softwarewow%201%201.svg"
               alt="Connected business dashboard showing operations, customers, workflows, and insights"
               className="h-full w-full object-cover"

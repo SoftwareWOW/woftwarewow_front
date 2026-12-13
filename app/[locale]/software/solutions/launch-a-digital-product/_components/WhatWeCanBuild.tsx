@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -53,7 +54,7 @@ const WhatWeCanBuild = () => {
               className="reveal-me group col-span-12 rounded-radius-md border px-3.5 pb-7 pt-3.5 dark:border-dark md:col-span-6 md:px-5 md:pt-5 last:md:col-span-12"
             >
               <figure className="overflow-hidden rounded-radius-sm">
-                <img
+                <NavResolvedImg
                   src={item.image}
                   alt={item.title}
                   className={`aspect-[16/9] h-full w-full object-cover transition-all duration-500 group-hover:rotate-3 group-hover:scale-125 ${

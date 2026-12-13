@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -90,7 +91,7 @@ const RowBody = ({
 
     <div className="overflow-hidden px-5 pb-5 pt-4 md:px-10 md:pb-10">
       <figure className="h-0 overflow-hidden rounded-radius-md -translate-y-4 transform opacity-0 transition-all duration-700 ease-in-out group-hover:h-[110px] group-hover:translate-y-0 group-hover:opacity-100 md:group-hover:h-[160px] lg:group-hover:h-[230px]">
-        <img
+        <NavResolvedImg
           src={image}
           alt=""
           aria-hidden

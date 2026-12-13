@@ -1,6 +1,7 @@
 'use client'
 
 import TextAppearAnimation02 from '@/components/animation/TextAppearAnimation02'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import RevealWrapper from '@/components/animation/RevealWrapper'
@@ -167,7 +168,7 @@ const WhyModernize = () => {
         className="pointer-events-none fixed left-1/2 top-1/4 z-20 h-[200px] w-[200px] origin-center rotate-[20deg] scale-0"
       >
         <figure className="h-full w-full overflow-hidden rounded-radius-sm">
-          <img
+          <NavResolvedImg
             ref={previewImgRef}
             src="/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg"
             alt=""

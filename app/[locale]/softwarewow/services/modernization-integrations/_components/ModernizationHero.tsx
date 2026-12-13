@@ -1,6 +1,7 @@
 'use client'
 
 import AmbientGlow from '@/components/shared/AmbientGlow'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
@@ -98,12 +99,12 @@ const ModernizationHero = () => {
         <div className="flex flex-col gap-5 sm:flex-row md:flex-1">
           <RevealWrapper as="figure" className="reveal-me relative mt-[78px]">
             <figure className="overflow-hidden rounded-radius-md">
-              <img src={HERO_IMAGES[0].src} alt={HERO_IMAGES[0].alt} className="block w-full max-sm:w-full" />
+              <NavResolvedImg src={HERO_IMAGES[0].src} alt={HERO_IMAGES[0].alt} className="block w-full max-sm:w-full" />
             </figure>
           </RevealWrapper>
           <RevealWrapper as="figure" className="reveal-me">
             <figure className="overflow-hidden rounded-radius-md">
-              <img src={HERO_IMAGES[1].src} alt={HERO_IMAGES[1].alt} className="block w-full max-sm:w-full" />
+              <NavResolvedImg src={HERO_IMAGES[1].src} alt={HERO_IMAGES[1].alt} className="block w-full max-sm:w-full" />
             </figure>
           </RevealWrapper>
         </div>

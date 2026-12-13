@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -67,7 +68,7 @@ const Capabilities = () => {
           </div>
 
           <RevealWrapper as="figure" className="reveal-me overflow-hidden rounded-radius-md md:w-1/2">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/Softwarewow%201%201.svg"
               alt="Mobile app capabilities"
               className="h-full min-h-[320px] w-full object-cover md:min-h-[480px]"

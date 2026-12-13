@@ -1,6 +1,7 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -64,7 +65,7 @@ const WhatWeCanConnect = () => {
             {connections.map((item) => (
               <div key={item.title} className="w-full md:w-[370px]">
                 <figure className="overflow-hidden rounded-radius-md">
-                  <img
+                  <NavResolvedImg
                     src={item.image}
                     alt={item.title}
                     className="h-auto w-full object-cover transition-transform duration-500 hover:scale-105"

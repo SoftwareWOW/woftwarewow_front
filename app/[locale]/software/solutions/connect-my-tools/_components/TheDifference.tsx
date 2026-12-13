@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -36,7 +37,7 @@ const TheDifference = () => {
             ))}
           </div>
           <RevealWrapper as="figure" className="overflow-hidden rounded-radius-md md:w-1/2">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/WOW%20Hub.svg"
               alt="Connected systems giving a clearer view of the business"
               className="h-full w-full object-cover"

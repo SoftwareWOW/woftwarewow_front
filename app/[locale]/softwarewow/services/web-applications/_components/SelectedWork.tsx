@@ -1,6 +1,7 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
@@ -50,7 +51,7 @@ const SelectedWork = () => {
           >
             <Link href={`/case-study/${project.slug}`} className="block flex-1 overflow-hidden rounded-radius-md">
               <figure className="overflow-hidden">
-                <img
+                <NavResolvedImg
                   src={project.image}
                   alt={project.alt}
                   className="aspect-[16/10] w-full object-cover transition-all duration-500 group-hover:scale-105"

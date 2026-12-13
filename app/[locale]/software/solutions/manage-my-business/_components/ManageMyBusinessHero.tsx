@@ -1,4 +1,5 @@
 import AmbientGlow from '@/components/shared/AmbientGlow'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -43,7 +44,7 @@ const ManageMyBusinessHero = () => {
         </div>
         <div className="flex w-full flex-1 flex-col gap-5 md:flex-row" aria-label="Business platform interfaces">
           <figure className="overflow-hidden rounded-radius-md">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/SaaS Dev 2.svg"
               alt="Business operations dashboard with tasks, customers, and performance"
               className="h-auto w-full object-cover md:h-[540px] md:w-[410px]"
@@ -52,7 +53,7 @@ const ManageMyBusinessHero = () => {
             />
           </figure>
           <figure className="overflow-hidden rounded-radius-md">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/Business growth.svg"
               alt="Team activity and business insights"
               className="h-auto w-full object-cover md:h-[540px] md:w-[410px]"

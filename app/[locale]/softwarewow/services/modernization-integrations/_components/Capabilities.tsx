@@ -6,7 +6,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import gradientBg from '@/public/images/services-gradient-bg-2.png'
 import { ArrowDown } from 'lucide-react'
-import Image from 'next/image'
+import NavCmsImage from '@/lib/strapi/division-nav/NavCmsImage'
 import { useState } from 'react'
 
 const INITIAL_VISIBLE_COUNT = 3
@@ -124,7 +124,7 @@ const Capabilities = () => {
       />
 
       <div className="absolute left-1/2 top-[47%] -z-40 -translate-x-1/2 -translate-y-[45%] scale-x-[2.7] scale-y-[3.8] opacity-60 dark:opacity-40 sm:scale-y-[3.3] md:scale-y-[3.2] lg:scale-y-[2.4] xl:scale-x-[2.4] xl:scale-y-[1.2]">
-        <Image src={gradientBg} alt="" aria-hidden />
+        <NavCmsImage src={gradientBg} alt="" aria-hidden />
       </div>
 
       <div className="container relative z-10">

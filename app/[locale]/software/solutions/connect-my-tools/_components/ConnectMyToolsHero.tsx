@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import HeroGradientAnimation from '@/components/shared/HeroGradientAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -42,7 +43,7 @@ const ConnectMyToolsHero = () => {
           </RevealWrapper>
         </div>
         <RevealWrapper as="figure" className="reveal-me mx-auto mt-10 max-w-5xl overflow-hidden rounded-radius-md md:mt-16">
-          <img
+          <NavResolvedImg
             src="/images/wow/LandingPageNaveBare/trading-workplace-with-monitor-and-laptop-with-sto-2026-01-08-22-10-11-utc%202.svg"
             alt="A business dashboard bringing connected applications together"
             className="aspect-[16/9] h-full w-full object-cover"

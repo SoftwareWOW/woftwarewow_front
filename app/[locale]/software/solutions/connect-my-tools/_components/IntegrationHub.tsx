@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 
 /** Local copy of CircleTextAnimation with integration copy and the SoftwareWOW mark. */
 const IntegrationHub = () => {
@@ -46,8 +47,8 @@ const IntegrationHub = () => {
       className="relative mx-auto flex h-[168px] w-[168px] items-center justify-center rounded-full bg-secondary dark:bg-white"
       aria-hidden
     >
-      <img src="/images/logo-wow-white.svg" alt="" className="h-10 w-10 dark:hidden" />
-      <img src="/images/logo-wow.svg" alt="" className="hidden h-10 w-10 dark:inline" />
+      <NavResolvedImg src="/images/logo-wow-white.svg" alt="" className="h-10 w-10 dark:hidden" />
+      <NavResolvedImg src="/images/logo-wow.svg" alt="" className="hidden h-10 w-10 dark:inline" />
       <div
         ref={textRef}
         className="text absolute flex h-full w-full items-center justify-center font-satoshi uppercase"

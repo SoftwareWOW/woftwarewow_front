@@ -1,6 +1,7 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import HeroGradientAnimationV2 from '@/components/shared/HeroGradientAnimationV2'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -134,7 +135,7 @@ const BusinessSystemsAutomationHero = () => {
       </div>
       <div className="absolute -left-[4.5%] top-[42%] hidden md:block" ref={heroImage1Ref}>
         <figure className="overflow-hidden rounded-radius-md">
-          <img
+          <NavResolvedImg
             loading="eager"
             fetchPriority="high"
             src="/images/hero-img/hero-img-05.png"
@@ -145,12 +146,12 @@ const BusinessSystemsAutomationHero = () => {
       </div>
       <div className="absolute -right-[5%] top-[12%] hidden md:block" ref={heroImage2Ref}>
         <figure className="overflow-hidden rounded-radius-md">
-          <img src="/images/hero-img/hero-img-06.png" alt="" className="rounded-radius-md" />
+          <NavResolvedImg src="/images/hero-img/hero-img-06.png" alt="" className="rounded-radius-md" />
         </figure>
       </div>
       <div className="absolute bottom-[0%] right-[18.5%] hidden lg:block" ref={heroImage3Ref}>
         <figure className="overflow-hidden rounded-radius-md">
-          <img src="/images/hero-img/hero-img-07.png" alt="" className="reveal-me rounded-radius-md" />
+          <NavResolvedImg src="/images/hero-img/hero-img-07.png" alt="" className="reveal-me rounded-radius-md" />
         </figure>
       </div>
     </section>

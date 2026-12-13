@@ -8,6 +8,11 @@ import type { Locale } from '@/i18n/config'
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import { CONFERENCES_SUMMITS_PAGE_METADATA, CONTENT } from './_content/page-content'
+import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
+import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'events.solutions.conferences-summits' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -31,7 +36,9 @@ export default async function ConferencesSummitsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
-  const { hero, challenge, whatWeCreate, eventImpact, process, cta } = CONTENT
+
+  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
+  const { hero, challenge, whatWeCreate, eventImpact, process, cta } = applyNavPageImages(CONTENT, navImageUrls)
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">

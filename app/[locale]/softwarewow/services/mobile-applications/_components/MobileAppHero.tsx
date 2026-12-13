@@ -1,6 +1,7 @@
 'use client'
 
 import AmbientGlow from '@/components/shared/AmbientGlow'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
@@ -47,7 +48,7 @@ const MobileAppHero = () => {
         </div>
         <div className="flex w-full flex-1 flex-col gap-5 md:flex-row" aria-label="Mobile app development imagery">
           <RevealWrapper as="figure" className="reveal-me overflow-hidden rounded-radius-md">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/Softwarewow%201%201.svg"
               alt="SoftwareWOW mobile application interface"
               className="h-auto w-full rounded-radius-md object-cover md:h-[540px] md:w-[410px]"
@@ -56,7 +57,7 @@ const MobileAppHero = () => {
             />
           </RevealWrapper>
           <RevealWrapper as="figure" className="reveal-me overflow-hidden rounded-radius-md">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg"
               alt="Mobile product experience"
               className="h-auto w-full rounded-radius-md object-cover md:h-[540px] md:w-[410px]"

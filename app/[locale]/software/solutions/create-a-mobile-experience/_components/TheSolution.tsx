@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -34,7 +35,7 @@ const TheSolution = () => {
         </div>
         <RevealWrapper className="reveal-me mt-8 flex flex-col items-stretch justify-between gap-y-8 md:mt-16 md:flex-row md:gap-x-[30px]">
           <figure className="w-full overflow-hidden rounded-radius-md border dark:border-dark md:w-1/2">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/Social%202%201.svg"
               alt="Mobile app journey from welcome through manage"
               className="aspect-[4/3] h-full w-full object-cover"

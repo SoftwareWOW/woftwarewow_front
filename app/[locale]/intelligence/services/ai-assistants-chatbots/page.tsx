@@ -9,6 +9,11 @@ import AiAssistantsInActionSection from './_components/AiAssistantsInActionSecti
 import AiAssistantsSolutionRowsSection from './_components/AiAssistantsSolutionRowsSection'
 import AiAssistantsTeamLimitsSection from './_components/AiAssistantsTeamLimitsSection'
 import { AI_ASSISTANTS_CHATBOTS_PAGE_METADATA, CONTENT } from './_content/page-content'
+import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
+import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'intelligence.services.ai-assistants-chatbots' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -32,7 +37,9 @@ export default async function AiAssistantsChatbotsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
-  const { hero, teamLimits, aiSolution, fasterAnswers, implementation, inAction, cta } = CONTENT
+
+  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
+  const { hero, teamLimits, aiSolution, fasterAnswers, implementation, inAction, cta } = applyNavPageImages(CONTENT, navImageUrls)
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">

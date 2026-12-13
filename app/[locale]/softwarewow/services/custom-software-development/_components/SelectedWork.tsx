@@ -1,6 +1,7 @@
 'use client'
 
 import {
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
   publishedPortfolioProjects,
   type PortfolioProject,
 } from '@/app/[locale]/portfolio/_data/projects'
@@ -44,7 +45,7 @@ const SelectedWork = () => {
           <RevealWrapper key={item.slug} className="underline-hover-effect group w-full">
             <Link href={`/case-study/${item.slug}`} className="block">
               <figure className="relative h-[240px] w-full shrink-0 overflow-hidden rounded-radius-md sm:h-[280px] sm:rounded-radius-sm md:h-[320px] lg:h-[360px]">
-                <img
+                <NavResolvedImg
                   src={item.image}
                   className="absolute inset-0 h-full w-full rounded-radius-md object-cover object-center transition-all duration-500 group-hover:rotate-3 group-hover:scale-125 sm:rounded-radius-sm"
                   alt={item.alt}

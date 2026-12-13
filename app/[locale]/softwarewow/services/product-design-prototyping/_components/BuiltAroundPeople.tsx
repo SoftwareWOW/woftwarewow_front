@@ -1,6 +1,7 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import TextAppearAnimation02 from '@/components/animation/TextAppearAnimation02'
@@ -176,7 +177,7 @@ const BuiltAroundPeople = ({
                   index === 0 ? 'about-active-image' : ''
                 }`}
               >
-                <img src={stage.image} alt={stage.alt} className="h-full w-full rounded-radius-md object-cover" />
+                <NavResolvedImg src={stage.image} alt={stage.alt} className="h-full w-full rounded-radius-md object-cover" />
                 <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
                   <span className="font-instrument text-lg italic text-white/90">{stage.id}</span>
                   <p className="mt-1 text-xl font-light md:text-2xl">{stage.title}</p>
@@ -200,7 +201,7 @@ const BuiltAroundPeople = ({
           </div>
           <RevealWrapper as="figure" className="reveal-me min-h-[280px] md:w-1/2 md:min-h-0 md:self-stretch">
             <div className="relative h-full min-h-[280px] overflow-hidden rounded-radius-md md:min-h-0">
-              <img
+              <NavResolvedImg
                 src={collageImage.src}
                 alt={collageImage.alt}
                 className="absolute inset-0 h-full w-full object-cover"

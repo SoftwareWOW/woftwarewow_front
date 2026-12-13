@@ -10,6 +10,11 @@ import SaasDevelopmentHero from './_components/SaasDevelopmentHero'
 import SelectedWork from './_components/SelectedWork'
 import TechStack from './_components/TechStack'
 import WhatWeBuild from './_components/WhatWeBuild'
+import { DivisionNavImageProvider } from '@/lib/strapi/division-nav/DivisionNavImageContext'
+import { loadNavImageBundle } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'software.services.software-support-improvement' as const
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -44,7 +49,10 @@ export default async function SoftwareSupportImprovementServicePage({ params }: 
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
+
+  const { fallbackUrls } = await loadNavImageBundle(NAV_PAGE_ID, locale as Locale)
   return (
+    <DivisionNavImageProvider fallbackUrls={fallbackUrls}>
     <LayoutOne>
       <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
         <SaasDevelopmentHero />
@@ -61,5 +69,7 @@ export default async function SoftwareSupportImprovementServicePage({ params }: 
         />
       </div>
     </LayoutOne>
+
+    </DivisionNavImageProvider>
   )
 }

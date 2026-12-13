@@ -3,7 +3,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import Image from 'next/image'
+import NavCmsImage from '@/lib/strapi/division-nav/NavCmsImage'
 
 const points = [
   {
@@ -75,7 +75,7 @@ const BuiltForSaasGrowth = () => {
                 <p className="border-t pt-2 dark:border-dark md:pt-5">{point.description}</p>
               </div>
               <figure className="h-full w-full flex-1 overflow-hidden">
-                <Image
+                <NavCmsImage
                   width={509}
                   height={295}
                   src={point.image}

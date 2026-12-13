@@ -8,6 +8,11 @@ import { setRequestLocale } from 'next-intl/server'
 import BusinessEmailAdvantageSection from './_components/BusinessEmailAdvantageSection'
 import ProfessionalEmailHero from './_components/ProfessionalEmailHero'
 import { CONTENT, PROFESSIONAL_EMAIL_PAGE_METADATA } from './_content/page-content'
+import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
+import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+
+
+const NAV_PAGE_ID = 'host.solutions.professional-email-for-your-business' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -31,7 +36,9 @@ export default async function ProfessionalEmailForYourBusinessPage({ params }: P
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
-  const { hero, challenge, whatWeProvide, advantage, gettingStarted, cta } = CONTENT
+
+  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
+  const { hero, challenge, whatWeProvide, advantage, gettingStarted, cta } = applyNavPageImages(CONTENT, navImageUrls)
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">

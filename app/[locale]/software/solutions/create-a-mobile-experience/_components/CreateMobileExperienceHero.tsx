@@ -1,6 +1,7 @@
 'use client'
 
 import AmbientGlow from '@/components/shared/AmbientGlow'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
@@ -81,10 +82,10 @@ const CreateMobileExperienceHero = () => {
         </div>
         <div className="flex flex-col gap-5 sm:flex-row md:flex-1">
           <figure className="relative mt-[78px]">
-            <img src="/images/hero-img/startup-hero-1.jpg" alt="Mobile product design preview" className="max-sm:w-full rounded-radius-sm" />
+            <NavResolvedImg src="/images/hero-img/startup-hero-1.jpg" alt="Mobile product design preview" className="max-sm:w-full rounded-radius-sm" />
           </figure>
           <figure>
-            <img src="/images/hero-img/startup-hero-2.jpg" alt="Team collaborating on a mobile app" className="max-sm:w-full rounded-radius-sm" />
+            <NavResolvedImg src="/images/hero-img/startup-hero-2.jpg" alt="Team collaborating on a mobile app" className="max-sm:w-full rounded-radius-sm" />
           </figure>
         </div>
       </div>

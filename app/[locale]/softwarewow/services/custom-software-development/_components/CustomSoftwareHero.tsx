@@ -1,6 +1,7 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import HeroGradientAnimation from '@/components/shared/HeroGradientAnimation'
@@ -74,7 +75,7 @@ const CustomSoftwareHero = () => {
           <div className="flex w-full min-w-0 flex-col gap-4 lg:w-[42%] xl:w-[46%]">
             {HERO_IMAGES.map((image) => (
               <RevealWrapper as="figure" key={image.src} className="w-full overflow-hidden rounded-radius-md">
-                <img
+                <NavResolvedImg
                 loading="eager"
                 fetchPriority="high"
                   src={image.src}

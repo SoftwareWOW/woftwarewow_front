@@ -1,4 +1,5 @@
 import AmbientGlow from '@/components/shared/AmbientGlow'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -45,7 +46,7 @@ const LaunchDigitalProductHero = () => {
             </RevealWrapper>
 
             <RevealWrapper as="figure" className="reveal-me w-full overflow-hidden rounded-radius-md">
-              <img
+              <NavResolvedImg
                 src="/images/wow/LandingPageNaveBare/Startup%20laiunch%202.svg"
                 alt="Digital product launch concept"
                 className="aspect-[16/9] h-full w-full object-cover"
@@ -54,7 +55,7 @@ const LaunchDigitalProductHero = () => {
           </div>
           <div className="w-full flex-1">
             <RevealWrapper as="figure" className="reveal-me mb-8 overflow-hidden rounded-radius-md">
-              <img
+              <NavResolvedImg
                 src="/images/wow/LandingPageNaveBare/SaaS%20Dev%202.svg"
                 alt="SaaS product dashboard"
                 className="aspect-[4/3] h-full w-full object-cover"
@@ -62,14 +63,14 @@ const LaunchDigitalProductHero = () => {
             </RevealWrapper>
             <div className="grid grid-cols-2 gap-8">
               <RevealWrapper as="figure" className="reveal-me overflow-hidden rounded-radius-md">
-                <img
+                <NavResolvedImg
                   src="/images/wow/LandingPageNaveBare/Website%201%202.svg"
                   alt="Web application interface"
                   className="aspect-[3/4] h-full w-full object-cover"
                 />
               </RevealWrapper>
               <RevealWrapper as="figure" className="reveal-me overflow-hidden rounded-radius-md">
-                <img
+                <NavResolvedImg
                   src="/images/wow/LandingPageNaveBare/friends-looking-at-their-mobile-phone-on-winter-da-2026-01-07-00-16-22-utc%202.svg"
                   alt="People using a mobile app"
                   className="aspect-[3/4] h-full w-full object-cover"

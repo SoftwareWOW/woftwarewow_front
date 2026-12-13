@@ -1,6 +1,7 @@
 'use client'
 
 import AmbientGlow from '@/components/shared/AmbientGlow'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
@@ -48,7 +49,7 @@ const WebApplicationsHero = () => {
             as="figure"
             className="reveal-me w-full max-w-md shrink-0 overflow-hidden rounded-radius-sm lg:max-w-lg"
           >
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/Softwarewow%201%201.svg"
               alt="SoftwareWOW web application interface"
               className="h-auto w-full rounded-radius-sm object-cover"

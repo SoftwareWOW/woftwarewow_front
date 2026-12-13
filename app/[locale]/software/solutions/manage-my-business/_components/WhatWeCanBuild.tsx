@@ -1,6 +1,7 @@
 'use client'
 
 import SectionLabel from '@/components/wow/shared/SectionLabel'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import useHorizontalScroll from '@/hooks/useHorizontalScroll'
 
@@ -85,7 +86,7 @@ const WhatWeCanBuild = () => {
           >
             <div className="flex flex-col items-start gap-y-7 md:flex-row md:gap-x-12">
               <figure className="overflow-hidden rounded-radius-sm max-md:w-full md:w-[270px] md:shrink-0">
-                <img src={item.image} alt={item.alt} className="aspect-square h-auto w-full object-cover" />
+                <NavResolvedImg src={item.image} alt={item.alt} className="aspect-square h-auto w-full object-cover" />
               </figure>
               <p className="text-[#808080]">{item.description}</p>
             </div>

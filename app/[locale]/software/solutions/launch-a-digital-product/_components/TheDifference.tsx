@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -36,7 +37,7 @@ const TheDifference = () => {
             ))}
           </div>
           <RevealWrapper as="figure" className="overflow-hidden rounded-radius-md md:w-1/2">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/digital%20transofrmation%202.svg"
               alt="An idea gaining momentum as a digital product"
               className="h-full w-full object-cover"

@@ -1,4 +1,5 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
+import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
@@ -28,7 +29,7 @@ const TheSolution = () => {
         </div>
         <RevealWrapper className="reveal-me mt-8 flex flex-col items-stretch justify-between gap-y-8 md:mt-16 md:flex-row md:gap-x-[30px]">
           <figure className="w-full overflow-hidden rounded-radius-md md:w-1/2">
-            <img
+            <NavResolvedImg
               src="/images/wow/LandingPageNaveBare/ux-graphic-designer-planning-application-process-d-2026-03-11-00-50-35-utc%202.svg"
               alt="Customer dashboard connected to support and app screens"
               className="h-full w-full object-cover"
