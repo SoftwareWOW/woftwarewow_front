@@ -19,6 +19,8 @@ export const footerLegalLinks = [
 export const footerAccessTabs = [
   { label: 'Book a Meeting', href: '/meet' },
   { label: 'Get a Quote', href: '/quotation' },
+  { label: 'Help', href: '/help' },
+  { label: 'Support', href: '/support' },
 ] as const
 
 export const footerTabButtonClass = cn(

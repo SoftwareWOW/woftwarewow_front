@@ -1,0 +1,111 @@
+/* Scoped Better Helpdesk / agent-gate styles — does not touch global site CSS. */
+
+:root {
+  --helpdesk-accent: #615cce;
+  --helpdesk-accent-foreground: #ffffff;
+  --helpdesk-font: 'Outfit', 'Segoe UI', sans-serif;
+}
+
+html,
+body.helpdesk-shell {
+  margin: 0;
+  min-height: 100%;
+  background: #f6f5fb;
+  color: #171717;
+  font-family: var(--helpdesk-font);
+}
+
+.helpdesk-agent-gate {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(97, 92, 206, 0.18), transparent 70%),
+    #f6f5fb;
+}
+
+.helpdesk-agent-gate__card {
+  width: min(100%, 28rem);
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 50px rgba(41, 39, 87, 0.08);
+}
+
+.helpdesk-agent-gate__eyebrow {
+  margin: 0;
+  color: #615cce;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.helpdesk-agent-gate__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.helpdesk-agent-gate__copy {
+  margin: 0 0 0.5rem;
+  color: #666;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.helpdesk-agent-gate__copy code {
+  font-size: 0.85em;
+}
+
+.helpdesk-agent-gate__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.helpdesk-agent-gate__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  border-radius: 0.625rem;
+  font: inherit;
+}
+
+.helpdesk-agent-gate__input:focus {
+  outline: 2px solid rgba(97, 92, 206, 0.35);
+  outline-offset: 1px;
+}
+
+.helpdesk-agent-gate__error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.875rem;
+}
+
+.helpdesk-agent-gate__submit {
+  margin-top: 0.25rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: #615cce;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.helpdesk-agent-gate__submit:hover:not(:disabled) {
+  background: #524dc0;
+}
+
+.helpdesk-agent-gate__submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

@@ -1,0 +1,152 @@
+/* Scoped Support page styles — Software WOW brand tokens only. */
+
+:root {
+  --support-bg: #f3f1f9;
+  --support-ink: #171717;
+  --support-muted: #666666;
+  --support-primary: #615cce;
+  --support-card: rgba(255, 255, 255, 0.88);
+  --support-border: rgba(23, 23, 23, 0.1);
+  --support-radius: 1rem;
+  --helpdesk-accent: #615cce;
+  --helpdesk-page-height: min(72vh, 720px);
+  --helpdesk-panel-border: 1px solid var(--support-border);
+  --helpdesk-font: 'Outfit', 'Segoe UI', sans-serif;
+}
+
+html,
+body.support-shell {
+  margin: 0;
+  min-height: 100%;
+  color: var(--support-ink);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(97, 92, 206, 0.2), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 145, 145, 0.12), transparent 55%),
+    var(--support-bg);
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+}
+
+.support-page {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.support-page__header {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.support-page__brand {
+  margin: 0;
+  color: var(--support-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.support-page__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.support-page__lede {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--support-muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.support-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.support-page__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--support-border);
+  border-radius: 0.625rem;
+  background: var(--support-card);
+  color: var(--support-ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.support-page__link:hover {
+  border-color: rgba(97, 92, 206, 0.45);
+  color: var(--support-primary);
+}
+
+.support-page__link--primary {
+  border-color: transparent;
+  background: var(--support-primary);
+  color: #fff;
+}
+
+.support-page__link--primary:hover {
+  background: #524dc0;
+  color: #fff;
+}
+
+.support-page__panel {
+  overflow: hidden;
+  border: 1px solid var(--support-border);
+  border-radius: var(--support-radius);
+  background: var(--support-card);
+  box-shadow: 0 20px 50px rgba(41, 39, 87, 0.07);
+}
+
+.support-page__panel helpdesk-conversations {
+  display: block;
+  width: 100%;
+  min-height: var(--helpdesk-page-height);
+}
+
+.support-page__footnote {
+  margin: 0;
+  color: var(--support-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .support-page {
+    width: min(100% - 1.25rem, 1120px);
+    padding-top: 1.25rem;
+  }
+
+  :root {
+    --helpdesk-page-height: min(78vh, 640px);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --support-bg: #151515;
+    --support-ink: #f2f2f2;
+    --support-muted: #a3a3a3;
+    --support-card: rgba(28, 28, 30, 0.92);
+    --support-border: rgba(237, 240, 245, 0.1);
+  }
+
+  html,
+  body.support-shell {
+    background:
+      radial-gradient(ellipse 90% 70% at 50% -10%, rgba(137, 120, 255, 0.22), transparent 60%),
+      var(--support-bg);
+  }
+}

@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 import bundleAnalyzer from '@next/bundle-analyzer'
+import { withHelpdesk } from 'better-helpdesk/next'
 import { getDivisionRedirects, getDivisionRewrites } from './i18n/division-redirects-config'
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
@@ -70,6 +71,17 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // HelpWell loads DB drivers at runtime; keep them out of the server bundle.
+  // Do not list better-helpdesk here — withHelpdesk() already transpilePackages it.
+  serverExternalPackages: [
+    '@helpwell/core',
+    '@helpwell/helpcenter',
+    '@helpwell/dashboard',
+    '@helpwell/widget',
+    'pg',
+  ],
+  // Better Helpdesk UIs request trailing-slash API paths; keep existing site URLs unchanged.
+  skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: getStrapiImageRemotePatterns(),
   },
@@ -96,4 +108,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withBundleAnalyzer(withNextIntl(nextConfig))
+export default withBundleAnalyzer(withHelpdesk(withNextIntl(nextConfig)))

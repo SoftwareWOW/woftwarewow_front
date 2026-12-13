@@ -31,6 +31,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -38,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# HelpWell
+helpwell/data/
+# A capture session (screenshots.storageState): a live sign-in, never committed.
+helpwell/.auth/
+
+# Better Helpdesk local SQLite (default when HELPDESK_DATABASE_URL is unset)
+/data/helpdesk.db
+/data/helpdesk.db-*

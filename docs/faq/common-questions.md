@@ -1,0 +1,24 @@
+---
+title: Common questions
+description: Short answers to frequent Software WOW questions.
+status: published
+order: 0
+---
+
+# Common questions
+
+## Where is the Help Center?
+
+The Help Center lives at `/help` during development and can be served from `help.wow.onl` in production.
+
+## Where do I submit a support ticket?
+
+Use the [Support page](/support) (or `support.wow.onl` in production). It is separate from this Help Center.
+
+## Does the Help Center need an AI key?
+
+No. Search, categories, and articles work without an AI API key. Written AI answers are optional and use OpenRouter when configured.
+
+## Will a chat bubble appear on the main website?
+
+No. Software WOW keeps the existing WOW AI assistant on the main site. HelpWell and Better Helpdesk are not mounted as global floating widgets on existing pages.

@@ -340,16 +340,28 @@ export default function WowFooterShell({
                   <House className="size-5 sm:size-6 2xl:size-[30px]" strokeWidth={1.5} />
                 </button>
 
-                {footerAccessTabs.map((tab) => (
-                  <Link
-                    key={tab.label}
-                    href={tab.href}
-                    onClick={(event) => handleAccessClick(event, tab.href)}
-                    className={footerAccessTabClass}
-                  >
-                    {tab.label}
-                  </Link>
-                ))}
+                {footerAccessTabs.map((tab) => {
+                  // Help/Support live outside next-intl locale prefixes (/help, /support).
+                  const localeAgnostic = tab.href === '/help' || tab.href === '/support'
+                  if (localeAgnostic) {
+                    return (
+                      <a key={tab.label} href={tab.href} className={footerAccessTabClass}>
+                        {tab.label}
+                      </a>
+                    )
+                  }
+
+                  return (
+                    <Link
+                      key={tab.label}
+                      href={tab.href}
+                      onClick={(event) => handleAccessClick(event, tab.href)}
+                      className={footerAccessTabClass}
+                    >
+                      {tab.label}
+                    </Link>
+                  )
+                })}
               </div>
             </div>
 

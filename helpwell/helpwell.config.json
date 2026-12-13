@@ -1,0 +1,221 @@
+{
+  "$schema": "https://helpwell.dev/schema/config.json",
+  "docs": "docs",
+  "screenshots": {
+    "dir": "docs/_screenshots",
+    "shots": []
+  },
+  "appUrl": "http://localhost:3000",
+  "evalFile": "helpwell/evals.json",
+  "settings": {
+    "version": 1,
+    "product": {
+      "name": "SoftwareWOW",
+      "appUrl": "https://wow.onl",
+      "supportEmail": "support@wow.onl",
+      "timezone": "UTC",
+      "locale": "en"
+    },
+    "helpCenter": {
+      "domain": "help.wow.onl",
+      "subpath": "/help",
+      "layout": "classic",
+      "design": null,
+      "theme": {
+        "background": "#F3F1F9",
+        "accent": "#615CCE",
+        "tone": "neutral",
+        "hero": "glow",
+        "underCards": true,
+        "tints": [
+          "lavender",
+          "peach",
+          "butter",
+          "mint"
+        ],
+        "headlineFont": "Outfit",
+        "bodyFont": "Outfit",
+        "defaultTheme": "system",
+        "logoUrl": null,
+        "logoDarkUrl": null,
+        "faviconUrl": null
+      },
+      "search": true,
+      "askAgent": false,
+      "ratings": true,
+      "readingTime": true,
+      "poweredBy": true,
+      "sitemap": true,
+      "llmsTxt": true
+    },
+    "agent": {
+      "name": "Fern",
+      "avatarUrl": null,
+      "tone": "Warm, brief, no exclamation marks",
+      "introduceAsAi": true,
+      "models": {
+        "chat": "anthropic/claude-sonnet-5",
+        "docs": "anthropic/claude-sonnet-5",
+        "embeddings": "openai/text-embedding-3-small",
+        "fallback": "google/gemini-3.5-flash"
+      },
+      "tools": {
+        "searchDocs": true,
+        "readChangelog": true,
+        "lookUpUser": true,
+        "collectEmail": true,
+        "markUnresolved": true,
+        "suggestArticle": true
+      },
+      "spend": {
+        "dailyCapUsd": 15,
+        "warnAtPct": 80,
+        "messagesPerConversation": 40,
+        "messagesPerVisitorPerHour": 20,
+        "maxMessageLength": 10000
+      },
+      "abuse": {
+        "signedInOnly": false,
+        "botCheck": "off",
+        "turnstileSiteKey": "",
+        "throttleRepeats": true,
+        "blockedDomains": [],
+        "blockedIps": [],
+        "blockDisposableEmail": true
+      }
+    },
+    "widget": {
+      "position": "bottom-right",
+      "movable": true,
+      "offset": {
+        "x": 24,
+        "y": 24
+      },
+      "zIndex": 2147483000,
+      "greeting": {
+        "title": "",
+        "subtitle": ""
+      },
+      "tabs": {
+        "home": true,
+        "messages": true,
+        "help": true,
+        "updates": true,
+        "roadmap": true
+      },
+      "tabOrder": [
+        "home",
+        "messages",
+        "help",
+        "updates",
+        "roadmap"
+      ],
+      "appearance": {
+        "theme": "system",
+        "accent": "#615CCE",
+        "bubbleStyle": "rounded",
+        "pattern": "dots",
+        "patternImageUrl": null,
+        "font": "Outfit",
+        "radius": 24,
+        "launcherIconUrl": null
+      },
+      "displayRules": {
+        "include": [],
+        "exclude": [
+          "**"
+        ],
+        "audience": "all",
+        "devices": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      "preChat": {
+        "when": "unknown_only",
+        "timing": "before",
+        "fields": [
+          "email",
+          "name"
+        ],
+        "requireEmail": true,
+        "requireWorkEmail": false,
+        "consentLine": "We'll use this to respond if we don't catch you here."
+      },
+      "statusUrl": "",
+      "home": {
+        "blocks": [
+          {
+            "type": "search"
+          },
+          {
+            "type": "conversation"
+          },
+          {
+            "type": "newConversation"
+          },
+          {
+            "type": "updates",
+            "title": "What's new",
+            "count": 3
+          },
+          {
+            "type": "status"
+          }
+        ],
+        "pages": []
+      },
+      "status": {
+        "mode": "auto",
+        "level": "operational",
+        "message": ""
+      }
+    },
+    "changelog": {
+      "repo": "",
+      "groupBy": "version",
+      "categories": [
+        "New",
+        "Improved",
+        "Fixed"
+      ],
+      "publicPage": true,
+      "widgetTab": true,
+      "notification": "badge",
+      "pageSize": 10,
+      "roadmap": {
+        "enabled": true,
+        "whoCanSubmit": "identified",
+        "statuses": [
+          "under_review",
+          "planned",
+          "in_progress",
+          "shipped"
+        ]
+      },
+      "source": "tags"
+    },
+    "issues": {
+      "captureErrors": true,
+      "keyPrefix": "ISS",
+      "repository": "",
+      "githubMode": "manual",
+      "project": null,
+      "addToProject": true,
+      "reopenOnReturn": true
+    },
+    "engage": {
+      "enabled": true,
+      "limits": {
+        "perSession": 0,
+        "perDay": 0,
+        "minMinutesBetween": 0
+      },
+      "engagements": []
+    },
+    "data": {
+      "retentionMonths": 12
+    },
+    "webhooks": []
+  }
+}
