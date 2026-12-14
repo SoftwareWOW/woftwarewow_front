@@ -129,8 +129,27 @@ a,button,.hc-link,.hc-nav a{color:inherit}
 }
 .hc-home:hover{color:#615CCE !important}
 .hc-home svg{width:1.25rem !important;height:1.25rem !important;display:block !important}
-.hc-brand,.hc-theme{display:none !important}
+.hc-theme{display:none !important}
+.hc-brand{
+  display:inline-flex !important;
+  align-items:center !important;
+  min-width:0 !important;
+  max-width:min(100%,16.8125rem) !important;
+  margin-inline-start:0.25rem !important;
+  padding-inline-end:0.5rem !important;
+  overflow:hidden !important;
+  text-decoration:none !important;
+}
+.hc-brand img,.hc-header .hc-brand img{
+  height:1.25rem !important;
+  width:auto !important;
+  max-height:2rem !important;
+  max-width:min(100%,11.25rem) !important;
+  object-fit:contain !important;
+  object-position:right center !important;
+}
 .hc-header__inner .hc-nav{order:3 !important}
+.hc-header__inner .hc-brand{order:4 !important}
 .hc-nav a{
   display:inline-flex !important;
   align-items:center !important;
@@ -228,7 +247,11 @@ const SITE_HOME =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
   '/'
 
-const WOW_HELP_HOME = `<a class="hc-home" href="${SITE_HOME}" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>`
+const HELP_HOME = process.env.HELPWELL_PUBLIC_URL?.trim() || '/help'
+
+const WOW_HELP_HOME = `<a class="hc-home" href="${HELP_HOME}" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>`
+
+const WOW_HELP_BRAND = `<a class="hc-brand" href="${SITE_HOME}" aria-label="WOW Superagency"><img class="hc-logo--light" src="/images/logo/Superagency%20Standard.svg" alt="WOW Superagency" /><img class="hc-logo--dark" src="/images/logo/Superagency%20White.svg" alt="WOW Superagency" /></a>`
 
 async function withWowHelpSkin(response: Response): Promise<Response> {
   const type = response.headers.get('content-type') ?? ''
@@ -241,9 +264,18 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
     html = `${WOW_HELP_SKIN}${html}`
   }
 
-  // Left: Home icon only. No right-side brand logo; theme toggle hidden via CSS.
+  // Left: Home → /help. Right: Superagency logo → landing. Remove theme + "Back to …" text link.
   html = html.replace(/<a class="hc-brand"[^>]*>[\s\S]*?<\/a>/, WOW_HELP_HOME)
   html = html.replace(/<button type="button" class="hc-theme"[\s\S]*?<\/button>/, '')
+  html = html.replace(/<a\b[^>]*>\s*Back to\s+[^<]*<\/a>/gi, '')
+  if (html.includes('</nav>')) {
+    html = html.replace(/<\/nav>/, `</nav>${WOW_HELP_BRAND}`)
+  } else if (html.includes('</div>\n</header>') || html.includes('</div></header>')) {
+    html = html.replace(
+      /(<div class="hc-header__inner">[\s\S]*?)(<\/div>\s*<\/header>)/,
+      `$1${WOW_HELP_BRAND}$2`,
+    )
+  }
   html = html.replace(/<html\b([^>]*)>/i, (_match, attrs: string) => {
     const cleaned = String(attrs)
       .replace(/\sdata-hw-theme=(["'])[\s\S]*?\1/i, '')

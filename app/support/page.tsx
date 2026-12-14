@@ -10,6 +10,7 @@ export const dynamic = 'force-dynamic'
  */
 export default function SupportPage() {
   const helpUrl = process.env.HELPWELL_PUBLIC_URL?.trim() || '/help'
+  const supportUrl = process.env.SUPPORT_PUBLIC_URL?.trim() || '/support'
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || '/'
 
   return (
@@ -18,7 +19,7 @@ export default function SupportPage() {
       <div className="support-page__chrome">
         <div className="support-page__chrome-inner">
           <header className="support-page__nav">
-            <a className="support-page__home" href={siteUrl} aria-label="Home">
+            <a className="support-page__home" href={supportUrl} aria-label="Home">
               <House className="support-page__home-icon" strokeWidth={1.5} aria-hidden />
             </a>
             <div className="support-page__nav-actions">
