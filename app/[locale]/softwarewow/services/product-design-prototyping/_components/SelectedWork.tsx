@@ -1,7 +1,7 @@
 'use client'
 
-import {
 import NavResolvedImg from '@/lib/strapi/division-nav/NavResolvedImg'
+import {
   publishedPortfolioProjects,
   type PortfolioProject,
 } from '@/app/[locale]/portfolio/_data/projects'

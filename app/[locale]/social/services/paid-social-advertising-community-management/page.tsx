@@ -7,9 +7,9 @@ import PaidSocialCampaignProcessSection from './_components/PaidSocialCampaignPr
 import PaidSocialHero from './_components/PaidSocialHero'
 import PaidSocialWhatWeManageSection from './_components/PaidSocialWhatWeManageSection'
 import PaidSocialWorkSection from './_components/PaidSocialWorkSection'
-import {
 import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
 import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+import {
   CONTENT,
   PAID_SOCIAL_ADVERTISING_COMMUNITY_MANAGEMENT_PAGE_METADATA,
 } from './_content/page-content'

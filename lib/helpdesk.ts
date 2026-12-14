@@ -1,21 +1,26 @@
 import { mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { buildHelpdesk, migrate, postgresAdapter, sqliteAdapter } from 'better-helpdesk'
-import type { DatabaseAdapter } from 'better-helpdesk'
+import {
+  buildHelpdesk,
+  migrate,
+  postgresAdapter,
+  sqliteAdapter,
+  type SqliteDatabaseInput,
+} from 'better-helpdesk'
 import pg from 'pg'
 
 import { identify } from '@/lib/helpdesk-identify'
 
-type SqliteDatabase = {
-  prepare(sql: string): unknown
-  close(): void
-}
-
+type HelpdeskDbAdapter = ReturnType<typeof postgresAdapter> | ReturnType<typeof sqliteAdapter>
 type HelpdeskInstance = ReturnType<typeof buildHelpdesk>
+
+type SqliteModule = {
+  DatabaseSync: new (path: string) => SqliteDatabaseInput
+}
 
 const cache = globalThis as typeof globalThis & {
   helpdeskPool?: pg.Pool
-  helpdeskSqlite?: SqliteDatabase
+  helpdeskSqlite?: SqliteDatabaseInput
   __helpdeskReady?: Promise<HelpdeskInstance>
 }
 
@@ -31,11 +36,11 @@ function isPostgresUrl(url: string): boolean {
   return /^postgres(ql)?:\/\//i.test(url)
 }
 
-function openSqlite(absolutePath: string): SqliteDatabase {
+function openSqlite(absolutePath: string): SqliteDatabaseInput {
   // Avoid static/dynamic import of `node:sqlite` — Turbopack cannot externalize it.
   // Node 22.19+ exposes builtins through process.getBuiltinModule.
   const getBuiltin = (process as NodeJS.Process & {
-    getBuiltinModule?: (id: string) => { DatabaseSync: new (path: string) => SqliteDatabase }
+    getBuiltinModule?: (id: string) => unknown
   }).getBuiltinModule
 
   if (typeof getBuiltin !== 'function') {
@@ -44,7 +49,7 @@ function openSqlite(absolutePath: string): SqliteDatabase {
     )
   }
 
-  const sqlite = getBuiltin('node:sqlite') ?? getBuiltin('sqlite')
+  const sqlite = (getBuiltin('node:sqlite') ?? getBuiltin('sqlite')) as SqliteModule | undefined
   if (!sqlite?.DatabaseSync) {
     throw new Error(
       'Node built-in sqlite is unavailable. Set HELPDESK_DATABASE_URL to a postgres:// URL for Better Helpdesk.',
@@ -54,7 +59,7 @@ function openSqlite(absolutePath: string): SqliteDatabase {
   return new sqlite.DatabaseSync(absolutePath)
 }
 
-function createDbAdapter(): DatabaseAdapter {
+function createDbAdapter(): HelpdeskDbAdapter {
   const url = databaseUrl()
 
   if (isPostgresUrl(url)) {
@@ -73,7 +78,8 @@ function createDbAdapter(): DatabaseAdapter {
   const absolute =
     filePath.startsWith('/') || /^[A-Za-z]:[\\/]/.test(filePath)
       ? filePath
-      : join(process.cwd(), filePath)
+      : // Keep tracing scoped to ./data (Turbopack otherwise includes the whole project).
+        join(/* turbopackIgnore: true */ process.cwd(), 'data', filePath.replace(/^data[\\/]/, ''))
 
   mkdirSync(dirname(absolute), { recursive: true })
 
