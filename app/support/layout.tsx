@@ -4,8 +4,8 @@ import '@/app/support/support-theme.css'
 import { outfit } from '@/utils/fonts'
 
 export const metadata = {
-  title: 'Support · Software WOW',
-  description: 'Create and track Software WOW support tickets.',
+  title: 'Support · WOW Superagency',
+  description: 'Create and track WOW Superagency support tickets.',
 }
 
 export default function SupportLayout({ children }: { children: ReactNode }) {

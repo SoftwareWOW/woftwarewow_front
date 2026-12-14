@@ -115,12 +115,27 @@ a,button,.hc-link,.hc-nav a{color:inherit}
   gap:0.5rem !important;
   box-sizing:border-box !important;
 }
+.hc-home{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-shrink:0 !important;
+  width:2.5rem !important;
+  height:2.5rem !important;
+  margin-inline-start:0.25rem !important;
+  border-radius:var(--radius-sm) !important;
+  color:#171717 !important;
+  text-decoration:none !important;
+}
+.hc-home:hover{color:#615CCE !important}
+.hc-home svg{width:1.25rem !important;height:1.25rem !important;display:block !important}
 .hc-brand{
   display:inline-flex !important;
   align-items:center !important;
   min-width:0 !important;
   max-width:min(100%,16.8125rem) !important;
-  padding-inline-start:0.5rem !important;
+  margin-inline-start:0.25rem !important;
+  padding-inline-end:0.5rem !important;
   overflow:hidden !important;
 }
 .hc-brand img,.hc-header .hc-brand img{
@@ -129,8 +144,11 @@ a,button,.hc-link,.hc-nav a{color:inherit}
   max-height:2rem !important;
   max-width:min(100%,11.25rem) !important;
   object-fit:contain !important;
-  object-position:left center !important;
+  object-position:right center !important;
 }
+.hc-header__inner .hc-brand{order:4 !important}
+.hc-header__inner .hc-theme{order:5 !important}
+.hc-header__inner .hc-nav{order:3 !important}
 .hc-nav a{
   display:inline-flex !important;
   align-items:center !important;
@@ -163,17 +181,19 @@ a,button,.hc-link,.hc-nav a{color:inherit}
   border-radius:var(--radius-sm) !important;
 }
 @media (min-width:640px){
+  .hc-home{width:2.75rem !important;height:2.75rem !important}
+  .hc-home svg{width:1.35rem !important;height:1.35rem !important}
   .hc-brand img,.hc-header .hc-brand img{height:1.5rem !important;max-width:12.5rem !important}
 }
 @media (min-width:768px){
   .hc-header{padding-left:1rem !important;padding-right:1rem !important}
-  .hc-brand{max-width:16.8125rem !important;padding-inline-start:0.75rem !important;overflow:visible !important}
+  .hc-brand{max-width:16.8125rem !important;padding-inline-end:0.75rem !important;overflow:visible !important}
   .hc-brand img,.hc-header .hc-brand img{height:1.75rem !important;max-height:2rem !important;max-width:14rem !important}
   .hc-nav a,.hc-theme{padding:18px 0.75rem !important}
 }
 @media (min-width:1024px){
   .hc-header{padding-left:2rem !important;padding-right:2rem !important}
-  .hc-brand{padding-inline-start:1.25rem !important}
+  .hc-brand{padding-inline-end:1.25rem !important}
   .hc-brand img,.hc-header .hc-brand img{height:2rem !important;max-height:34px !important;max-width:16.8125rem !important}
   .hc-nav a,.hc-theme{padding:1.25rem 1.25rem !important;font-size:12px !important;letter-spacing:1.4px !important}
 }
@@ -204,6 +224,8 @@ a,button,.hc-link,.hc-nav a{color:inherit}
   }
   html,body,.hc-page,.hc-shell{background:#171717 !important;color:#EDEDED !important}
   .hc-header__inner{background:#1F1F1F !important}
+  .hc-home{color:#EDEDED !important}
+  .hc-home:hover{color:#615CCE !important}
   .hc-logo--light{display:none !important}
   .hc-logo--dark{display:block !important}
 }
@@ -230,7 +252,14 @@ a,button,.hc-link,.hc-nav a{color:inherit}
 }
 </style>`
 
-const WOW_HELP_BRAND = `<a class="hc-brand" href="/help" aria-label="Software WOW"><img class="hc-logo--light" src="/images/logo/Superagency%20Standard.svg" alt="Software WOW" /><img class="hc-logo--dark" src="/images/logo/Superagency%20White.svg" alt="Software WOW" /></a>`
+const SITE_HOME =
+  process.env.HELPWELL_APP_ORIGIN?.trim() ||
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  '/'
+
+const WOW_HELP_HOME = `<a class="hc-home" href="${SITE_HOME}" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>`
+
+const WOW_HELP_BRAND = `<a class="hc-brand" href="${SITE_HOME}" aria-label="WOW Superagency"><img class="hc-logo--light" src="/images/logo/Superagency%20Standard.svg" alt="WOW Superagency" /><img class="hc-logo--dark" src="/images/logo/Superagency%20White.svg" alt="WOW Superagency" /></a>`
 
 async function withWowHelpSkin(response: Response): Promise<Response> {
   const type = response.headers.get('content-type') ?? ''
@@ -243,11 +272,17 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
     html = `${WOW_HELP_SKIN}${html}`
   }
 
-  // Keep product copy as Software WOW; use the same Superagency logo assets as the main site.
-  html = html.replace(
-    /<a class="hc-brand"[^>]*>[\s\S]*?<\/a>/,
-    WOW_HELP_BRAND,
-  )
+  // Left: Home icon. Right: WOW Superagency logo (after nav / before theme toggle).
+  html = html.replace(/<a class="hc-brand"[^>]*>[\s\S]*?<\/a>/, WOW_HELP_HOME)
+  if (html.includes('class="hc-theme"')) {
+    html = html.replace(/<button type="button" class="hc-theme"/, `${WOW_HELP_BRAND}<button type="button" class="hc-theme"`)
+  } else if (html.includes('</nav>')) {
+    html = html.replace(/<\/nav>/, `</nav>${WOW_HELP_BRAND}`)
+  }
+
+  // Product name leftovers from HelpWell defaults.
+  html = html.replaceAll('SoftwareWOW', 'WOW Superagency')
+  html = html.replaceAll('Software WOW', 'WOW Superagency')
 
   const headers = new Headers(response.headers)
   headers.delete('content-length')

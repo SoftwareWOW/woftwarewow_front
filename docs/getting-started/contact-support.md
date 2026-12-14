@@ -1,13 +1,13 @@
 ---
 title: Contact support
-description: How to reach Software WOW support when the help articles are not enough.
+description: How to reach WOW Superagency support when the help articles are not enough.
 status: published
 order: 10
 ---
 
 # Contact support
 
-If you cannot find an answer in this Help Center, open a support request with the Software WOW team.
+If you cannot find an answer in this Help Center, open a support request with the WOW Superagency team.
 
 ## Open a ticket
 
@@ -18,6 +18,10 @@ If you cannot find an answer in this Help Center, open a support request with th
 ## What happens next
 
 The support team replies in the same conversation. You can return to `/support` any time to check status and send follow-ups.
+
+## Prefer a project quote?
+
+For new work or package pricing, use [Request a quote](/quotation) instead of a support ticket.
 
 ## Prefer self-serve?
 

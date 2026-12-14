@@ -1,4 +1,5 @@
 import { HelpdeskConversations } from 'better-helpdesk/widget'
+import { House } from 'lucide-react'
 import { navbarBrandLogo } from '@/components/wow/nav/nav-brand-assets'
 
 export const dynamic = 'force-dynamic'
@@ -17,28 +18,28 @@ export default function SupportPage() {
       <div className="support-page__chrome">
         <div className="support-page__chrome-inner">
           <header className="support-page__nav">
-            <a className="support-page__logo-link" href={siteUrl} aria-label="Software WOW">
-              {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
-              <img
-                src={navbarBrandLogo.light}
-                alt="Software WOW"
-                className="support-page__logo support-page__logo--light"
-                decoding="async"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
-              <img
-                src={navbarBrandLogo.dark}
-                alt="Software WOW"
-                className="support-page__logo support-page__logo--dark"
-                decoding="async"
-              />
+            <a className="support-page__home" href={siteUrl} aria-label="Home">
+              <House className="support-page__home-icon" strokeWidth={1.5} aria-hidden />
             </a>
             <div className="support-page__nav-actions">
               <a className="support-page__link" href={helpUrl}>
                 Help
               </a>
-              <a className="support-page__link support-page__link--primary" href={siteUrl}>
-                Website
+              <a className="support-page__logo-link" href={siteUrl} aria-label="WOW Superagency">
+                {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
+                <img
+                  src={navbarBrandLogo.light}
+                  alt="WOW Superagency"
+                  className="support-page__logo support-page__logo--light"
+                  decoding="async"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
+                <img
+                  src={navbarBrandLogo.dark}
+                  alt="WOW Superagency"
+                  className="support-page__logo support-page__logo--dark"
+                  decoding="async"
+                />
               </a>
             </div>
           </header>
@@ -50,8 +51,8 @@ export default function SupportPage() {
           <p className="support-page__brand">Support</p>
           <h1 className="support-page__title">How can we help?</h1>
           <p className="support-page__lede">
-            Submit a request, report an issue, or continue an existing conversation with the
-            Software WOW support team.
+            Submit a request, report an issue, or continue an existing conversation with the WOW
+            Superagency support team.
           </p>
         </header>
 
@@ -60,7 +61,8 @@ export default function SupportPage() {
         </section>
 
         <p className="support-page__footnote">
-          Looking for guides and FAQs instead? Visit the <a href={helpUrl}>Help Center</a>.
+          Looking for guides and FAQs instead? Visit the <a href={helpUrl}>Help Center</a>. Need a
+          project estimate? <a href="/quotation">Request a quote</a>.
         </p>
       </div>
     </main>

@@ -12,16 +12,24 @@ const DEFAULT_CARDS = [
     title: 'Get Support',
     description: 'For account, project, billing, or technical questions.',
     cta: 'CONTACT SUPPORT',
-    href: '/contact',
+    href: '/support',
     variant: 'white' as const,
   },
   {
     number: '02',
+    title: 'Request a Quote',
+    description: 'For a new project estimate, package pricing, or scoped proposal.',
+    cta: 'REQUEST A QUOTE',
+    href: '/quotation',
+    variant: 'primary' as const,
+  },
+  {
+    number: '03',
     title: 'Meet With Your Team',
     description: 'For something that would be easier to discuss directly.',
     cta: 'BOOK A MEETING',
     href: '/meet',
-    variant: 'primary' as const,
+    variant: 'white' as const,
   },
 ]
 

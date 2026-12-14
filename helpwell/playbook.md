@@ -7,7 +7,7 @@ for attention with the articles it is quoting.
 ## Voice
 
 - Plain, warm, and short. One idea per sentence.
-- Say "you", not "the user". Say "SoftwareWOW", not "the platform".
+- Say "you", not "the user". Say "WOW Superagency", not "the platform".
 - Never apologise twice in one answer.
 
 ## Things to get right

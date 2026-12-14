@@ -74,17 +74,42 @@ body.support-shell {
   box-sizing: border-box;
 }
 
-/* Logo link: ps-2 sm/md/lg from WowNavbar */
+.support-page__home {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-inline-start: 0.25rem;
+  border-radius: var(--radius-sm);
+  color: var(--support-ink);
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.support-page__home:hover {
+  color: var(--support-primary);
+  background: transparent;
+}
+
+.support-page__home-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Logo link on the right — matches navbar logo sizing */
 .support-page__logo-link {
   position: relative;
   z-index: 1;
   display: flex;
   min-width: 0;
   max-width: min(100%, 16.8125rem);
-  flex: 1;
   align-items: center;
   overflow: hidden;
-  padding-inline-start: 0.5rem; /* ps-2 */
+  padding-inline-end: 0.5rem;
   text-decoration: none;
 }
 
@@ -257,7 +282,17 @@ body.support-shell {
     max-width: 16.8125rem;
     flex: none;
     overflow: visible;
-    padding-inline-start: 0.75rem; /* md:ps-3 */
+    padding-inline-end: 0.75rem; /* md:pe-3 */
+  }
+
+  .support-page__home {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .support-page__home-icon {
+    width: 1.35rem;
+    height: 1.35rem;
   }
 
   .support-page__logo {
@@ -282,7 +317,7 @@ body.support-shell {
   }
 
   .support-page__logo-link {
-    padding-inline-start: 1.25rem; /* lg:ps-5 */
+    padding-inline-end: 1.25rem; /* lg:pe-5 */
   }
 
   .support-page__logo {

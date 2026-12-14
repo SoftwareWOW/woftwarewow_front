@@ -1,22 +1,20 @@
 ---
-title: Welcome to SoftwareWOW
-description: What SoftwareWOW does and how to get going.
+title: Welcome to WOW Superagency
+description: What WOW Superagency does and how to get going.
 status: published
 order: 0
 ---
 
-# Welcome to SoftwareWOW
+# Welcome to WOW Superagency
 
-This is the first article in your help center. Replace it with something real,
-or delete it and run `helpwell docs generate` to draft a set from your code.
+This Help Center covers product guides, account help, and common questions for WOW Superagency.
 
 ## How this works
 
-Articles are Markdown files in `docs/`. Edit them like any other file in your
-repo, open a pull request, and run `helpwell sync` to reindex.
+Articles are Markdown files in `docs/`. Browse or search anytime. If you still need a person, open a ticket on the [Support page](/support).
 
-Search and browse these articles anytime. If you still need a person, open a
-ticket on the [Support page](/support).
+## Next steps
 
-Optional AI answers use your OpenRouter key when configured; without a key,
-search and articles still work.
+- Read [Common questions](/help/faq/common-questions)
+- Learn how to [contact support](/help/getting-started/contact-support)
+- Start a project estimate with [Request a quote](/quotation)

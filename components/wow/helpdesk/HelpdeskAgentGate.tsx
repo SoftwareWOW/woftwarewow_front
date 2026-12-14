@@ -42,14 +42,14 @@ export default function HelpdeskAgentGate() {
         {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
         <img
           src={navbarBrandLogo.light}
-          alt="Software WOW"
+          alt="WOW Superagency"
           className="helpdesk-agent-gate__logo helpdesk-agent-gate__logo--light"
           decoding="async"
         />
         {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
         <img
           src={navbarBrandLogo.dark}
-          alt="Software WOW"
+          alt="WOW Superagency"
           className="helpdesk-agent-gate__logo helpdesk-agent-gate__logo--dark"
           decoding="async"
         />
