@@ -44,7 +44,7 @@ function isAdmin(request: Request): boolean {
 const DOCS = join(process.cwd(), 'docs')
 
 /** Scoped Help Center skin — Superagency bg/header/radius, no shadows. Does not affect the main site. */
-const WOW_HELP_SKIN = `<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" /><style id="wow-help-skin">
+const WOW_HELP_SKIN = `<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&display=swap" rel="stylesheet" /><style id="wow-help-skin">
 :root{
   --radius-sm:5px;
   --radius-md:10px;
@@ -84,6 +84,11 @@ const WOW_HELP_SKIN = `<link rel="preconnect" href="https://fonts.googleapis.com
   --hc-radius:var(--radius-sm) !important;
 }
 html,body,.hc-page,.hc-shell{background:#EDEDED !important;color:#171717 !important;box-shadow:none !important;font-family:var(--font-outfit),'Outfit','Segoe UI',sans-serif !important;font-weight:300 !important}
+/* Body copy must stay Outfit 300 — override HelpWell defaults (400/500/600/700). */
+.hc-page,.hc-shell,.hc-page :where(h1,h2,h3,h4,h5,h6,p,a,li,ul,ol,span,button,input,textarea,label,small,strong,b,em,td,th,div,nav,header,footer,section,article,time,code,pre,blockquote),
+.hc-nav a,.hc-search,.hc-search input,.hc-ucard,.hc-card,.hc-list__title,.hc-ucard__title,.hc-card__title,.hc-ucard__meta,.hc-section > h2,.hc-hero h1,.hc-article h1,.hc-body,.hc-body :where(h1,h2,h3,h4,p,a,li,strong,th,td){
+  font-weight:300 !important;
+}
 a,button,.hc-link,.hc-nav a{color:inherit}
 .hc-nav a:hover,.hc-link:hover{color:#615CCE !important}
 .hc-btn--primary,.hc-ask,.hc-pill--accent,.hc-badge--accent{background:#615CCE !important;color:#FFFFFF !important;border-color:#615CCE !important}

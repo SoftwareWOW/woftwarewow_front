@@ -24,6 +24,10 @@ body.helpdesk-shell {
   font-weight: 300;
 }
 
+body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, textarea, label, small, strong, b, em, div) {
+  font-weight: 300;
+}
+
 .helpdesk-agent-gate {
   display: grid;
   min-height: 100vh;

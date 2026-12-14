@@ -33,6 +33,11 @@ body.support-shell {
   padding: 0 0 3rem;
   display: grid;
   gap: 1.5rem;
+  font-weight: 300;
+}
+
+.support-page :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, textarea, label, small, strong, b, em, div) {
+  font-weight: 300;
 }
 
 /*
