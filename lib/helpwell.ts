@@ -43,56 +43,215 @@ function isAdmin(request: Request): boolean {
 
 const DOCS = join(process.cwd(), 'docs')
 
-/** Scoped Help Center skin — Superagency bg/header, no shadows. Does not affect the main site. */
-const WOW_HELP_SKIN = `<style id="wow-help-skin">
+/** Scoped Help Center skin — Superagency bg/header/radius, no shadows. Does not affect the main site. */
+const WOW_HELP_SKIN = `<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" /><style id="wow-help-skin">
 :root{
+  --radius-sm:5px;
+  --radius-md:10px;
+  --radius-lg:20px;
+  --font-outfit:'Outfit',sans-serif;
+  /* Superagency / Tailwind tokens — override HelpWell lavender defaults */
   --hw-ground:#EDEDED !important;
   --hw-surface:#FFFFFF !important;
+  --hw-inner:#EDEDED !important;
+  --hw-control:#EDEDED !important;
+  --hw-ink:#171717 !important;
+  --hw-ink2:#666666 !important;
+  --hw-muted:#808080 !important;
+  --hw-hairline:#1717171a !important;
+  --hw-card-edge:#1515151a !important;
+  --hw-accent:#615CCE !important;
+  --hw-accent-hover:#524DC0 !important;
+  --hw-accent-soft:#CECCF0 !important;
+  --hw-accent-line:#A8A4E0 !important;
+  --hw-deep-violet:#292757 !important;
+  --hw-capsule:#171717 !important;
+  --hw-capsule-ink:#FFFFFF !important;
+  --hw-under-lavender:#CECCF0 !important;
+  --hw-under-lavender-ink:#292757 !important;
+  --hw-font-ui:var(--font-outfit),'Outfit','Segoe UI',sans-serif !important;
+  --hw-font-display:var(--font-outfit),'Outfit','Segoe UI',sans-serif !important;
   --hw-shadow-card:none !important;
   --hw-shadow:none !important;
+  --hw-shadow-float:none !important;
+  --hw-shadow-raised:none !important;
+  --hw-shadow-launcher:none !important;
+  --hw-radius-card:var(--radius-md) !important;
+  --hw-radius-inner:var(--radius-sm) !important;
+  --hw-radius-menu:var(--radius-md) !important;
+  --hw-radius-control:var(--radius-sm) !important;
+  --hw-radius-panel:var(--radius-md) !important;
+  --hc-radius:var(--radius-sm) !important;
 }
-html,body,.hc-page,.hc-shell{background:#EDEDED !important;box-shadow:none !important}
+html,body,.hc-page,.hc-shell{background:#EDEDED !important;color:#171717 !important;box-shadow:none !important;font-family:var(--font-outfit),'Outfit','Segoe UI',sans-serif !important;font-weight:300 !important}
+a,button,.hc-link,.hc-nav a{color:inherit}
+.hc-nav a:hover,.hc-link:hover{color:#615CCE !important}
+.hc-btn--primary,.hc-ask,.hc-pill--accent,.hc-badge--accent{background:#615CCE !important;color:#FFFFFF !important;border-color:#615CCE !important}
+.hc-btn--primary:hover,.hc-ask:hover{background:#524DC0 !important;border-color:#524DC0 !important}
+/* Exact Superagency header frame: px-[15px] pt-2 md:px-4 lg:px-8, inner 1370, nav p-[10px] */
 .hc-header{
   background:transparent !important;
   backdrop-filter:none !important;
   border-bottom:0 !important;
   box-shadow:none !important;
-  padding:8px 12px 0 !important;
+  padding:0.5rem 15px 0 !important;
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
 }
 .hc-header__inner{
   max-width:1370px !important;
+  width:100% !important;
+  min-width:0 !important;
   margin:0 auto !important;
   padding:10px !important;
-  border-radius:8px !important;
+  border-radius:var(--radius-sm) !important;
   background:#FFFFFF !important;
   border:0 !important;
   box-shadow:none !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:0.5rem !important;
+  box-sizing:border-box !important;
 }
-.hc-search,.hc-card,.hc-ucard,.hc-hero,.hc-hub-hero .hc-search{
+.hc-brand{
+  display:inline-flex !important;
+  align-items:center !important;
+  min-width:0 !important;
+  max-width:min(100%,16.8125rem) !important;
+  padding-inline-start:0.5rem !important;
+  overflow:hidden !important;
+}
+.hc-brand img,.hc-header .hc-brand img{
+  height:1.25rem !important;
+  width:auto !important;
+  max-height:2rem !important;
+  max-width:min(100%,11.25rem) !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+}
+.hc-nav a{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:1rem 0.625rem !important;
+  border-radius:var(--radius-sm) !important;
+  font-family:var(--font-outfit),'Outfit','Segoe UI',sans-serif !important;
+  font-size:10px !important;
+  font-weight:300 !important;
+  letter-spacing:1px !important;
+  text-transform:uppercase !important;
+  line-height:normal !important;
+  white-space:nowrap !important;
+}
+.hc-theme{
+  width:auto !important;
+  height:auto !important;
+  padding:1rem 0.625rem !important;
+  border-radius:var(--radius-sm) !important;
+  line-height:normal !important;
+}
+.hc-header__label,.hc-badge,.hc-pill,.hc-ask{
+  border-radius:var(--radius-sm) !important;
+}
+.hc-search,.hc-card,.hc-ucard,.hc-hero,.hc-hub-hero .hc-search,.hc-body img{
   box-shadow:none !important;
+  border-radius:var(--radius-md) !important;
+}
+.hc-card__icon{
+  border-radius:var(--radius-sm) !important;
+}
+@media (min-width:640px){
+  .hc-brand img,.hc-header .hc-brand img{height:1.5rem !important;max-width:12.5rem !important}
+}
+@media (min-width:768px){
+  .hc-header{padding-left:1rem !important;padding-right:1rem !important}
+  .hc-brand{max-width:16.8125rem !important;padding-inline-start:0.75rem !important;overflow:visible !important}
+  .hc-brand img,.hc-header .hc-brand img{height:1.75rem !important;max-height:2rem !important;max-width:14rem !important}
+  .hc-nav a,.hc-theme{padding:18px 0.75rem !important}
+}
+@media (min-width:1024px){
+  .hc-header{padding-left:2rem !important;padding-right:2rem !important}
+  .hc-brand{padding-inline-start:1.25rem !important}
+  .hc-brand img,.hc-header .hc-brand img{height:2rem !important;max-height:34px !important;max-width:16.8125rem !important}
+  .hc-nav a,.hc-theme{padding:1.25rem 1.25rem !important;font-size:12px !important;letter-spacing:1.4px !important}
+}
+@media (min-width:1280px){
+  .hc-brand img,.hc-header .hc-brand img{height:34px !important;max-width:16.8125rem !important}
+  .hc-nav a,.hc-theme{padding:24px 2rem !important;font-size:14px !important;letter-spacing:2.1px !important}
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root,:root[data-hw-theme='dark']{
     --hw-ground:#171717 !important;
     --hw-surface:#1F1F1F !important;
+    --hw-inner:#171717 !important;
+    --hw-control:#1F1F1F !important;
+    --hw-ink:#EDEDED !important;
+    --hw-ink2:#A3A3A3 !important;
+    --hw-muted:#A3A3A3 !important;
+    --hw-hairline:#EDF0F51A !important;
+    --hw-card-edge:#EDF0F51A !important;
+    --hw-accent:#615CCE !important;
+    --hw-accent-hover:#524DC0 !important;
+    --hw-accent-soft:#292757 !important;
+    --hw-accent-line:#524DC0 !important;
+    --hw-deep-violet:#CECCF0 !important;
+    --hw-capsule:#EDEDED !important;
+    --hw-capsule-ink:#171717 !important;
+    --hw-under-lavender:#292757 !important;
+    --hw-under-lavender-ink:#CECCF0 !important;
   }
-  html,body,.hc-page,.hc-shell{background:#171717 !important}
+  html,body,.hc-page,.hc-shell{background:#171717 !important;color:#EDEDED !important}
   .hc-header__inner{background:#1F1F1F !important}
+  .hc-logo--light{display:none !important}
+  .hc-logo--dark{display:block !important}
+}
+.hc-logo--dark{display:none}
+@media (prefers-color-scheme: light){
+  :root[data-hw-theme='dark']{
+    --hw-ground:#171717 !important;
+    --hw-surface:#1F1F1F !important;
+    --hw-inner:#171717 !important;
+    --hw-control:#1F1F1F !important;
+    --hw-ink:#EDEDED !important;
+    --hw-ink2:#A3A3A3 !important;
+    --hw-muted:#A3A3A3 !important;
+    --hw-hairline:#EDF0F51A !important;
+    --hw-card-edge:#EDF0F51A !important;
+    --hw-accent:#615CCE !important;
+    --hw-accent-hover:#524DC0 !important;
+    --hw-accent-soft:#292757 !important;
+    --hw-accent-line:#524DC0 !important;
+    --hw-deep-violet:#CECCF0 !important;
+    --hw-capsule:#EDEDED !important;
+    --hw-capsule-ink:#171717 !important;
+  }
 }
 </style>`
+
+const WOW_HELP_BRAND = `<a class="hc-brand" href="/help" aria-label="Software WOW"><img class="hc-logo--light" src="/images/logo/Superagency%20Standard.svg" alt="Software WOW" /><img class="hc-logo--dark" src="/images/logo/Superagency%20White.svg" alt="Software WOW" /></a>`
 
 async function withWowHelpSkin(response: Response): Promise<Response> {
   const type = response.headers.get('content-type') ?? ''
   if (!type.includes('text/html')) return response
 
-  const html = await response.text()
-  const next = html.includes('</head>')
-    ? html.replace('</head>', `${WOW_HELP_SKIN}</head>`)
-    : `${WOW_HELP_SKIN}${html}`
+  let html = await response.text()
+  if (html.includes('</head>')) {
+    html = html.replace('</head>', `${WOW_HELP_SKIN}</head>`)
+  } else {
+    html = `${WOW_HELP_SKIN}${html}`
+  }
+
+  // Keep product copy as Software WOW; use the same Superagency logo assets as the main site.
+  html = html.replace(
+    /<a class="hc-brand"[^>]*>[\s\S]*?<\/a>/,
+    WOW_HELP_BRAND,
+  )
 
   const headers = new Headers(response.headers)
   headers.delete('content-length')
-  return new Response(next, { status: response.status, statusText: response.statusText, headers })
+  return new Response(html, { status: response.status, statusText: response.statusText, headers })
 }
 
 async function writeArticle(path: string, markdown: string) {

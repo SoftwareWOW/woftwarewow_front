@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from 'react'
 
+import { navbarBrandLogo } from '@/components/wow/nav/nav-brand-assets'
+
 /**
  * Temporary agent unlock form for Better Helpdesk until app session auth is wired.
  * Submits HELPDESK_AGENT_TOKEN to set an HttpOnly cookie checked by `identify`.
@@ -37,7 +39,21 @@ export default function HelpdeskAgentGate() {
   return (
     <main className="helpdesk-agent-gate">
       <form className="helpdesk-agent-gate__card" onSubmit={onSubmit}>
-        <p className="helpdesk-agent-gate__eyebrow">Software WOW</p>
+        {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
+        <img
+          src={navbarBrandLogo.light}
+          alt="Software WOW"
+          className="helpdesk-agent-gate__logo helpdesk-agent-gate__logo--light"
+          decoding="async"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
+        <img
+          src={navbarBrandLogo.dark}
+          alt="Software WOW"
+          className="helpdesk-agent-gate__logo helpdesk-agent-gate__logo--dark"
+          decoding="async"
+        />
+        <p className="helpdesk-agent-gate__eyebrow">Support</p>
         <h1 className="helpdesk-agent-gate__title">Support team sign-in</h1>
         <p className="helpdesk-agent-gate__copy">
           Enter the agent token configured in <code>HELPDESK_AGENT_TOKEN</code>. Replace this gate

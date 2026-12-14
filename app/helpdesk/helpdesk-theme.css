@@ -1,14 +1,17 @@
 /* Scoped Better Helpdesk / agent-gate styles — Superagency tokens only. */
 
 :root {
-  --helpdesk-accent: #615cce;
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+  --helpdesk-accent: #615CCE;
+  --helpdesk-accent-hover: #524DC0;
   --helpdesk-accent-foreground: #ffffff;
   --helpdesk-font: 'Outfit', 'Segoe UI', sans-serif;
-  --helpdesk-bg: #ededed;
+  --helpdesk-bg: #EDEDED;
   --helpdesk-surface: #ffffff;
   --helpdesk-ink: #171717;
   --helpdesk-border: #1515151a;
-  --helpdesk-radius: var(--radius-sm, 8px);
 }
 
 html,
@@ -35,8 +38,23 @@ body.helpdesk-shell {
   gap: 0.75rem;
   padding: 1.75rem;
   border: 1px solid var(--helpdesk-border);
-  border-radius: var(--helpdesk-radius);
+  border-radius: var(--radius-md);
   background: var(--helpdesk-surface);
+}
+
+.helpdesk-agent-gate__logo {
+  display: block;
+  height: 1.25rem;
+  width: auto;
+  max-height: 2rem;
+  max-width: min(100%, 11.25rem);
+  margin-bottom: 0.25rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.helpdesk-agent-gate__logo--dark {
+  display: none;
 }
 
 .helpdesk-agent-gate__eyebrow {
@@ -44,7 +62,7 @@ body.helpdesk-shell {
   width: fit-content;
   margin: 0;
   padding: 0.375rem 1rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm);
   background: #15151533;
   color: #0d0d0d;
   font-size: 10px;
@@ -82,7 +100,7 @@ body.helpdesk-shell {
   box-sizing: border-box;
   padding: 0.75rem 0.875rem;
   border: 1px solid var(--helpdesk-border);
-  border-radius: var(--helpdesk-radius);
+  border-radius: var(--radius-sm);
   background: var(--helpdesk-bg);
   font: inherit;
   font-weight: 300;
@@ -104,24 +122,47 @@ body.helpdesk-shell {
   margin-top: 0.25rem;
   padding: 0.8rem 1rem;
   border: 0;
-  border-radius: var(--helpdesk-radius);
-  background: #615cce;
-  color: #fff;
+  border-radius: var(--radius-sm);
+  background: var(--helpdesk-accent);
+  color: var(--helpdesk-accent-foreground);
   font: inherit;
+  font-size: 12px;
   font-weight: 300;
-  letter-spacing: 0.06em;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 160ms ease;
 }
 
 .helpdesk-agent-gate__submit:hover:not(:disabled) {
-  background: #524dc0;
+  background: var(--helpdesk-accent-hover);
 }
 
 .helpdesk-agent-gate__submit:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+
+@media (min-width: 640px) {
+  .helpdesk-agent-gate__logo {
+    height: 1.5rem;
+    max-width: 12.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .helpdesk-agent-gate__logo {
+    height: 1.75rem;
+    max-width: 14rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .helpdesk-agent-gate__logo {
+    height: 2rem;
+    max-height: 34px;
+    max-width: 16.8125rem;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -130,6 +171,14 @@ body.helpdesk-shell {
     --helpdesk-surface: #1f1f1f;
     --helpdesk-ink: #ededed;
     --helpdesk-border: #edf0f51a;
+  }
+
+  .helpdesk-agent-gate__logo--light {
+    display: none;
+  }
+
+  .helpdesk-agent-gate__logo--dark {
+    display: block;
   }
 
   .helpdesk-agent-gate__eyebrow {

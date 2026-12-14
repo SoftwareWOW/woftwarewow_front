@@ -36,8 +36,8 @@
         "headlineFont": "Outfit",
         "bodyFont": "Outfit",
         "defaultTheme": "system",
-        "logoUrl": null,
-        "logoDarkUrl": null,
+        "logoUrl": "/images/logo/Superagency Standard.svg",
+        "logoDarkUrl": "/images/logo/Superagency White.svg",
         "faviconUrl": null
       },
       "search": true,
