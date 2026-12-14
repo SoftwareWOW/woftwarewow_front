@@ -17,6 +17,7 @@ const WhyChooseUsV4 = () => {
               <i className="font-instrument">expectations</i>
             </h2>
           </TextAppearAnimation>
+          {/* add file */}
           <TextAppearAnimation>
             <p className="text-appear">
               Each project reflects our dedication to excellence, creativity, and innovation.
