@@ -9,9 +9,10 @@ export const dynamic = 'force-dynamic'
  * No global floating widget — conversations live on this page only.
  */
 export default function SupportPage() {
-  const helpUrl = process.env.HELPWELL_PUBLIC_URL?.trim() || '/help'
-  const supportUrl = process.env.SUPPORT_PUBLIC_URL?.trim() || '/support'
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || '/'
+  // Relative paths + fixed site origin — never follow localhost* env in production.
+  const helpUrl = '/help'
+  const supportUrl = '/support'
+  const siteUrl = 'https://wow.onl'
 
   return (
     <main className="support-page">

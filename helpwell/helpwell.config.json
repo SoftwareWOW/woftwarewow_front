@@ -5,7 +5,7 @@
     "dir": "docs/_screenshots",
     "shots": []
   },
-  "appUrl": "http://localhost:3000",
+  "appUrl": "https://wow.onl",
   "evalFile": "helpwell/evals.json",
   "settings": {
     "version": 1,
