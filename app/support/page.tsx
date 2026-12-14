@@ -1,6 +1,5 @@
 import { HelpdeskConversations } from 'better-helpdesk/widget'
-import { House } from 'lucide-react'
-import { navbarBrandLogo } from '@/components/wow/nav/nav-brand-assets'
+import { SupportNav } from '@/app/support/SupportNav'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,32 +18,7 @@ export default function SupportPage() {
       {/* Outer frame matches WowNavbar: px-[15px] pt-2 md:px-4 lg:px-8 */}
       <div className="support-page__chrome">
         <div className="support-page__chrome-inner">
-          <header className="support-page__nav">
-            <a className="support-page__home" href={supportUrl} aria-label="Home">
-              <House className="support-page__home-icon" strokeWidth={1.5} aria-hidden />
-            </a>
-            <div className="support-page__nav-actions">
-              <a className="support-page__link" href={helpUrl}>
-                Help
-              </a>
-              <a className="support-page__logo-link" href={siteUrl} aria-label="WOW Superagency">
-                {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
-                <img
-                  src={navbarBrandLogo.light}
-                  alt="WOW Superagency"
-                  className="support-page__logo support-page__logo--light"
-                  decoding="async"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element -- brand SVG mark */}
-                <img
-                  src={navbarBrandLogo.dark}
-                  alt="WOW Superagency"
-                  className="support-page__logo support-page__logo--dark"
-                  decoding="async"
-                />
-              </a>
-            </div>
-          </header>
+          <SupportNav helpUrl={helpUrl} supportUrl={supportUrl} siteUrl={siteUrl} />
         </div>
       </div>
 

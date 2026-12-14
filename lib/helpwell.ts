@@ -153,8 +153,34 @@ a,button,.hc-link,.hc-nav a{color:inherit}
   object-fit:contain !important;
   object-position:right center !important;
 }
-.hc-header__inner .hc-nav{order:3 !important}
-.hc-header__inner .hc-brand{order:4 !important}
+.hc-menu{
+  display:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-shrink:0 !important;
+  width:2.5rem !important;
+  height:2.5rem !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:var(--radius-sm) !important;
+  background:transparent !important;
+  color:#171717 !important;
+  cursor:pointer !important;
+  box-shadow:none !important;
+}
+.hc-menu:hover{color:#615CCE !important}
+.hc-menu svg{width:1.35rem !important;height:1.35rem !important}
+.hc-menu .hc-menu__open{display:block !important}
+.hc-menu .hc-menu__close{display:none !important}
+.hc-menu[aria-expanded='true'] .hc-menu__open{display:none !important}
+.hc-menu[aria-expanded='true'] .hc-menu__close{display:block !important}
+.hc-nav{
+  display:flex !important;
+  align-items:center !important;
+  gap:0.25rem !important;
+  min-width:0 !important;
+}
 .hc-nav a{
   display:inline-flex !important;
   align-items:center !important;
@@ -186,13 +212,53 @@ a,button,.hc-link,.hc-nav a{color:inherit}
 .hc-card__icon{
   border-radius:var(--radius-sm) !important;
 }
+/* Mobile: home | logo | hamburger on one row; links stack when open */
+@media (max-width:767px){
+  .hc-header__inner{
+    flex-wrap:wrap !important;
+    row-gap:0.25rem !important;
+  }
+  .hc-home{order:1 !important}
+  .hc-brand{
+    order:2 !important;
+    margin-inline-start:auto !important;
+    margin-inline-end:0 !important;
+    max-width:min(100%,9.5rem) !important;
+    padding-inline-end:0.25rem !important;
+  }
+  .hc-brand img,.hc-header .hc-brand img{
+    max-width:min(100%,9.5rem) !important;
+  }
+  .hc-menu{display:inline-flex !important;order:3 !important}
+  .hc-nav{
+    order:4 !important;
+    display:none !important;
+    width:100% !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:0.15rem !important;
+    padding:0.25rem 0 0.15rem !important;
+    border-top:1px solid #1717171a !important;
+  }
+  .hc-header__inner[data-nav-open] .hc-nav{display:flex !important}
+  .hc-nav a{
+    width:100% !important;
+    justify-content:flex-start !important;
+    padding:0.85rem 0.75rem !important;
+    white-space:normal !important;
+  }
+}
 @media (min-width:640px){
   .hc-home{width:2.75rem !important;height:2.75rem !important}
   .hc-home svg{width:1.35rem !important;height:1.35rem !important}
+  .hc-menu{width:2.75rem !important;height:2.75rem !important}
   .hc-brand img,.hc-header .hc-brand img{height:1.5rem !important;max-width:12.5rem !important}
 }
 @media (min-width:768px){
   .hc-header{padding-left:1rem !important;padding-right:1rem !important}
+  .hc-menu{display:none !important}
+  .hc-header__inner .hc-nav{order:3 !important;display:flex !important;flex-direction:row !important;width:auto !important;border-top:0 !important;padding:0 !important}
+  .hc-header__inner .hc-brand{order:4 !important;margin-inline-start:0.25rem !important}
   .hc-brand{max-width:16.8125rem !important;padding-inline-end:0.75rem !important;overflow:visible !important}
   .hc-brand img,.hc-header .hc-brand img{height:1.75rem !important;max-height:2rem !important;max-width:14rem !important}
   .hc-nav a,.hc-theme{padding:18px 0.75rem !important}
@@ -244,6 +310,24 @@ html,body,.hc-page,.hc-shell{background:#EDEDED !important;color:#171717 !import
     localStorage.setItem('hw-theme','light');
     localStorage.setItem('hc-theme','light');
   }catch(e){}
+  function bindHelpNav(){
+    var btn=document.querySelector('.hc-menu');
+    var inner=document.querySelector('.hc-header__inner');
+    if(!btn||!inner||btn.getAttribute('data-bound')==='1')return;
+    btn.setAttribute('data-bound','1');
+    btn.addEventListener('click',function(){
+      var open=inner.getAttribute('data-nav-open')==='true';
+      if(open){
+        inner.removeAttribute('data-nav-open');
+        btn.setAttribute('aria-expanded','false');
+      }else{
+        inner.setAttribute('data-nav-open','true');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindHelpNav);
+  else bindHelpNav();
 })();
 </script>`
 
@@ -258,6 +342,8 @@ const HELP_HOME = '/help'
 const WOW_HELP_HOME = `<a class="hc-home" href="${HELP_HOME}" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>`
 
 const WOW_HELP_BRAND = `<a class="hc-brand" href="${SITE_HOME}" aria-label="WOW Superagency"><img class="hc-logo--light" src="/images/logo/Superagency%20Standard.svg" alt="WOW Superagency" /><img class="hc-logo--dark" src="/images/logo/Superagency%20White.svg" alt="WOW Superagency" /></a>`
+
+const WOW_HELP_MENU = `<button type="button" class="hc-menu" aria-label="Menu" aria-expanded="false" aria-controls="hc-nav"><svg class="hc-menu__open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="hc-menu__close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
 
 async function withWowHelpSkin(response: Response): Promise<Response> {
   const type = response.headers.get('content-type') ?? ''
@@ -274,12 +360,16 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
   html = html.replace(/<a class="hc-brand"[^>]*>[\s\S]*?<\/a>/, WOW_HELP_HOME)
   html = html.replace(/<button type="button" class="hc-theme"[\s\S]*?<\/button>/, '')
   html = html.replace(/<a\b[^>]*>\s*Back to\s+[^<]*<\/a>/gi, '')
+  html = html.replace(/<nav\b([^>]*)>/i, (_match, attrs: string) => {
+    const cleaned = String(attrs).replace(/\sid=(["'])[\s\S]*?\1/i, '')
+    return `<nav id="hc-nav"${cleaned}>`
+  })
   if (html.includes('</nav>')) {
-    html = html.replace(/<\/nav>/, `</nav>${WOW_HELP_BRAND}`)
+    html = html.replace(/<\/nav>/, `</nav>${WOW_HELP_BRAND}${WOW_HELP_MENU}`)
   } else if (html.includes('</div>\n</header>') || html.includes('</div></header>')) {
     html = html.replace(
       /(<div class="hc-header__inner">[\s\S]*?)(<\/div>\s*<\/header>)/,
-      `$1${WOW_HELP_BRAND}$2`,
+      `$1${WOW_HELP_BRAND}${WOW_HELP_MENU}$2`,
     )
   }
   html = html.replace(/<html\b([^>]*)>/i, (_match, attrs: string) => {

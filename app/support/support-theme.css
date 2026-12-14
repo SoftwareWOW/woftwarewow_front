@@ -68,11 +68,13 @@ body.support-shell {
 .support-page__nav {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   width: 100%;
   min-width: 0;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.5rem; /* gap-2 */
+  row-gap: 0.25rem;
   padding: 10px; /* p-[10px] */
   border-radius: var(--radius-sm);
   background: var(--support-surface);
@@ -82,6 +84,7 @@ body.support-shell {
 .support-page__home {
   position: relative;
   z-index: 1;
+  order: 1;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -105,17 +108,46 @@ body.support-shell {
   height: 1.25rem;
 }
 
-/* Logo link on the right — matches navbar logo sizing */
+/* Logo link — matches navbar logo sizing */
 .support-page__logo-link {
   position: relative;
   z-index: 1;
+  order: 2;
   display: flex;
   min-width: 0;
   max-width: min(100%, 16.8125rem);
+  margin-inline-start: auto;
   align-items: center;
   overflow: hidden;
   padding-inline-end: 0.5rem;
   text-decoration: none;
+}
+
+.support-page__menu {
+  order: 3;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--support-ink);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.support-page__menu:hover {
+  color: var(--support-primary);
+}
+
+.support-page__menu-icon {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 /*
@@ -142,11 +174,18 @@ body.support-shell {
 }
 
 .support-page__nav-actions {
+  order: 4;
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.15rem;
+  padding: 0.25rem 0 0.15rem;
+  border-top: 1px solid var(--support-border);
+}
+
+.support-page__nav[data-nav-open] .support-page__nav-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
 }
 
 .support-page__body {
@@ -205,11 +244,12 @@ body.support-shell {
 .support-page__link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.25rem;
+  width: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 1rem 0.625rem; /* py-4 px-2.5 — same as WowNavbar pillClass */
+  padding: 0.85rem 0.75rem;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -222,7 +262,7 @@ body.support-shell {
   line-height: normal;
   text-decoration: none;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
   transition: color 160ms ease, background-color 160ms ease;
 }
 
@@ -275,6 +315,11 @@ body.support-shell {
     height: 1.5rem; /* sm:h-6 */
     max-width: 12.5rem;
   }
+
+  .support-page__menu {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -283,11 +328,35 @@ body.support-shell {
     padding-right: 1rem;
   }
 
+  .support-page__nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .support-page__menu {
+    display: none;
+  }
+
   .support-page__logo-link {
+    order: 3;
     max-width: 16.8125rem;
+    margin-inline-start: 0;
     flex: none;
     overflow: visible;
     padding-inline-end: 0.75rem; /* md:pe-3 */
+  }
+
+  .support-page__nav-actions {
+    order: 2;
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+    padding: 0;
+    border-top: 0;
   }
 
   .support-page__home {
@@ -307,7 +376,10 @@ body.support-shell {
   }
 
   .support-page__link {
+    width: auto;
+    justify-content: center;
     padding: 18px 0.75rem; /* md:py-[18px] md:px-3 */
+    white-space: nowrap;
   }
 
   .support-page__body {
@@ -365,7 +437,12 @@ body.support-shell {
 
 @media (max-width: 767px) {
   .support-page__logo-link {
-    max-width: calc(100vw - 100px);
+    max-width: min(100%, 9.5rem);
+    padding-inline-end: 0.25rem;
+  }
+
+  .support-page__logo {
+    max-width: min(100%, 9.5rem);
   }
 
   :root {
