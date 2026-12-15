@@ -1861,6 +1861,21 @@
       }
     ]
   },
+  "helpSupportChrome": {
+    "home": "Home",
+    "help": "Help",
+    "changelog": "Changelog",
+    "roadmap": "Roadmap",
+    "support": "Support",
+    "requestQuote": "Request a quote",
+    "supportTitle": "How can we help?",
+    "supportBrand": "Support",
+    "supportLede": "Submit a request, report an issue, or continue an existing conversation with the WOW Superagency support team.",
+    "supportFootnoteHelp": "Looking for guides and FAQs instead? Visit the",
+    "supportFootnoteHelpLink": "Help Center",
+    "supportFootnoteQuote": "Need a project estimate?",
+    "supportFootnoteQuoteLink": "Request a quote"
+  },
   "hero": {
     "badge": "THE SUPERAGENCY FOR SMALL BUSINESS GROWTH",
     "headline": {

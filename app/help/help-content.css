@@ -1,0 +1,133 @@
+/* HelpWell body only — Superagency light/dark tokens. Header is React chrome. */
+
+.help-shell {
+  min-height: 100%;
+  background: #ededed;
+  color: #171717;
+  font-family: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
+  font-weight: 300;
+}
+
+.dark .help-shell {
+  background: #171717;
+  color: #ededed;
+}
+
+.help-shell-content {
+  width: min(1370px, calc(100% - 30px));
+  margin: 0 auto;
+  padding: 1rem 0 3rem;
+}
+
+@media (min-width: 768px) {
+  .help-shell-content {
+    width: min(1370px, calc(100% - 2rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .help-shell-content {
+    width: min(1370px, calc(100% - 4rem));
+  }
+}
+
+.help-shell-content .hc-page,
+.help-shell-content .hc-shell,
+.help-shell-content .hc-hero,
+.help-shell-content main {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-weight: 300 !important;
+}
+
+.help-shell-content :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, label, div) {
+  font-weight: 300;
+}
+
+.help-shell-content .hc-search,
+.help-shell-content .hc-card,
+.help-shell-content .hc-ucard,
+.help-shell-content .hc-hub-hero .hc-search {
+  background: #ffffff !important;
+  color: #171717 !important;
+  border-color: #1515151a !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+}
+
+.dark .help-shell-content .hc-search,
+.dark .help-shell-content .hc-card,
+.dark .help-shell-content .hc-ucard,
+.dark .help-shell-content .hc-hub-hero .hc-search {
+  background: #1f1f1f !important;
+  color: #ededed !important;
+  border-color: #edf0f51a !important;
+}
+
+.help-shell-content .hc-search input,
+.help-shell-content .hc-hub-hero .hc-search input {
+  color: #171717 !important;
+  caret-color: #171717 !important;
+  font-weight: 300 !important;
+}
+
+.dark .help-shell-content .hc-search input,
+.dark .help-shell-content .hc-hub-hero .hc-search input {
+  color: #ededed !important;
+  caret-color: #ededed !important;
+}
+
+.help-shell-content .hc-search input::placeholder {
+  color: #808080 !important;
+}
+
+.help-shell-content .hc-ucard__title,
+.help-shell-content .hc-card__title,
+.help-shell-content .hc-list__title,
+.help-shell-content .hc-section > h2,
+.help-shell-content .hc-hero h1,
+.help-shell-content .hc-article h1 {
+  color: #171717 !important;
+  font-weight: 300 !important;
+}
+
+.dark .help-shell-content .hc-ucard__title,
+.dark .help-shell-content .hc-card__title,
+.dark .help-shell-content .hc-list__title,
+.dark .help-shell-content .hc-section > h2,
+.dark .help-shell-content .hc-hero h1,
+.dark .help-shell-content .hc-article h1 {
+  color: #ededed !important;
+}
+
+.help-shell-content .hc-ucard__meta,
+.help-shell-content .hc-card__meta,
+.help-shell-content .hc-muted {
+  color: #808080 !important;
+}
+
+.dark .help-shell-content .hc-ucard__meta,
+.dark .help-shell-content .hc-card__meta,
+.dark .help-shell-content .hc-muted {
+  color: #a3a3a3 !important;
+}
+
+.help-shell-content a.hc-link:hover,
+.help-shell-content .hc-nav a:hover {
+  color: #615cce !important;
+}
+
+.help-shell-content .hc-btn--primary,
+.help-shell-content .hc-ask,
+.help-shell-content .hc-pill--accent,
+.help-shell-content .hc-badge--accent {
+  background: #615cce !important;
+  color: #ffffff !important;
+  border-color: #615cce !important;
+}
+
+.help-shell-content .hc-header {
+  display: none !important;
+}

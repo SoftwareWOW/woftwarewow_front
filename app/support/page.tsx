@@ -1,5 +1,7 @@
-import { HelpdeskConversations } from 'better-helpdesk/widget'
-import { SupportNav } from '@/app/support/SupportNav'
+import { HelpSupportNavbar } from '@/components/wow/help-support/HelpSupportNavbar'
+import { SupportConversations } from '@/app/support/SupportConversations'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
 
 export const dynamic = 'force-dynamic'
 
@@ -7,38 +9,42 @@ export const dynamic = 'force-dynamic'
  * Customer support page powered by Better Helpdesk.
  * No global floating widget — conversations live on this page only.
  */
-export default function SupportPage() {
-  // Relative paths + fixed site origin — never follow localhost* env in production.
+export default async function SupportPage() {
+  const locale = await resolveHelpSupportLocale()
+  const dictionary = await getDictionary(locale)
   const helpUrl = '/help'
   const supportUrl = '/support'
-  const siteUrl = 'https://wow.onl'
+  const copy = dictionary.helpSupportChrome
 
   return (
     <main className="support-page">
-      {/* Outer frame matches WowNavbar: px-[15px] pt-2 md:px-4 lg:px-8 */}
-      <div className="support-page__chrome">
-        <div className="support-page__chrome-inner">
-          <SupportNav helpUrl={helpUrl} supportUrl={supportUrl} siteUrl={siteUrl} />
-        </div>
-      </div>
+      <HelpSupportNavbar
+        homeHref={supportUrl}
+        homeLabel={copy.home}
+        activePath={supportUrl}
+        navbar={dictionary.navbar}
+        languageSwitcher={dictionary.languageSwitcher}
+        links={[
+          { id: 'support', label: copy.support, href: supportUrl },
+          { id: 'help', label: copy.help, href: helpUrl },
+          { id: 'rfq', label: copy.requestQuote, href: '/quotation' },
+        ]}
+      />
 
       <div className="support-page__body">
         <header className="support-page__header">
-          <p className="support-page__brand">Support</p>
-          <h1 className="support-page__title">How can we help?</h1>
-          <p className="support-page__lede">
-            Submit a request, report an issue, or continue an existing conversation with the WOW
-            Superagency support team.
-          </p>
+          <p className="support-page__brand">{copy.supportBrand}</p>
+          <h1 className="support-page__title">{copy.supportTitle}</h1>
+          <p className="support-page__lede">{copy.supportLede}</p>
         </header>
 
-        <section className="support-page__panel" aria-label="Support conversations">
-          <HelpdeskConversations inbox="support" locale="en" api="/api/helpdesk" theme="auto" />
+        <section className="support-page__panel" aria-label={copy.support}>
+          <SupportConversations />
         </section>
 
         <p className="support-page__footnote">
-          Looking for guides and FAQs instead? Visit the <a href={helpUrl}>Help Center</a>. Need a
-          project estimate? <a href="/quotation">Request a quote</a>.
+          {copy.supportFootnoteHelp} <a href={helpUrl}>{copy.supportFootnoteHelpLink}</a>.{' '}
+          {copy.supportFootnoteQuote} <a href="/quotation">{copy.supportFootnoteQuoteLink}</a>.
         </p>
       </div>
     </main>

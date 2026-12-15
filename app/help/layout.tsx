@@ -1,0 +1,27 @@
+import { HelpSupportProviders } from '@/components/wow/help-support/HelpSupportProviders'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
+import { outfit, seasons } from '@/utils/fonts'
+import type { ReactNode } from 'react'
+import '@/scss/main.scss'
+import '@/app/help/help-content.css'
+
+export const metadata = {
+  title: 'Help · WOW Superagency',
+  description: 'Guides and FAQs from WOW Superagency.',
+}
+
+export default async function HelpLayout({ children }: { children: ReactNode }) {
+  const locale = await resolveHelpSupportLocale()
+  const dictionary = await getDictionary(locale)
+
+  return (
+    <html lang={locale} suppressHydrationWarning>
+      <body className={`${outfit.variable} ${seasons.variable} antialiased help-shell`}>
+        <HelpSupportProviders locale={locale} messages={dictionary as unknown as import('next-intl').AbstractIntlMessages}>
+          {children}
+        </HelpSupportProviders>
+      </body>
+    </html>
+  )
+}

@@ -1,17 +1,27 @@
+import { HelpSupportProviders } from '@/components/wow/help-support/HelpSupportProviders'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
+import { outfit, seasons } from '@/utils/fonts'
 import type { ReactNode } from 'react'
-
+import '@/scss/main.scss'
 import '@/app/support/support-theme.css'
-import { outfit } from '@/utils/fonts'
 
 export const metadata = {
   title: 'Support · WOW Superagency',
   description: 'Create and track WOW Superagency support tickets.',
 }
 
-export default function SupportLayout({ children }: { children: ReactNode }) {
+export default async function SupportLayout({ children }: { children: ReactNode }) {
+  const locale = await resolveHelpSupportLocale()
+  const dictionary = await getDictionary(locale)
+
   return (
-    <html lang="en">
-      <body className={`support-shell ${outfit.variable} antialiased`}>{children}</body>
+    <html lang={locale} suppressHydrationWarning>
+      <body className={`${outfit.variable} ${seasons.variable} antialiased support-shell`}>
+        <HelpSupportProviders locale={locale} messages={dictionary as unknown as import('next-intl').AbstractIntlMessages}>
+          {children}
+        </HelpSupportProviders>
+      </body>
     </html>
   )
 }

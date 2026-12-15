@@ -1,4 +1,4 @@
-/* Scoped Support page styles — Superagency header size tokens only. */
+/* Scoped Support page styles — Superagency tokens. Header chrome is HelpSupportNavbar. */
 
 :root {
   --radius-sm: 5px;
@@ -7,14 +7,14 @@
   --support-bg: #ededed;
   --support-ink: #171717;
   --support-muted: #808080;
-  --support-primary: #615CCE;
-  --support-primary-hover: #524DC0;
+  --support-primary: #615cce;
+  --support-primary-hover: #524dc0;
   --support-surface: #ffffff;
   --support-border: #1515151a;
-  --helpdesk-accent: #615CCE;
+  --helpdesk-accent: #615cce;
   --helpdesk-page-height: min(72vh, 720px);
   --helpdesk-panel-border: 1px solid var(--support-border);
-  --helpdesk-font: 'Outfit', 'Segoe UI', sans-serif;
+  --helpdesk-font: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
 }
 
 html,
@@ -25,6 +25,15 @@ body.support-shell {
   background: var(--support-bg);
   font-family: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
   font-weight: 300;
+}
+
+.dark body.support-shell,
+html.dark body.support-shell {
+  --support-bg: #171717;
+  --support-ink: #ededed;
+  --support-muted: #a3a3a3;
+  --support-surface: #1f1f1f;
+  --support-border: #edf0f51a;
 }
 
 .support-page {
@@ -38,154 +47,6 @@ body.support-shell {
 
 .support-page :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, textarea, label, small, strong, b, em, div) {
   font-weight: 300;
-}
-
-/*
- * Exact Superagency header frame from WowNavbar:
- * fixed inset-x-0 top-0 px-[15px] pt-2 md:px-4 lg:px-8
- * inner max-w-[1370px]
- * nav: p-[10px] rounded-radius-sm gap-2
- */
-.support-page__chrome {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-  padding: 0.5rem 15px 0; /* pt-2 + px-[15px] */
-  box-sizing: border-box;
-  background: transparent;
-}
-
-.support-page__chrome-inner {
-  width: 100%;
-  max-width: 1370px;
-  min-width: 0;
-  margin: 0 auto;
-}
-
-.support-page__nav {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-  min-width: 0;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.5rem; /* gap-2 */
-  row-gap: 0.25rem;
-  padding: 10px; /* p-[10px] */
-  border-radius: var(--radius-sm);
-  background: var(--support-surface);
-  box-sizing: border-box;
-}
-
-.support-page__home {
-  position: relative;
-  z-index: 1;
-  order: 1;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-inline-start: 0.25rem;
-  border-radius: var(--radius-sm);
-  color: var(--support-ink);
-  text-decoration: none;
-  transition: color 160ms ease, background-color 160ms ease;
-}
-
-.support-page__home:hover {
-  color: var(--support-primary);
-  background: transparent;
-}
-
-.support-page__home-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* Logo link — matches navbar logo sizing */
-.support-page__logo-link {
-  position: relative;
-  z-index: 1;
-  order: 2;
-  display: flex;
-  min-width: 0;
-  max-width: min(100%, 16.8125rem);
-  margin-inline-start: auto;
-  align-items: center;
-  overflow: hidden;
-  padding-inline-end: 0.5rem;
-  text-decoration: none;
-}
-
-.support-page__menu {
-  order: 3;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--support-ink);
-  cursor: pointer;
-  transition: color 160ms ease;
-}
-
-.support-page__menu:hover {
-  color: var(--support-primary);
-}
-
-.support-page__menu-icon {
-  width: 1.35rem;
-  height: 1.35rem;
-}
-
-/*
- * Exact navbarSuperagencyLogoClass:
- * h-5 max-h-8 max-w-[min(100%,11.25rem)]
- * sm:h-6 sm:max-w-[12.5rem]
- * md:h-7 md:max-h-8 md:max-w-[14rem]
- * lg:h-8 lg:max-h-[34px] lg:max-w-[16.8125rem]
- * xl/2xl:h-[34px] max-w-[16.8125rem]
- */
-.support-page__logo {
-  display: block;
-  height: 1.25rem; /* h-5 */
-  width: auto;
-  max-height: 2rem; /* max-h-8 */
-  max-width: min(100%, 11.25rem);
-  flex-shrink: 0;
-  object-fit: contain;
-  object-position: left center;
-}
-
-.support-page__logo--dark {
-  display: none;
-}
-
-.support-page__nav-actions {
-  order: 4;
-  display: none;
-  width: 100%;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.15rem;
-  padding: 0.25rem 0 0.15rem;
-  border-top: 1px solid var(--support-border);
-}
-
-.support-page__nav[data-nav-open] .support-page__nav-actions {
-  display: flex;
 }
 
 .support-page__body {
@@ -216,6 +77,11 @@ body.support-shell {
   text-transform: uppercase;
 }
 
+.dark .support-page__brand {
+  background: #edf0f533;
+  color: #f2f2f2;
+}
+
 .support-page__title {
   margin: 0;
   color: var(--support-ink);
@@ -232,52 +98,6 @@ body.support-shell {
   font-size: 1rem;
   font-weight: 300;
   line-height: 1.55;
-}
-
-/*
- * Nav action pills sized like WowNavbar pillClass:
- * px-2.5 py-4 text-[10px] tracking-[1px]
- * md:px-3 md:py-[18px]
- * lg:px-5 lg:py-5 lg:text-xs lg:tracking-[1.4px]
- * xl:px-8 xl:py-[24px] xl:text-sm xl:tracking-[2.1px]
- */
-.support-page__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.25rem;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0.85rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--support-ink);
-  font-family: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
-  font-size: 10px;
-  font-weight: 300;
-  letter-spacing: 1px;
-  /* Match WowNavbar pills: no forced line-height (browser/font normal) */
-  line-height: normal;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: normal;
-  transition: color 160ms ease, background-color 160ms ease;
-}
-
-.support-page__link:hover {
-  color: var(--support-primary);
-}
-
-.support-page__link--primary {
-  background: var(--support-primary);
-  color: #fff;
-}
-
-.support-page__link--primary:hover {
-  background: var(--support-primary-hover);
-  color: #fff;
 }
 
 .support-page__panel {
@@ -310,165 +130,20 @@ body.support-shell {
   text-decoration: underline;
 }
 
-@media (min-width: 640px) {
-  .support-page__logo {
-    height: 1.5rem; /* sm:h-6 */
-    max-width: 12.5rem;
-  }
-
-  .support-page__menu {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-}
-
 @media (min-width: 768px) {
-  .support-page__chrome {
-    padding-left: 1rem; /* md:px-4 */
-    padding-right: 1rem;
-  }
-
-  .support-page__nav {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-  }
-
-  .support-page__menu {
-    display: none;
-  }
-
-  .support-page__logo-link {
-    order: 3;
-    max-width: 16.8125rem;
-    margin-inline-start: 0;
-    flex: none;
-    overflow: visible;
-    padding-inline-end: 0.75rem; /* md:pe-3 */
-  }
-
-  .support-page__nav-actions {
-    order: 2;
-    display: flex;
-    width: auto;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    margin-inline-start: auto;
-    padding: 0;
-    border-top: 0;
-  }
-
-  .support-page__home {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .support-page__home-icon {
-    width: 1.35rem;
-    height: 1.35rem;
-  }
-
-  .support-page__logo {
-    height: 1.75rem; /* md:h-7 */
-    max-height: 2rem;
-    max-width: 14rem; /* clears mobile calc(100vw-100px) cap */
-  }
-
-  .support-page__link {
-    width: auto;
-    justify-content: center;
-    padding: 18px 0.75rem; /* md:py-[18px] md:px-3 */
-    white-space: nowrap;
-  }
-
   .support-page__body {
     width: min(1370px, calc(100% - 2rem));
   }
 }
 
 @media (min-width: 1024px) {
-  .support-page__chrome {
-    padding-left: 2rem; /* lg:px-8 */
-    padding-right: 2rem;
-  }
-
-  .support-page__logo-link {
-    padding-inline-end: 1.25rem; /* lg:pe-5 */
-  }
-
-  .support-page__logo {
-    height: 2rem; /* lg:h-8 */
-    max-height: 34px;
-    max-width: 16.8125rem;
-  }
-
-  .support-page__link {
-    gap: 6px;
-    padding: 1.25rem 1.25rem; /* lg:py-5 lg:px-5 */
-    font-size: 12px; /* lg:text-xs */
-    letter-spacing: 1.4px;
-  }
-
   .support-page__body {
     width: min(1370px, calc(100% - 4rem));
   }
 }
 
-@media (min-width: 1280px) {
-  .support-page__logo {
-    height: 34px; /* xl:h-[34px] */
-    max-width: 16.8125rem;
-  }
-
-  .support-page__link {
-    padding: 24px 2rem; /* xl:py-[24px] xl:px-8 */
-    font-size: 14px; /* xl:text-sm */
-    letter-spacing: 2.1px;
-  }
-}
-
-@media (min-width: 1430px) {
-  .support-page__logo {
-    height: 34px; /* 2xl matches xl brand cap */
-    max-width: 16.8125rem;
-  }
-}
-
 @media (max-width: 767px) {
-  .support-page__logo-link {
-    max-width: min(100%, 9.5rem);
-    padding-inline-end: 0.25rem;
-  }
-
-  .support-page__logo {
-    max-width: min(100%, 9.5rem);
-  }
-
   :root {
     --helpdesk-page-height: min(78vh, 640px);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --support-bg: #171717;
-    --support-ink: #ededed;
-    --support-muted: #a3a3a3;
-    --support-surface: #1f1f1f;
-    --support-border: #edf0f51a;
-  }
-
-  .support-page__logo--light {
-    display: none;
-  }
-
-  .support-page__logo--dark {
-    display: block;
-  }
-
-  .support-page__brand {
-    background: #edf0f533;
-    color: #f2f2f2;
   }
 }

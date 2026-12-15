@@ -1861,6 +1861,21 @@
       }
     ]
   },
+  "helpSupportChrome": {
+    "home": "Accueil",
+    "help": "Aide",
+    "changelog": "Journal",
+    "roadmap": "Feuille de route",
+    "support": "Assistance",
+    "requestQuote": "Demander un devis",
+    "supportTitle": "Comment pouvons-nous vous aider ?",
+    "supportBrand": "Assistance",
+    "supportLede": "Soumettez une demande, signalez un problème ou poursuivez une conversation avec l’équipe d’assistance de WOW Superagency.",
+    "supportFootnoteHelp": "Vous cherchez plutôt des guides et FAQ ? Visitez le",
+    "supportFootnoteHelpLink": "centre d’aide",
+    "supportFootnoteQuote": "Besoin d’une estimation ?",
+    "supportFootnoteQuoteLink": "Demander un devis"
+  },
   "hero": {
     "badge": "LA SUPERAGENCE POUR LA CROISSANCE DES PETITES ENTREPRISES",
     "headline": {
