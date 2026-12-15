@@ -5,9 +5,10 @@ import { NavbarActionMenuItem } from '@/components/wow/nav/NavbarActionMenuItem'
 import {
   NavbarAiMenuIcon,
   NavbarLanguageMenuIcon,
-  NavbarParentHomeIcon,
 } from '@/components/wow/nav/NavbarActionMenuIcons'
+import { navbarSuperagencyLogoClass } from '@/components/wow/nav/nav-brand-assets'
 import { navPillActiveClass, navPillInactiveClass } from '@/components/wow/nav/nav-interaction-styles'
+import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import { useContactDialogOptional } from '@/components/wow/shared/ContactDialogProvider'
 import type { Dictionary } from '@/i18n/types'
 import { cn } from '@/utils/cn'
@@ -143,11 +144,13 @@ export function HelpSupportNavbar({
             data-nav-open={mobileLinksOpen ? 'true' : undefined}
           >
             <a
-              href={homeHref}
-              className="relative z-[1001] order-1 flex size-10 shrink-0 items-center justify-center rounded-radius-sm text-secondary transition hover:text-primary md:size-11 dark:text-backgroundBody dark:hover:text-primary"
-              aria-label={homeLabel}
+              href={siteHome}
+              className="relative z-[1001] order-1 flex min-w-0 max-w-[min(100%,16.8125rem)] flex-1 items-center overflow-hidden ps-2 sm:max-w-none md:max-w-[16.8125rem] md:shrink-0 md:flex-none md:overflow-visible md:ps-3 lg:ps-5"
+              aria-label="WOW Superagency"
             >
-              <House className="size-5 md:size-[1.35rem]" strokeWidth={1.5} aria-hidden />
+              <WowSuperagencyLogo
+                className={cn(navbarSuperagencyLogoClass, 'max-md:max-w-[calc(100vw-140px)]')}
+              />
             </a>
 
             <ul className="order-4 hidden min-w-0 flex-1 items-center justify-center md:order-2 md:flex md:gap-0 lg:gap-1 xl:gap-0">
@@ -179,6 +182,14 @@ export function HelpSupportNavbar({
                 )}
               </button>
 
+              <a
+                href={homeHref}
+                className="relative z-[1001] inline-flex size-50 shrink-0 items-center justify-center rounded-radius-sm text-secondary transition hover:text-primary md:size-11 dark:text-backgroundBody dark:hover:text-primary"
+                aria-label={homeLabel}
+              >
+                <House className="size-5 md:size-[1.35rem]" strokeWidth={1.5} aria-hidden />
+              </a>
+
               <div
                 className="relative z-[1002] flex"
                 ref={actionMenuRef}
@@ -202,17 +213,6 @@ export function HelpSupportNavbar({
 
                 {actionMenuOpen ? (
                   <div className="absolute -left-[6px] top-full z-50 flex flex-col gap-2 rounded-bl-lg rounded-br-lg bg-white p-2 dark:bg-dark">
-                    <NavbarActionMenuItem hint="WOW Superagency">
-                      <a
-                        href={siteHome}
-                        className={actionBtnClass}
-                        aria-label="WOW Superagency"
-                        onClick={() => setActionMenuOpen(false)}
-                      >
-                        <NavbarParentHomeIcon className={actionMenuIconClass} />
-                      </a>
-                    </NavbarActionMenuItem>
-
                     {mounted ? (
                       <NavbarActionMenuItem hint={themeToggleHint}>
                         <button
