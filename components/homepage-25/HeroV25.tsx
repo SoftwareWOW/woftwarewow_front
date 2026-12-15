@@ -35,7 +35,7 @@ const HeroV25 = () => {
                   </svg>
                 </div>
               </div>
-              
+              {/* zzzzzz */}
               <img
                 src="/images/hero-img/video-thumbnail.png"
                 alt="Video thumbnail showing company overview"
