@@ -9,7 +9,7 @@
   --support-muted: #808080;
   --support-primary: #615cce;
   --support-primary-hover: #524dc0;
-  --support-surface: #ffffff;
+  --support-surface: #ededed;
   --support-border: #1515151a;
   /* ~90% viewport, capped so navbar + title still fit without page scroll */
   --support-portal-height: min(90dvh, calc(100dvh - 9.5rem));
@@ -41,7 +41,7 @@ html.dark body.support-shell {
   --support-bg: #171717;
   --support-ink: #ededed;
   --support-muted: #a3a3a3;
-  --support-surface: #1f1f1f;
+  --support-surface: #171717;
   --support-border: #edf0f51a;
   --support-scrollbar-thumb: color-mix(in srgb, var(--support-primary) 55%, transparent);
   --support-scrollbar-thumb-hover: color-mix(in srgb, var(--support-primary) 80%, transparent);
@@ -154,12 +154,13 @@ html.dark body.support-shell {
   gap: 1rem;
   padding: 1.5rem;
   border: 1px solid var(--support-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--support-surface);
   max-width: 28rem;
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
+  box-shadow: none;
 }
 
 .support-auth__title {
@@ -206,13 +207,12 @@ html.dark body.support-shell {
   color: var(--support-ink);
   font: inherit;
   font-weight: 300;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .support-auth__input:focus {
   outline: none;
   border-color: var(--support-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--support-primary) 25%, transparent);
 }
 
 .support-auth__input[readonly] {
@@ -306,10 +306,11 @@ html.dark body.support-shell {
   max-height: var(--support-portal-height);
   min-height: 28rem;
   border: 1px solid var(--support-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--support-surface);
   overflow: hidden;
   box-sizing: border-box;
+  box-shadow: none;
 }
 
 .support-portal__top {
@@ -464,20 +465,24 @@ html.dark body.support-shell {
   gap: 0.35rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--support-border);
-  border-radius: var(--radius-md);
-  background: var(--support-bg);
+  border-radius: var(--radius-sm);
+  background: var(--support-surface);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background 0.15s ease;
+  box-shadow: none;
+  transform: none;
 }
 
 .support-ticket-card:hover,
 .support-ticket-card:focus-visible {
-  border-color: var(--support-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--support-primary) 18%, transparent);
+  border-color: var(--support-border);
+  box-shadow: none;
+  transform: none;
   outline: none;
+  background: color-mix(in srgb, var(--support-primary) 6%, var(--support-surface));
 }
 
 .support-ticket-card__ref {

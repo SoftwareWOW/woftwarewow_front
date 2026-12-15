@@ -6,17 +6,68 @@
   color: #171717;
   font-family: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
   font-weight: 300;
+  /* Override HelpWell tokens so cards inherit body surfaces */
+  --hw-ground: #ededed;
+  --hw-surface: #ededed;
+  --hw-inner: #ededed;
+  --hw-control: #ededed;
+  --hw-card-edge: #1515151a;
+  --hw-hairline: #1515151a;
+  --hw-shadow-card: none;
+  --hw-shadow-float: none;
+  --hw-under-lavender: #ededed;
+  --hw-under-peach: #ededed;
+  --hw-under-butter: #ededed;
+  --hw-under-mint: #ededed;
+  --hw-under-lavender-ink: #615cce;
+  --hw-under-peach-ink: #615cce;
+  --hw-under-butter-ink: #615cce;
+  --hw-under-mint-ink: #615cce;
 }
 
 .dark .help-shell {
   background: #171717;
   color: #ededed;
+  --hw-ground: #171717;
+  --hw-surface: #171717;
+  --hw-inner: #171717;
+  --hw-control: #171717;
+  --hw-card-edge: #edf0f51a;
+  --hw-hairline: #edf0f51a;
+  --hw-under-lavender: #171717;
+  --hw-under-peach: #171717;
+  --hw-under-butter: #171717;
+  --hw-under-mint: #171717;
+  --hw-under-lavender-ink: #a5a1e8;
+  --hw-under-peach-ink: #a5a1e8;
+  --hw-under-butter-ink: #a5a1e8;
+  --hw-under-mint-ink: #a5a1e8;
 }
 
 .help-shell-content {
   width: min(1370px, calc(100% - 30px));
   margin: 0 auto;
   padding: 1rem 0 3rem;
+  --hw-surface: #ededed;
+  --hw-ground: #ededed;
+  --hw-inner: #ededed;
+  --hw-shadow-card: none;
+  --hw-under-lavender: #ededed;
+  --hw-under-peach: #ededed;
+  --hw-under-butter: #ededed;
+  --hw-under-mint: #ededed;
+  --hw-card-edge: #1515151a;
+}
+
+.dark .help-shell-content {
+  --hw-surface: #171717;
+  --hw-ground: #171717;
+  --hw-inner: #171717;
+  --hw-under-lavender: #171717;
+  --hw-under-peach: #171717;
+  --hw-under-butter: #171717;
+  --hw-under-mint: #171717;
+  --hw-card-edge: #edf0f51a;
 }
 
 @media (min-width: 768px) {
@@ -46,24 +97,129 @@
   font-weight: 300;
 }
 
+/*
+ * Cards: same bg as body (#ededed / #171717) + Superagency hairline border.
+ * Beat HelpWell injected theme CSS with !important.
+ */
 .help-shell-content .hc-search,
 .help-shell-content .hc-card,
 .help-shell-content .hc-ucard,
-.help-shell-content .hc-hub-hero .hc-search {
-  background: #ffffff !important;
+.help-shell-content .hc-ucard > .hc-card,
+.help-shell-content .hc-hub-card,
+.help-shell-content .hc-cl-card,
+.help-shell-content .hc-tiles a,
+.help-shell-content .hc-topics a,
+.help-shell-content .hc-hub-hero .hc-search,
+.help-shell-content [class*='hc-'][class*='card'] {
+  background: #ededed !important;
+  background-color: #ededed !important;
   color: #171717 !important;
-  border-color: #1515151a !important;
+  border: 1px solid #1515151a !important;
   box-shadow: none !important;
-  border-radius: 10px !important;
+  border-radius: 5px !important;
+  transform: none !important;
+  filter: none !important;
 }
 
 .dark .help-shell-content .hc-search,
 .dark .help-shell-content .hc-card,
 .dark .help-shell-content .hc-ucard,
-.dark .help-shell-content .hc-hub-hero .hc-search {
-  background: #1f1f1f !important;
+.dark .help-shell-content .hc-ucard > .hc-card,
+.dark .help-shell-content .hc-hub-card,
+.dark .help-shell-content .hc-cl-card,
+.dark .help-shell-content .hc-tiles a,
+.dark .help-shell-content .hc-topics a,
+.dark .help-shell-content .hc-hub-hero .hc-search,
+.dark .help-shell-content [class*='hc-'][class*='card'] {
+  background: #171717 !important;
+  background-color: #171717 !important;
   color: #ededed !important;
   border-color: #edf0f51a !important;
+}
+
+/* Undercard tint strips — match body so cards don't look white + colored */
+.help-shell-content .hc-ucard[data-tint],
+.help-shell-content .hc-ucard[data-tint='peach'],
+.help-shell-content .hc-ucard[data-tint='butter'],
+.help-shell-content .hc-ucard[data-tint='mint'],
+.help-shell-content .hc-ucard[data-tint='lavender'] {
+  background: #ededed !important;
+  background-color: #ededed !important;
+  color: #808080 !important;
+  padding: 0 !important;
+}
+
+.dark .help-shell-content .hc-ucard[data-tint],
+.dark .help-shell-content .hc-ucard[data-tint='peach'],
+.dark .help-shell-content .hc-ucard[data-tint='butter'],
+.dark .help-shell-content .hc-ucard[data-tint='mint'],
+.dark .help-shell-content .hc-ucard[data-tint='lavender'] {
+  background: #171717 !important;
+  background-color: #171717 !important;
+  color: #a3a3a3 !important;
+}
+
+.help-shell-content .hc-ucard > .hc-card {
+  margin: 0 !important;
+}
+
+.help-shell-content .hc-umeta {
+  color: #808080 !important;
+  background: transparent !important;
+}
+
+.dark .help-shell-content .hc-umeta {
+  color: #a3a3a3 !important;
+}
+
+/* Kill HelpWell lift / scale / shadow / border-color hover */
+.help-shell-content .hc-card:hover,
+.help-shell-content .hc-ucard:hover,
+.help-shell-content .hc-ucard:hover > .hc-card,
+.help-shell-content .hc-hub-card:hover,
+.help-shell-content .hc-cl-card:hover,
+.help-shell-content .hc-tiles a:hover,
+.help-shell-content .hc-topics a:hover,
+.help-shell-content .hc-card:active,
+.help-shell-content .hc-hub-card:active,
+.help-shell-content .hc-tiles a:active,
+.help-shell-content .hc-cl-card:active,
+.help-shell-content [class*='hc-'][class*='card']:hover {
+  transform: none !important;
+  scale: none !important;
+  box-shadow: none !important;
+  border-color: #1515151a !important;
+  background: #ededed !important;
+  background-color: #ededed !important;
+}
+
+.dark .help-shell-content .hc-card:hover,
+.dark .help-shell-content .hc-ucard:hover,
+.dark .help-shell-content .hc-ucard:hover > .hc-card,
+.dark .help-shell-content .hc-hub-card:hover,
+.dark .help-shell-content .hc-cl-card:hover,
+.dark .help-shell-content .hc-tiles a:hover,
+.dark .help-shell-content .hc-topics a:hover,
+.dark .help-shell-content .hc-card:active,
+.dark .help-shell-content .hc-hub-card:active,
+.dark .help-shell-content .hc-tiles a:active,
+.dark .help-shell-content .hc-cl-card:active,
+.dark .help-shell-content [class*='hc-'][class*='card']:hover {
+  border-color: #edf0f51a !important;
+  background: #171717 !important;
+  background-color: #171717 !important;
+}
+
+.help-shell-content .hc-card:hover .hc-card__icon,
+.help-shell-content .hc-hub-card:hover .hc-hub-card__icon {
+  transform: none !important;
+  filter: none !important;
+}
+
+.help-shell-content .hc-search:focus-within,
+.help-shell-content .hc-hub-hero .hc-search:focus-within {
+  box-shadow: none !important;
+  border-color: #615cce !important;
 }
 
 .help-shell-content .hc-search input,
@@ -85,6 +241,7 @@
 
 .help-shell-content .hc-ucard__title,
 .help-shell-content .hc-card__title,
+.help-shell-content .hc-card h2,
 .help-shell-content .hc-list__title,
 .help-shell-content .hc-section > h2,
 .help-shell-content .hc-hero h1,
@@ -95,6 +252,7 @@
 
 .dark .help-shell-content .hc-ucard__title,
 .dark .help-shell-content .hc-card__title,
+.dark .help-shell-content .hc-card h2,
 .dark .help-shell-content .hc-list__title,
 .dark .help-shell-content .hc-section > h2,
 .dark .help-shell-content .hc-hero h1,
@@ -104,12 +262,14 @@
 
 .help-shell-content .hc-ucard__meta,
 .help-shell-content .hc-card__meta,
+.help-shell-content .hc-card__count,
 .help-shell-content .hc-muted {
   color: #808080 !important;
 }
 
 .dark .help-shell-content .hc-ucard__meta,
 .dark .help-shell-content .hc-card__meta,
+.dark .help-shell-content .hc-card__count,
 .dark .help-shell-content .hc-muted {
   color: #a3a3a3 !important;
 }
@@ -126,8 +286,21 @@
   background: #615cce !important;
   color: #ffffff !important;
   border-color: #615cce !important;
+  box-shadow: none !important;
 }
 
 .help-shell-content .hc-header {
   display: none !important;
+}
+
+.help-shell-content .hc-hero,
+.help-shell-content .hc-hero--brand {
+  box-shadow: none !important;
+  border-color: #1515151a !important;
+  background: transparent !important;
+}
+
+.dark .help-shell-content .hc-hero,
+.dark .help-shell-content .hc-hero--brand {
+  border-color: #edf0f51a !important;
 }

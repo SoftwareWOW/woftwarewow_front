@@ -69,6 +69,64 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
         />
       ) : null}
 
+      {/* After HelpWell CSS so body-colored cards + borders win the cascade. */}
+      <style
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{
+          __html: `
+.help-shell-content .hc-search,
+.help-shell-content .hc-card,
+.help-shell-content .hc-ucard,
+.help-shell-content .hc-ucard > .hc-card,
+.help-shell-content .hc-hub-card,
+.help-shell-content .hc-cl-card,
+.help-shell-content .hc-tiles a,
+.help-shell-content .hc-ucard[data-tint],
+.help-shell-content .hc-ucard[data-tint='peach'],
+.help-shell-content .hc-ucard[data-tint='butter'],
+.help-shell-content .hc-ucard[data-tint='mint'] {
+  background: #ededed !important;
+  background-color: #ededed !important;
+  border: 1px solid #1515151a !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.help-shell-content .hc-ucard { padding: 0 !important; }
+.help-shell-content .hc-ucard > .hc-card { margin: 0 !important; }
+.dark .help-shell-content .hc-search,
+.dark .help-shell-content .hc-card,
+.dark .help-shell-content .hc-ucard,
+.dark .help-shell-content .hc-ucard > .hc-card,
+.dark .help-shell-content .hc-hub-card,
+.dark .help-shell-content .hc-cl-card,
+.dark .help-shell-content .hc-tiles a,
+.dark .help-shell-content .hc-ucard[data-tint] {
+  background: #171717 !important;
+  background-color: #171717 !important;
+  border-color: #edf0f51a !important;
+}
+.help-shell-content .hc-card:hover,
+.help-shell-content .hc-ucard:hover,
+.help-shell-content .hc-ucard:hover > .hc-card,
+.help-shell-content .hc-hub-card:hover {
+  background: #ededed !important;
+  background-color: #ededed !important;
+  border-color: #1515151a !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.dark .help-shell-content .hc-card:hover,
+.dark .help-shell-content .hc-ucard:hover,
+.dark .help-shell-content .hc-ucard:hover > .hc-card,
+.dark .help-shell-content .hc-hub-card:hover {
+  background: #171717 !important;
+  background-color: #171717 !important;
+  border-color: #edf0f51a !important;
+}
+`,
+        }}
+      />
+
       <HelpSupportNavbar
         homeHref="/help"
         homeLabel={dictionary.helpSupportChrome.home}

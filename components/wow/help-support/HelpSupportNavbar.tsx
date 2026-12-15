@@ -12,6 +12,7 @@ import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import { useContactDialogOptional } from '@/components/wow/shared/ContactDialogProvider'
 import type { Dictionary } from '@/i18n/types'
 import { cn } from '@/utils/cn'
+import { motion } from 'framer-motion'
 import { ArrowUpRight, House, Menu, Moon, Sun, X } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import { useTheme } from 'next-themes'
@@ -55,7 +56,9 @@ export function HelpSupportNavbar({
   const [languageOpen, setLanguageOpen] = useState(false)
   const [mobileLinksOpen, setMobileLinksOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [navbarHidden, setNavbarHidden] = useState(false)
   const actionMenuRef = useRef<HTMLDivElement>(null)
+  const lastScrollYRef = useRef(0)
   const mobileMenuId = useId()
   const contactDialog = useContactDialogOptional()
   const locale = useLocale()
@@ -84,6 +87,39 @@ export function HelpSupportNavbar({
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY
+
+    const handleScroll = () => {
+      if (actionMenuOpen || mobileLinksOpen || languageOpen) return
+
+      const currentScrollY = window.scrollY
+      const scrollingDown = currentScrollY > lastScrollYRef.current
+      const scrollingUp = currentScrollY < lastScrollYRef.current
+      const docHeight = document.documentElement.scrollHeight
+      const nearBottom = currentScrollY + window.innerHeight >= docHeight - 120
+
+      if (nearBottom) {
+        setNavbarHidden(true)
+      } else if (currentScrollY < 80) {
+        setNavbarHidden(false)
+      } else if (scrollingDown) {
+        setNavbarHidden(true)
+      } else if (scrollingUp) {
+        setNavbarHidden(false)
+      }
+
+      lastScrollYRef.current = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [actionMenuOpen, languageOpen, mobileLinksOpen])
+
+  useEffect(() => {
+    if (actionMenuOpen || mobileLinksOpen || languageOpen) setNavbarHidden(false)
+  }, [actionMenuOpen, languageOpen, mobileLinksOpen])
 
   const openActionMenuOnDesktop = () => {
     if (window.innerWidth >= 768) {
@@ -136,7 +172,17 @@ export function HelpSupportNavbar({
 
   return (
     <>
-      <header className="sticky top-0 z-[1000] w-full max-w-full overflow-x-clip px-[15px] pt-2 md:px-4 lg:px-8">
+      <motion.header
+        className="fixed inset-x-0 top-0 z-[1000] w-full max-w-full overflow-x-clip px-[15px] pt-2 md:px-4 lg:px-8"
+        initial={false}
+        animate={{
+          y: navbarHidden && !actionMenuOpen ? '-120%' : '0%',
+        }}
+        transition={{
+          duration: 0.32,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+      >
         <div className="mx-auto w-full max-w-[1370px] min-w-0">
           <nav
             className="relative flex w-full min-w-0 flex-wrap items-center justify-between gap-2 rounded-radius-sm bg-white p-[10px] dark:bg-[#1F1F1F]"
@@ -279,7 +325,13 @@ export function HelpSupportNavbar({
             </ul>
           </nav>
         </div>
-      </header>
+      </motion.header>
+
+      {/* Reserve space for fixed header (matches Superagency chrome rhythm). */}
+      <div
+        className="h-[72px] w-full shrink-0 md:h-[80px] lg:h-[90px] xl:h-[104px]"
+        aria-hidden
+      />
 
       <HelpSupportLanguageSwitcher
         open={languageOpen}

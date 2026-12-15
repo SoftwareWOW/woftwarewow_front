@@ -30,9 +30,7 @@ export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
         return false
       }
 
-      const scroller = footerScroller(footer)
-      const maxScroll = footerScrollMax(scroller)
-      if (maxScroll <= 1 || delta === 0) return false
+      if (delta === 0) return false
 
       const lenisInstance = lenis
       const atPageBottom =
@@ -41,6 +39,26 @@ export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
           : window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 4
       const rect = footer.getBoundingClientRect()
       const footerFillsView = rect.top < 80 && rect.bottom > window.innerHeight - 8
+
+      const scrollPageBy = (amount: number) => {
+        if (lenisInstance) {
+          lenisInstance.scrollTo(lenisInstance.scroll + amount)
+        } else {
+          window.scrollBy(0, amount)
+        }
+      }
+
+      const scroller = footerScroller(footer)
+      const maxScroll = footerScrollMax(scroller)
+
+      // Footer has no overflow: still release scroll-up to the page when footer is open.
+      if (maxScroll <= 1) {
+        if (delta < 0 && (atPageBottom || footerFillsView) && (pointerInFooter || footerFillsView)) {
+          scrollPageBy(delta)
+          return true
+        }
+        return false
+      }
 
       // Mid-page: scroll the body. Footer content scrolls once it fills the view or the page is at the bottom.
       if (!atPageBottom && !footerFillsView && scroller.scrollTop <= 0) return false
@@ -60,8 +78,9 @@ export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
         return true
       }
 
-      if (delta < 0 && atFooterTop && atPageBottom && lenisInstance) {
-        lenisInstance.scrollTo(lenisInstance.scroll + delta)
+      // Hand page scroll back when the footer is at its top (works with or without Lenis).
+      if (delta < 0 && atFooterTop && (atPageBottom || footerFillsView)) {
+        scrollPageBy(delta)
         return true
       }
 

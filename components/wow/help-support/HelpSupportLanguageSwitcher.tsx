@@ -52,7 +52,7 @@ export function HelpSupportLanguageSwitcher({
       <Dialog.Root open={open} onOpenChange={onOpenChange}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[1100] bg-black/50 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[1101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-radius-sm bg-white p-6 shadow-nav outline-none dark:bg-dark-200 dark:shadow-none">
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[1101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-radius-sm border border-[#1515151A] bg-[#EDF0F5] p-6 outline-none dark:border-[#EDF0F51A] dark:bg-[#151515]">
             <VisuallyHidden>
               <Dialog.Title>{dictionary.title}</Dialog.Title>
               <Dialog.Description>{dictionary.description}</Dialog.Description>
@@ -105,7 +105,7 @@ export function HelpSupportLanguageSwitcher({
                     className={`flex w-full items-center justify-between gap-3 rounded-radius-sm border px-4 py-3 text-left transition ${
                       isSelected
                         ? 'border-primary bg-primary/5 dark:bg-primary/10'
-                        : 'border-secondary/10 hover:border-primary/30 hover:bg-black/[0.02] dark:border-dark dark:hover:bg-white/[0.03]'
+                        : 'border-[#1515151A] hover:bg-black/[0.02] dark:border-[#EDF0F51A] dark:hover:bg-white/[0.03]'
                     } ${isPending ? 'cursor-wait opacity-80' : ''}`}
                   >
                     <div className="min-w-0">

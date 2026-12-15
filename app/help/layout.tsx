@@ -1,4 +1,6 @@
 import { HelpSupportProviders } from '@/components/wow/help-support/HelpSupportProviders'
+import { stickyFooterMainClass } from '@/components/wow/footer-layout'
+import WowFooter from '@/components/wow/WowFooter'
 import { getDictionary } from '@/i18n/dictionary'
 import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
 import { outfit, seasons } from '@/utils/fonts'
@@ -18,8 +20,14 @@ export default async function HelpLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={`${outfit.variable} ${seasons.variable} antialiased help-shell`}>
-        <HelpSupportProviders locale={locale} messages={dictionary as unknown as import('next-intl').AbstractIntlMessages}>
-          {children}
+        <HelpSupportProviders
+          locale={locale}
+          messages={dictionary as unknown as import('next-intl').AbstractIntlMessages}
+        >
+          <div className="wow-brand-surface">
+            <div className={stickyFooterMainClass}>{children}</div>
+            <WowFooter footer={dictionary.footer} />
+          </div>
         </HelpSupportProviders>
       </body>
     </html>
