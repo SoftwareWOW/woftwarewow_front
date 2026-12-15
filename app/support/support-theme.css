@@ -558,43 +558,73 @@ html.dark body.support-shell {
 
 .support-thread__header {
   flex: 0 0 auto;
-  display: grid;
-  gap: 0.5rem;
-  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  padding: 0.55rem 1.15rem;
   border-bottom: 1px solid var(--support-border);
+  min-height: 0;
 }
 
-.support-thread__header .support-btn-ghost {
-  margin-top: 0;
-  padding: 0.25rem 0;
-  width: fit-content;
+.support-thread__back {
+  margin: 0;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--support-primary);
+  font: inherit;
+  font-weight: 300;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: opacity 0.15s ease;
+}
+
+.support-thread__back:hover {
+  opacity: 0.8;
+}
+
+.support-thread__sep {
+  color: var(--support-muted);
+  opacity: 0.55;
+  flex: 0 0 auto;
+  user-select: none;
 }
 
 .support-thread__title {
   margin: 0;
-  font-size: 1.125rem;
+  flex: 1 1 10rem;
+  min-width: 0;
+  font-size: 1rem;
   color: var(--support-ink);
   line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.support-thread__sub {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
+.support-thread__ref {
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
   color: var(--support-muted);
-  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.support-thread__header .support-status {
+  flex: 0 0 auto;
 }
 
 .support-thread__scroll {
   flex: 1 1 auto;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding: 1.25rem;
+  padding: 1rem 1.25rem;
 }
 
 .support-bubble {
@@ -633,25 +663,75 @@ html.dark body.support-shell {
   font-size: 0.95rem;
 }
 
-.support-thread__composer {
+.support-thread__footer {
   flex: 0 0 auto;
-  display: grid;
-  gap: 0.5rem;
-  padding: 0.85rem 1.25rem 1.15rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0.55rem 1.15rem 0.75rem;
   border-top: 1px solid var(--support-border);
   background: var(--support-surface);
 }
 
+.support-thread__reply-open {
+  margin: 0;
+  padding: 0.55rem 1.15rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--support-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 300;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.support-thread__reply-open:hover {
+  background: var(--support-primary-hover);
+}
+
+.support-thread__composer {
+  width: 100%;
+  display: grid;
+  gap: 0.45rem;
+  animation: support-composer-in 0.2s ease;
+}
+
+@keyframes support-composer-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .support-thread__reply {
-  min-height: 4.5rem;
+  min-height: 4rem;
+  max-height: 7.5rem;
   resize: vertical;
   line-height: 1.5;
+}
+
+.support-thread__composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
 }
 
 .support-thread__composer .support-auth__submit {
   margin-top: 0;
   width: fit-content;
-  justify-self: end;
+  padding: 0.65rem 1.1rem;
+}
+
+.support-thread__reply-close {
+  margin-top: 0;
+  padding: 0.35rem 0.25rem;
 }
 
 @media (min-width: 768px) {
@@ -684,12 +764,42 @@ html.dark body.support-shell {
     padding-right: 1rem;
   }
 
-  .support-thread__composer {
-    padding: 0.75rem 1rem 1rem;
+  .support-thread__header {
+    padding: 0.5rem 1rem;
   }
 
-  .support-thread__composer .support-auth__submit {
+  .support-thread__sep {
+    display: none;
+  }
+
+  .support-thread__title {
+    flex: 1 1 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    order: 2;
+  }
+
+  .support-thread__back {
+    order: 1;
+  }
+
+  .support-thread__ref,
+  .support-thread__header .support-status {
+    order: 3;
+  }
+
+  .support-thread__footer {
+    padding: 0.5rem 1rem 0.75rem;
+  }
+
+  .support-thread__composer-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .support-thread__composer .support-auth__submit,
+  .support-thread__reply-open {
     width: 100%;
-    justify-self: stretch;
   }
 }

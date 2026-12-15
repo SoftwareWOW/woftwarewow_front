@@ -64,10 +64,34 @@ export function SupportPortal() {
   const [detail, setDetail] = useState<TicketDetail | null>(null)
   const [detailLoading, setDetailLoading] = useState(false)
   const [reply, setReply] = useState('')
+  const [replyOpen, setReplyOpen] = useState(false)
   const [replyBusy, setReplyBusy] = useState(false)
   const [replyError, setReplyError] = useState<string | null>(null)
   const threadEndRef = useRef<HTMLDivElement>(null)
+  const threadScrollRef = useRef<HTMLDivElement>(null)
+  const replyTextareaRef = useRef<HTMLTextAreaElement>(null)
+  const stickToBottomRef = useRef(true)
   const formId = useId()
+
+  const scrollToLatest = useCallback((behavior: ScrollBehavior = 'smooth') => {
+    const scroller = threadScrollRef.current
+    const end = threadEndRef.current
+    if (scroller) {
+      if (behavior === 'auto') {
+        scroller.scrollTop = scroller.scrollHeight
+        return
+      }
+      end?.scrollIntoView({ behavior, block: 'end' })
+      return
+    }
+    end?.scrollIntoView({ behavior, block: 'end' })
+  }, [])
+
+  const onThreadScroll = useCallback(() => {
+    const el = threadScrollRef.current
+    if (!el) return
+    stickToBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 96
+  }, [])
 
   const refreshMe = useCallback(async () => {
     const response = await fetch('/api/support-auth/me', { cache: 'no-store' })
@@ -109,8 +133,16 @@ export function SupportPortal() {
   }, [customer, tab, activeId, loadTickets])
 
   useEffect(() => {
-    threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [detail?.messages.length])
+    if (!activeId || detailLoading || !detail) return
+    if (!stickToBottomRef.current) return
+    scrollToLatest(detail.messages.length <= 1 ? 'auto' : 'smooth')
+  }, [activeId, detailLoading, detail?.messages.length, scrollToLatest])
+
+  useEffect(() => {
+    if (!replyOpen) return
+    const id = window.requestAnimationFrame(() => replyTextareaRef.current?.focus())
+    return () => window.cancelAnimationFrame(id)
+  }, [replyOpen])
 
   async function requestCode(event: FormEvent) {
     event.preventDefault()
@@ -224,7 +256,9 @@ export function SupportPortal() {
     setDetail(null)
     setDetailLoading(true)
     setReply('')
+    setReplyOpen(false)
     setReplyError(null)
+    stickToBottomRef.current = true
     try {
       const response = await fetch(`/api/support-tickets/${encodeURIComponent(id)}`, {
         cache: 'no-store',
@@ -269,11 +303,14 @@ export function SupportPortal() {
         setReplyError(data.error || 'Could not send reply.')
         return
       }
+      stickToBottomRef.current = true
       setDetail((prev) =>
         prev ? { ...prev, messages: [...prev.messages, data.message!], unread: false } : prev,
       )
       setReply('')
+      setReplyOpen(false)
       void loadTickets()
+      requestAnimationFrame(() => scrollToLatest('smooth'))
     } catch {
       setReplyError('Network error. Please try again.')
     } finally {
@@ -528,29 +565,43 @@ export function SupportPortal() {
                 <div className="support-thread__header">
                   <button
                     type="button"
-                    className="support-btn-ghost"
+                    className="support-thread__back"
                     onClick={() => {
                       setActiveId(null)
                       setDetail(null)
+                      setReplyOpen(false)
                       void loadTickets()
                     }}
                   >
                     ← My Tickets
                   </button>
                   {detail ? (
-                    <div className="support-thread__meta">
-                      <h2 className="support-thread__title">{detail.subject}</h2>
-                      <p className="support-thread__sub">
-                        <span>{detail.reference}</span>
-                        <span className={`support-status support-status--${detail.status}`}>
-                          {detail.statusLabel}
-                        </span>
-                      </p>
-                    </div>
+                    <>
+                      <span className="support-thread__sep" aria-hidden="true">
+                        |
+                      </span>
+                      <h2 className="support-thread__title" title={detail.subject}>
+                        {detail.subject}
+                      </h2>
+                      <span className="support-thread__sep" aria-hidden="true">
+                        |
+                      </span>
+                      <span className="support-thread__ref">{detail.reference}</span>
+                      <span className="support-thread__sep" aria-hidden="true">
+                        |
+                      </span>
+                      <span className={`support-status support-status--${detail.status}`}>
+                        {detail.statusLabel}
+                      </span>
+                    </>
                   ) : null}
                 </div>
 
-                <div className="support-thread__scroll">
+                <div
+                  className="support-thread__scroll"
+                  ref={threadScrollRef}
+                  onScroll={onThreadScroll}
+                >
                   {detailLoading ? <p className="support-auth__status">Loading conversation…</p> : null}
                   {detail?.messages.map((m) => (
                     <article
@@ -570,29 +621,58 @@ export function SupportPortal() {
                   <div ref={threadEndRef} />
                 </div>
 
-                <form className="support-thread__composer" onSubmit={sendReply}>
-                  {replyError ? (
-                    <p className="support-auth__error" role="alert">
-                      {replyError}
-                    </p>
-                  ) : null}
-                  <textarea
-                    className="support-auth__input support-thread__reply"
-                    value={reply}
-                    onChange={(e) => setReply(e.target.value)}
-                    rows={3}
-                    maxLength={8000}
-                    placeholder="Write a reply…"
-                    aria-label="Reply message"
-                  />
-                  <button
-                    className="support-auth__submit"
-                    type="submit"
-                    disabled={replyBusy || !reply.trim()}
-                  >
-                    {replyBusy ? 'Sending…' : 'Send Reply'}
-                  </button>
-                </form>
+                <div className="support-thread__footer">
+                  {!replyOpen ? (
+                    <button
+                      type="button"
+                      className="support-thread__reply-open"
+                      onClick={() => {
+                        setReplyError(null)
+                        setReplyOpen(true)
+                      }}
+                    >
+                      Reply
+                    </button>
+                  ) : (
+                    <form className="support-thread__composer" onSubmit={sendReply}>
+                      {replyError ? (
+                        <p className="support-auth__error" role="alert">
+                          {replyError}
+                        </p>
+                      ) : null}
+                      <textarea
+                        ref={replyTextareaRef}
+                        className="support-auth__input support-thread__reply"
+                        value={reply}
+                        onChange={(e) => setReply(e.target.value)}
+                        rows={3}
+                        maxLength={8000}
+                        placeholder="Write a reply…"
+                        aria-label="Reply message"
+                      />
+                      <div className="support-thread__composer-actions">
+                        <button
+                          type="button"
+                          className="support-btn-ghost support-thread__reply-close"
+                          onClick={() => {
+                            setReplyOpen(false)
+                            setReplyError(null)
+                          }}
+                          disabled={replyBusy}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          className="support-auth__submit"
+                          type="submit"
+                          disabled={replyBusy || !reply.trim()}
+                        >
+                          {replyBusy ? 'Sending…' : 'Send Reply'}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
               </div>
             ) : (
               <div className="support-ticket-list">
