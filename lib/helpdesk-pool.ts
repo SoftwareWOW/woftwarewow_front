@@ -14,21 +14,36 @@ export function isPostgresUrl(url: string): boolean {
   return /^postgres(ql)?:\/\//i.test(url)
 }
 
+/** Neon + node-pg: `channel_binding=require` often causes connection timeouts. */
+export function normalizePostgresUrl(raw: string): string {
+  try {
+    const url = new URL(raw)
+    url.searchParams.delete('channel_binding')
+    if (!url.searchParams.has('sslmode') && (raw.includes('neon.tech') || raw.includes('sslmode'))) {
+      url.searchParams.set('sslmode', 'require')
+    }
+    return url.toString()
+  } catch {
+    return raw.replace(/([?&])channel_binding=require&?/i, '$1').replace(/[?&]$/, '')
+  }
+}
+
 /** Shared pool for Better Helpdesk + support auth tables (wow_support_auth). */
 export function getHelpdeskPool(): pg.Pool {
-  const url = helpdeskDatabaseUrl()
-  if (!isPostgresUrl(url)) {
+  const rawUrl = helpdeskDatabaseUrl()
+  if (!isPostgresUrl(rawUrl)) {
     throw new Error(
       'Support authentication requires HELPDESK_DATABASE_URL to be a postgres:// connection string.',
     )
   }
+  const url = normalizePostgresUrl(rawUrl)
 
   if (!cache.helpdeskPool) {
     cache.helpdeskPool = new pg.Pool({
       connectionString: url,
       max: 5,
       idleTimeoutMillis: 10_000,
-      connectionTimeoutMillis: 15_000,
+      connectionTimeoutMillis: 30_000,
       ssl:
         url.includes('sslmode=require') || url.includes('neon.tech')
           ? { rejectUnauthorized: false }

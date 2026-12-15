@@ -123,10 +123,7 @@ async function start(): Promise<HelpdeskInstance> {
         receipt: true,
         allowedOrigins: allowedOrigins(),
         title: { en: 'Support', fr: 'Assistance' },
-        replyPromise: {
-          en: 'We usually reply within one business day.',
-          fr: 'Nous répondons généralement en un jour ouvrable.',
-        },
+        // Customer portal uses a custom UI; keep the inbox minimal (no qualify/priorities).
       },
     },
     identify,

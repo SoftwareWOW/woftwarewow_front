@@ -11,10 +11,19 @@
   --support-primary-hover: #524dc0;
   --support-surface: #ffffff;
   --support-border: #1515151a;
+  /* ~90% viewport, capped so navbar + title still fit without page scroll */
+  --support-portal-height: min(90dvh, calc(100dvh - 9.5rem));
+  --support-scrollbar-size: 5px;
+  --support-scrollbar-thumb: color-mix(in srgb, var(--support-primary) 45%, transparent);
+  --support-scrollbar-thumb-hover: color-mix(in srgb, var(--support-primary) 70%, transparent);
   --helpdesk-accent: #615cce;
-  --helpdesk-page-height: min(72vh, 720px);
-  --helpdesk-panel-border: 1px solid var(--support-border);
   --helpdesk-font: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
+}
+
+@supports not (height: 90dvh) {
+  :root {
+    --support-portal-height: min(90vh, calc(100vh - 9.5rem));
+  }
 }
 
 html,
@@ -34,15 +43,19 @@ html.dark body.support-shell {
   --support-muted: #a3a3a3;
   --support-surface: #1f1f1f;
   --support-border: #edf0f51a;
+  --support-scrollbar-thumb: color-mix(in srgb, var(--support-primary) 55%, transparent);
+  --support-scrollbar-thumb-hover: color-mix(in srgb, var(--support-primary) 80%, transparent);
 }
 
 .support-page {
   width: 100%;
   margin: 0;
-  padding: 0 0 3rem;
-  display: grid;
-  gap: 1.5rem;
+  padding: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   font-weight: 300;
+  overflow-x: hidden;
 }
 
 .support-page :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, textarea, label, small, strong, b, em, div) {
@@ -50,17 +63,21 @@ html.dark body.support-shell {
 }
 
 .support-page__body {
-  width: min(1370px, calc(100% - 30px));
+  width: min(1100px, calc(100% - 30px));
   margin: 0 auto;
-  display: grid;
-  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .support-page__header {
   display: grid;
-  gap: 0.75rem;
-  padding: 0.5rem 0 0.25rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0 0;
+  flex: 0 0 auto;
 }
 
 .support-page__brand {
@@ -85,93 +102,75 @@ html.dark body.support-shell {
 .support-page__title {
   margin: 0;
   color: var(--support-ink);
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
-.support-page__lede {
-  margin: 0;
-  max-width: 40rem;
-  color: var(--support-muted);
-  font-size: 1rem;
-  font-weight: 300;
-  line-height: 1.55;
+/* Narrow scrollbars — Support portal only */
+.support-portal .support-thread__scroll,
+.support-portal .support-ticket-list,
+.support-portal .support-create,
+.support-shell-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--support-scrollbar-thumb) transparent;
 }
 
-.support-page__panel {
-  overflow: hidden;
-  border: 1px solid var(--support-border);
-  border-radius: var(--radius-md);
-  background: var(--support-surface);
+.support-portal .support-thread__scroll::-webkit-scrollbar,
+.support-portal .support-ticket-list::-webkit-scrollbar,
+.support-portal .support-create::-webkit-scrollbar,
+.support-shell-panel::-webkit-scrollbar {
+  width: var(--support-scrollbar-size);
+  height: var(--support-scrollbar-size);
 }
 
-.support-page__panel helpdesk-conversations {
-  display: block;
-  width: 100%;
-  min-height: var(--helpdesk-page-height);
+.support-portal .support-thread__scroll::-webkit-scrollbar-track,
+.support-portal .support-ticket-list::-webkit-scrollbar-track,
+.support-portal .support-create::-webkit-scrollbar-track,
+.support-shell-panel::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.support-page__footnote {
-  margin: 0;
-  color: var(--support-muted);
-  font-size: 0.875rem;
-  font-weight: 300;
-  line-height: 1.5;
+.support-portal .support-thread__scroll::-webkit-scrollbar-thumb,
+.support-portal .support-ticket-list::-webkit-scrollbar-thumb,
+.support-portal .support-create::-webkit-scrollbar-thumb,
+.support-shell-panel::-webkit-scrollbar-thumb {
+  background: var(--support-scrollbar-thumb);
+  border-radius: 999px;
 }
 
-.support-page__footnote a {
-  color: var(--support-primary);
-  text-decoration: none;
+.support-portal .support-thread__scroll::-webkit-scrollbar-thumb:hover,
+.support-portal .support-ticket-list::-webkit-scrollbar-thumb:hover,
+.support-portal .support-create::-webkit-scrollbar-thumb:hover,
+.support-shell-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--support-scrollbar-thumb-hover);
 }
 
-.support-page__footnote a:hover {
-  text-decoration: underline;
-}
-
-@media (min-width: 768px) {
-  .support-page__body {
-    width: min(1370px, calc(100% - 2rem));
-  }
-}
-
-@media (min-width: 1024px) {
-  .support-page__body {
-    width: min(1370px, calc(100% - 4rem));
-  }
-}
-
-@media (max-width: 767px) {
-  :root {
-    --helpdesk-page-height: min(78vh, 640px);
-  }
-}
-
-/* Passwordless auth + signed-in portal (scoped) */
-.support-auth,
-.support-portal {
+/* Auth panel (pre-login) */
+.support-shell-panel,
+.support-auth {
   display: grid;
   gap: 1rem;
-  padding: 1.25rem;
+  padding: 1.5rem;
   border: 1px solid var(--support-border);
   border-radius: var(--radius-md);
   background: var(--support-surface);
+  max-width: 28rem;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
-.support-auth__title,
-.support-portal__hint {
+.support-auth__title {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 300;
   color: var(--support-ink);
 }
 
-.support-auth__lede,
 .support-auth__hint,
-.support-auth__help,
-.support-auth__status,
-.support-portal__identity {
+.support-auth__status {
   margin: 0;
   color: var(--support-muted);
   font-size: 0.9375rem;
@@ -207,6 +206,18 @@ html.dark body.support-shell {
   color: var(--support-ink);
   font: inherit;
   font-weight: 300;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.support-auth__input:focus {
+  outline: none;
+  border-color: var(--support-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--support-primary) 25%, transparent);
+}
+
+.support-auth__input[readonly] {
+  opacity: 0.85;
+  cursor: default;
 }
 
 .support-auth__input--code {
@@ -224,6 +235,11 @@ html.dark body.support-shell {
   font: inherit;
   font-weight: 300;
   cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.support-auth__submit:hover:not(:disabled) {
+  background: var(--support-primary-hover);
 }
 
 .support-auth__submit:disabled {
@@ -232,7 +248,8 @@ html.dark body.support-shell {
 }
 
 .support-auth__linkish,
-.support-portal__signout {
+.support-portal__signout,
+.support-btn-ghost {
   margin-top: 0.35rem;
   padding: 0.5rem 0;
   border: 0;
@@ -242,6 +259,31 @@ html.dark body.support-shell {
   font-weight: 300;
   text-align: left;
   cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.support-auth__linkish:hover,
+.support-portal__signout:hover,
+.support-btn-ghost:hover {
+  opacity: 0.8;
+}
+
+.support-btn-secondary {
+  margin-top: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--support-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--support-ink);
+  font: inherit;
+  font-weight: 300;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.support-btn-secondary:hover {
+  border-color: var(--support-primary);
+  background: color-mix(in srgb, var(--support-primary) 8%, transparent);
 }
 
 .support-auth__message {
@@ -256,15 +298,398 @@ html.dark body.support-shell {
   font-size: 0.875rem;
 }
 
-.support-portal__bar {
+/* Authenticated portal — ~90% viewport */
+.support-portal {
+  display: flex;
+  flex-direction: column;
+  height: var(--support-portal-height);
+  max-height: var(--support-portal-height);
+  min-height: 28rem;
+  border: 1px solid var(--support-border);
+  border-radius: var(--radius-md);
+  background: var(--support-surface);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.support-portal__top {
+  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--support-border);
+}
+
+.support-portal__tabs {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.support-portal__tab {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--support-muted);
+  font: inherit;
+  font-weight: 300;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.support-portal__tab:hover {
+  color: var(--support-ink);
+  background: color-mix(in srgb, var(--support-primary) 8%, transparent);
+}
+
+.support-portal__tab.is-active {
+  color: #fff;
+  background: var(--support-primary);
+}
+
+.support-portal__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
 }
 
-.support-portal .support-page__panel {
+.support-portal__identity {
   margin: 0;
+  color: var(--support-muted);
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.4;
 }
 
+.support-portal__signout {
+  margin-top: 0;
+  padding: 0.35rem 0;
+  white-space: nowrap;
+}
+
+.support-portal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.support-create,
+.support-tickets {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.support-create {
+  overflow-y: auto;
+  padding: 1.5rem 1.25rem;
+}
+
+.support-create__form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.support-create__textarea {
+  min-height: 12rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.support-confirm {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.support-confirm__title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--support-ink);
+}
+
+.support-confirm__ref {
+  margin: 0;
+  color: var(--support-muted);
+  font-size: 1rem;
+}
+
+.support-confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.support-confirm__actions .support-auth__submit,
+.support-confirm__actions .support-btn-secondary,
+.support-confirm__actions .support-btn-ghost {
+  margin-top: 0;
+}
+
+/* My Tickets list */
+.support-ticket-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.support-ticket-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.support-ticket-card {
+  width: 100%;
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--support-border);
+  border-radius: var(--radius-md);
+  background: var(--support-bg);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.support-ticket-card:hover,
+.support-ticket-card:focus-visible {
+  border-color: var(--support-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--support-primary) 18%, transparent);
+  outline: none;
+}
+
+.support-ticket-card__ref {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--support-muted);
+}
+
+.support-ticket-card__subject {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 1.05rem;
+  color: var(--support-ink);
+}
+
+.support-ticket-card__unread {
+  display: inline-flex;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--support-primary);
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.support-ticket-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--support-muted);
+}
+
+.support-status {
+  display: inline-flex;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--support-muted) 18%, transparent);
+  color: var(--support-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.support-status--open {
+  background: color-mix(in srgb, #12b76a 22%, transparent);
+}
+
+.support-status--pending {
+  background: color-mix(in srgb, #f79009 22%, transparent);
+}
+
+.support-status--resolved {
+  background: color-mix(in srgb, var(--support-muted) 22%, transparent);
+}
+
+.support-empty {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 2rem 0;
+  color: var(--support-muted);
+}
+
+/* Thread view */
+.support-thread {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.support-thread__header {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--support-border);
+}
+
+.support-thread__header .support-btn-ghost {
+  margin-top: 0;
+  padding: 0.25rem 0;
+  width: fit-content;
+}
+
+.support-thread__title {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--support-ink);
+  line-height: 1.3;
+}
+
+.support-thread__sub {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--support-muted);
+  font-size: 0.875rem;
+}
+
+.support-thread__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+}
+
+.support-bubble {
+  max-width: min(36rem, 92%);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--support-border);
+}
+
+.support-bubble--customer {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--support-primary) 12%, var(--support-surface));
+}
+
+.support-bubble--agent {
+  align-self: flex-start;
+  background: var(--support-bg);
+}
+
+.support-bubble__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--support-muted);
+}
+
+.support-bubble__body {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.55;
+  color: var(--support-ink);
+  font-size: 0.95rem;
+}
+
+.support-thread__composer {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem 1.15rem;
+  border-top: 1px solid var(--support-border);
+  background: var(--support-surface);
+}
+
+.support-thread__reply {
+  min-height: 4.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.support-thread__composer .support-auth__submit {
+  margin-top: 0;
+  width: fit-content;
+  justify-self: end;
+}
+
+@media (min-width: 768px) {
+  .support-page__body {
+    width: min(1100px, calc(100% - 2rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .support-page__body {
+    width: min(1100px, calc(100% - 4rem));
+  }
+}
+
+@media (max-width: 767px) {
+  .support-portal {
+    height: calc(var(--support-portal-height) - 0.5rem);
+    max-height: none;
+    min-height: 24rem;
+  }
+
+  .support-portal__top {
+    padding: 0.75rem 1rem;
+  }
+
+  .support-create,
+  .support-ticket-list,
+  .support-thread__scroll {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .support-thread__composer {
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .support-thread__composer .support-auth__submit {
+    width: 100%;
+    justify-self: stretch;
+  }
+}

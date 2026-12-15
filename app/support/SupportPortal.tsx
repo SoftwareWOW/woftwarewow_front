@@ -1,20 +1,46 @@
 'use client'
 
-import { HelpdeskConversations } from 'better-helpdesk/widget'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 type Customer = { id: string; email: string; name: string | null }
 
-type MeResponse = {
-  ok: boolean
-  customer: Customer | null
-  identityToken?: string
+type TicketSummary = {
+  id: string
+  reference: string
+  subject: string
+  status: string
+  statusLabel: string
+  createdAt: string
+  updatedAt: string
+  unread: boolean
+}
+
+type TicketMessage = {
+  id: string
+  body: string
+  createdAt: string
+  from: 'customer' | 'agent'
+  authorName: string | null
+}
+
+type TicketDetail = TicketSummary & { messages: TicketMessage[] }
+
+type Tab = 'create' | 'tickets'
+
+function formatDate(value: string) {
+  try {
+    return new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(new Date(value))
+  } catch {
+    return value
+  }
 }
 
 export function SupportPortal() {
   const [loading, setLoading] = useState(true)
   const [customer, setCustomer] = useState<Customer | null>(null)
-  const [identityToken, setIdentityToken] = useState<string | undefined>()
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
@@ -23,19 +49,70 @@ export function SupportPortal() {
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
+  const [tab, setTab] = useState<Tab>('create')
+  const [fullName, setFullName] = useState('')
+  const [subject, setSubject] = useState('')
+  const [ticketBody, setTicketBody] = useState('')
+  const [submitError, setSubmitError] = useState<string | null>(null)
+  const [confirmation, setConfirmation] = useState<{ reference: string } | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+
+  const [tickets, setTickets] = useState<TicketSummary[]>([])
+  const [ticketsLoading, setTicketsLoading] = useState(false)
+  const [ticketsError, setTicketsError] = useState<string | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const [detail, setDetail] = useState<TicketDetail | null>(null)
+  const [detailLoading, setDetailLoading] = useState(false)
+  const [reply, setReply] = useState('')
+  const [replyBusy, setReplyBusy] = useState(false)
+  const [replyError, setReplyError] = useState<string | null>(null)
+  const threadEndRef = useRef<HTMLDivElement>(null)
+  const formId = useId()
+
   const refreshMe = useCallback(async () => {
     const response = await fetch('/api/support-auth/me', { cache: 'no-store' })
-    const data = (await response.json()) as MeResponse
+    const data = (await response.json()) as { ok: boolean; customer: Customer | null }
     setCustomer(data.customer)
-    setIdentityToken(data.identityToken)
+    if (data.customer?.name) setFullName(data.customer.name)
     setLoading(false)
+  }, [])
+
+  const loadTickets = useCallback(async () => {
+    setTicketsLoading(true)
+    setTicketsError(null)
+    try {
+      const response = await fetch('/api/support-tickets', { cache: 'no-store' })
+      const data = (await response.json()) as {
+        ok: boolean
+        tickets?: TicketSummary[]
+        error?: string
+      }
+      if (!response.ok || !data.ok) {
+        setTicketsError(data.error || 'Could not load tickets.')
+        setTickets([])
+        return
+      }
+      setTickets(data.tickets ?? [])
+    } catch {
+      setTicketsError('Network error while loading tickets.')
+    } finally {
+      setTicketsLoading(false)
+    }
   }, [])
 
   useEffect(() => {
     void refreshMe()
   }, [refreshMe])
 
-  async function requestCode(event: React.FormEvent) {
+  useEffect(() => {
+    if (customer && tab === 'tickets' && !activeId) void loadTickets()
+  }, [customer, tab, activeId, loadTickets])
+
+  useEffect(() => {
+    threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [detail?.messages.length])
+
+  async function requestCode(event: FormEvent) {
     event.preventDefault()
     setBusy(true)
     setError(null)
@@ -60,7 +137,7 @@ export function SupportPortal() {
     }
   }
 
-  async function verifyCode(event: React.FormEvent) {
+  async function verifyCode(event: FormEvent) {
     event.preventDefault()
     setBusy(true)
     setError(null)
@@ -95,45 +172,146 @@ export function SupportPortal() {
     try {
       await fetch('/api/support-auth/logout', { method: 'POST' })
       setCustomer(null)
-      setIdentityToken(undefined)
+      setTickets([])
+      setDetail(null)
+      setActiveId(null)
+      setConfirmation(null)
+      setTab('create')
       setStep('email')
     } finally {
       setBusy(false)
     }
   }
 
+  async function submitTicket(event: FormEvent) {
+    event.preventDefault()
+    if (submitting) return
+    setSubmitting(true)
+    setSubmitError(null)
+    setConfirmation(null)
+    try {
+      const response = await fetch('/api/support-tickets', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName,
+          subject,
+          message: ticketBody,
+        }),
+      })
+      const data = (await response.json()) as {
+        ok: boolean
+        error?: string
+        ticket?: { id: string; reference: string }
+      }
+      if (!response.ok || !data.ok || !data.ticket) {
+        setSubmitError(data.error || 'Could not submit ticket.')
+        return
+      }
+      setConfirmation({ reference: data.ticket.reference })
+      setSubject('')
+      setTicketBody('')
+      void loadTickets()
+    } catch {
+      setSubmitError('Network error. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  async function openTicket(id: string) {
+    setActiveId(id)
+    setDetail(null)
+    setDetailLoading(true)
+    setReply('')
+    setReplyError(null)
+    try {
+      const response = await fetch(`/api/support-tickets/${encodeURIComponent(id)}`, {
+        cache: 'no-store',
+      })
+      const data = (await response.json()) as {
+        ok: boolean
+        ticket?: TicketDetail
+        error?: string
+      }
+      if (!response.ok || !data.ok || !data.ticket) {
+        setReplyError(data.error || 'Could not open ticket.')
+        return
+      }
+      setDetail(data.ticket)
+    } catch {
+      setReplyError('Network error while opening ticket.')
+    } finally {
+      setDetailLoading(false)
+    }
+  }
+
+  async function sendReply(event: FormEvent) {
+    event.preventDefault()
+    if (!activeId || replyBusy || !reply.trim()) return
+    setReplyBusy(true)
+    setReplyError(null)
+    try {
+      const response = await fetch(
+        `/api/support-tickets/${encodeURIComponent(activeId)}/messages`,
+        {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ body: reply }),
+        },
+      )
+      const data = (await response.json()) as {
+        ok: boolean
+        message?: TicketMessage
+        error?: string
+      }
+      if (!response.ok || !data.ok || !data.message) {
+        setReplyError(data.error || 'Could not send reply.')
+        return
+      }
+      setDetail((prev) =>
+        prev ? { ...prev, messages: [...prev.messages, data.message!], unread: false } : prev,
+      )
+      setReply('')
+      void loadTickets()
+    } catch {
+      setReplyError('Network error. Please try again.')
+    } finally {
+      setReplyBusy(false)
+    }
+  }
+
   if (loading) {
-    return <p className="support-auth__status">Checking your session…</p>
+    return (
+      <section className="support-shell-panel">
+        <p className="support-auth__status">Checking your session…</p>
+      </section>
+    )
   }
 
   if (!customer) {
     return (
-      <section className="support-auth" aria-label="Verify email">
-        <h2 className="support-auth__title">Verify your email to continue</h2>
-        <p className="support-auth__lede">
-          Enter your email to create a ticket or open previous conversations. We will send a 6-digit
-          code — no password required.
-        </p>
-
+      <section className="support-shell-panel support-auth" aria-label="Verify email">
+        <h2 className="support-auth__title">Verify your email</h2>
         {step === 'email' ? (
           <form className="support-auth__form" onSubmit={requestCode}>
-            <label className="support-auth__label" htmlFor="support-name">
-              Name <span className="support-auth__optional">(optional)</span>
+            <label className="support-auth__label" htmlFor={`${formId}-name`}>
+              Full name <span className="support-auth__optional">(optional)</span>
             </label>
             <input
-              id="support-name"
+              id={`${formId}-name`}
               className="support-auth__input"
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
               maxLength={120}
+              placeholder="Enter your full name"
             />
-
-            <label className="support-auth__label" htmlFor="support-email">
+            <label className="support-auth__label" htmlFor={`${formId}-email`}>
               Email
             </label>
             <input
-              id="support-email"
+              id={`${formId}-email`}
               className="support-auth__input"
               type="email"
               required
@@ -141,8 +319,8 @@ export function SupportPortal() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               inputMode="email"
+              placeholder="you@company.com"
             />
-
             <button className="support-auth__submit" type="submit" disabled={busy}>
               {busy ? 'Sending…' : 'Send verification code'}
             </button>
@@ -152,11 +330,11 @@ export function SupportPortal() {
             <p className="support-auth__hint">
               Code sent to <strong>{email}</strong>
             </p>
-            <label className="support-auth__label" htmlFor="support-code">
+            <label className="support-auth__label" htmlFor={`${formId}-code`}>
               6-digit code
             </label>
             <input
-              id="support-code"
+              id={`${formId}-code`}
               className="support-auth__input support-auth__input--code"
               inputMode="numeric"
               pattern="[0-9]{6}"
@@ -165,13 +343,12 @@ export function SupportPortal() {
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
               autoComplete="one-time-code"
-              aria-describedby="support-code-help"
             />
-            <p id="support-code-help" className="support-auth__help">
-              Expires in 5 minutes. Single use only.
-            </p>
-
-            <button className="support-auth__submit" type="submit" disabled={busy || code.length !== 6}>
+            <button
+              className="support-auth__submit"
+              type="submit"
+              disabled={busy || code.length !== 6}
+            >
               {busy ? 'Verifying…' : 'Verify and continue'}
             </button>
             <button
@@ -188,7 +365,6 @@ export function SupportPortal() {
             </button>
           </form>
         )}
-
         {message ? <p className="support-auth__message">{message}</p> : null}
         {error ? (
           <p className="support-auth__error" role="alert">
@@ -200,27 +376,271 @@ export function SupportPortal() {
   }
 
   return (
-    <section className="support-portal" aria-label="Your support tickets">
-      <div className="support-portal__bar">
-        <p className="support-portal__identity">
-          Signed in as <strong>{customer.email}</strong>
-        </p>
-        <button type="button" className="support-portal__signout" onClick={signOut} disabled={busy}>
-          Sign out
-        </button>
+    <section className="support-portal" aria-label="Support portal">
+      <div className="support-portal__top">
+        <div className="support-portal__tabs" role="tablist" aria-label="Support sections">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'create'}
+            className={`support-portal__tab${tab === 'create' ? ' is-active' : ''}`}
+            onClick={() => {
+              setTab('create')
+              setActiveId(null)
+              setDetail(null)
+            }}
+          >
+            Create a Ticket
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'tickets'}
+            className={`support-portal__tab${tab === 'tickets' ? ' is-active' : ''}`}
+            onClick={() => {
+              setTab('tickets')
+              setConfirmation(null)
+            }}
+          >
+            My Tickets
+          </button>
+        </div>
+        <div className="support-portal__bar">
+          <p className="support-portal__identity">{customer.email}</p>
+          <button type="button" className="support-portal__signout" onClick={signOut} disabled={busy}>
+            Sign out
+          </button>
+        </div>
       </div>
-      <p className="support-portal__hint">
-        Create a new ticket or open an existing conversation below. Messages are text-only — file
-        attachments are disabled.
-      </p>
-      <div className="support-page__panel">
-        <HelpdeskConversations
-          inbox="support"
-          locale="en"
-          api="/api/helpdesk"
-          theme="auto"
-          identityToken={identityToken}
-        />
+
+      <div className="support-portal__body">
+        {tab === 'create' ? (
+          <div className="support-create" role="tabpanel">
+            {confirmation ? (
+              <div className="support-confirm" role="status">
+                <h2 className="support-confirm__title">Ticket submitted</h2>
+                <p className="support-confirm__ref">
+                  Reference: <strong>{confirmation.reference}</strong>
+                </p>
+                <div className="support-confirm__actions">
+                  <button
+                    type="button"
+                    className="support-auth__submit"
+                    onClick={async () => {
+                      setConfirmation(null)
+                      setTab('tickets')
+                      await loadTickets()
+                    }}
+                  >
+                    View My Tickets
+                  </button>
+                  <button
+                    type="button"
+                    className="support-btn-secondary"
+                    onClick={() => setConfirmation(null)}
+                  >
+                    Create another
+                  </button>
+                  <button
+                    type="button"
+                    className="support-btn-ghost"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(confirmation.reference)
+                      } catch {
+                        /* ignore */
+                      }
+                    }}
+                  >
+                    Copy reference
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form className="support-create__form" onSubmit={submitTicket}>
+                <label className="support-auth__label" htmlFor={`${formId}-full-name`}>
+                  Full Name
+                </label>
+                <input
+                  id={`${formId}-full-name`}
+                  className="support-auth__input"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  autoComplete="name"
+                  maxLength={120}
+                  placeholder="Enter your full name"
+                />
+
+                <label className="support-auth__label" htmlFor={`${formId}-ro-email`}>
+                  Email Address
+                </label>
+                <input
+                  id={`${formId}-ro-email`}
+                  className="support-auth__input"
+                  value={customer.email}
+                  readOnly
+                  aria-readonly="true"
+                />
+
+                <label className="support-auth__label" htmlFor={`${formId}-subject`}>
+                  Subject
+                </label>
+                <input
+                  id={`${formId}-subject`}
+                  className="support-auth__input"
+                  required
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  maxLength={200}
+                  placeholder="What do you need help with?"
+                />
+
+                <label className="support-auth__label" htmlFor={`${formId}-message`}>
+                  Message
+                </label>
+                <textarea
+                  id={`${formId}-message`}
+                  className="support-auth__input support-create__textarea"
+                  required
+                  value={ticketBody}
+                  onChange={(e) => setTicketBody(e.target.value)}
+                  maxLength={8000}
+                  rows={10}
+                  placeholder="Please describe how we can help you..."
+                />
+
+                {submitError ? (
+                  <p className="support-auth__error" role="alert">
+                    {submitError}
+                  </p>
+                ) : null}
+
+                <button className="support-auth__submit" type="submit" disabled={submitting}>
+                  {submitting ? 'Submitting…' : 'Submit Ticket'}
+                </button>
+              </form>
+            )}
+          </div>
+        ) : (
+          <div className="support-tickets" role="tabpanel">
+            {activeId ? (
+              <div className="support-thread">
+                <div className="support-thread__header">
+                  <button
+                    type="button"
+                    className="support-btn-ghost"
+                    onClick={() => {
+                      setActiveId(null)
+                      setDetail(null)
+                      void loadTickets()
+                    }}
+                  >
+                    ← My Tickets
+                  </button>
+                  {detail ? (
+                    <div className="support-thread__meta">
+                      <h2 className="support-thread__title">{detail.subject}</h2>
+                      <p className="support-thread__sub">
+                        <span>{detail.reference}</span>
+                        <span className={`support-status support-status--${detail.status}`}>
+                          {detail.statusLabel}
+                        </span>
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+
+                <div className="support-thread__scroll">
+                  {detailLoading ? <p className="support-auth__status">Loading conversation…</p> : null}
+                  {detail?.messages.map((m) => (
+                    <article
+                      key={m.id}
+                      className={`support-bubble support-bubble--${m.from}`}
+                    >
+                      <header className="support-bubble__meta">
+                        <span>{m.from === 'agent' ? m.authorName || 'Support' : 'You'}</span>
+                        <time dateTime={m.createdAt}>{formatDate(m.createdAt)}</time>
+                      </header>
+                      <p className="support-bubble__body">{m.body}</p>
+                    </article>
+                  ))}
+                  {!detailLoading && detail && detail.messages.length === 0 ? (
+                    <p className="support-auth__status">No messages yet.</p>
+                  ) : null}
+                  <div ref={threadEndRef} />
+                </div>
+
+                <form className="support-thread__composer" onSubmit={sendReply}>
+                  {replyError ? (
+                    <p className="support-auth__error" role="alert">
+                      {replyError}
+                    </p>
+                  ) : null}
+                  <textarea
+                    className="support-auth__input support-thread__reply"
+                    value={reply}
+                    onChange={(e) => setReply(e.target.value)}
+                    rows={3}
+                    maxLength={8000}
+                    placeholder="Write a reply…"
+                    aria-label="Reply message"
+                  />
+                  <button
+                    className="support-auth__submit"
+                    type="submit"
+                    disabled={replyBusy || !reply.trim()}
+                  >
+                    {replyBusy ? 'Sending…' : 'Send Reply'}
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <div className="support-ticket-list">
+                {ticketsLoading ? <p className="support-auth__status">Loading tickets…</p> : null}
+                {ticketsError ? (
+                  <p className="support-auth__error" role="alert">
+                    {ticketsError}
+                  </p>
+                ) : null}
+                {!ticketsLoading && !ticketsError && tickets.length === 0 ? (
+                  <div className="support-empty">
+                    <p>No tickets yet.</p>
+                    <button
+                      type="button"
+                      className="support-auth__submit"
+                      onClick={() => setTab('create')}
+                    >
+                      Create a Ticket
+                    </button>
+                  </div>
+                ) : null}
+                <ul className="support-ticket-list__items">
+                  {tickets.map((t) => (
+                    <li key={t.id}>
+                      <button
+                        type="button"
+                        className="support-ticket-card"
+                        onClick={() => void openTicket(t.id)}
+                      >
+                        <span className="support-ticket-card__ref">{t.reference}</span>
+                        <span className="support-ticket-card__subject">
+                          {t.subject}
+                          {t.unread ? <span className="support-ticket-card__unread">New</span> : null}
+                        </span>
+                        <span className="support-ticket-card__row">
+                          <span className={`support-status support-status--${t.status}`}>
+                            {t.statusLabel}
+                          </span>
+                          <time dateTime={t.updatedAt}>{formatDate(t.updatedAt)}</time>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )
