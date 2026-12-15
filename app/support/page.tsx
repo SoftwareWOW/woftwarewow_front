@@ -1,5 +1,5 @@
 import { HelpSupportNavbar } from '@/components/wow/help-support/HelpSupportNavbar'
-import { SupportConversations } from '@/app/support/SupportConversations'
+import { SupportPortal } from '@/app/support/SupportPortal'
 import { getDictionary } from '@/i18n/dictionary'
 import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
 
@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 /**
  * Customer support page powered by Better Helpdesk.
- * No global floating widget — conversations live on this page only.
+ * Passwordless email OTP → verified session → Create / My Tickets via HelpdeskConversations.
  */
 export default async function SupportPage() {
   const locale = await resolveHelpSupportLocale()
@@ -38,9 +38,7 @@ export default async function SupportPage() {
           <p className="support-page__lede">{copy.supportLede}</p>
         </header>
 
-        <section className="support-page__panel" aria-label={copy.support}>
-          <SupportConversations />
-        </section>
+        <SupportPortal />
 
         <p className="support-page__footnote">
           {copy.supportFootnoteHelp} <a href={helpUrl}>{copy.supportFootnoteHelpLink}</a>.{' '}

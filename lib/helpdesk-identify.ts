@@ -1,6 +1,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import type { Identity } from 'better-helpdesk'
 
+import { readSupportSessionToken } from '@/lib/support-auth/cookies'
+import { findCustomerBySessionToken } from '@/lib/support-auth/session'
+
 const AGENT_COOKIE = 'hd_agent'
 
 function digest(value: string) {
@@ -33,12 +36,10 @@ function tokenMatches(presented: string | undefined, expected: string | undefine
 /**
  * Better Helpdesk identity.
  *
- * This app has no shared customer/session auth for support yet, so:
- * - Anonymous visitors → `null` (public inbox still accepts tickets)
- * - Agents → bearer `Authorization: Bearer <HELPDESK_AGENT_TOKEN>` or `hd_agent` cookie
- *
- * Replace with your real session check when customer/agent login is available.
- * Never grant `isAgent` from a cookie/header anyone can invent without a server secret.
+ * Priority:
+ * 1. Support agents via bearer / hd_agent cookie + HELPDESK_AGENT_TOKEN
+ * 2. Verified customers via wow_support_session cookie (email OTP)
+ * 3. Otherwise null → anonymous visitor (public inbox only; localStorage visitor token)
  */
 export async function identify(request: Request): Promise<Identity | null> {
   const expected = agentToken()
@@ -51,15 +52,33 @@ export async function identify(request: Request): Promise<Identity | null> {
         id: 'agent-admin',
         email: process.env.HELPDESK_AGENT_EMAIL ?? 'support@wow.onl',
         emailVerified: true,
-        name: process.env.HELPDESK_AGENT_NAME ?? 'Software WOW Support',
+        name: process.env.HELPDESK_AGENT_NAME ?? 'WOW Superagency Support',
       },
-      orgs: [{ id: 'software-wow', name: 'Software WOW' }],
+      orgs: [{ id: 'wow-superagency', name: 'WOW Superagency' }],
       isAgent: true,
     }
   }
 
-  // Optional signed-in customer identity via HELPDESK_IDENTITY_SECRET later.
-  // Until then, anonymous visitors use the public inbox.
+  try {
+    const sessionToken = readSupportSessionToken(request)
+    const customer = await findCustomerBySessionToken(sessionToken)
+    if (customer) {
+      return {
+        user: {
+          id: customer.id,
+          email: customer.email,
+          emailVerified: true,
+          name: customer.name,
+        },
+        orgs: [],
+        isAgent: false,
+      }
+    }
+  } catch (error) {
+    // Auth DB unavailable (e.g. local SQLite-only) — fall through to anonymous.
+    console.error('[helpdesk-identify] customer session lookup failed', error)
+  }
+
   return null
 }
 

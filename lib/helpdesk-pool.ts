@@ -1,0 +1,54 @@
+import pg from 'pg'
+
+import { isProductionRuntime } from '@/lib/is-production'
+
+const cache = globalThis as typeof globalThis & {
+  helpdeskPool?: pg.Pool
+}
+
+export function helpdeskDatabaseUrl(): string {
+  return process.env.HELPDESK_DATABASE_URL?.trim() || process.env.APP_DATABASE_URL?.trim() || ''
+}
+
+export function isPostgresUrl(url: string): boolean {
+  return /^postgres(ql)?:\/\//i.test(url)
+}
+
+/** Shared pool for Better Helpdesk + support auth tables (wow_support_auth). */
+export function getHelpdeskPool(): pg.Pool {
+  const url = helpdeskDatabaseUrl()
+  if (!isPostgresUrl(url)) {
+    throw new Error(
+      'Support authentication requires HELPDESK_DATABASE_URL to be a postgres:// connection string.',
+    )
+  }
+
+  if (!cache.helpdeskPool) {
+    cache.helpdeskPool = new pg.Pool({
+      connectionString: url,
+      max: 5,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 15_000,
+      ssl:
+        url.includes('sslmode=require') || url.includes('neon.tech')
+          ? { rejectUnauthorized: false }
+          : undefined,
+    })
+    cache.helpdeskPool.on('connect', (client) =>
+      client.on('error', (error) => console.error('[helpdesk] database connection lost', error)),
+    )
+    cache.helpdeskPool.on('error', () => {})
+  }
+
+  return cache.helpdeskPool
+}
+
+export function assertHelpdeskPostgresInProduction(): void {
+  if (!isProductionRuntime()) return
+  const url = helpdeskDatabaseUrl()
+  if (!url || !isPostgresUrl(url)) {
+    throw new Error(
+      'HELPDESK_DATABASE_URL must be set to a Neon/Postgres URL in production. SQLite and temporary storage are not allowed.',
+    )
+  }
+}

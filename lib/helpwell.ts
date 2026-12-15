@@ -409,6 +409,13 @@ function publicAbsoluteUrl(raw: string | undefined, fallback?: string): string |
 }
 
 async function start() {
+  const { isProductionRuntime } = await import('@/lib/is-production')
+  if (isProductionRuntime() && !process.env.HELPWELL_DATABASE_URL?.trim()) {
+    throw new Error(
+      'HELPWELL_DATABASE_URL must be set to a Neon/Postgres URL in production. Embedded/local HelpWell storage is not allowed on Vercel.',
+    )
+  }
+
   const { db } = await createDb({})
   await migrate(db)
 
