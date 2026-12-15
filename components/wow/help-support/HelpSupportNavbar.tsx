@@ -184,10 +184,14 @@ export function HelpSupportNavbar({
 
               <a
                 href={homeHref}
-                className="relative z-[1001] inline-flex size-50 shrink-0 items-center justify-center rounded-radius-sm text-secondary transition hover:text-primary md:size-11 dark:text-backgroundBody dark:hover:text-primary"
+                className="relative z-[1001] inline-flex size-[52px] shrink-0 items-center justify-center rounded-radius-sm text-secondary transition hover:bg-primary-50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 md:size-[56px] lg:size-[65px] xl:size-[79px] dark:text-backgroundBody dark:hover:bg-[#2D2B52] dark:hover:text-white"
                 aria-label={homeLabel}
               >
-                <House className="size-5 md:size-[1.35rem]" strokeWidth={1.5} aria-hidden />
+                <House
+                  className="size-7 md:size-8 lg:size-9 xl:size-10"
+                  strokeWidth={1.5}
+                  aria-hidden
+                />
               </a>
 
               <div
