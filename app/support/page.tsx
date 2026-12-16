@@ -24,7 +24,6 @@ export default async function SupportPage() {
         navbar={dictionary.navbar}
         languageSwitcher={dictionary.languageSwitcher}
         links={[
-          { id: 'support', label: copy.support, href: supportUrl },
           { id: 'help', label: copy.help, href: helpUrl },
           { id: 'rfq', label: copy.requestQuote, href: `${siteHomeUrl()}/quotation` },
         ]}

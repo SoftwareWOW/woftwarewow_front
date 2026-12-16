@@ -102,8 +102,16 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
 }
 .help-shell-content .hc-ucard { padding: 0 !important; }
 .help-shell-content .hc-ucard > .hc-card { margin: 0 !important; }
-.help-shell-content .hc-ucard__meta,
-.help-shell-content .hc-umeta { padding-bottom: 0.75rem !important; }
+.help-shell-content .hc-umeta {
+  height: auto !important;
+  min-height: 22px !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
 .dark .help-shell-content .hc-search,
 .dark .help-shell-content .hc-card,
 .dark .help-shell-content .hc-ucard,
@@ -145,7 +153,6 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
         navbar={dictionary.navbar}
         languageSwitcher={dictionary.languageSwitcher}
         links={[
-          { id: 'help', label: dictionary.helpSupportChrome.help, href: helpHome },
           {
             id: 'changelog',
             label: dictionary.helpSupportChrome.changelog,

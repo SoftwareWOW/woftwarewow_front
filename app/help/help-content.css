@@ -267,10 +267,16 @@
   color: #808080 !important;
 }
 
-/* Space below “N articles · updated …” on Browse by topic cards */
-.help-shell-content .hc-ucard__meta,
+/* Vertically center “N articles · updated …” under Browse by topic cards */
 .help-shell-content .hc-umeta {
-  padding-bottom: 0.75rem !important;
+  height: auto !important;
+  min-height: 22px !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
 }
 
 .dark .help-shell-content .hc-ucard__meta,
