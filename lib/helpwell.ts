@@ -11,12 +11,16 @@ import { createDashboard } from '@helpwell/dashboard'
 import { createHelpCenter } from '@helpwell/helpcenter'
 import { widgetAssets } from '@helpwell/widget/server'
 
+import { isPostgresUrl, toNeonDirectUrl } from '@/lib/helpdesk-pool'
 import {
   createPostgresContentSource,
   helpwellUsesPostgresContent,
   mergeRepoDocsIntoContent,
   writeArticleToPostgres,
 } from '@/lib/helpwell-content-source'
+
+/** Set during start() when Neon HelpWell DB opened successfully. */
+let neonContentEnabled = false
 
 /** A file `helpwell init` wrote, or '' when it is not there. */
 const read = (file: string) => {
@@ -409,7 +413,7 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
  * Local without Postgres URL: write into the repo docs/ folder.
  */
 async function writeArticle(path: string, markdown: string) {
-  if (helpwellUsesPostgresContent()) {
+  if (neonContentEnabled && helpwellUsesPostgresContent()) {
     await writeArticleToPostgres(path, markdown)
     return
   }
@@ -427,7 +431,7 @@ function publicAbsoluteUrl(raw: string | undefined, fallback?: string): string |
 }
 
 async function resolveContentSource(): Promise<ContentSource> {
-  if (helpwellUsesPostgresContent()) {
+  if (neonContentEnabled && helpwellUsesPostgresContent()) {
     const content = await createPostgresContentSource()
     // Seed / refresh repo docs without clobbering dashboard-authored paths.
     await mergeRepoDocsIntoContent(DOCS)
@@ -436,16 +440,79 @@ async function resolveContentSource(): Promise<ContentSource> {
   return createFileContentSource({ docs: 'docs', screenshots: 'docs/_screenshots' })
 }
 
-async function start() {
-  const { isProductionRuntime } = await import('@/lib/is-production')
-  if (isProductionRuntime() && !process.env.HELPWELL_DATABASE_URL?.trim()) {
+function helpwellCreateDbUrl(): string | undefined {
+  const raw = process.env.HELPWELL_DATABASE_URL?.trim()
+  if (!raw) return undefined
+  if (!isPostgresUrl(raw)) return raw
+  // Strip channel_binding and use Neon direct host (not -pooler) for migrate.
+  return toNeonDirectUrl(raw)
+}
+
+function isTransientDbError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error)
+  return /ECONNRESET|ECONNREFUSED|ETIMEDOUT|connection terminated|timeout|Connection ended|sorry, too many clients/i.test(
+    message,
+  )
+}
+
+async function openHelpwellDb(isProduction: boolean) {
+  const url = helpwellCreateDbUrl()
+  neonContentEnabled = false
+  // Neon migrate often ECONNRESET via the pooler; local defaults to pglite.
+  const useNeon = Boolean(url) && (isProduction || process.env.HELPWELL_FORCE_NEON === '1')
+
+  if (useNeon && url) {
+    try {
+      const handle = await createDb({ url })
+      await migrate(handle.db)
+      neonContentEnabled = true
+      return handle
+    } catch (error) {
+      if (!isTransientDbError(error)) throw error
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      try {
+        const handle = await createDb({ url })
+        await migrate(handle.db)
+        neonContentEnabled = true
+        return handle
+      } catch (retryError) {
+        if (isProduction) throw retryError
+        console.warn(
+          '[helpwell] Neon connection failed locally; falling back to embedded pglite under helpwell/data.',
+          retryError instanceof Error ? retryError.message : retryError,
+        )
+      }
+    }
+  } else if (!isProduction && url) {
+    console.warn(
+      '[helpwell] Using embedded pglite (set HELPWELL_FORCE_NEON=1 to use HELPWELL_DATABASE_URL locally).',
+    )
+  }
+
+  if (isProduction) {
     throw new Error(
       'HELPWELL_DATABASE_URL must be set to a Neon/Postgres URL in production. Embedded/local HelpWell storage is not allowed on Vercel.',
     )
   }
 
-  const { db } = await createDb({})
-  await migrate(db)
+  // createDb({}) still reads HELPWELL_DATABASE_URL from env — pass an explicit pglite URL.
+  neonContentEnabled = false
+  const pgliteUrl = `pglite://${join(process.cwd(), 'helpwell', 'data')}`
+  const handle = await createDb({ url: pgliteUrl })
+  await migrate(handle.db)
+  return handle
+}
+
+async function start() {
+  const { isProductionRuntime } = await import('@/lib/is-production')
+  const isProduction = isProductionRuntime()
+  if (isProduction && !process.env.HELPWELL_DATABASE_URL?.trim()) {
+    throw new Error(
+      'HELPWELL_DATABASE_URL must be set to a Neon/Postgres URL in production. Embedded/local HelpWell storage is not allowed on Vercel.',
+    )
+  }
+
+  const { db } = await openHelpwellDb(isProduction)
   const content = await resolveContentSource()
 
   const helpPublicUrl = publicAbsoluteUrl(process.env.HELPWELL_PUBLIC_URL)

@@ -4,7 +4,7 @@ import type { ContentEntry, ContentSource } from '@helpwell/core/content'
 import { contentPath } from '@helpwell/core/content'
 import pg from 'pg'
 
-import { isPostgresUrl, normalizePostgresUrl } from '@/lib/helpdesk-pool'
+import { isPostgresUrl, toNeonDirectUrl } from '@/lib/helpdesk-pool'
 
 const TABLE = 'helpwell_host_content'
 
@@ -35,7 +35,8 @@ function getContentPool(): pg.Pool {
   if (!isPostgresUrl(raw)) {
     throw new Error('HELPWELL_DATABASE_URL must be a postgres:// URL for durable article storage.')
   }
-  const url = normalizePostgresUrl(raw)
+  // Prefer Neon direct host — pooler resets are common with node-pg too.
+  const url = toNeonDirectUrl(raw)
   if (!cache.helpwellContentPool) {
     cache.helpwellContentPool = new pg.Pool({
       connectionString: url,

@@ -28,6 +28,24 @@ export function normalizePostgresUrl(raw: string): string {
   }
 }
 
+/**
+ * Neon pooler (PgBouncer) often resets during DDL / advisory locks used by migrations.
+ * Prefer the direct compute host for migrate + long sessions.
+ * `ep-xxx-pooler.region.aws.neon.tech` → `ep-xxx.region.aws.neon.tech`
+ */
+export function toNeonDirectUrl(raw: string): string {
+  const normalized = normalizePostgresUrl(raw)
+  try {
+    const url = new URL(normalized)
+    if (url.hostname.includes('-pooler.') && url.hostname.includes('neon.tech')) {
+      url.hostname = url.hostname.replace('-pooler.', '.')
+    }
+    return url.toString()
+  } catch {
+    return normalized.replace(/-pooler\./i, '.')
+  }
+}
+
 /** Shared pool for Better Helpdesk + support auth tables (wow_support_auth). */
 export function getHelpdeskPool(): pg.Pool {
   const rawUrl = helpdeskDatabaseUrl()
