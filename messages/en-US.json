@@ -1735,12 +1735,21 @@
                   "detailPanel": "default"
                 },
                 {
-                  "id": "helpSupport",
-                  "label": "Help & Support",
-                  "description": "• Help Articles\n• Ticket Management\n• Resources & Tools\n• Knowledgebase",
+                  "id": "helpCenter",
+                  "label": "Help",
+                  "description": "• Guides & getting started\n• FAQs & articles\n• Changelog & roadmap",
                   "multilineDescription": true,
                   "type": "link",
-                  "href": "/helpsupport",
+                  "href": "/help",
+                  "detailPanel": "default"
+                },
+                {
+                  "id": "customerSupport",
+                  "label": "Support",
+                  "description": "• Open a ticket\n• Track conversations\n• Account & billing help",
+                  "multilineDescription": true,
+                  "type": "link",
+                  "href": "/support",
                   "detailPanel": "default"
                 },
                 {
@@ -1810,11 +1819,18 @@
                   "href": "/career"
                 },
                 {
-                  "id": "helpSupport",
-                  "label": "Help & Support",
-                  "description": "• Help Articles\n• Ticket Management\n• Resources & Tools\n• Knowledgebase",
+                  "id": "helpCenter",
+                  "label": "Help",
+                  "description": "• Guides & getting started\n• FAQs & articles\n• Changelog & roadmap",
                   "multilineDescription": true,
-                  "href": "/helpsupport"
+                  "href": "/help"
+                },
+                {
+                  "id": "customerSupport",
+                  "label": "Support",
+                  "description": "• Open a ticket\n• Track conversations\n• Account & billing help",
+                  "multilineDescription": true,
+                  "href": "/support"
                 },
                 {
                   "id": "brandKit",

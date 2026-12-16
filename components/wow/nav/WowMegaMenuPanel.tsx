@@ -106,7 +106,7 @@ export default function WowMegaMenuPanel({
                           ? Boolean(entry.multilineDescription)
                           : false
                       }
-                      tall={entry.id === 'helpSupport'}
+                      tall={entry.id === 'helpCenter' || entry.id === 'customerSupport'}
                       onClick={() => handleItemClick(entry)}
                       onMouseEnter={() => selectItem(entry.id)}
                     />

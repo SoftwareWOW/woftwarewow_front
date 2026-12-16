@@ -1735,12 +1735,21 @@
                   "detailPanel": "default"
                 },
                 {
-                  "id": "helpSupport",
-                  "label": "Help & Support",
-                  "description": "• Help Articles\n• Ticket Management\n• Resources & Tools\n• Knowledgebase",
+                  "id": "helpCenter",
+                  "label": "Aide",
+                  "description": "• Guides et démarrage\n• FAQ et articles\n• Journal des changements et feuille de route",
                   "multilineDescription": true,
                   "type": "link",
-                  "href": "/helpsupport",
+                  "href": "/help",
+                  "detailPanel": "default"
+                },
+                {
+                  "id": "customerSupport",
+                  "label": "Assistance",
+                  "description": "• Ouvrir un billet\n• Suivre les conversations\n• Compte et facturation",
+                  "multilineDescription": true,
+                  "type": "link",
+                  "href": "/support",
                   "detailPanel": "default"
                 },
                 {
@@ -1810,11 +1819,18 @@
                   "href": "/career"
                 },
                 {
-                  "id": "helpSupport",
-                  "label": "Help & Support",
-                  "description": "• Help Articles\n• Ticket Management\n• Resources & Tools\n• Knowledgebase",
+                  "id": "helpCenter",
+                  "label": "Aide",
+                  "description": "• Guides et démarrage\n• FAQ et articles\n• Journal des changements et feuille de route",
                   "multilineDescription": true,
-                  "href": "/helpsupport"
+                  "href": "/help"
+                },
+                {
+                  "id": "customerSupport",
+                  "label": "Assistance",
+                  "description": "• Ouvrir un billet\n• Suivre les conversations\n• Compte et facturation",
+                  "multilineDescription": true,
+                  "href": "/support"
                 },
                 {
                   "id": "brandKit",

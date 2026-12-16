@@ -112,7 +112,7 @@ export default function WowMobileMenuSheet({ item, navbar, onClose }: WowMobileM
                         multilineDescription={
                           'multilineDescription' in entry ? Boolean(entry.multilineDescription) : false
                         }
-                        tall={entry.id === 'helpSupport'}
+                        tall={entry.id === 'helpCenter' || entry.id === 'customerSupport'}
                       />
                     )}
                   </li>

@@ -248,6 +248,8 @@ export const navMenuIcons = {
   insights: Newspaper,
   careers: Briefcase,
   helpSupport: HelpCircle,
+  helpCenter: BookOpen,
+  customerSupport: Headphones,
   brandKit: SwatchBook,
 } as const satisfies Record<string, LucideIcon>
 
@@ -357,6 +359,8 @@ export const navCardImages = {
   insights: landingNav('More', 'Insights 2.jpg'),
   careers: landingNav('More', 'Careers 2.jpg'),
   helpSupport: landingNav('More', 'Dreamy Blue Lifebuoy Render 2.jpg'),
+  helpCenter: landingNav('More', 'Dreamy Blue Lifebuoy Render 2.jpg'),
+  customerSupport: landingNav('More', 'Client Portal 2.jpg'),
   brandKit: landingNav('More', 'Brand Kit 2.jpg'),
 
   // SoftwareWOW / Marketing / Websites / Intelligence / Accelerate / Design / Social / Host
