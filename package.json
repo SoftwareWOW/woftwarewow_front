@@ -10,7 +10,8 @@
     "lint:fix": "eslint app --ext js,jsx,ts,tsx,cjs --fix",
     "format": "prettier --write 'app/**/*.{js,jsx,ts,tsx,css,html}' './**/*.{js,jsx,ts,tsx,css,html}'",
     "helpwell:doctor": "helpwell doctor",
-    "helpwell:sync": "helpwell sync",
+    "helpwell:sync": "node scripts/helpwell-safe-sync.mjs",
+    "helpwell:sync:repo-only": "helpwell sync",
     "helpdesk:migrate": "better-helpdesk-migrate"
   },
   "dependencies": {

@@ -4,10 +4,19 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { createHelpWellHandler } from '@helpwell/core'
 import { ADMIN_COOKIE, readCookie } from '@helpwell/core/api'
+import type { ContentSource } from '@helpwell/core/content'
+import { createFileContentSource } from '@helpwell/core/content'
 import { createDb, migrate } from '@helpwell/core/db'
 import { createDashboard } from '@helpwell/dashboard'
 import { createHelpCenter } from '@helpwell/helpcenter'
 import { widgetAssets } from '@helpwell/widget/server'
+
+import {
+  createPostgresContentSource,
+  helpwellUsesPostgresContent,
+  mergeRepoDocsIntoContent,
+  writeArticleToPostgres,
+} from '@/lib/helpwell-content-source'
 
 /** A file `helpwell init` wrote, or '' when it is not there. */
 const read = (file: string) => {
@@ -394,7 +403,16 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
   return new Response(html, { status: response.status, statusText: response.statusText, headers })
 }
 
+/**
+ * Persist articles for the dashboard editor.
+ * On Vercel / Neon: write to Postgres (HELPWELL_DATABASE_URL).
+ * Local without Postgres URL: write into the repo docs/ folder.
+ */
 async function writeArticle(path: string, markdown: string) {
+  if (helpwellUsesPostgresContent()) {
+    await writeArticleToPostgres(path, markdown)
+    return
+  }
   const file = join(DOCS, path)
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, markdown, 'utf8')
@@ -408,6 +426,16 @@ function publicAbsoluteUrl(raw: string | undefined, fallback?: string): string |
   return value
 }
 
+async function resolveContentSource(): Promise<ContentSource> {
+  if (helpwellUsesPostgresContent()) {
+    const content = await createPostgresContentSource()
+    // Seed / refresh repo docs without clobbering dashboard-authored paths.
+    await mergeRepoDocsIntoContent(DOCS)
+    return content
+  }
+  return createFileContentSource({ docs: 'docs', screenshots: 'docs/_screenshots' })
+}
+
 async function start() {
   const { isProductionRuntime } = await import('@/lib/is-production')
   if (isProductionRuntime() && !process.env.HELPWELL_DATABASE_URL?.trim()) {
@@ -418,12 +446,15 @@ async function start() {
 
   const { db } = await createDb({})
   await migrate(db)
+  const content = await resolveContentSource()
 
   const helpPublicUrl = publicAbsoluteUrl(process.env.HELPWELL_PUBLIC_URL)
   const appOrigin =
     publicAbsoluteUrl(process.env.HELPWELL_APP_ORIGIN) ||
     publicAbsoluteUrl(process.env.NEXT_PUBLIC_SITE_URL) ||
     SITE_HOME
+
+  const media = { docs: 'docs', screenshots: 'docs/_screenshots' } as const
 
   return {
     api: createHelpWellHandler({
@@ -434,7 +465,8 @@ async function start() {
       assets: widgetAssets(),
       instructions: read('helpwell/instructions.md'),
       playbook: read('helpwell/playbook.md'),
-      media: { docs: 'docs', screenshots: 'docs/_screenshots' },
+      media,
+      content,
       isAdmin,
       adminToken: adminToken(),
       writeArticle,
@@ -448,7 +480,8 @@ async function start() {
       origin: appOrigin,
       // No floating HelpWell widget on the help center — avoids conflicting with WOW AI.
       widgetScriptUrl: null,
-      media: { docs: 'docs', screenshots: 'docs/_screenshots' },
+      media,
+      content,
     }),
     dashboard: createDashboard({
       db,
@@ -457,6 +490,7 @@ async function start() {
       isAdmin,
       adminToken: adminToken(),
       writeArticle,
+      content,
       readInstructions: async () => read('helpwell/instructions.md'),
       writeInstructions: async (value) => {
         await writeFile(join(process.cwd(), 'helpwell/instructions.md'), value, 'utf8')
