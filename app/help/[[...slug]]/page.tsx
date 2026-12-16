@@ -59,7 +59,14 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
   }
 
   const helpHome = helpCenterHref()
-  const activePath = slug?.length ? helpCenterHref(`/${slug.join('/')}`) : helpHome
+  // Only highlight Changelog / Roadmap when those routes are open — never Help/Support by default.
+  const slugPath = slug?.join('/') ?? ''
+  const activePath =
+    slugPath === 'changelog' || slugPath.startsWith('changelog/')
+      ? helpCenterHref('/changelog')
+      : slugPath === 'roadmap' || slugPath.startsWith('roadmap/')
+        ? helpCenterHref('/roadmap')
+        : undefined
 
   return (
     <>
@@ -95,6 +102,8 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
 }
 .help-shell-content .hc-ucard { padding: 0 !important; }
 .help-shell-content .hc-ucard > .hc-card { margin: 0 !important; }
+.help-shell-content .hc-ucard__meta,
+.help-shell-content .hc-umeta { padding-bottom: 0.75rem !important; }
 .dark .help-shell-content .hc-search,
 .dark .help-shell-content .hc-card,
 .dark .help-shell-content .hc-ucard,

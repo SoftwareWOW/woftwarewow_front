@@ -21,7 +21,6 @@ export default async function SupportPage() {
       <HelpSupportNavbar
         homeHref={supportUrl}
         homeLabel={copy.home}
-        activePath={supportUrl}
         navbar={dictionary.navbar}
         languageSwitcher={dictionary.languageSwitcher}
         links={[
@@ -33,7 +32,6 @@ export default async function SupportPage() {
 
       <div className="support-page__body">
         <header className="support-page__header">
-          <p className="support-page__brand">{copy.supportBrand}</p>
           <h1 className="support-page__title">{copy.supportTitle}</h1>
         </header>
 

@@ -267,11 +267,25 @@
   color: #808080 !important;
 }
 
+/* Space below “N articles · updated …” on Browse by topic cards */
+.help-shell-content .hc-ucard__meta,
+.help-shell-content .hc-umeta {
+  padding-bottom: 0.75rem !important;
+}
+
 .dark .help-shell-content .hc-ucard__meta,
 .dark .help-shell-content .hc-card__meta,
 .dark .help-shell-content .hc-card__count,
 .dark .help-shell-content .hc-muted {
   color: #a3a3a3 !important;
+}
+
+/* Hide HelpWell credit / contact if they still render from cached settings */
+.help-shell-content .hc-credit,
+.help-shell-content .hc-footer__contact,
+.help-shell-content .hc-stuck__mail,
+.help-shell-content .hc-rate__contact {
+  display: none !important;
 }
 
 .help-shell-content a.hc-link:hover,

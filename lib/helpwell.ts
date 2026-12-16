@@ -412,6 +412,13 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
   html = html.replaceAll('SoftwareWOW', 'WOW Superagency')
   html = html.replaceAll('Software WOW', 'WOW Superagency')
 
+  // Remove HelpWell credit + "Contact support" footer / stuck / rating CTAs.
+  html = html.replace(/<span class="hc-credit"[\s\S]*?<\/span>/gi, '')
+  html = html.replace(/<a class="hc-footer__contact"[^>]*>[\s\S]*?<\/a>/gi, '')
+  html = html.replace(/<a class="hc-stuck__mail"[^>]*>[\s\S]*?<\/a>/gi, '')
+  html = html.replace(/<p class="hc-rate__contact"[^>]*>[\s\S]*?<\/p>/gi, '')
+  html = html.replace(/<footer class="hc-footer"\s*>\s*<\/footer>/gi, '')
+
   const headers = new Headers(response.headers)
   headers.delete('content-length')
   return new Response(html, { status: response.status, statusText: response.statusText, headers })
@@ -556,6 +563,9 @@ async function start() {
       origin: appOrigin,
       // No floating HelpWell widget on the help center — avoids conflicting with WOW AI.
       widgetScriptUrl: null,
+      // Suppress HelpWell "Contact support" mailto (WOW uses /support instead).
+      humanSupport: true,
+      creditRequired: () => false,
       media,
       content,
     }),

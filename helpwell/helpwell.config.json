@@ -12,7 +12,7 @@
     "product": {
       "name": "WOW Superagency",
       "appUrl": "https://wow.onl",
-      "supportEmail": "support@wow.onl",
+      "supportEmail": "",
       "timezone": "UTC",
       "locale": "en"
     },
@@ -44,7 +44,7 @@
       "askAgent": false,
       "ratings": true,
       "readingTime": true,
-      "poweredBy": true,
+      "poweredBy": false,
       "sitemap": true,
       "llmsTxt": true
     },
