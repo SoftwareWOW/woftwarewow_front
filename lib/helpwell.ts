@@ -18,6 +18,7 @@ import {
   mergeRepoDocsIntoContent,
   writeArticleToPostgres,
 } from '@/lib/helpwell-content-source'
+import { helpCenterHref, helpCenterPublicUrl, siteHomeUrl } from '@/lib/help-support-urls'
 
 /** Set during start() when Neon HelpWell DB opened successfully. */
 let neonContentEnabled = false
@@ -344,17 +345,15 @@ html,body,.hc-page,.hc-shell{background:#EDEDED !important;color:#171717 !import
 })();
 </script>`
 
-/**
- * Public header links must not follow localhost env values (common prod misconfig
- * when HELPWELL_APP_ORIGIN / NEXT_PUBLIC_SITE_URL / HELPWELL_PUBLIC_URL still point
- * at http://localhost:3000). Home stays on this host; brand always goes to the site.
- */
-const SITE_HOME = 'https://wow.onl'
-const HELP_HOME = '/help'
+function wowHelpHomeHtml(): string {
+  const helpHome = helpCenterHref()
+  return `<a class="hc-home" href="${helpHome}" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>`
+}
 
-const WOW_HELP_HOME = `<a class="hc-home" href="${HELP_HOME}" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>`
-
-const WOW_HELP_BRAND = `<a class="hc-brand" href="${SITE_HOME}" aria-label="WOW Superagency"><img class="hc-logo--light" src="/images/logo/Superagency%20Standard.svg" alt="WOW Superagency" /><img class="hc-logo--dark" src="/images/logo/Superagency%20White.svg" alt="WOW Superagency" /></a>`
+function wowHelpBrandHtml(): string {
+  const siteHome = siteHomeUrl()
+  return `<a class="hc-brand" href="${siteHome}" aria-label="WOW Superagency"><img class="hc-logo--light" src="/images/logo/Superagency%20Standard.svg" alt="WOW Superagency" /><img class="hc-logo--dark" src="/images/logo/Superagency%20White.svg" alt="WOW Superagency" /></a>`
+}
 
 const WOW_HELP_MENU = `<button type="button" class="hc-menu" aria-label="Menu" aria-expanded="false" aria-controls="hc-nav"><svg class="hc-menu__open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="hc-menu__close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
 
@@ -369,8 +368,10 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
     html = `${WOW_HELP_SKIN}${html}`
   }
 
-  // Left: Home → /help. Right: Superagency logo → landing. Remove theme + "Back to …" text link.
-  html = html.replace(/<a class="hc-brand"[^>]*>[\s\S]*?<\/a>/, WOW_HELP_HOME)
+  // Left: Home → help public URL. Right: Superagency logo → landing. Remove theme + "Back to …".
+  const helpHome = wowHelpHomeHtml()
+  const helpBrand = wowHelpBrandHtml()
+  html = html.replace(/<a class="hc-brand"[^>]*>[\s\S]*?<\/a>/, helpHome)
   html = html.replace(/<button type="button" class="hc-theme"[\s\S]*?<\/button>/, '')
   html = html.replace(/<a\b[^>]*>\s*Back to\s+[^<]*<\/a>/gi, '')
   html = html.replace(/<nav\b([^>]*)>/i, (_match, attrs: string) => {
@@ -378,12 +379,21 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
     return `<nav id="hc-nav"${cleaned}>`
   })
   if (html.includes('</nav>')) {
-    html = html.replace(/<\/nav>/, `</nav>${WOW_HELP_BRAND}${WOW_HELP_MENU}`)
+    html = html.replace(/<\/nav>/, `</nav>${helpBrand}${WOW_HELP_MENU}`)
   } else if (html.includes('</div>\n</header>') || html.includes('</div></header>')) {
     html = html.replace(
       /(<div class="hc-header__inner">[\s\S]*?)(<\/div>\s*<\/header>)/,
-      `$1${WOW_HELP_BRAND}${WOW_HELP_MENU}$2`,
+      `$1${helpBrand}${WOW_HELP_MENU}$2`,
     )
+  }
+
+  // When Help is on a dedicated host, rewrite internal /help/... links to clean public paths.
+  const publicRoot = helpCenterPublicUrl()
+  if (!publicRoot.startsWith('/')) {
+    html = html.replace(/(href|action)=(["'])\/help(\/[^"']*|)\2/gi, (_m, attr, q, rest) => {
+      const path = rest || ''
+      return `${attr}=${q}${publicRoot}${path}${q}`
+    })
   }
   html = html.replace(/<html\b([^>]*)>/i, (_match, attrs: string) => {
     const cleaned = String(attrs)
@@ -515,11 +525,10 @@ async function start() {
   const { db } = await openHelpwellDb(isProduction)
   const content = await resolveContentSource()
 
-  const helpPublicUrl = publicAbsoluteUrl(process.env.HELPWELL_PUBLIC_URL)
-  const appOrigin =
-    publicAbsoluteUrl(process.env.HELPWELL_APP_ORIGIN) ||
-    publicAbsoluteUrl(process.env.NEXT_PUBLIC_SITE_URL) ||
-    SITE_HOME
+  const helpRoot = helpCenterPublicUrl()
+  // HelpWell requires an absolute publicUrl when set; path mounts like /help stay unset locally.
+  const helpPublicUrl = helpRoot.startsWith('http') ? helpRoot : publicAbsoluteUrl(process.env.HELPWELL_PUBLIC_URL)
+  const appOrigin = siteHomeUrl()
 
   const media = { docs: 'docs', screenshots: 'docs/_screenshots' } as const
 

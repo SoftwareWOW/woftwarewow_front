@@ -1,3 +1,4 @@
+import { helpCenterHref, supportPortalHref } from '@/lib/help-support-urls'
 import { cn } from '@/utils/cn'
 
 /** Matches footer section surface ([WowFooterShell] outer wrapper). */
@@ -16,12 +17,14 @@ export const footerLegalLinks = [
   { label: 'Cookie Settings', href: '/policy' },
 ] as const
 
-export const footerAccessTabs = [
-  { label: 'Book a Meeting', href: '/meet' },
-  { label: 'Get a Quote', href: '/quotation' },
-  { label: 'Help', href: '/help' },
-  { label: 'Support', href: '/support' },
-] as const
+export function footerAccessTabs() {
+  return [
+    { label: 'Book a Meeting', href: '/meet' },
+    { label: 'Get a Quote', href: '/quotation' },
+    { label: 'Help', href: helpCenterHref() },
+    { label: 'Support', href: supportPortalHref() },
+  ] as const
+}
 
 export const footerTabButtonClass = cn(
   'box-border inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-radius-sm border px-3 py-0 font-outfit text-xs font-light leading-none tracking-[0.4px] transition-[color,background-color,border-color]',

@@ -92,11 +92,15 @@ function allowedOrigins(): string[] {
     'https://www.wow.onl',
     'https://support.wow.onl',
   ])
-  for (const value of [process.env.SUPPORT_PUBLIC_URL, process.env.NEXT_PUBLIC_SITE_URL]) {
+  for (const value of [
+    process.env.NEXT_PUBLIC_SUPPORT_PUBLIC_URL,
+    process.env.SUPPORT_PUBLIC_URL,
+    process.env.NEXT_PUBLIC_SITE_URL,
+  ]) {
     const trimmed = value?.trim()
     if (!trimmed) continue
     try {
-      origins.add(new URL(trimmed).origin)
+      origins.add(new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`).origin)
     } catch {
       // ignore invalid URL
     }

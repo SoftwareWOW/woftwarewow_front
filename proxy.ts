@@ -35,9 +35,89 @@ function isHelpSupportPath(pathname: string): boolean {
   )
 }
 
-function publicBase(envName: string, fallback: string): string {
-  const configured = process.env[envName]?.trim() || fallback
-  return configured.replace(/\/$/, '')
+function stripTrailingSlash(value: string): string {
+  if (value === '/') return value
+  return value.replace(/\/+$/, '')
+}
+
+/** Prefer NEXT_PUBLIC_* then server env; drop localhost in production. */
+function configuredPublicUrl(
+  keys: string[],
+  productionFallback: string,
+  localFallback: string,
+): string {
+  const isProd = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1'
+  for (const key of keys) {
+    const raw = process.env[key]?.trim()
+    if (!raw) continue
+    if (isProd && /localhost|127\.0\.0\.1/i.test(raw)) continue
+    try {
+      if (raw.startsWith('/')) return stripTrailingSlash(raw)
+      const url = new URL(raw)
+      if (isProd && /^(localhost|127\.0\.0\.1)$/i.test(url.hostname)) continue
+      const host = url.hostname.toLowerCase()
+      // Dedicated help/support hosts: browser URL has no /help or /support prefix.
+      if (host.startsWith('help.') || host.startsWith('support.') || host.endsWith('.localhost')) {
+        return url.origin
+      }
+      const path = stripTrailingSlash(url.pathname || '')
+      return path && path !== '/' ? `${url.origin}${path}` : url.origin
+    } catch {
+      continue
+    }
+  }
+  return isProd ? productionFallback : localFallback
+}
+
+function helpPublicRoot(): string {
+  return configuredPublicUrl(
+    ['NEXT_PUBLIC_HELPWELL_PUBLIC_URL', 'HELPWELL_PUBLIC_URL'],
+    'https://help.wow.onl',
+    'http://localhost:3000/help',
+  )
+}
+
+function supportPublicRoot(): string {
+  return configuredPublicUrl(
+    ['NEXT_PUBLIC_SUPPORT_PUBLIC_URL', 'SUPPORT_PUBLIC_URL'],
+    'https://support.wow.onl',
+    'http://localhost:3000/support',
+  )
+}
+
+function isAbsoluteHttpUrl(value: string): boolean {
+  return /^https?:\/\//i.test(value)
+}
+
+/** Redirect wow.onl/help → help.wow.onl when the public Help URL is a dedicated host. */
+function shouldCanonicalRedirectToHelp(): boolean {
+  const root = helpPublicRoot()
+  if (!isAbsoluteHttpUrl(root)) return false
+  try {
+    const url = new URL(root)
+    return HELP_HOSTS.has(url.hostname.toLowerCase())
+  } catch {
+    return false
+  }
+}
+
+function shouldCanonicalRedirectToSupport(): boolean {
+  const root = supportPublicRoot()
+  if (!isAbsoluteHttpUrl(root)) return false
+  try {
+    const url = new URL(root)
+    return SUPPORT_HOSTS.has(url.hostname.toLowerCase())
+  } catch {
+    return false
+  }
+}
+
+function redirectPreservingQuery(request: NextRequest, targetBase: string, restPath: string) {
+  const destination = new URL(targetBase)
+  const path = restPath && restPath !== '/' ? restPath : ''
+  destination.pathname = `${stripTrailingSlash(destination.pathname)}${path}` || '/'
+  destination.search = request.nextUrl.search
+  return NextResponse.redirect(destination, 308)
 }
 
 export default function proxy(request: NextRequest) {
@@ -46,38 +126,85 @@ export default function proxy(request: NextRequest) {
 
   // Help / Support systems sit outside next-intl locale prefixes.
   if (isHelpSupportPath(pathname) && !HELP_HOSTS.has(host) && !SUPPORT_HOSTS.has(host)) {
+    // Production: send main-site /help and /support to dedicated subdomains.
+    // Keep /helpdesk and /admin/helpwell on the main host. Never touch /api/*.
+    if (
+      (pathname === '/help' || pathname.startsWith('/help/')) &&
+      shouldCanonicalRedirectToHelp()
+    ) {
+      const rest = pathname === '/help' ? '' : pathname.slice('/help'.length)
+      return redirectPreservingQuery(request, helpPublicRoot(), rest)
+    }
+    if (
+      (pathname === '/support' || pathname.startsWith('/support/')) &&
+      shouldCanonicalRedirectToSupport()
+    ) {
+      const rest = pathname === '/support' ? '' : pathname.slice('/support'.length)
+      return redirectPreservingQuery(request, supportPublicRoot(), rest)
+    }
     return NextResponse.next()
   }
 
   if (HELP_HOSTS.has(host)) {
-    if (pathname.startsWith('/api/helpwell') || pathname.startsWith('/help')) {
+    // APIs stay as-is (matcher usually excludes /api, but keep this explicit).
+    if (pathname.startsWith('/api/')) {
       return NextResponse.next()
     }
-    // Cross-link from Help articles to Support should leave the help host.
+
+    // Cross-link to Support leaves the help host.
     if (pathname === '/support' || pathname.startsWith('/support/')) {
-      const base = publicBase('SUPPORT_PUBLIC_URL', 'http://localhost:3000/support')
-      const rest = pathname.replace(/^\/support/, '') || ''
-      return NextResponse.redirect(`${base}${rest}`)
+      const rest = pathname === '/support' ? '' : pathname.slice('/support'.length)
+      return redirectPreservingQuery(request, supportPublicRoot(), rest)
     }
+
+    // Strip /help prefix so help.wow.onl/help/foo → help.wow.onl/foo (clean URLs).
+    if (pathname === '/help' || pathname.startsWith('/help/')) {
+      const rest = pathname === '/help' ? '/' : pathname.slice('/help'.length) || '/'
+      const url = request.nextUrl.clone()
+      url.pathname = rest
+      return NextResponse.redirect(url, 308)
+    }
+
+    // Admin / agent UIs stay on the main site.
+    if (pathname.startsWith('/admin/') || pathname.startsWith('/helpdesk')) {
+      const site =
+        process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+        process.env.HELPWELL_APP_ORIGIN?.trim() ||
+        'https://wow.onl'
+      return redirectPreservingQuery(request, stripTrailingSlash(site), pathname)
+    }
+
     const url = request.nextUrl.clone()
     url.pathname = pathname === '/' ? '/help' : `/help${pathname}`
     return NextResponse.rewrite(url)
   }
 
   if (SUPPORT_HOSTS.has(host)) {
-    if (
-      pathname.startsWith('/api/helpdesk') ||
-      pathname.startsWith('/api/helpdesk-agent') ||
-      pathname.startsWith('/helpdesk') ||
-      pathname.startsWith('/support')
-    ) {
+    if (pathname.startsWith('/api/')) {
       return NextResponse.next()
     }
+
     if (pathname === '/help' || pathname.startsWith('/help/')) {
-      const base = publicBase('HELPWELL_PUBLIC_URL', 'http://localhost:3000/help')
-      const rest = pathname.replace(/^\/help/, '') || ''
-      return NextResponse.redirect(`${base}${rest}`)
+      const rest = pathname === '/help' ? '' : pathname.slice('/help'.length)
+      return redirectPreservingQuery(request, helpPublicRoot(), rest)
     }
+
+    // Strip /support prefix so support.wow.onl/support → support.wow.onl/
+    if (pathname === '/support' || pathname.startsWith('/support/')) {
+      const rest = pathname === '/support' ? '/' : pathname.slice('/support'.length) || '/'
+      const url = request.nextUrl.clone()
+      url.pathname = rest
+      return NextResponse.redirect(url, 308)
+    }
+
+    if (pathname.startsWith('/admin/') || pathname.startsWith('/helpdesk')) {
+      const site =
+        process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+        process.env.HELPWELL_APP_ORIGIN?.trim() ||
+        'https://wow.onl'
+      return redirectPreservingQuery(request, stripTrailingSlash(site), pathname)
+    }
+
     const url = request.nextUrl.clone()
     url.pathname = pathname === '/' ? '/support' : `/support${pathname}`
     return NextResponse.rewrite(url)
@@ -87,5 +214,6 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // Exclude API + static assets so we never redirect /api/helpwell or /api/helpdesk.
   matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
 }

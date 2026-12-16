@@ -3,42 +3,45 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
+import { supportPortalHref } from '@/lib/help-support-urls'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems, mergeSectionHeader } from '@/lib/strapi/cms-section-props'
 
-const DEFAULT_CARDS = [
-  {
-    number: '01',
-    title: 'Get Support',
-    description: 'For account, project, billing, or technical questions.',
-    cta: 'CONTACT SUPPORT',
-    href: '/support',
-    variant: 'white' as const,
-  },
-  {
-    number: '02',
-    title: 'Request a Quote',
-    description: 'For a new project estimate, package pricing, or scoped proposal.',
-    cta: 'REQUEST A QUOTE',
-    href: '/quotation',
-    variant: 'primary' as const,
-  },
-  {
-    number: '03',
-    title: 'Meet With Your Team',
-    description: 'For something that would be easier to discuss directly.',
-    cta: 'BOOK A MEETING',
-    href: '/meet',
-    variant: 'white' as const,
-  },
-]
+function defaultCards() {
+  return [
+    {
+      number: '01',
+      title: 'Get Support',
+      description: 'For account, project, billing, or technical questions.',
+      cta: 'CONTACT SUPPORT',
+      href: supportPortalHref(),
+      variant: 'white' as const,
+    },
+    {
+      number: '02',
+      title: 'Request a Quote',
+      description: 'For a new project estimate, package pricing, or scoped proposal.',
+      cta: 'REQUEST A QUOTE',
+      href: '/quotation',
+      variant: 'primary' as const,
+    },
+    {
+      number: '03',
+      title: 'Meet With Your Team',
+      description: 'For something that would be easier to discuss directly.',
+      cta: 'BOOK A MEETING',
+      href: '/meet',
+      variant: 'white' as const,
+    },
+  ]
+}
 
 /** Layout: technology-and-saas RecommendedSolutions — numbered cards. Two cards, no featured glow. */
 type SupportContactProps = Partial<CmsTechnologiesSection>
 
 const SupportContact = ({ eyebrow = 'CONTACT SUPPORT', title, accentTitle, description, items }: SupportContactProps = {}) => {
   const header = mergeSectionHeader({ eyebrow, title, accentTitle, description }, { eyebrow, title, accentTitle, description })
-  const mergedItems = mergeFeatureItems(DEFAULT_CARDS, items)
+  const mergedItems = mergeFeatureItems(defaultCards(), items)
 
 
   return (

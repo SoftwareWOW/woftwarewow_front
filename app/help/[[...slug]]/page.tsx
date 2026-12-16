@@ -1,6 +1,7 @@
 import { HelpSupportNavbar } from '@/components/wow/help-support/HelpSupportNavbar'
 import { getDictionary } from '@/i18n/dictionary'
 import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
+import { helpCenterHref, supportPortalHref } from '@/lib/help-support-urls'
 import { loadHelpCenterDocument } from '@/lib/helpwell-content'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -57,7 +58,8 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
     notFound()
   }
 
-  const activePath = slug?.length ? `/help/${slug.join('/')}` : '/help'
+  const helpHome = helpCenterHref()
+  const activePath = slug?.length ? helpCenterHref(`/${slug.join('/')}`) : helpHome
 
   return (
     <>
@@ -128,20 +130,20 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
       />
 
       <HelpSupportNavbar
-        homeHref="/help"
+        homeHref={helpHome}
         homeLabel={dictionary.helpSupportChrome.home}
         activePath={activePath}
         navbar={dictionary.navbar}
         languageSwitcher={dictionary.languageSwitcher}
         links={[
-          { id: 'help', label: dictionary.helpSupportChrome.help, href: '/help' },
+          { id: 'help', label: dictionary.helpSupportChrome.help, href: helpHome },
           {
             id: 'changelog',
             label: dictionary.helpSupportChrome.changelog,
-            href: '/help/changelog',
+            href: helpCenterHref('/changelog'),
           },
-          { id: 'roadmap', label: dictionary.helpSupportChrome.roadmap, href: '/help/roadmap' },
-          { id: 'support', label: dictionary.helpSupportChrome.support, href: '/support' },
+          { id: 'roadmap', label: dictionary.helpSupportChrome.roadmap, href: helpCenterHref('/roadmap') },
+          { id: 'support', label: dictionary.helpSupportChrome.support, href: supportPortalHref() },
         ]}
       />
 

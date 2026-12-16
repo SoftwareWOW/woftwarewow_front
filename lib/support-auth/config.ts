@@ -75,22 +75,7 @@ export function generateSessionToken(): string {
   return randomBytes(32).toString('base64url')
 }
 
-export function supportPublicUrl(): string {
-  const raw =
-    process.env.SUPPORT_PUBLIC_URL?.trim() ||
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    'https://wow.onl/support'
-  try {
-    const url = new URL(raw)
-    if (/localhost|127\.0\.0\.1/i.test(url.hostname) && process.env.VERCEL === '1') {
-      return 'https://support.wow.onl'
-    }
-    if (url.pathname === '/' || !url.pathname) return `${url.origin}/support`
-    return raw.replace(/\/$/, '')
-  } catch {
-    return 'https://support.wow.onl'
-  }
-}
+export { supportPublicUrl, supportPortalHref } from '@/lib/help-support-urls'
 
 export const SUBJECT_MAX = 200
 export const MESSAGE_MAX = 8_000

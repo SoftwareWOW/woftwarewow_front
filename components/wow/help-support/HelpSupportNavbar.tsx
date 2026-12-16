@@ -11,6 +11,7 @@ import { navPillActiveClass, navPillInactiveClass } from '@/components/wow/nav/n
 import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import { useContactDialogOptional } from '@/components/wow/shared/ContactDialogProvider'
 import type { Dictionary } from '@/i18n/types'
+import { siteHomeUrl } from '@/lib/help-support-urls'
 import { cn } from '@/utils/cn'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, House, Menu, Moon, Sun, X } from 'lucide-react'
@@ -134,7 +135,8 @@ export function HelpSupportNavbar({
 
   const handleToggleTheme = () => setTheme(currentTheme === 'dark' ? 'light' : 'dark')
   const themeToggleHint = currentTheme === 'dark' ? 'Light' : 'Dark'
-  const siteHome = `/${locale}`
+  // On help/support subdomains, brand must leave the host for the main marketing site.
+  const siteHome = `${siteHomeUrl()}/${locale}`
 
   const mainIcon = (
     <span className="relative size-7 overflow-hidden md:size-8 lg:size-9 xl:size-10">
@@ -166,8 +168,22 @@ export function HelpSupportNavbar({
 
   const isActive = (href: string) => {
     if (!activePath) return false
-    if (href === '/help' || href === '/support') return activePath === href || activePath === `${href}/`
-    return activePath === href || activePath.startsWith(`${href}/`)
+    const normalize = (value: string) => value.replace(/\/$/, '')
+    const current = normalize(activePath)
+    const target = normalize(href)
+    if (current === target) return true
+    // Root help/support tabs should not stay active on nested article URLs.
+    if (
+      target.endsWith('/help') ||
+      target.endsWith('/support') ||
+      target === 'https://help.wow.onl' ||
+      target === 'https://support.wow.onl' ||
+      target === '/help' ||
+      target === '/support'
+    ) {
+      return current === target
+    }
+    return current.startsWith(`${target}/`)
   }
 
   return (

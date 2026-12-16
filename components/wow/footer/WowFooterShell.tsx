@@ -340,10 +340,9 @@ export default function WowFooterShell({
                   <House className="size-5 sm:size-6 2xl:size-[30px]" strokeWidth={1.5} />
                 </button>
 
-                {footerAccessTabs.map((tab) => {
-                  // Help/Support live outside next-intl locale prefixes (/help, /support).
-                  const localeAgnostic = tab.href === '/help' || tab.href === '/support'
-                  if (localeAgnostic) {
+                {footerAccessTabs().map((tab) => {
+                  // Help/Support live outside next-intl (subdomain or /help|/support).
+                  if (tab.label === 'Help' || tab.label === 'Support') {
                     return (
                       <a key={tab.label} href={tab.href} className={footerAccessTabClass}>
                         {tab.label}
