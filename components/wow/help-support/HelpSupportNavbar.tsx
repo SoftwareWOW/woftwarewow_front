@@ -205,15 +205,32 @@ export function HelpSupportNavbar({
             aria-label={navbar.mainNavigation}
             data-nav-open={mobileLinksOpen ? 'true' : undefined}
           >
+            {/* Desktop: Superagency logo. Mobile: hamburger takes this slot instead. */}
             <a
               href={siteHome}
-              className="relative z-[1001] order-1 flex min-w-0 max-w-[min(100%,16.8125rem)] flex-1 items-center overflow-hidden ps-2 sm:max-w-none md:max-w-[16.8125rem] md:shrink-0 md:flex-none md:overflow-visible md:ps-3 lg:ps-5"
+              className="relative z-[1001] order-1 hidden min-w-0 max-w-[16.8125rem] shrink-0 items-center overflow-visible ps-2 md:flex md:ps-3 lg:ps-5"
               aria-label="WOW Superagency"
             >
-              <WowSuperagencyLogo
-                className={cn(navbarSuperagencyLogoClass, 'max-md:max-w-[calc(100vw-140px)]')}
-              />
+              <WowSuperagencyLogo className={navbarSuperagencyLogoClass} />
             </a>
+
+            <button
+              type="button"
+              className="relative z-[1001] order-1 inline-flex size-[52px] shrink-0 items-center justify-center rounded-radius-sm text-secondary transition hover:bg-primary-50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 md:hidden dark:text-backgroundBody dark:hover:bg-[#2D2B52] dark:hover:text-white"
+              aria-label={mobileLinksOpen ? navbar.closeMenu : navbar.openMenu}
+              aria-expanded={mobileLinksOpen}
+              aria-controls={mobileMenuId}
+              onClick={() => {
+                setMobileLinksOpen((open) => !open)
+                setActionMenuOpen(false)
+              }}
+            >
+              {mobileLinksOpen ? (
+                <X className="size-7" strokeWidth={1.5} aria-hidden />
+              ) : (
+                <Menu className="size-7" strokeWidth={1.5} aria-hidden />
+              )}
+            </button>
 
             <ul className="order-4 hidden min-w-0 flex-1 items-center justify-center md:order-2 md:flex md:gap-0 lg:gap-1 xl:gap-0">
               {links.map((link) => (
@@ -226,24 +243,6 @@ export function HelpSupportNavbar({
             </ul>
 
             <div className="order-2 ml-auto flex items-center gap-2 md:order-3 md:ml-0">
-              <button
-                type="button"
-                className="inline-flex size-10 items-center justify-center rounded-radius-sm text-secondary transition hover:text-primary md:hidden dark:text-backgroundBody"
-                aria-label={mobileLinksOpen ? navbar.closeMenu : navbar.openMenu}
-                aria-expanded={mobileLinksOpen}
-                aria-controls={mobileMenuId}
-                onClick={() => {
-                  setMobileLinksOpen((open) => !open)
-                  setActionMenuOpen(false)
-                }}
-              >
-                {mobileLinksOpen ? (
-                  <X className="size-5" strokeWidth={1.5} aria-hidden />
-                ) : (
-                  <Menu className="size-5" strokeWidth={1.5} aria-hidden />
-                )}
-              </button>
-
               <a
                 href={homeHref}
                 className="relative z-[1001] inline-flex size-[52px] shrink-0 items-center justify-center rounded-radius-sm text-secondary transition hover:bg-primary-50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 md:size-[56px] lg:size-[65px] xl:size-[79px] dark:text-backgroundBody dark:hover:bg-[#2D2B52] dark:hover:text-white"
