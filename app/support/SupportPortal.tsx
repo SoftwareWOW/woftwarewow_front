@@ -27,6 +27,23 @@ type TicketDetail = TicketSummary & { messages: TicketMessage[] }
 
 type Tab = 'create' | 'tickets'
 
+/** Division labels match static logo names (WowDivisionBrandSwitcher). */
+const SUPPORT_DIVISION_OPTIONS = [
+  'General Support',
+  'SoftwareWOW',
+  'WOW Marketing',
+  'WOW Social',
+  'WOW Accelerate',
+  'WOW Intelligence',
+  'WOW Design',
+  'WOW Websites',
+  'WOW Impact',
+  'WOW Host',
+  'WOW Hub',
+  'WOW Events',
+  'Not Sure',
+] as const
+
 function formatDate(value: string) {
   try {
     return new Intl.DateTimeFormat(undefined, {
@@ -51,6 +68,7 @@ export function SupportPortal() {
 
   const [tab, setTab] = useState<Tab>('create')
   const [fullName, setFullName] = useState('')
+  const [division, setDivision] = useState('')
   const [subject, setSubject] = useState('')
   const [ticketBody, setTicketBody] = useState('')
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -218,17 +236,22 @@ export function SupportPortal() {
   async function submitTicket(event: FormEvent) {
     event.preventDefault()
     if (submitting) return
+    if (!division) {
+      setSubmitError('Please select a division.')
+      return
+    }
     setSubmitting(true)
     setSubmitError(null)
     setConfirmation(null)
     try {
+      const message = `Division: ${division}\n\n${ticketBody}`
       const response = await fetch('/api/support-tickets', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           name: fullName,
           subject,
-          message: ticketBody,
+          message,
         }),
       })
       const data = (await response.json()) as {
@@ -241,6 +264,7 @@ export function SupportPortal() {
         return
       }
       setConfirmation({ reference: data.ticket.reference })
+      setDivision('')
       setSubject('')
       setTicketBody('')
       void loadTickets()
@@ -328,8 +352,8 @@ export function SupportPortal() {
 
   if (!customer) {
     return (
-      <section className="support-shell-panel support-auth" aria-label="Verify email">
-        <h2 className="support-auth__title">Verify your email</h2>
+      <section className="support-shell-panel support-auth" aria-label="Login">
+        <h2 className="support-auth__title">Login</h2>
         {step === 'email' ? (
           <form className="support-auth__form" onSubmit={requestCode}>
             <label className="support-auth__label" htmlFor={`${formId}-name`}>
@@ -518,6 +542,26 @@ export function SupportPortal() {
                   readOnly
                   aria-readonly="true"
                 />
+
+                <label className="support-auth__label" htmlFor={`${formId}-division`}>
+                  Division
+                </label>
+                <select
+                  id={`${formId}-division`}
+                  className="support-auth__input"
+                  required
+                  value={division}
+                  onChange={(e) => setDivision(e.target.value)}
+                >
+                  <option value="" disabled>
+                    Select a division
+                  </option>
+                  {SUPPORT_DIVISION_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
 
                 <label className="support-auth__label" htmlFor={`${formId}-subject`}>
                   Subject
