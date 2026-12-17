@@ -74,7 +74,7 @@ export default function WowEcosystem({ ecosystem }: WowEcosystemProps) {
         </div>
 
         <div
-          className="relative aspect-[1200/620] w-full max-w-7xl overflow-hidden rounded-[20px] max-md:aspect-[390/680] max-md:w-full max-md:max-w-[390px]"
+          className="relative w-full max-w-7xl overflow-hidden rounded-[20px] max-md:w-full max-md:max-w-[390px] md:aspect-[1200/620]"
           style={{ containerType: 'inline-size' }}
         >
           {/* Shared background for every division image — full bleed */}
@@ -91,26 +91,28 @@ export default function WowEcosystem({ ecosystem }: WowEcosystemProps) {
 
           {/*
             Content inset so map art is not cropped by the frame.
-            Mobile: 15px / 10px / 15px / 10px, gap 6px.
+            Mobile: 15px / 10px / 15px / 10px, gap 6px — height hugs phone art.
             Desktop+: top 40px @ 1400vw; left/right/bottom 30px @ 1400vw.
           */}
           <div
-            className="relative z-[1] flex h-full min-h-0 w-full flex-col
-              max-md:gap-[6px] max-md:px-[10px] max-md:pb-[15px] max-md:pt-[15px]
+            className="relative z-[1] flex w-full flex-col
+              max-md:h-auto max-md:gap-[6px] max-md:px-[10px] max-md:pb-[15px] max-md:pt-[15px]
+              md:h-full md:min-h-0
               md:gap-[calc(100vw*6/1400)]
               md:pt-[calc(100vw*40/1400)]
               md:px-[calc(100vw*30/1400)]
               md:pb-[calc(100vw*30/1400)]"
           >
-            {/* Stacked maps — crossfade in place (no blank/white frame between swaps) */}
-            <div className="relative z-[1] min-h-0 w-full flex-1">
+            {/* Stacked maps — crossfade in place (no blank/white frame between swaps).
+                Mobile: shrink-0 + phone aspect so the image area cannot collapse to 0. */}
+            <div className="relative z-[1] w-full shrink-0 max-md:aspect-[359/417] md:min-h-0 md:flex-1 md:aspect-auto">
               {CTA_IDS.map((ctaId) => {
                 const active = activeFlow === ctaId
                 const src = isMobile ? ECO_IMAGES[ctaId].phone : ECO_IMAGES[ctaId].laptop
 
                 return (
                   <motion.div
-                    key={`${ctaId}-${isMobile ? 'phone' : 'laptop'}`}
+                    key={ctaId}
                     className="absolute inset-0"
                     initial={false}
                     animate={{
