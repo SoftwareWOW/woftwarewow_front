@@ -46,7 +46,8 @@ export const DIVISION_SWITCHER_ORDER: readonly DivisionId[] = [
   'wowEvents',
 ] as const
 
-const DIVISION_SWITCHER_LABELS: Record<DivisionId, string> = {
+/** Display names matching Superagency header division logos. */
+export const DIVISION_SWITCHER_LABELS: Record<DivisionId, string> = {
   softwareWow: 'SoftwareWOW',
   wowMarketing: 'WOW Marketing',
   wowDesign: 'WOW Design',

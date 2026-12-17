@@ -1,5 +1,9 @@
 'use client'
 
+import {
+  DIVISION_SWITCHER_LABELS,
+  DIVISION_SWITCHER_ORDER,
+} from '@/components/wow/nav/WowDivisionBrandSwitcher'
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 type Customer = { id: string; email: string; name: string | null }
@@ -27,20 +31,10 @@ type TicketDetail = TicketSummary & { messages: TicketMessage[] }
 
 type Tab = 'create' | 'tickets'
 
-/** Division labels match static logo names (WowDivisionBrandSwitcher). */
+/** Same names as Superagency header division logos, plus portal extras. */
 const SUPPORT_DIVISION_OPTIONS = [
   'General Support',
-  'SoftwareWOW',
-  'WOW Marketing',
-  'WOW Social',
-  'WOW Accelerate',
-  'WOW Intelligence',
-  'WOW Design',
-  'WOW Websites',
-  'WOW Impact',
-  'WOW Host',
-  'WOW Hub',
-  'WOW Events',
+  ...DIVISION_SWITCHER_ORDER.map((id) => DIVISION_SWITCHER_LABELS[id]),
   'Not Sure',
 ] as const
 
@@ -548,7 +542,7 @@ export function SupportPortal() {
                 </label>
                 <select
                   id={`${formId}-division`}
-                  className="support-auth__input"
+                  className="support-auth__input support-auth__select"
                   required
                   value={division}
                   onChange={(e) => setDivision(e.target.value)}
