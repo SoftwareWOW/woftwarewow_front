@@ -52,8 +52,6 @@ export default function WowEcosystem({ ecosystem }: WowEcosystemProps) {
     return () => mediaQuery.removeEventListener('change', update)
   }, [])
 
-  const activeSrc = isMobile ? ECO_IMAGES[activeFlow].phone : ECO_IMAGES[activeFlow].laptop
-
   return (
     <section className="wow-ecosystem relative flex w-full max-w-full flex-col items-center overflow-x-clip bg-background px-2 text-foreground transition-colors duration-300 dark:bg-background max-md:justify-start sm:px-4">
       <div className="relative z-10 flex w-full flex-col items-center">
@@ -93,101 +91,119 @@ export default function WowEcosystem({ ecosystem }: WowEcosystemProps) {
 
           {/*
             Content inset so map art is not cropped by the frame.
-            Mobile: 15px / 10px / 15px / 10px, gap 6px (design spec).
-            Desktop+: 40px at 1400px viewport → scales as (40/1400)*100vw.
+            Mobile: 15px / 10px / 15px / 10px, gap 6px.
+            Desktop+: top 40px @ 1400vw; left/right/bottom 30px @ 1400vw.
           */}
           <div
             className="relative z-[1] flex h-full min-h-0 w-full flex-col
               max-md:gap-[6px] max-md:px-[10px] max-md:pb-[15px] max-md:pt-[15px]
-              md:gap-[calc(100vw*6/1400)] md:p-[calc(100vw*40/1400)]"
+              md:gap-[calc(100vw*6/1400)]
+              md:pt-[calc(100vw*40/1400)]
+              md:px-[calc(100vw*30/1400)]
+              md:pb-[calc(100vw*30/1400)]"
           >
-          {/* Active ecosystem map image (laptop / phone) */}
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`${activeFlow}-${isMobile ? 'phone' : 'laptop'}`}
-              className="relative z-[1] min-h-0 w-full flex-1"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.65, 0, 0.35, 1] }}
-            >
-              <Image
-                src={activeSrc}
-                alt={ecosystem.ctas[activeFlow]}
-                fill
-                priority
-                sizes="(max-width: 767px) 390px, (max-width: 1280px) 90vw, 1280px"
-                className="object-contain object-center"
-              />
-            </motion.div>
-          </AnimatePresence>
+            {/* Stacked maps — crossfade in place (no blank/white frame between swaps) */}
+            <div className="relative z-[1] min-h-0 w-full flex-1">
+              {CTA_IDS.map((ctaId) => {
+                const active = activeFlow === ctaId
+                const src = isMobile ? ECO_IMAGES[ctaId].phone : ECO_IMAGES[ctaId].laptop
 
-          <div
-            className="relative z-[4] flex w-full shrink-0 items-stretch justify-center gap-1 sm:gap-2 md:gap-3"
-          >
-            {CTA_IDS.map((ctaId) => {
-              const active = activeFlow === ctaId
-              const label = ecosystem.ctas[ctaId]
+                return (
+                  <motion.div
+                    key={`${ctaId}-${isMobile ? 'phone' : 'laptop'}`}
+                    className="absolute inset-0"
+                    initial={false}
+                    animate={{
+                      opacity: active ? 1 : 0,
+                      scale: active ? 1 : 1.025,
+                    }}
+                    transition={{
+                      opacity: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+                      scale: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                    }}
+                    style={{
+                      zIndex: active ? 2 : 1,
+                      pointerEvents: active ? 'auto' : 'none',
+                    }}
+                    aria-hidden={!active}
+                  >
+                    <Image
+                      src={src}
+                      alt={active ? ecosystem.ctas[ctaId] : ''}
+                      fill
+                      priority={ctaId === 'best-app'}
+                      sizes="(max-width: 767px) 390px, (max-width: 1280px) 90vw, 1280px"
+                      className="object-contain object-center"
+                    />
+                  </motion.div>
+                )
+              })}
+            </div>
 
-              return (
-                <motion.button
-                  key={ctaId}
-                  layout
-                  type="button"
-                  onClick={() => setActiveFlow(ctaId)}
-                  onMouseEnter={() => setActiveFlow(ctaId)}
-                  aria-pressed={active}
-                  aria-label={label}
-                  transition={{
-                    layout: { type: 'spring', stiffness: 420, damping: 34 },
-                  }}
-                  className={`relative flex items-center justify-center overflow-hidden rounded-md font-light outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
-                    isMobile ? 'min-h-[36px]' : 'min-h-[34px] sm:min-h-[44px] md:min-h-[52px]'
-                  } ${
-                    active
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-[#151515] text-white dark:bg-white dark:text-[#171717]/45'
-                  }`}
-                  style={{
-                    flex: active ? 2.4 : 0.65,
-                  }}
-                >
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {active ? (
-                      <motion.span
-                        key={`${ctaId}-label`}
-                        initial={{ opacity: 0, scale: 0.92 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.92 }}
-                        transition={{
-                          duration: 0.2,
-                          ease: [0.65, 0, 0.35, 1],
-                        }}
-                        className="whitespace-nowrap px-2 uppercase tracking-[0.18em] text-white dark:text-white sm:px-3 md:px-4"
-                        style={{
-                          fontSize: isMobile ? '9px' : 'clamp(10px, 1.8cqw, 20px)',
-                        }}
-                      >
-                        {label}
-                      </motion.span>
-                    ) : (
-                      <motion.span
-                        key={`${ctaId}-plus`}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.8 }}
-                        transition={{ duration: 0.2, ease: [0.65, 0, 0.35, 1] }}
-                        className="flex size-full items-center justify-center text-base font-light text-white dark:text-[#171717]/45 sm:text-lg"
-                        aria-hidden
-                      >
-                        +
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </motion.button>
-              )
-            })}
-          </div>
+            <div className="relative z-[4] flex w-full shrink-0 items-stretch justify-center gap-1 sm:gap-2 md:gap-3">
+              {CTA_IDS.map((ctaId) => {
+                const active = activeFlow === ctaId
+                const label = ecosystem.ctas[ctaId]
+
+                return (
+                  <motion.button
+                    key={ctaId}
+                    layout
+                    type="button"
+                    onClick={() => setActiveFlow(ctaId)}
+                    onMouseEnter={() => setActiveFlow(ctaId)}
+                    aria-pressed={active}
+                    aria-label={label}
+                    transition={{
+                      layout: { type: 'spring', stiffness: 420, damping: 34 },
+                    }}
+                    className={`relative flex items-center justify-center overflow-hidden rounded-md font-light outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
+                      isMobile ? 'min-h-[36px]' : 'min-h-[34px] sm:min-h-[44px] md:min-h-[52px]'
+                    } ${
+                      active
+                        ? 'bg-[#151515] text-white dark:bg-white dark:text-[#171717]'
+                        : 'bg-white text-[#171717] dark:bg-[#151515] dark:text-white'
+                    }`}
+                    style={{
+                      flex: active ? 2.4 : 0.65,
+                    }}
+                  >
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {active ? (
+                        <motion.span
+                          key={`${ctaId}-label`}
+                          initial={{ opacity: 0, scale: 0.92 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.92 }}
+                          transition={{
+                            duration: 0.2,
+                            ease: [0.65, 0, 0.35, 1],
+                          }}
+                          className="whitespace-nowrap px-2 uppercase tracking-[0.18em] text-inherit sm:px-3 md:px-4"
+                          style={{
+                            fontSize: isMobile ? '9px' : 'clamp(10px, 1.8cqw, 20px)',
+                          }}
+                        >
+                          {label}
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key={`${ctaId}-plus`}
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                          transition={{ duration: 0.2, ease: [0.65, 0, 0.35, 1] }}
+                          className="flex size-full items-center justify-center text-base font-light text-inherit sm:text-lg"
+                          aria-hidden
+                        >
+                          +
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>
