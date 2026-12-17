@@ -161,7 +161,7 @@ export default function WowEcosystem({ ecosystem }: WowEcosystemProps) {
                       isMobile ? 'min-h-[36px]' : 'min-h-[34px] sm:min-h-[44px] md:min-h-[52px]'
                     } ${
                       active
-                        ? 'bg-[#151515] text-white dark:bg-white dark:text-[#171717]'
+                        ? 'bg-[#615CCE] text-white'
                         : 'bg-white text-[#171717] dark:bg-[#151515] dark:text-white'
                     }`}
                     style={{
