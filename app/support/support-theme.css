@@ -225,12 +225,21 @@ html.dark body.support-shell {
   font-size: 1.25rem;
 }
 
-/* Division dropdown: match field width; extra right padding for the chevron. */
-.support-auth__select {
+/* Division picker: same width as other fields; logos match Superagency header. */
+.support-division {
+  position: relative;
+  width: 100%;
+}
+
+.support-division__trigger {
+  display: flex;
+  align-items: center;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
   padding-right: 2.5rem;
+  text-align: left;
+  cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -238,8 +247,73 @@ html.dark body.support-shell {
   background-size: 1rem;
 }
 
-.dark .support-auth__select {
+.dark .support-division__trigger {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.support-division__value {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+}
+
+.support-division__placeholder {
+  color: #808080;
+  font-weight: 300;
+}
+
+.support-division__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: min(20rem, 55vh);
+  border: 1px solid var(--support-border);
+  border-radius: var(--radius-sm);
+  background: var(--support-bg);
+  box-shadow: 0 10px 28px rgba(15, 15, 15, 0.12);
+}
+
+.dark .support-division__menu {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.support-division__option {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  padding-right: 1.1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--support-ink);
+  font: inherit;
+  font-weight: 300;
+  text-align: left;
+  cursor: pointer;
+}
+
+.support-division__option:hover,
+.support-division__option:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--support-primary) 16%, transparent);
+}
+
+.support-division__option.is-selected {
+  background: color-mix(in srgb, var(--support-primary) 22%, transparent);
 }
 
 .support-auth__submit {

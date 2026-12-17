@@ -4,6 +4,8 @@ import {
   DIVISION_SWITCHER_LABELS,
   DIVISION_SWITCHER_ORDER,
 } from '@/components/wow/nav/WowDivisionBrandSwitcher'
+import { WowDivisionLogo } from '@/components/wow/nav/WowDivisionLogo'
+import type { DivisionId } from '@/components/wow/nav/nav-brand-assets'
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 type Customer = { id: string; email: string; name: string | null }
@@ -31,12 +33,22 @@ type TicketDetail = TicketSummary & { messages: TicketMessage[] }
 
 type Tab = 'create' | 'tickets'
 
-/** Same names as Superagency header division logos, plus portal extras. */
-const SUPPORT_DIVISION_OPTIONS = [
-  'General Support',
-  ...DIVISION_SWITCHER_ORDER.map((id) => DIVISION_SWITCHER_LABELS[id]),
-  'Not Sure',
-] as const
+type SupportDivisionOption =
+  | { kind: 'text'; value: string; label: string }
+  | { kind: 'division'; value: string; divisionId: DivisionId }
+
+/** Same logo assets as Superagency header Divisions, then portal extras. */
+const SUPPORT_DIVISION_OPTIONS: SupportDivisionOption[] = [
+  ...DIVISION_SWITCHER_ORDER.map(
+    (id): SupportDivisionOption => ({
+      kind: 'division',
+      value: DIVISION_SWITCHER_LABELS[id],
+      divisionId: id,
+    }),
+  ),
+  { kind: 'text', value: 'General Support', label: 'General Support' },
+  { kind: 'text', value: 'Not Sure', label: 'Not Sure' },
+]
 
 function formatDate(value: string) {
   try {
@@ -63,11 +75,13 @@ export function SupportPortal() {
   const [tab, setTab] = useState<Tab>('create')
   const [fullName, setFullName] = useState('')
   const [division, setDivision] = useState('')
+  const [divisionOpen, setDivisionOpen] = useState(false)
   const [subject, setSubject] = useState('')
   const [ticketBody, setTicketBody] = useState('')
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmation, setConfirmation] = useState<{ reference: string } | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const divisionMenuRef = useRef<HTMLDivElement>(null)
 
   const [tickets, setTickets] = useState<TicketSummary[]>([])
   const [ticketsLoading, setTicketsLoading] = useState(false)
@@ -84,6 +98,26 @@ export function SupportPortal() {
   const replyTextareaRef = useRef<HTMLTextAreaElement>(null)
   const stickToBottomRef = useRef(true)
   const formId = useId()
+
+  useEffect(() => {
+    if (!divisionOpen) return
+    const onPointerDown = (event: MouseEvent) => {
+      if (!divisionMenuRef.current?.contains(event.target as Node)) {
+        setDivisionOpen(false)
+      }
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDivisionOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [divisionOpen])
+
+  const selectedDivision = SUPPORT_DIVISION_OPTIONS.find((option) => option.value === division)
 
   const scrollToLatest = useCallback((behavior: ScrollBehavior = 'smooth') => {
     const scroller = threadScrollRef.current
@@ -537,25 +571,72 @@ export function SupportPortal() {
                   aria-readonly="true"
                 />
 
-                <label className="support-auth__label" htmlFor={`${formId}-division`}>
+                <span className="support-auth__label" id={`${formId}-division-label`}>
                   Division
-                </label>
-                <select
-                  id={`${formId}-division`}
-                  className="support-auth__input support-auth__select"
-                  required
-                  value={division}
-                  onChange={(e) => setDivision(e.target.value)}
-                >
-                  <option value="" disabled>
-                    Select a division
-                  </option>
-                  {SUPPORT_DIVISION_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
+                </span>
+                <div className="support-division" ref={divisionMenuRef}>
+                  <button
+                    id={`${formId}-division`}
+                    type="button"
+                    className="support-auth__input support-division__trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded={divisionOpen}
+                    aria-labelledby={`${formId}-division-label`}
+                    onClick={() => setDivisionOpen((open) => !open)}
+                  >
+                    <span className="support-division__value">
+                      {selectedDivision?.kind === 'division' ? (
+                        <WowDivisionLogo
+                          divisionId={selectedDivision.divisionId}
+                          variant="menu"
+                          size="sm"
+                          className="h-[18px] w-auto max-w-[min(100%,220px)]"
+                        />
+                      ) : selectedDivision?.kind === 'text' ? (
+                        selectedDivision.label
+                      ) : (
+                        <span className="support-division__placeholder">Select a division</span>
+                      )}
+                    </span>
+                  </button>
+                  {divisionOpen ? (
+                    <ul
+                      className="support-division__menu"
+                      role="listbox"
+                      aria-labelledby={`${formId}-division-label`}
+                    >
+                      {SUPPORT_DIVISION_OPTIONS.map((option) => {
+                        const selected = option.value === division
+                        return (
+                          <li key={option.value} role="presentation">
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={selected}
+                              className={`support-division__option${selected ? ' is-selected' : ''}`}
+                              onClick={() => {
+                                setDivision(option.value)
+                                setDivisionOpen(false)
+                                setSubmitError(null)
+                              }}
+                            >
+                              {option.kind === 'division' ? (
+                                <WowDivisionLogo
+                                  divisionId={option.divisionId}
+                                  variant="menu"
+                                  size="sm"
+                                  className="h-[18px] w-auto max-w-[min(100%,220px)]"
+                                />
+                              ) : (
+                                option.label
+                              )}
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  ) : null}
+                </div>
 
                 <label className="support-auth__label" htmlFor={`${formId}-subject`}>
                   Subject
