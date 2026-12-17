@@ -82,6 +82,9 @@ export function SupportPortal() {
   const [confirmation, setConfirmation] = useState<{ reference: string } | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const divisionMenuRef = useRef<HTMLDivElement>(null)
+  const divisionListRef = useRef<HTMLUListElement>(null)
+  const createScrollRef = useRef<HTMLDivElement>(null)
+  const touchScrollYRef = useRef<number | null>(null)
 
   const [tickets, setTickets] = useState<TicketSummary[]>([])
   const [ticketsLoading, setTicketsLoading] = useState(false)
@@ -114,6 +117,78 @@ export function SupportPortal() {
     return () => {
       document.removeEventListener('mousedown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [divisionOpen])
+
+  /** While open: scroll dropdown first, then create form, then page. */
+  useEffect(() => {
+    if (!divisionOpen) return
+
+    const applyScrollDelta = (deltaY: number) => {
+      let remaining = deltaY
+      if (remaining === 0) return
+
+      const menu = divisionListRef.current
+      if (menu) {
+        const before = menu.scrollTop
+        menu.scrollTop = before + remaining
+        remaining -= menu.scrollTop - before
+        if (remaining === 0) return
+      }
+
+      const form = createScrollRef.current
+      if (form) {
+        const before = form.scrollTop
+        form.scrollTop = before + remaining
+        remaining -= form.scrollTop - before
+        if (remaining === 0) return
+      }
+
+      const scrollingEl =
+        document.scrollingElement ?? document.documentElement
+      const before = scrollingEl.scrollTop
+      scrollingEl.scrollTop = before + remaining
+    }
+
+    const onWheel = (event: WheelEvent) => {
+      let deltaY = event.deltaY
+      if (event.deltaMode === 1) deltaY *= 16
+      else if (event.deltaMode === 2) deltaY *= window.innerHeight
+      event.preventDefault()
+      applyScrollDelta(deltaY)
+    }
+
+    const onTouchStart = (event: TouchEvent) => {
+      touchScrollYRef.current = event.touches[0]?.clientY ?? null
+    }
+
+    const onTouchMove = (event: TouchEvent) => {
+      const currentY = event.touches[0]?.clientY
+      const lastY = touchScrollYRef.current
+      if (currentY == null || lastY == null) return
+      const deltaY = lastY - currentY
+      touchScrollYRef.current = currentY
+      if (deltaY === 0) return
+      event.preventDefault()
+      applyScrollDelta(deltaY)
+    }
+
+    const onTouchEnd = () => {
+      touchScrollYRef.current = null
+    }
+
+    document.addEventListener('wheel', onWheel, { passive: false })
+    document.addEventListener('touchstart', onTouchStart, { passive: true })
+    document.addEventListener('touchmove', onTouchMove, { passive: false })
+    document.addEventListener('touchend', onTouchEnd)
+    document.addEventListener('touchcancel', onTouchEnd)
+    return () => {
+      document.removeEventListener('wheel', onWheel)
+      document.removeEventListener('touchstart', onTouchStart)
+      document.removeEventListener('touchmove', onTouchMove)
+      document.removeEventListener('touchend', onTouchEnd)
+      document.removeEventListener('touchcancel', onTouchEnd)
+      touchScrollYRef.current = null
     }
   }, [divisionOpen])
 
@@ -504,7 +579,7 @@ export function SupportPortal() {
 
       <div className="support-portal__body">
         {tab === 'create' ? (
-          <div className="support-create" role="tabpanel">
+          <div className="support-create" role="tabpanel" ref={createScrollRef}>
             {confirmation ? (
               <div className="support-confirm" role="status">
                 <h2 className="support-confirm__title">Ticket submitted</h2>
@@ -601,6 +676,7 @@ export function SupportPortal() {
                   </button>
                   {divisionOpen ? (
                     <ul
+                      ref={divisionListRef}
                       className="support-division__menu"
                       role="listbox"
                       aria-labelledby={`${formId}-division-label`}

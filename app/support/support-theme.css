@@ -277,6 +277,7 @@ html.dark body.support-shell {
   list-style: none;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   max-height: min(20rem, 55vh);
   border: 1px solid var(--support-border);
   border-radius: var(--radius-sm);
