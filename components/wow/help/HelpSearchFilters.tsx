@@ -3,7 +3,6 @@
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 
-import { helpCenterHref } from '@/lib/help-support-urls'
 import { helpKbSearchHref } from '@/lib/help-kb/urls'
 import type { HelpKbArticleType, HelpKbBrand, HelpKbCategory, HelpKbQuery } from '@/lib/help-kb/types'
 
@@ -17,10 +16,92 @@ type HelpSearchFiltersProps = {
 type FilterOption = {
   id: string
   name: string
+  logoLight?: string
+  logoDark?: string
+}
+
+type DraftFilters = {
+  brands: string[]
+  categories: string[]
+  type: string
+  sort: HelpKbQuery['sort']
 }
 
 function go(query: HelpKbQuery) {
   window.location.assign(helpKbSearchHref(query))
+}
+
+function draftFromQuery(query: HelpKbQuery): DraftFilters {
+  return {
+    brands: query.brands,
+    categories: query.categories,
+    type: query.type ?? '',
+    sort: query.sort,
+  }
+}
+
+function sameList(a: string[], b: string[]) {
+  return a.length === b.length && a.every((item, index) => item === b[index])
+}
+
+function wheelPixels(event: WheelEvent) {
+  if (event.deltaMode === 1) return event.deltaY * 16
+  if (event.deltaMode === 2) return event.deltaY * window.innerHeight
+  return event.deltaY
+}
+
+function useDropdownScrollLock(open: boolean) {
+  useEffect(() => {
+    if (!open) return
+
+    const html = document.documentElement
+    const body = document.body
+    const lockedY = window.scrollY
+    const previousHtmlOverflow = html.style.overflow
+    const previousBodyOverflow = body.style.overflow
+    const previousHtmlOverscroll = html.style.overscrollBehavior
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    html.style.overscrollBehavior = 'none'
+
+    const openMenu = () => {
+      const menu = document.querySelector('.help-kb-filter__menu')
+      return menu instanceof HTMLElement ? menu : null
+    }
+
+    const menuFromEvent = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest('.help-kb-filter__menu') : null
+
+    const keepPageLocked = () => {
+      if (window.scrollY !== lockedY) window.scrollTo(0, lockedY)
+    }
+
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      keepPageLocked()
+      const menu = openMenu()
+      if (!menu) return
+      const maxScroll = Math.max(0, menu.scrollHeight - menu.clientHeight)
+      menu.scrollTop = Math.min(maxScroll, Math.max(0, menu.scrollTop + wheelPixels(event)))
+    }
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!menuFromEvent(event.target)) event.preventDefault()
+    }
+
+    document.addEventListener('wheel', onWheel, { passive: false })
+    document.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('scroll', keepPageLocked, { passive: true })
+    return () => {
+      html.style.overflow = previousHtmlOverflow
+      body.style.overflow = previousBodyOverflow
+      html.style.overscrollBehavior = previousHtmlOverscroll
+      document.removeEventListener('wheel', onWheel)
+      document.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('scroll', keepPageLocked)
+      window.scrollTo(0, lockedY)
+    }
+  }, [open])
 }
 
 function MultiSelect({
@@ -42,6 +123,8 @@ function MultiSelect({
   const rootRef = useRef<HTMLDivElement>(null)
   const listId = useId()
   const triggerLabel = selected.length ? selectedLabel(selected.length) : allLabel
+
+  useDropdownScrollLock(open)
 
   useEffect(() => {
     if (!open) return
@@ -81,10 +164,26 @@ function MultiSelect({
               <li key={option.id} role="option" aria-selected={active}>
                 <button
                   type="button"
-                  className={`help-kb-filter__option${active ? ' is-active' : ''}`}
+                  className={`help-kb-filter__option${active ? ' is-active' : ''}${option.logoLight ? ' has-logo' : ''}`}
                   onClick={() => onToggle(option.id)}
                 >
-                  {option.name}
+                  {option.logoLight && option.logoDark ? (
+                    <>
+                      <img
+                        className="help-kb-filter__logo help-kb-filter__logo--light"
+                        src={option.logoLight}
+                        alt=""
+                      />
+                      <img
+                        className="help-kb-filter__logo help-kb-filter__logo--dark"
+                        src={option.logoDark}
+                        alt=""
+                      />
+                      <span className="sr-only">{option.name}</span>
+                    </>
+                  ) : (
+                    option.name
+                  )}
                 </button>
               </li>
             )
@@ -110,6 +209,8 @@ function SingleSelect({
   const rootRef = useRef<HTMLDivElement>(null)
   const listId = useId()
   const current = options.find((option) => option.id === value) ?? options[0]
+
+  useDropdownScrollLock(open)
 
   useEffect(() => {
     if (!open) return
@@ -164,27 +265,61 @@ function SingleSelect({
 }
 
 export function HelpSearchFilters({ brands, categories, types, query }: HelpSearchFiltersProps) {
+  const [draft, setDraft] = useState<DraftFilters>(() => draftFromQuery(query))
+
+  useEffect(() => {
+    setDraft(draftFromQuery(query))
+  }, [query])
+
   const chips = [
-    ...query.brands.map((id) => ({
+    ...draft.brands.map((id) => ({
       key: `division:${id}`,
       label: brands.find((brand) => brand.id === id)?.name ?? id,
-      clear: () => go({ ...query, brands: query.brands.filter((item) => item !== id) }),
+      clear: () => {
+        const nextBrands = draft.brands.filter((item) => item !== id)
+        setDraft((current) => ({ ...current, brands: nextBrands }))
+        if (query.brands.includes(id)) go({ ...query, brands: query.brands.filter((item) => item !== id) })
+      },
     })),
-    ...query.categories.map((slug) => ({
+    ...draft.categories.map((slug) => ({
       key: `category:${slug}`,
       label: categories.find((category) => category.slug === slug)?.name ?? slug,
-      clear: () => go({ ...query, categories: query.categories.filter((item) => item !== slug) }),
+      clear: () => {
+        const nextCategories = draft.categories.filter((item) => item !== slug)
+        setDraft((current) => ({ ...current, categories: nextCategories }))
+        if (query.categories.includes(slug)) {
+          go({ ...query, categories: query.categories.filter((item) => item !== slug) })
+        }
+      },
     })),
-    ...(query.type
+    ...(draft.type
       ? [
           {
-            key: `type:${query.type}`,
-            label: types.find((type) => type.slug === query.type)?.name ?? query.type,
-            clear: () => go({ ...query, type: null }),
+            key: `type:${draft.type}`,
+            label: types.find((type) => type.slug === draft.type)?.name ?? draft.type,
+            clear: () => {
+              setDraft((current) => ({ ...current, type: '' }))
+              if (query.type) go({ ...query, type: null })
+            },
           },
         ]
       : []),
   ]
+
+  const unchanged =
+    sameList(draft.brands, query.brands) &&
+    sameList(draft.categories, query.categories) &&
+    draft.type === (query.type ?? '') &&
+    draft.sort === query.sort
+
+  const resetHref = helpKbSearchHref({
+    q: query.q,
+    brands: [],
+    categories: [],
+    type: null,
+    tag: query.tag,
+    sort: 'relevance',
+  })
 
   return (
     <section className="help-kb-filters" aria-labelledby="help-kb-filters-title">
@@ -193,7 +328,7 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
           <SlidersHorizontal aria-hidden className="help-kb-filters__icon" />
           Filter articles
         </h2>
-        <a className="help-kb-clear" href={helpCenterHref()}>
+        <a className="help-kb-clear" href={resetHref}>
           Reset filters
         </a>
       </div>
@@ -203,15 +338,20 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
           label="Division"
           allLabel="All divisions"
           selectedLabel={(count) => `${count} ${count === 1 ? 'division' : 'divisions'} selected`}
-          options={brands.map((brand) => ({ id: brand.id, name: brand.name }))}
-          selected={query.brands}
+          options={brands.map((brand) => ({
+            id: brand.id,
+            name: brand.name,
+            logoLight: brand.logoLight,
+            logoDark: brand.logoDark,
+          }))}
+          selected={draft.brands}
           onToggle={(id) =>
-            go({
-              ...query,
-              brands: query.brands.includes(id)
-                ? query.brands.filter((item) => item !== id)
-                : [...query.brands, id],
-            })
+            setDraft((current) => ({
+              ...current,
+              brands: current.brands.includes(id)
+                ? current.brands.filter((item) => item !== id)
+                : [...current.brands, id],
+            }))
           }
         />
         <MultiSelect
@@ -219,34 +359,55 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
           allLabel="All categories"
           selectedLabel={(count) => `${count} ${count === 1 ? 'category' : 'categories'} selected`}
           options={categories.map((category) => ({ id: category.slug, name: category.name }))}
-          selected={query.categories}
+          selected={draft.categories}
           onToggle={(slug) =>
-            go({
-              ...query,
-              categories: query.categories.includes(slug)
-                ? query.categories.filter((item) => item !== slug)
-                : [...query.categories, slug],
-            })
+            setDraft((current) => ({
+              ...current,
+              categories: current.categories.includes(slug)
+                ? current.categories.filter((item) => item !== slug)
+                : [...current.categories, slug],
+            }))
           }
         />
         <SingleSelect
           label="Article type"
-          value={query.type ?? ''}
+          value={draft.type}
           options={[
             { id: '', name: 'All article types' },
             ...types.map((type) => ({ id: type.slug, name: type.name })),
           ]}
-          onChange={(id) => go({ ...query, type: id || null })}
+          onChange={(id) => setDraft((current) => ({ ...current, type: id }))}
         />
         <SingleSelect
           label="Sort by"
-          value={query.sort}
+          value={draft.sort}
           options={[
             { id: 'relevance', name: 'Most relevant' },
             { id: 'updated', name: 'Recently updated' },
           ]}
-          onChange={(id) => go({ ...query, sort: id === 'updated' ? 'updated' : 'relevance' })}
+          onChange={(id) =>
+            setDraft((current) => ({ ...current, sort: id === 'updated' ? 'updated' : 'relevance' }))
+          }
         />
+      </div>
+
+      <div className="help-kb-filters__actions">
+        <button
+          type="button"
+          className="help-kb-filters__apply"
+          disabled={unchanged}
+          onClick={() =>
+            go({
+              ...query,
+              brands: draft.brands,
+              categories: draft.categories,
+              type: draft.type || null,
+              sort: draft.sort,
+            })
+          }
+        >
+          Apply
+        </button>
       </div>
 
       {chips.length ? (

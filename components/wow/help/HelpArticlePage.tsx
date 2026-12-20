@@ -77,27 +77,30 @@ export function HelpArticlePage({
           </p>
         </header>
 
-        <div className={`help-kb-article__layout${toc.length ? ' has-toc' : ''}`}>
-          <aside className="help-kb-article__aside">
-            {toc.length ? <HelpArticleToc items={toc} /> : null}
-            {relatedBrands.length ? (
-              <div className="help-kb-article-brands">
-                <h2>Brands and divisions</h2>
-                <ul>
-                  {relatedBrands.map((brand) => (
-                    <li key={brand.id}>
-                      <a href={brand.href}>{brand.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            <HelpArticleActions slug={article.slug} canonicalUrl={url} />
-          </aside>
+        <div className={`help-kb-article__layout${toc.length || relatedBrands.length ? ' has-aside' : ''}`}>
+          {toc.length || relatedBrands.length ? (
+            <aside className="help-kb-article__aside">
+              {toc.length ? <HelpArticleToc items={toc} /> : null}
+              {relatedBrands.length ? (
+                <div className="help-kb-article-brands">
+                  <h2>Brands and divisions</h2>
+                  <ul>
+                    {relatedBrands.map((brand) => (
+                      <li key={brand.id}>
+                        <a href={brand.href}>{brand.name}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </aside>
+          ) : null}
           <div className="help-kb-article__body career-details-body">
             <ReactMarkdown rehypePlugins={[rehypeSlug]}>{body}</ReactMarkdown>
           </div>
         </div>
+
+        <HelpArticleActions slug={article.slug} canonicalUrl={url} />
 
         {related.length ? (
           <section className="help-kb-section help-kb-related" aria-labelledby="help-kb-related-title">

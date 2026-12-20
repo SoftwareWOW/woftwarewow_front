@@ -919,6 +919,34 @@
   border-radius: var(--radius-sm, 5px);
   background: #ededed;
   box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: #b5b5b5 #ededed;
+  overscroll-behavior: contain;
+}
+
+.help-kb-filter__menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.help-kb-filter__menu::-webkit-scrollbar-track {
+  background: #ededed;
+}
+
+.help-kb-filter__menu::-webkit-scrollbar-thumb {
+  background: #b5b5b5;
+  border-radius: var(--radius-sm, 5px);
+}
+
+.dark .help-kb-filter__menu {
+  scrollbar-color: #6b6b6b #171717;
+}
+
+.dark .help-kb-filter__menu::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+.dark .help-kb-filter__menu::-webkit-scrollbar-thumb {
+  background: #6b6b6b;
 }
 
 .help-kb-filter__option {
@@ -933,6 +961,59 @@
   font-weight: 300;
   text-align: left;
   cursor: pointer;
+}
+
+.help-kb-filter__option.has-logo {
+  display: flex;
+  align-items: center;
+  min-height: 2.6rem;
+}
+
+.help-kb-filter__logo {
+  display: block;
+  height: 22px;
+  width: auto;
+  max-width: 11rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.help-kb-filter__logo--dark {
+  display: none;
+}
+
+.dark .help-kb-filter__logo--light {
+  display: none;
+}
+
+.dark .help-kb-filter__logo--dark {
+  display: block;
+}
+
+.help-kb-filters__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help-kb-filters__apply {
+  padding: 0.75rem 1.15rem;
+  border: 0;
+  border-radius: var(--radius-sm, 5px);
+  background: #615cce;
+  color: #fff;
+  font: inherit;
+  font-weight: 300;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.help-kb-filters__apply:hover:not(:disabled) {
+  background: #524dc0;
+}
+
+.help-kb-filters__apply:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .help-kb-filter__option:hover,
@@ -975,7 +1056,7 @@
   gap: 0.4rem;
   padding: 0.4rem 0.75rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-sm, 5px);
   background: #e8e6f8;
   color: #615cce;
   font: inherit;
@@ -1038,7 +1119,7 @@
 }
 
 @media (min-width: 900px) {
-  .help-kb-article__layout {
+  .help-kb-article__layout.has-aside {
     grid-template-columns: minmax(17rem, 20rem) minmax(0, 1fr);
     gap: 2.5rem;
   }
@@ -1141,6 +1222,26 @@
   display: grid;
   gap: 0.65rem;
   margin: 0;
+}
+
+.help-kb-article > .help-kb-article-actions {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #1515151a;
+  justify-items: center;
+  text-align: center;
+}
+
+.help-kb-article > .help-kb-article-actions .help-kb-helpful {
+  justify-items: center;
+}
+
+.help-kb-article > .help-kb-article-actions .help-kb-helpful__buttons {
+  justify-content: center;
+}
+
+.dark .help-kb-article > .help-kb-article-actions {
+  border-top-color: #edf0f51a;
 }
 
 .help-kb-copy,
