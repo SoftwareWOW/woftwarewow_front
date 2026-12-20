@@ -175,6 +175,10 @@ export default function proxy(request: NextRequest) {
     }
 
     const url = request.nextUrl.clone()
+    if (pathname === '/sitemap.xml' || pathname === '/robots.txt' || pathname === '/llms.txt') {
+      url.pathname = `/help${pathname}`
+      return NextResponse.rewrite(url)
+    }
     url.pathname = pathname === '/' ? '/help' : `/help${pathname}`
     return NextResponse.rewrite(url)
   }
@@ -215,5 +219,10 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // Exclude API + static assets so we never redirect /api/helpwell or /api/helpdesk.
-  matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
+  matcher: [
+    '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
+    '/sitemap.xml',
+    '/robots.txt',
+    '/llms.txt',
+  ],
 }

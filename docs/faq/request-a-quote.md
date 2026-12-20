@@ -3,6 +3,24 @@ title: Request a quote (RFQ)
 description: How to request a quote from WOW Superagency for a project or ongoing work.
 status: published
 order: 20
+category: pricing-quotations
+categories:
+  - pricing-quotations
+brands:
+  - superagency
+articleType: how-to-guide
+language: en
+visibility: public
+tags:
+  - rfq
+  - pricing
+keywords:
+  - quote
+  - estimate
+  - quotation
+featured: true
+related:
+  - faq/rfq-common-questions
 ---
 
 # Request a quote (RFQ)

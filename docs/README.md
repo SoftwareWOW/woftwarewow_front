@@ -10,8 +10,19 @@ title: Exporting invoices
 description: How to download invoices from the client portal.
 status: published
 order: 10
+category: customer-support
+brands:
+  - superagency
+  - softwareWow
+tags:
+  - billing
+keywords:
+  - invoice
+featured: false
 ---
 ```
+
+Category slugs, brand `divisionId`s, and tags should match Strapi (`help-categories`, `superagency-divisions`, `help-tags`) when those types exist. Until then, categories come from `docs/help-categories.json` and brands come from Strapi divisions. Dashboard saves keep these extra front matter keys.
 
 ## Writing tips
 

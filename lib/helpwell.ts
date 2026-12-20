@@ -9,6 +9,7 @@ import { createFileContentSource } from '@helpwell/core/content'
 import { createDb, migrate } from '@helpwell/core/db'
 import { createDashboard } from '@helpwell/dashboard'
 import { createHelpCenter } from '@helpwell/helpcenter'
+import { syncContent } from '@helpwell/core/search'
 import { widgetAssets } from '@helpwell/widget/server'
 
 import { isPostgresUrl, toNeonDirectUrl } from '@/lib/helpdesk-pool'
@@ -531,6 +532,16 @@ async function start() {
 
   const { db } = await openHelpwellDb(isProduction)
   const content = await resolveContentSource()
+  try {
+    await syncContent(db, content, {
+      media: { apiPath: '/api/helpwell', screenshots: '_screenshots' },
+    })
+  } catch (error) {
+    console.warn(
+      '[helpwell] Content index sync failed; Help Center will keep the previous index.',
+      error instanceof Error ? error.message : error,
+    )
+  }
 
   const helpRoot = helpCenterPublicUrl()
   // HelpWell requires an absolute publicUrl when set; path mounts like /help stay unset locally.
@@ -540,6 +551,8 @@ async function start() {
   const media = { docs: 'docs', screenshots: 'docs/_screenshots' } as const
 
   return {
+    db,
+    content,
     api: createHelpWellHandler({
       db,
       basePath: '/api/helpwell',
@@ -606,4 +619,29 @@ export function getHelpWell(): ReturnType<typeof start> {
 export const api = async (request: Request) => (await getHelpWell()).api(request)
 export const help = async (request: Request) =>
   withWowHelpSkin(await (await getHelpWell()).help(request))
-export const dashboard = async (request: Request) => (await getHelpWell()).dashboard(request)
+export const dashboard = async (request: Request) => {
+  const response = await (await getHelpWell()).dashboard(request)
+  const contentType = response.headers.get('content-type') ?? ''
+  if (!contentType.includes('text/html')) return response
+
+  const html = await response.text()
+  if (html.includes('/admin/helpwell/knowledge')) {
+    return new Response(html, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
+    })
+  }
+
+  const injected = html.replace(
+    /<\/body>/i,
+    `<a href="/admin/helpwell/knowledge" style="position:fixed;right:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:8px;background:#615cce;color:#fff;text-decoration:none;font:14px/1.2 Outfit,sans-serif">Help metadata</a></body>`,
+  )
+  const headers = new Headers(response.headers)
+  headers.delete('content-length')
+  return new Response(injected, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  })
+}

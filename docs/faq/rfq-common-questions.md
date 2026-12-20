@@ -3,6 +3,23 @@ title: RFQ common questions
 description: Short answers about quotations, timelines, and what happens after you request a quote.
 status: published
 order: 30
+category: pricing-quotations
+categories:
+  - pricing-quotations
+brands:
+  - superagency
+articleType: frequently-asked-question
+language: en
+visibility: public
+tags:
+  - rfq
+  - faq
+keywords:
+  - quote
+  - timeline
+  - estimate
+related:
+  - faq/request-a-quote
 ---
 
 # RFQ common questions

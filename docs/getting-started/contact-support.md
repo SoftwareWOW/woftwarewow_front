@@ -3,6 +3,23 @@ title: Contact support
 description: How to reach WOW Superagency support when the help articles are not enough.
 status: published
 order: 10
+category: customer-support
+categories:
+  - customer-support
+brands:
+  - superagency
+articleType: how-to-guide
+language: en
+visibility: public
+tags:
+  - support
+  - tickets
+keywords:
+  - contact
+  - helpdesk
+featured: true
+related:
+  - faq/common-questions
 ---
 
 # Contact support
