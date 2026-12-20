@@ -105,7 +105,6 @@ export default function WowIntelligenceOfferingDetail({ offering }: WowIntellige
         accentText={offering.ctaAccent}
         mainText={offering.ctaMain}
         ariaLabel={`${offering.ctaAccent} ${offering.ctaMain}`}
-        sectionClassName="!pb-0"
       />
     </div>
   )

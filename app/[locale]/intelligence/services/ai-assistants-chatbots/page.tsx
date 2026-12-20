@@ -97,7 +97,6 @@ export default async function AiAssistantsChatbotsPage({ params }: Props) {
         accentText={cta.accentText}
         mainText={cta.mainText}
         ariaLabel={cta.ariaLabel}
-        sectionClassName="!pb-0"
       />
     </div>
   )

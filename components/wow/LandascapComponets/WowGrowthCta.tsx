@@ -3,6 +3,7 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import Image from 'next/image'
 import bigArrowIcon from '@/public/images/icons/big-arrow-Icon-dark.svg'
+import { useLayoutEffect, useRef } from 'react'
 import { useContactDialogOptional } from '../shared/ContactDialogProvider'
 import InstrumentText from '../shared/InstrumentText'
 
@@ -32,6 +33,31 @@ interface WowGrowthCtaProps {
   sectionClassName?: string
 }
 
+function lineCount(root: HTMLElement) {
+  const tops: number[] = []
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  let node = walker.nextNode()
+
+  while (node) {
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    for (const rect of range.getClientRects()) {
+      if (rect.width < 1 || rect.height < 1) continue
+      if (!tops.some((top) => Math.abs(top - rect.top) < 8)) tops.push(rect.top)
+    }
+    node = walker.nextNode()
+  }
+
+  return tops.length
+}
+
+function lineOverflow(heading: HTMLElement) {
+  const lines = heading.querySelectorAll<HTMLElement>('[data-cta-line]')
+  if (!lines.length) return heading.scrollWidth > heading.clientWidth + 1
+
+  return [...lines].some((line) => line.getBoundingClientRect().width > heading.clientWidth + 1)
+}
+
 const WowGrowthCta = ({
   accentText = '',
   mainText = '',
@@ -42,6 +68,7 @@ const WowGrowthCta = ({
   innerClassName,
   sectionClassName,
 }: WowGrowthCtaProps) => {
+  const sectionRef = useRef<HTMLElement>(null)
   const innerLayout =
     innerClassName ??
     'container flex flex-col items-center justify-center gap-y-10 sm:justify-between md:flex-row md:items-center md:gap-x-10 lg:gap-x-16 xl:gap-x-20'
@@ -57,9 +84,55 @@ const WowGrowthCta = ({
   const useExplicitInstrumentPair =
     typeof leadingText === 'string' && typeof instrumentText === 'string'
 
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const heading = section?.querySelector('h2')
+    if (!heading) return
+
+    const fitHeading = () => {
+      heading.style.fontSize = ''
+      heading.querySelectorAll<HTMLElement>('[data-cta-instrument]').forEach((instrument) => {
+        instrument.style.fontSize = ''
+      })
+
+      const baseSize = Number.parseFloat(getComputedStyle(heading).fontSize)
+      const minSize = 14
+      let size = baseSize
+
+      const needsFit = () => lineCount(heading) > 2 || lineOverflow(heading)
+
+      while (size > minSize && needsFit()) {
+        size = Math.max(minSize, size - 1)
+        heading.style.fontSize = `${size}px`
+        heading.querySelectorAll<HTMLElement>('[data-cta-instrument]').forEach((instrument) => {
+          if (instrument.getBoundingClientRect().width > heading.clientWidth + 1) {
+            instrument.style.fontSize = `${size}px`
+          }
+        })
+      }
+
+      if (size === baseSize) heading.style.fontSize = ''
+    }
+
+    fitHeading()
+
+    const observer = new ResizeObserver(fitHeading)
+    observer.observe(heading)
+    window.addEventListener('resize', fitHeading)
+    window.visualViewport?.addEventListener('resize', fitHeading)
+    void document.fonts?.ready.then(fitHeading)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', fitHeading)
+      window.visualViewport?.removeEventListener('resize', fitHeading)
+    }
+  }, [accentText, mainText, leadingText, instrumentText, instrumentTarget])
+
   return (
     <section
-      className={`relative bg-background pb-5 transition-colors duration-300 dark:bg-background sm:pb-10 md:pb-15 lg:pb-20${sectionInset ? ` ${sectionInset}` : ''}${sectionClassName ? ` ${sectionClassName}` : ''}`}
+      ref={sectionRef}
+      className={`wow-growth-cta relative bg-background pb-12 transition-colors duration-300 dark:bg-background sm:pb-16 md:pb-24 lg:pb-32 xl:pb-40 2xl:pb-[200px]${sectionInset ? ` ${sectionInset}` : ''}${sectionClassName ? ` ${sectionClassName}` : ''}`}
     >
       <div className={innerLayout}>
         <RevealWrapper
@@ -68,25 +141,33 @@ const WowGrowthCta = ({
         >
           {useExplicitInstrumentPair ? (
             <>
-              {leadingText}
+              <span data-cta-line="" className="md:whitespace-nowrap">
+                {leadingText}
+              </span>
               <br className="hidden md:block" />
-              <InstrumentText className={instrumentClassName}>{instrumentText}</InstrumentText>
+              <span data-cta-line="" data-cta-instrument="" className="md:whitespace-nowrap">
+                <InstrumentText className={instrumentClassName}>{instrumentText}</InstrumentText>
+              </span>
             </>
           ) : (
             <>
-              {instrumentTarget === 'accent' ? (
-                <InstrumentText className={instrumentClassName}>{accentText}</InstrumentText>
-              ) : (
-                accentText
-              )}
+              <span data-cta-line="" className="md:whitespace-nowrap">
+                {instrumentTarget === 'accent' ? (
+                  <InstrumentText className={instrumentClassName}>{accentText}</InstrumentText>
+                ) : (
+                  accentText
+                )}
+              </span>
 
               <br className="hidden md:block" />
 
-              {instrumentTarget === 'main' ? (
-                <InstrumentText className={instrumentClassName}>{mainText}</InstrumentText>
-              ) : (
-                mainText
-              )}
+              <span data-cta-line="" className="md:whitespace-nowrap">
+                {instrumentTarget === 'main' ? (
+                  <InstrumentText className={instrumentClassName}>{mainText}</InstrumentText>
+                ) : (
+                  mainText
+                )}
+              </span>
             </>
           )}
         </RevealWrapper>

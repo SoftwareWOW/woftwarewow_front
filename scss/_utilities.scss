@@ -5,6 +5,11 @@
   .container-fluid {
     @apply w-full px-4 xl:mx-auto;
   }
+
+  /* CTA wrappers used mb-3; the footer gap now comes from .wow-growth-cta padding. */
+  .mb-3:has(> .wow-growth-cta) {
+    margin-bottom: 0;
+  }
   img {
     @apply h-auto max-w-full bg-cover bg-no-repeat align-middle;
     shape-margin: 1rem;

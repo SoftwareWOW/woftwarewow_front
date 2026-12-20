@@ -96,7 +96,6 @@ export default async function PaidSocialAdvertisingCommunityManagementPage({ par
         accentText={cta.accentText}
         mainText={cta.mainText}
         ariaLabel={cta.ariaLabel}
-        sectionClassName="!pb-0"
       />
     </div>
   )
