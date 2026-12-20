@@ -1,5 +1,5 @@
 import { HelpSupportProviders } from '@/components/wow/help-support/HelpSupportProviders'
-import { stickyFooterMainClass } from '@/components/wow/footer-layout'
+import { staticFooterMainClass } from '@/components/wow/footer-layout'
 import WowFooter from '@/components/wow/WowFooter'
 import { getDictionary } from '@/i18n/dictionary'
 import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
@@ -25,8 +25,8 @@ export default async function SupportLayout({ children }: { children: ReactNode 
           messages={dictionary as unknown as import('next-intl').AbstractIntlMessages}
         >
           <div className="wow-brand-surface">
-            <div className={stickyFooterMainClass}>{children}</div>
-            <WowFooter footer={dictionary.footer} />
+            <div className={staticFooterMainClass}>{children}</div>
+            <WowFooter footer={dictionary.footer} staticFooter />
           </div>
         </HelpSupportProviders>
       </body>

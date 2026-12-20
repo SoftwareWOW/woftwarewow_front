@@ -436,15 +436,35 @@
   padding-top: 0.75rem;
 }
 
-.help-kb-hero h1 {
+.help-kb-hero h1,
+.help-kb-article h1,
+.help-kb-article-hero h1 {
   margin: 0;
+  max-width: 56rem;
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-size: clamp(1.85rem, 8vw, 4.5rem);
   font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
-.help-kb-hero p {
+.help-shell-content .help-kb-hero p,
+.help-shell-content .help-kb-article-hero__lede {
   margin: 0;
   max-width: 42rem;
   color: #808080;
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .help-shell-content .help-kb-hero p,
+  .help-shell-content .help-kb-article-hero__lede {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
 }
 
 .dark .help-kb-hero p,
@@ -897,18 +917,8 @@
   color: #f2f2f2;
 }
 
-.help-kb-article h1,
-.help-kb-article-hero h1 {
-  margin: 0;
-  max-width: 56rem;
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
-  font-weight: 300;
-}
-
-.help-kb-article-hero__lede {
-  margin: 0;
+.help-shell-content .help-kb-article-hero__lede {
   max-width: 46.875rem;
-  color: #808080;
 }
 
 .help-kb-article-hero__meta {
@@ -1549,9 +1559,14 @@
 
 .help-shell-content .hc-hero h1,
 .help-shell-content .hc-article h1 {
-  font-size: 3rem !important;
-  line-height: 1.25 !important;
-  letter-spacing: -2px !important;
+  font-size: clamp(1.85rem, 8vw, 4.5rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.help-shell-content .hc-hero p {
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
 }
 
 .help-shell-content .hc-empty h2,
@@ -1572,17 +1587,10 @@
   line-height: 1.5 !important;
 }
 
-@media (min-width: 640px) {
-  .help-shell-content .hc-hero h1,
-  .help-shell-content .hc-article h1 {
-    font-size: 55px !important;
-  }
-}
-
 @media (min-width: 768px) {
-  .help-shell-content .hc-hero h1,
-  .help-shell-content .hc-article h1 {
-    font-size: 67px !important;
+  .help-shell-content .hc-hero p {
+    font-size: 1.125rem !important;
+    line-height: 1.75rem !important;
   }
 
   .help-shell-content .hc-empty h2,
@@ -1603,11 +1611,6 @@
 }
 
 @media (min-width: 1024px) {
-  .help-shell-content .hc-hero h1,
-  .help-shell-content .hc-article h1 {
-    font-size: 84px !important;
-  }
-
   .help-shell-content .hc-empty h2,
   .help-shell-content .hc-entry h2,
   .help-shell-content .hc-section > h2,
@@ -1616,7 +1619,6 @@
     line-height: 1.24 !important;
   }
 
-  .help-shell-content .hc-hero p,
   .help-shell-content .hc-empty p,
   .help-shell-content .hc-body,
   .help-shell-content .hc-body p,
@@ -1624,16 +1626,14 @@
     font-size: 1.25rem !important;
     line-height: 1.4 !important;
   }
+
+  .help-shell-content .hc-hero p {
+    font-size: 1.125rem !important;
+    line-height: 1.75rem !important;
+  }
 }
 
 @media (min-width: 1280px) {
-  .help-shell-content .hc-hero h1,
-  .help-shell-content .hc-article h1 {
-    font-size: 6rem !important;
-    line-height: 1.15 !important;
-    letter-spacing: -2.88px !important;
-  }
-
   .help-shell-content .hc-empty h2,
   .help-shell-content .hc-entry h2,
   .help-shell-content .hc-section > h2,
