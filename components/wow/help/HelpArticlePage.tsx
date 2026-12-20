@@ -62,6 +62,22 @@ export function HelpArticlePage({
         }}
       />
       <article className="help-kb-article">
+        <nav className="help-kb-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <a href={helpCenterHref()}>Help Center</a>
+            </li>
+            {article.category ? (
+              <li>
+                <a href={`${helpCenterHref('/search')}?category=${encodeURIComponent(article.category)}`}>
+                  {resolveCategoryLabel(categories, article.category)}
+                </a>
+              </li>
+            ) : null}
+            <li aria-current="page">{article.title}</li>
+          </ol>
+        </nav>
+
         <header className="help-kb-article-hero">
           <p className="help-kb-article-hero__label">Help Article</p>
           <h1>{article.title}</h1>
@@ -113,22 +129,6 @@ export function HelpArticlePage({
             </div>
           </section>
         ) : null}
-
-        <nav className="help-kb-breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href={helpCenterHref()}>Help Center</a>
-            </li>
-            {article.category ? (
-              <li>
-                <a href={`${helpCenterHref('/search')}?category=${encodeURIComponent(article.category)}`}>
-                  {resolveCategoryLabel(categories, article.category)}
-                </a>
-              </li>
-            ) : null}
-            <li aria-current="page">{article.title}</li>
-          </ol>
-        </nav>
 
         <HelpSupportCta headingId="help-kb-article-support" />
       </article>

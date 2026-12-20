@@ -34,6 +34,8 @@ body.support-shell {
   background: var(--support-bg);
   font-family: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
   font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .dark body.support-shell,
@@ -59,7 +61,31 @@ html.dark body.support-shell {
 }
 
 .support-page :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, textarea, label, small, strong, b, em, div) {
+  font-family: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
   font-weight: 300;
+}
+
+.support-page a {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.support-page p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .support-page p {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .support-page p {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
 }
 
 .support-page__body {
@@ -102,10 +128,36 @@ html.dark body.support-shell {
 .support-page__title {
   margin: 0;
   color: var(--support-ink);
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-size: 3rem;
   font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -2px;
+  line-height: 1.25;
+}
+
+@media (min-width: 640px) {
+  .support-page__title {
+    font-size: 55px;
+  }
+}
+
+@media (min-width: 768px) {
+  .support-page__title {
+    font-size: 67px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .support-page__title {
+    font-size: 84px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .support-page__title {
+    font-size: 6rem;
+    line-height: 1.15;
+    letter-spacing: -2.88px;
+  }
 }
 
 /* Narrow scrollbars — Support portal only */
@@ -165,8 +217,10 @@ html.dark body.support-shell {
 
 .support-auth__title {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: normal;
   color: var(--support-ink);
 }
 
@@ -174,7 +228,7 @@ html.dark body.support-shell {
 .support-auth__status {
   margin: 0;
   color: var(--support-muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 300;
   line-height: 1.5;
 }
