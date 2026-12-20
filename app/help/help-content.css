@@ -591,8 +591,11 @@
 
 .help-kb-category h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-family: inherit;
+  font-size: 1.08rem;
   font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: normal;
 }
 
 .help-kb-category p {
