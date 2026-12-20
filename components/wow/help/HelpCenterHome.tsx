@@ -3,26 +3,15 @@ import { HelpArticleCard } from '@/components/wow/help/HelpArticleCard'
 import { HelpSearchBox } from '@/components/wow/help/HelpSearchBox'
 import { HelpSupportCta } from '@/components/wow/help/HelpSupportCta'
 import { helpKbSearchHref } from '@/lib/help-kb/urls'
-import type {
-  HelpKbArticle,
-  HelpKbArticleType,
-  HelpKbBrand,
-  HelpKbCategory,
-} from '@/lib/help-kb/types'
+import type { HelpKbArticle, HelpKbBrand, HelpKbCategory } from '@/lib/help-kb/types'
 
 type HelpCenterHomeProps = {
   brands: HelpKbBrand[]
   categories: HelpKbCategory[]
-  types: HelpKbArticleType[]
   featuredArticles: HelpKbArticle[]
 }
 
-export function HelpCenterHome({
-  brands,
-  categories,
-  types,
-  featuredArticles,
-}: HelpCenterHomeProps) {
+export function HelpCenterHome({ brands, categories, featuredArticles }: HelpCenterHomeProps) {
   return (
     <main className="help-kb">
       <section className="help-kb-hero" aria-labelledby="help-kb-hero-title">
@@ -95,13 +84,7 @@ export function HelpCenterHome({
         {featuredArticles.length ? (
           <div className="help-kb-cards">
             {featuredArticles.map((article) => (
-              <HelpArticleCard
-                key={article.slug}
-                article={article}
-                brands={brands}
-                categories={categories}
-                types={types}
-              />
+              <HelpArticleCard key={article.slug} article={article} />
             ))}
           </div>
         ) : (

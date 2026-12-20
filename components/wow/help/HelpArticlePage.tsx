@@ -3,14 +3,11 @@ import rehypeSlug from 'rehype-slug'
 
 import { HelpArticleActions } from '@/components/wow/help/HelpArticleActions'
 import { HelpArticleCard } from '@/components/wow/help/HelpArticleCard'
+import { HelpArticleToc } from '@/components/wow/help/HelpArticleToc'
 import { HelpSupportCta } from '@/components/wow/help/HelpSupportCta'
 import { helpArticleJsonLd } from '@/lib/help-kb/article-html'
-import {
-  resolveArticleTypeLabel,
-  resolveBrandLabel,
-  resolveCategoryLabel,
-} from '@/lib/help-kb/catalog'
-import { extractHelpToc, shouldShowHelpToc } from '@/lib/help-kb/toc'
+import { resolveArticleTypeLabel, resolveCategoryLabel } from '@/lib/help-kb/catalog'
+import { extractHelpToc } from '@/lib/help-kb/toc'
 import { helpCenterHref } from '@/lib/help-support-urls'
 import { helpKbCanonicalUrl } from '@/lib/help-kb/urls'
 import type {
@@ -43,11 +40,13 @@ export function HelpArticlePage({
   const url = helpKbCanonicalUrl(`/${article.slug}`)
   const body = bodyWithoutRepeatedTitle(article.body, article.title)
   const toc = extractHelpToc(body)
-  const showToc = shouldShowHelpToc(body, toc)
   const typeLabel = resolveArticleTypeLabel(types, article.articleType)
   const relatedBrands = article.brands
     .map((id) => brands.find((brand) => brand.id === id))
     .filter((item): item is HelpKbBrand => Boolean(item))
+  const categoryLabels = article.categories
+    .map((slug) => resolveCategoryLabel(categories, slug))
+    .filter((item): item is string => Boolean(item))
 
   return (
     <>
@@ -63,6 +62,55 @@ export function HelpArticlePage({
         }}
       />
       <article className="help-kb-article">
+        <header className="help-kb-article-hero">
+          <p className="help-kb-article-hero__label">Help Article</p>
+          <h1>{article.title}</h1>
+          {article.description ? <p className="help-kb-article-hero__lede">{article.description}</p> : null}
+          <p className="help-kb-article-hero__meta">
+            {[
+              article.updatedAt ? `Updated ${article.updatedAt.slice(0, 10)}` : null,
+              typeLabel,
+              categoryLabels.join(', ') || null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        </header>
+
+        <div className={`help-kb-article__layout${toc.length ? ' has-toc' : ''}`}>
+          <aside className="help-kb-article__aside">
+            {toc.length ? <HelpArticleToc items={toc} /> : null}
+            {relatedBrands.length ? (
+              <div className="help-kb-article-brands">
+                <h2>Brands and divisions</h2>
+                <ul>
+                  {relatedBrands.map((brand) => (
+                    <li key={brand.id}>
+                      <a href={brand.href}>{brand.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <HelpArticleActions slug={article.slug} canonicalUrl={url} />
+          </aside>
+          <div className="help-kb-article__body career-details-body">
+            <ReactMarkdown rehypePlugins={[rehypeSlug]}>{body}</ReactMarkdown>
+          </div>
+        </div>
+
+        {related.length ? (
+          <section className="help-kb-section help-kb-related" aria-labelledby="help-kb-related-title">
+            <p className="help-kb-article-hero__label">Articles</p>
+            <h2 id="help-kb-related-title">Related Articles</h2>
+            <div className="help-kb-cards">
+              {related.map((item) => (
+                <HelpArticleCard key={item.slug} article={item} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <nav className="help-kb-breadcrumb" aria-label="Breadcrumb">
           <ol>
             <li>
@@ -78,87 +126,6 @@ export function HelpArticlePage({
             <li aria-current="page">{article.title}</li>
           </ol>
         </nav>
-
-        <header className="help-kb-article__header">
-          <h1>{article.title}</h1>
-          {article.description ? <p className="help-kb-article__lede">{article.description}</p> : null}
-          <dl className="help-kb-article-props">
-            {relatedBrands.length ? (
-              <div>
-                <dt>Brands and divisions</dt>
-                <dd>
-                  {relatedBrands.map((brand) => (
-                    <a key={brand.id} href={brand.href}>
-                      {brand.name}
-                    </a>
-                  ))}
-                </dd>
-              </div>
-            ) : null}
-            {article.categories.length ? (
-              <div>
-                <dt>Categories</dt>
-                <dd>
-                  {article.categories
-                    .map((slug) => resolveCategoryLabel(categories, slug))
-                    .filter(Boolean)
-                    .join(', ')}
-                </dd>
-              </div>
-            ) : null}
-            {typeLabel ? (
-              <div>
-                <dt>Article type</dt>
-                <dd>{typeLabel}</dd>
-              </div>
-            ) : null}
-            {article.updatedAt ? (
-              <div>
-                <dt>Last updated</dt>
-                <dd>
-                  <time dateTime={article.updatedAt}>{article.updatedAt.slice(0, 10)}</time>
-                </dd>
-              </div>
-            ) : null}
-          </dl>
-        </header>
-
-        <div className={`help-kb-article__layout${showToc ? ' has-toc' : ''}`}>
-          {showToc ? (
-            <nav className="help-kb-toc" aria-labelledby="help-kb-toc-title">
-              <h2 id="help-kb-toc-title">On this page</h2>
-              <ol>
-                {toc.map((item) => (
-                  <li key={item.id} className={item.depth === 3 ? 'is-nested' : undefined}>
-                    <a href={`#${item.id}`}>{item.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          ) : null}
-          <div className="help-kb-article__body">
-            <ReactMarkdown rehypePlugins={[rehypeSlug]}>{body}</ReactMarkdown>
-          </div>
-        </div>
-
-        <HelpArticleActions slug={article.slug} canonicalUrl={url} />
-
-        {related.length ? (
-          <section className="help-kb-section" aria-labelledby="help-kb-related-title">
-            <h2 id="help-kb-related-title">Related articles</h2>
-            <div className="help-kb-cards">
-              {related.map((item) => (
-                <HelpArticleCard
-                  key={item.slug}
-                  article={item}
-                  brands={brands}
-                  categories={categories}
-                  types={types}
-                />
-              ))}
-            </div>
-          </section>
-        ) : null}
 
         <HelpSupportCta headingId="help-kb-article-support" />
       </article>

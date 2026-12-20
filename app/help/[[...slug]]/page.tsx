@@ -152,10 +152,9 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
   const showSearch = isHelpSearch(slug) || (isHelpHome(slug) && helpKbQueryIsActive(parsed))
 
   if (isHelpHome(slug) && !showSearch) {
-    const [brands, categories, types, articles] = await Promise.all([
+    const [brands, categories, articles] = await Promise.all([
       loadHelpKbBrands(),
       loadHelpKbCategories(),
-      loadHelpKbArticleTypes(),
       loadHelpKbArticles(),
     ])
 
@@ -166,7 +165,6 @@ export default async function HelpPage({ params, searchParams }: PageProps) {
           <HelpCenterHome
             brands={brands}
             categories={categories}
-            types={types}
             featuredArticles={featuredHelpKbArticles(articles)}
           />
         </div>
