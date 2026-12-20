@@ -9,8 +9,9 @@ import '@/scss/main.scss'
 import '@/app/help/help-content.css'
 
 export const metadata = {
-  title: 'Help · WOW Superagency',
-  description: 'Guides and FAQs from WOW Superagency.',
+  title: 'How can we help you? · WOW Superagency',
+  description:
+    'Explore our knowledge base, discover our brands and divisions, find answers to frequently asked questions, and access helpful guides and resources.',
 }
 
 export default async function HelpLayout({ children }: { children: ReactNode }) {

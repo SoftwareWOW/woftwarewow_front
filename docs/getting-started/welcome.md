@@ -3,6 +3,26 @@ title: Welcome to WOW Superagency
 description: What WOW Superagency does and how to get going.
 status: published
 order: 0
+category: about-wow-superagency
+categories:
+  - about-wow-superagency
+  - getting-started
+brands:
+  - superagency
+articleType: business-information
+language: en
+visibility: public
+tags:
+  - about
+  - getting-started
+keywords:
+  - company
+  - mission
+  - divisions
+featured: true
+related:
+  - getting-started/contact-support
+  - faq/common-questions
 ---
 
 # Welcome to WOW Superagency

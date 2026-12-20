@@ -3,6 +3,22 @@ title: Common questions
 description: Short answers to frequent WOW Superagency questions.
 status: published
 order: 0
+category: customer-support
+categories:
+  - customer-support
+brands:
+  - superagency
+articleType: frequently-asked-question
+language: en
+visibility: public
+tags:
+  - faq
+keywords:
+  - questions
+  - help
+related:
+  - getting-started/contact-support
+  - faq/request-a-quote
 ---
 
 # Common questions

@@ -1,5 +1,6 @@
 import { locales } from '@/i18n/config'
 import { promoDivisionSlugs } from '@/i18n/division-paths'
+import { helpCenterHref } from '@/lib/help-support-urls'
 import { getSiteUrl } from '@/lib/seo/site-url'
 import type { MetadataRoute } from 'next'
 
@@ -35,6 +36,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })
     }
   }
+
+  const helpHome = helpCenterHref()
+  entries.push({
+    url: helpHome.startsWith('http') ? helpHome : `${siteUrl}${helpHome}`,
+    lastModified: now,
+    changeFrequency: 'daily',
+    priority: 0.7,
+  })
 
   return entries
 }
