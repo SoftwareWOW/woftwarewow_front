@@ -14,7 +14,7 @@ import {
   footerItemSurfaceClass,
   footerTabPanelClass,
 } from '@/components/wow/footer/footer-shell-styles'
-import { stickyFooterClass } from '@/components/wow/footer-layout'
+import { staticFooterClass, stickyFooterClass } from '@/components/wow/footer-layout'
 import { useFooterScrollChain } from '@/components/wow/footer/useFooterScrollChain'
 import { useStickyFooterHeight } from '@/components/wow/useStickyFooterHeight'
 import { useMeetDialogOptional } from '@/components/wow/shared/MeetDialogProvider'
@@ -46,6 +46,7 @@ type WowFooterShellProps = {
   watermark?: ReactNode
   renderPanel: (tabId: string) => ReactNode
   tablistLabel?: string
+  staticFooter?: boolean
 }
 
 export default function WowFooterShell({
@@ -56,9 +57,10 @@ export default function WowFooterShell({
   watermark,
   renderPanel,
   tablistLabel = 'Footer sections',
+  staticFooter = false,
 }: WowFooterShellProps) {
-  const footerRef = useStickyFooterHeight<HTMLElement>()
-  useFooterScrollChain(footerRef)
+  const footerRef = useStickyFooterHeight<HTMLElement>(!staticFooter)
+  useFooterScrollChain(footerRef, !staticFooter)
   const meetDialog = useMeetDialogOptional()
   const [activeTab, setActiveTab] = useState(defaultTabId)
   const tablistRowRef = useRef<HTMLDivElement>(null)
@@ -119,7 +121,7 @@ export default function WowFooterShell({
   }
 
   return (
-    <footer ref={footerRef} className={stickyFooterClass}>
+    <footer ref={footerRef} className={staticFooter ? staticFooterClass : stickyFooterClass}>
       <style>{`
         [data-footer-access] button[aria-label="Home"] {
           border: 0;

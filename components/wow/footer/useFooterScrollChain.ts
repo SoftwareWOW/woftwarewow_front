@@ -15,10 +15,12 @@ function footerScroller(footer: HTMLElement) {
 }
 
 /** When the footer overflows, that content scrolls first, then the page. */
-export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
+export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>, enabled = true) {
   const lenis = useLenis()
 
   useEffect(() => {
+    if (!enabled) return
+
     const footer = footerRef.current
     if (!footer) return
 
@@ -124,5 +126,5 @@ export function useFooterScrollChain(footerRef: RefObject<HTMLElement | null>) {
       window.removeEventListener('touchstart', onTouchStart, { capture: true })
       window.removeEventListener('touchmove', onTouchMove, { capture: true })
     }
-  }, [footerRef, lenis])
+  }, [enabled, footerRef, lenis])
 }

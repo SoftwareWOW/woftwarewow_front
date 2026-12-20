@@ -11,9 +11,10 @@ import { useMemo } from 'react'
 type WowFooterProps = {
   footer: Dictionary['footer'] & { copyright?: string }
   divisionChrome?: DivisionChromeFooter
+  staticFooter?: boolean
 }
 
-export default function WowFooter({ footer, divisionChrome }: WowFooterProps) {
+export default function WowFooter({ footer, divisionChrome, staticFooter = false }: WowFooterProps) {
   const copyright = divisionChrome?.copyright ?? footer.copyright ?? '© 2026 WOW Superagency'
 
   const tabs = useMemo(() => {
@@ -31,6 +32,7 @@ export default function WowFooter({ footer, divisionChrome }: WowFooterProps) {
       tabs={tabs}
       defaultTabId="ask"
       copyright={copyright}
+      staticFooter={staticFooter}
       watermark={
         <WowSuperagencyLogo
           variant="watermark"

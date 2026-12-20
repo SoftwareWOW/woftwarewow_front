@@ -6,6 +6,12 @@ export const stickyFooterClass = `footer-scroll-region relative z-0 w-full max-w
 export const stickyFooterMainClass =
   'relative z-10 w-full max-w-full overflow-x-clip bg-backgroundBody pb-[calc(96px+env(safe-area-inset-bottom))] dark:bg-dark md:pb-0 lg:mb-[var(--sticky-footer-height,560px)]'
 
+/** In-flow footer for Superagency and division pages. */
+export const staticFooterClass = `relative z-0 w-full max-w-full ${footerSectionBgClass} transition-colors duration-300`
+
+export const staticFooterMainClass =
+  'relative z-10 w-full max-w-full overflow-x-clip bg-backgroundBody pb-[calc(96px+env(safe-area-inset-bottom))] dark:bg-dark md:pb-0'
+
 /** Clears fixed WowNavbar on division routes — same rhythm as homepage WowHero. */
 export const divisionFixedNavbarOffsetClass =
   'pt-[max(5.5rem,8vh)] md:pt-[max(5.5rem,6vh)]'

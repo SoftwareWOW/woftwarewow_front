@@ -1,7 +1,7 @@
 import { getDivisionChrome } from '@/components/wow/divisions/division-chrome'
 import {
   divisionFixedNavbarOffsetClass,
-  stickyFooterMainClass,
+  staticFooterMainClass,
 } from '@/components/wow/footer-layout'
 import { cn } from '@/lib/utils'
 import WowFooter from '@/components/wow/WowFooter'
@@ -32,8 +32,8 @@ export default async function DivisionSiteLayout({ divisionId, children }: Divis
         hasMegaMenu={chrome.hasMegaMenu}
         mobileLinkNavItems={chrome.linkNavItems}
       />
-      <main className={cn(stickyFooterMainClass, divisionFixedNavbarOffsetClass)}>{children}</main>
-      <WowFooter footer={dictionary.footer} divisionChrome={chrome.footer} />
+      <main className={cn(staticFooterMainClass, divisionFixedNavbarOffsetClass)}>{children}</main>
+      <WowFooter footer={dictionary.footer} divisionChrome={chrome.footer} staticFooter />
     </div>
   )
 }

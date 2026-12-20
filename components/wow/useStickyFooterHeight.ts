@@ -6,10 +6,15 @@ const FOOTER_HEIGHT_VAR = '--sticky-footer-height'
 const DESKTOP_MQ = '(min-width: 1024px)'
 
 /** Measures the footer and sets --sticky-footer-height so main can scroll fully off it. */
-export function useStickyFooterHeight<T extends HTMLElement>() {
+export function useStickyFooterHeight<T extends HTMLElement>(enabled = true) {
   const ref = useRef<T>(null)
 
   useEffect(() => {
+    if (!enabled) {
+      document.documentElement.style.removeProperty(FOOTER_HEIGHT_VAR)
+      return
+    }
+
     const el = ref.current
     if (!el) return
 
@@ -33,7 +38,7 @@ export function useStickyFooterHeight<T extends HTMLElement>() {
       window.visualViewport?.removeEventListener('resize', update)
       document.documentElement.style.removeProperty(FOOTER_HEIGHT_VAR)
     }
-  }, [])
+  }, [enabled])
 
   return ref
 }

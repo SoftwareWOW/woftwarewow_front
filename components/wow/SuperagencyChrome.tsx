@@ -1,6 +1,6 @@
 'use client'
 
-import { stickyFooterMainClass } from '@/components/wow/footer-layout'
+import { staticFooterMainClass } from '@/components/wow/footer-layout'
 import { isDivisionSitePathname } from '@/components/wow/nav/nav-brand-assets'
 import type { Dictionary } from '@/i18n/types'
 import { usePathname } from '@/i18n/navigation'
@@ -34,8 +34,8 @@ export default function SuperagencyChrome({
   return (
     <div className="wow-brand-surface">
       <WowNavbar navbar={navbar} navigation={navigation} languageSwitcher={languageSwitcher} />
-      <main className={stickyFooterMainClass}>{children}</main>
-      <WowFooter footer={footer} />
+      <main className={staticFooterMainClass}>{children}</main>
+      <WowFooter footer={footer} staticFooter />
     </div>
   )
 }
