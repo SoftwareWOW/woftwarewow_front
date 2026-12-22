@@ -11,7 +11,14 @@ export const CONTENT = {
     italicTitle: 'More selling.',
     description:
       'Automate repetitive sales tasks, streamline follow-ups, and give your team more time to close deals.',
-    images: [],
+    images: [
+      { src: '/images/wow/LandingPageNaveBare/AI%20Automation%203.svg', alt: 'Sales automation workflows' },
+      { src: '/images/wow/LandingPageNaveBare/Intelligence%202.svg', alt: 'AI-assisted sales operations' },
+      {
+        src: '/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg',
+        alt: 'Team using automated sales systems',
+      },
+    ],
     primaryCta: { label: 'Automate Your Sales', href: '/contact' },
     secondaryCta: { label: 'Explore Automation Solutions', href: '/contact' },
   },

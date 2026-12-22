@@ -10,7 +10,9 @@ import CreativeToolkit from './_components/CreativeToolkit'
 import WhatWeCreate from './_components/WhatWeCreate'
 import { BRAND_IDENTITY_STRATEGY_PAGE_METADATA, CONTENT } from './_content/page-content'
 import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
-import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+import { mergeNavBrandTopics } from '@/lib/strapi/division-nav/merge-nav-repeatable'
+import { loadNavPageContent } from '@/lib/strapi/division-nav/prepare-division-nav'
+import type { CmsNavContentCard } from '@/lib/strapi/types/division-nav'
 
 
 const NAV_PAGE_ID = 'design.services.brand-identity-strategy' as const
@@ -38,14 +40,18 @@ export default async function BrandIdentityStrategyPage({ params }: Props) {
   setRequestLocale(locale as Locale)
 
 
-  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
-  const { hero, whatWeCreate, brandExperience, creativeProcess, creativeToolkit, ourWork, cta } = applyNavPageImages(CONTENT, navImageUrls)
+  const nav = await loadNavPageContent(NAV_PAGE_ID, locale as Locale)
+  const { hero, whatWeCreate, brandExperience, creativeProcess, creativeToolkit, ourWork, cta } = applyNavPageImages(CONTENT, nav.fallbackUrlMap)
+  const brandTopics = mergeNavBrandTopics(
+    brandExperience.topics,
+    nav.repeatable.brandExperience as CmsNavContentCard[] | undefined,
+  )
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
       <BrandIdentityHero {...hero} />
       <WhatWeCreate {...whatWeCreate} />
-      <BrandExperience {...brandExperience} />
+      <BrandExperience {...brandExperience} topics={brandTopics} />
       <CreativeProcessSection {...creativeProcess} />
       <CreativeToolkit {...creativeToolkit} />
       <BrandIdentityWorkSection {...ourWork} />

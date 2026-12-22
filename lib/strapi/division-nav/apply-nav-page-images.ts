@@ -7,10 +7,25 @@ function isImagePathString(value: string): boolean {
   return value.startsWith('/images/') || value.startsWith('http://') || value.startsWith('https://');
 }
 
+function lookupMappedUrl(urlMap: Map<string, string>, value: string): string | undefined {
+  const direct = urlMap.get(value);
+  if (direct) return direct;
+  try {
+    const decoded = decodeURIComponent(value);
+    if (decoded !== value) {
+      const fromDecoded = urlMap.get(decoded);
+      if (fromDecoded) return fromDecoded;
+    }
+  } catch {
+    /* ignore malformed encodings */
+  }
+  return undefined;
+}
+
 function replaceInValue(value: unknown, urlMap: Map<string, string>): unknown {
   if (typeof value === 'string') {
     if (!isImagePathString(value)) return value;
-    return urlMap.get(value) ?? value;
+    return lookupMappedUrl(urlMap, value) ?? value;
   }
   if (Array.isArray(value)) {
     return value.map((item) => replaceInValue(item, urlMap));
@@ -36,5 +51,5 @@ export function applyNavImageSrc(
   urlMap: Map<string, string> | undefined,
 ): string {
   if (!urlMap?.size) return staticSrc;
-  return urlMap.get(staticSrc) ?? staticSrc;
+  return lookupMappedUrl(urlMap, staticSrc) ?? staticSrc;
 }

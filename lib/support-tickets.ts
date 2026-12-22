@@ -7,6 +7,7 @@ import {
 } from '@/lib/support-auth/config'
 import { readSupportSessionToken } from '@/lib/support-auth/cookies'
 import { findCustomerBySessionToken, type SupportCustomer } from '@/lib/support-auth/session'
+import { helpdeskAttachmentsEnabled } from '@/lib/helpdesk-private-storage'
 
 export type TicketSummary = {
   id: string
@@ -19,16 +20,26 @@ export type TicketSummary = {
   unread: boolean
 }
 
+export type TicketAttachment = {
+  id: string
+  messageId: string | null
+  filename: string
+  contentType: string
+  size: number
+}
+
 export type TicketMessage = {
   id: string
   body: string
   createdAt: string
   from: 'customer' | 'agent'
   authorName: string | null
+  attachments: TicketAttachment[]
 }
 
 export type TicketDetail = TicketSummary & {
   messages: TicketMessage[]
+  attachmentsEnabled: boolean
 }
 
 function statusLabel(status: string): string {
@@ -185,6 +196,13 @@ export async function getCustomerTicket(
       name?: string | null
       own?: boolean
     }>
+    attachments?: Array<{
+      id: string
+      messageId: string | null
+      filename: string
+      contentType: string
+      size: number
+    }>
   }
 
   const c = data.conversation
@@ -192,12 +210,14 @@ export async function getCustomerTicket(
     throw Object.assign(new Error('Ticket not found.'), { status: 404 })
   }
 
+  const attachments = helpdeskAttachmentsEnabled() ? (data.attachments ?? []) : []
   const messages: TicketMessage[] = (data.messages ?? []).map((m) => ({
     id: m.id,
     body: m.body,
     createdAt: m.createdAt,
     from: m.author === 'agent' ? 'agent' : 'customer',
     authorName: m.name ?? null,
+    attachments: attachments.filter((file) => file.messageId === m.id),
   }))
 
   const updatedAt = c.lastMessageAt || c.createdAt || new Date().toISOString()
@@ -221,6 +241,7 @@ export async function getCustomerTicket(
     updatedAt,
     unread: false,
     messages,
+    attachmentsEnabled: helpdeskAttachmentsEnabled(),
   }
 }
 
@@ -265,6 +286,7 @@ export async function replyToCustomerTicket(
     createdAt: new Date().toISOString(),
     from: 'customer',
     authorName: null,
+    attachments: [],
   }
 }
 

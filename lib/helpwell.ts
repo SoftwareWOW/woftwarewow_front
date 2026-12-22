@@ -20,6 +20,8 @@ import {
   writeArticleToPostgres,
 } from '@/lib/helpwell-content-source'
 import { helpCenterHref, helpCenterPublicUrl, siteHomeUrl } from '@/lib/help-support-urls'
+import { helpwellDashboardUploadMarkup } from '@/lib/helpwell-dashboard-upload'
+import { createStrapiHelpwellAssetStore } from '@/lib/helpwell-strapi-assets'
 
 /** Set during start() when Neon HelpWell DB opened successfully. */
 let neonContentEnabled = false
@@ -549,6 +551,7 @@ async function start() {
   const appOrigin = siteHomeUrl()
 
   const media = { docs: 'docs', screenshots: 'docs/_screenshots' } as const
+  const assetStore = createStrapiHelpwellAssetStore()
 
   return {
     db,
@@ -563,6 +566,7 @@ async function start() {
       playbook: read('helpwell/playbook.md'),
       media,
       content,
+      assetStore,
       isAdmin,
       adminToken: adminToken(),
       writeArticle,
@@ -590,6 +594,7 @@ async function start() {
       adminToken: adminToken(),
       writeArticle,
       content,
+      assetStore,
       readInstructions: async () => read('helpwell/instructions.md'),
       writeInstructions: async (value) => {
         await writeFile(join(process.cwd(), 'helpwell/instructions.md'), value, 'utf8')
@@ -625,18 +630,23 @@ export const dashboard = async (request: Request) => {
   if (!contentType.includes('text/html')) return response
 
   const html = await response.text()
-  if (html.includes('/admin/helpwell/knowledge')) {
+  let injected = html
+  if (html.includes('id="db-editor"')) {
+    injected = injected.replace(/<\/body>/i, `${helpwellDashboardUploadMarkup()}</body>`)
+  }
+  if (!html.includes('/admin/helpwell/knowledge')) {
+    injected = injected.replace(
+      /<\/body>/i,
+      `<a href="/admin/helpwell/knowledge" style="position:fixed;right:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:8px;background:#615cce;color:#fff;text-decoration:none;font:14px/1.2 Outfit,sans-serif">Help metadata</a></body>`,
+    )
+  }
+  if (injected === html) {
     return new Response(html, {
       status: response.status,
       statusText: response.statusText,
       headers: response.headers,
     })
   }
-
-  const injected = html.replace(
-    /<\/body>/i,
-    `<a href="/admin/helpwell/knowledge" style="position:fixed;right:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:8px;background:#615cce;color:#fff;text-decoration:none;font:14px/1.2 Outfit,sans-serif">Help metadata</a></body>`,
-  )
   const headers = new Headers(response.headers)
   headers.delete('content-length')
   return new Response(injected, {

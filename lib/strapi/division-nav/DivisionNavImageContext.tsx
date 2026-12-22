@@ -41,5 +41,12 @@ export function useNavImage(sectionKey: string, index: number, fallback: string)
 export function useNavSrc(staticSrc: string): string {
   const urls = useContext(DivisionNavImageContext)?.fallbackUrls;
   if (!urls) return staticSrc;
-  return urls[staticSrc] ?? staticSrc;
+  if (urls[staticSrc]) return urls[staticSrc];
+  try {
+    const decoded = decodeURIComponent(staticSrc);
+    if (decoded !== staticSrc && urls[decoded]) return urls[decoded];
+  } catch {
+    /* ignore malformed encodings */
+  }
+  return staticSrc;
 }

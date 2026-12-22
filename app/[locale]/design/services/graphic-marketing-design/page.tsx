@@ -12,7 +12,9 @@ import CreativeToolkit from '../brand-identity-strategy/_components/CreativeTool
 import WhatWeCreate from '../brand-identity-strategy/_components/WhatWeCreate'
 import { CONTENT, GRAPHIC_MARKETING_DESIGN_PAGE_METADATA } from './_content/page-content'
 import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
-import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+import { mergeNavGalleryImages } from '@/lib/strapi/division-nav/merge-nav-repeatable'
+import { loadNavPageContent } from '@/lib/strapi/division-nav/prepare-division-nav'
+import type { CmsNavGalleryImage } from '@/lib/strapi/types/division-nav'
 
 
 const NAV_PAGE_ID = 'design.services.graphic-marketing-design' as const
@@ -40,7 +42,7 @@ export default async function GraphicMarketingDesignPage({ params }: Props) {
   setRequestLocale(locale as Locale)
 
 
-  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
+  const nav = await loadNavPageContent(NAV_PAGE_ID, locale as Locale)
   const {
     hero,
     creativeGallery,
@@ -51,20 +53,28 @@ export default async function GraphicMarketingDesignPage({ params }: Props) {
     creativeToolkit,
     ourWork,
     cta,
-  } = applyNavPageImages(CONTENT, navImageUrls)
+  } = applyNavPageImages(CONTENT, nav.fallbackUrlMap)
+  const creativeGalleryImages = mergeNavGalleryImages(
+    creativeGallery.images,
+    nav.repeatable.creativeGallery as CmsNavGalleryImage[] | undefined,
+  )
+  const designShowcaseImages = mergeNavGalleryImages(
+    designShowcaseGallery.images,
+    nav.repeatable.designShowcaseGallery as CmsNavGalleryImage[] | undefined,
+  )
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
       {/* 1. Hero — design DesignHero (centered) */}
       <BrandIdentityHero {...hero} />
       {/* 2. Gallery — Home-11 InstagramGallery (social WOW Social section 5 SocialGallery) */}
-      <SocialGallery images={[...creativeGallery.images]} />
+      <SocialGallery images={creativeGalleryImages} />
       {/* 3. What we create — Home-02 ProcessV2 */}
       <WhatWeCreate {...whatWeCreate} />
       {/* 4. Impact — Home-15 BrandingProcess (PPC SalesVisibility) */}
       <SalesVisibility {...designImpact} steps={[...designImpact.steps]} />
       {/* 5. Gallery — Home-13 AboutHoverImages (for-you/ai-and-automation section 3 AiGallery) */}
-      <AiAndAutomationGallery images={[...designShowcaseGallery.images]} />
+      <AiAndAutomationGallery images={designShowcaseImages} />
       {/* 6. Process — wowmarketing MarketingProcessSection */}
       <CreativeProcessSection {...creativeProcess} />
       {/* 7. Toolkit — accelerate AutomationTools (OurTools grid) */}

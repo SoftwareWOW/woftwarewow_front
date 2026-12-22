@@ -1,4 +1,4 @@
-import { readKnowledgeBaseFrom } from '@helpwell/core/content'
+import { readKnowledgeBaseFrom, rewriteMediaUrls } from '@helpwell/core/content'
 
 import { normalizeHelpDivisionId } from '@/lib/help-kb/divisions'
 import {
@@ -104,7 +104,7 @@ export async function loadHelpKbArticles(options?: {
         collection: article.collection,
         title: article.title,
         description: article.description ?? '',
-        body: article.body,
+        body: rewriteMediaUrls(article.body, article.path, { apiPath: '/api/helpwell' }),
         status: article.status,
         visibility: identified ? 'private' : merged.visibility,
         language: merged.language,

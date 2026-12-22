@@ -10,7 +10,9 @@ import BrandIdentityWorkSection from '../brand-identity-strategy/_components/Bra
 import CreativeProcessSection from '../brand-identity-strategy/_components/CreativeProcessSection'
 import { CONTENT, VIDEO_MOTION_CREATIVE_CONTENT_PAGE_METADATA } from './_content/page-content'
 import { applyNavPageImages } from '@/lib/strapi/division-nav/apply-nav-page-images'
-import { loadNavFallbackUrlMap } from '@/lib/strapi/division-nav/prepare-division-nav'
+import { mergeNavWhatWeCreateItems } from '@/lib/strapi/division-nav/merge-nav-repeatable'
+import { loadNavPageContent } from '@/lib/strapi/division-nav/prepare-division-nav'
+import type { CmsNavContentCard } from '@/lib/strapi/types/division-nav'
 
 
 const NAV_PAGE_ID = 'design.services.video-motion-creative-content' as const
@@ -38,7 +40,7 @@ export default async function VideoMotionCreativeContentPage({ params }: Props) 
   setRequestLocale(locale as Locale)
 
 
-  const navImageUrls = await loadNavFallbackUrlMap(NAV_PAGE_ID, locale as Locale)
+  const nav = await loadNavPageContent(NAV_PAGE_ID, locale as Locale)
   const {
     hero,
     whatWeCreate,
@@ -47,7 +49,11 @@ export default async function VideoMotionCreativeContentPage({ params }: Props) 
     creativeToolkit,
     ourWork,
     cta,
-  } = applyNavPageImages(CONTENT, navImageUrls)
+  } = applyNavPageImages(CONTENT, nav.fallbackUrlMap)
+  const whatWeCreateItems = mergeNavWhatWeCreateItems(
+    whatWeCreate.items,
+    nav.repeatable.whatWeCreate as CmsNavContentCard[] | undefined,
+  )
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 md:gap-24 lg:gap-32 xl:gap-40 2xl:gap-[200px]">
@@ -59,7 +65,7 @@ export default async function VideoMotionCreativeContentPage({ params }: Props) 
         title={whatWeCreate.title}
         accentTitle={whatWeCreate.accentTitle}
         description={whatWeCreate.description}
-        items={[...whatWeCreate.items]}
+        items={whatWeCreateItems}
       />
       {/* 3. Power of motion — software SoftwareWowFrameworkSection */}
       <PowerOfMotionSection

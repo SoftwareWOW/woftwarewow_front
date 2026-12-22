@@ -6,6 +6,13 @@ import {
 } from '@/components/wow/nav/WowDivisionBrandSwitcher'
 import { WowDivisionLogo } from '@/components/wow/nav/WowDivisionLogo'
 import type { DivisionId } from '@/components/wow/nav/nav-brand-assets'
+import {
+  SupportAttachmentPicker,
+  revokePendingAttachments,
+  uploadAttachmentWithProgress,
+  type PendingAttachment,
+} from '@/components/support/SupportAttachmentPicker'
+import { formatAttachmentSize, isPreviewableImage } from '@/lib/helpdesk-attachment-limits'
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 type Customer = { id: string; email: string; name: string | null }
@@ -21,15 +28,27 @@ type TicketSummary = {
   unread: boolean
 }
 
+type TicketAttachment = {
+  id: string
+  messageId: string | null
+  filename: string
+  contentType: string
+  size: number
+}
+
 type TicketMessage = {
   id: string
   body: string
   createdAt: string
   from: 'customer' | 'agent'
   authorName: string | null
+  attachments?: TicketAttachment[]
 }
 
-type TicketDetail = TicketSummary & { messages: TicketMessage[] }
+type TicketDetail = TicketSummary & {
+  messages: TicketMessage[]
+  attachmentsEnabled?: boolean
+}
 
 type Tab = 'create' | 'tickets'
 
@@ -78,6 +97,9 @@ export function SupportPortal() {
   const [divisionOpen, setDivisionOpen] = useState(false)
   const [subject, setSubject] = useState('')
   const [ticketBody, setTicketBody] = useState('')
+  const [ticketFiles, setTicketFiles] = useState<PendingAttachment[]>([])
+  const [ticketProgress, setTicketProgress] = useState<Record<string, number>>({})
+  const [attachmentsEnabled, setAttachmentsEnabled] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmation, setConfirmation] = useState<{ reference: string } | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -96,6 +118,8 @@ export function SupportPortal() {
   const [replyOpen, setReplyOpen] = useState(false)
   const [replyBusy, setReplyBusy] = useState(false)
   const [replyError, setReplyError] = useState<string | null>(null)
+  const [replyFiles, setReplyFiles] = useState<PendingAttachment[]>([])
+  const [replyProgress, setReplyProgress] = useState<Record<string, number>>({})
   const threadEndRef = useRef<HTMLDivElement>(null)
   const threadScrollRef = useRef<HTMLDivElement>(null)
   const replyTextareaRef = useRef<HTMLTextAreaElement>(null)
@@ -215,11 +239,16 @@ export function SupportPortal() {
   }, [])
 
   const refreshMe = useCallback(async () => {
-    const response = await fetch('/api/support-auth/me', { cache: 'no-store' })
-    const data = (await response.json()) as { ok: boolean; customer: Customer | null }
-    setCustomer(data.customer)
-    if (data.customer?.name) setFullName(data.customer.name)
-    setLoading(false)
+    try {
+      const response = await fetch('/api/support-auth/me', { cache: 'no-store' })
+      const data = (await response.json()) as { ok: boolean; customer: Customer | null }
+      setCustomer(data.customer)
+      if (data.customer?.name) setFullName(data.customer.name)
+    } catch {
+      setCustomer(null)
+    } finally {
+      setLoading(false)
+    }
   }, [])
 
   const loadTickets = useCallback(async () => {
@@ -230,6 +259,7 @@ export function SupportPortal() {
       const data = (await response.json()) as {
         ok: boolean
         tickets?: TicketSummary[]
+        attachmentsEnabled?: boolean
         error?: string
       }
       if (!response.ok || !data.ok) {
@@ -237,6 +267,7 @@ export function SupportPortal() {
         setTickets([])
         return
       }
+      setAttachmentsEnabled(Boolean(data.attachmentsEnabled))
       setTickets(data.tickets ?? [])
     } catch {
       setTicketsError('Network error while loading tickets.')
@@ -250,7 +281,7 @@ export function SupportPortal() {
   }, [refreshMe])
 
   useEffect(() => {
-    if (customer && tab === 'tickets' && !activeId) void loadTickets()
+    if (customer) void loadTickets()
   }, [customer, tab, activeId, loadTickets])
 
   useEffect(() => {
@@ -366,10 +397,31 @@ export function SupportPortal() {
         setSubmitError(data.error || 'Could not submit ticket.')
         return
       }
+      if (attachmentsEnabled && ticketFiles.length > 0) {
+        for (const item of ticketFiles) {
+          const uploaded = await uploadAttachmentWithProgress(
+            `/api/support-tickets/${encodeURIComponent(data.ticket.id)}/attachments`,
+            item.file,
+            undefined,
+            (percent) => setTicketProgress((prev) => ({ ...prev, [item.id]: percent })),
+          )
+          if (!uploaded.ok) {
+            setSubmitError(
+              uploaded.error ||
+                'Your ticket was created, but an attachment could not be uploaded.',
+            )
+            setConfirmation({ reference: data.ticket.reference })
+            return
+          }
+        }
+      }
       setConfirmation({ reference: data.ticket.reference })
       setDivision('')
       setSubject('')
       setTicketBody('')
+      revokePendingAttachments(ticketFiles)
+      setTicketFiles([])
+      setTicketProgress({})
       void loadTickets()
     } catch {
       setSubmitError('Network error. Please try again.')
@@ -409,7 +461,7 @@ export function SupportPortal() {
 
   async function sendReply(event: FormEvent) {
     event.preventDefault()
-    if (!activeId || replyBusy || !reply.trim()) return
+    if (!activeId || replyBusy || (!reply.trim() && replyFiles.length === 0)) return
     setReplyBusy(true)
     setReplyError(null)
     try {
@@ -418,7 +470,7 @@ export function SupportPortal() {
         {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ body: reply }),
+          body: JSON.stringify({ body: reply.trim() || 'Attached files.' }),
         },
       )
       const data = (await response.json()) as {
@@ -430,12 +482,27 @@ export function SupportPortal() {
         setReplyError(data.error || 'Could not send reply.')
         return
       }
+      if (attachmentsEnabled && replyFiles.length > 0) {
+        for (const item of replyFiles) {
+          const uploaded = await uploadAttachmentWithProgress(
+            `/api/support-tickets/${encodeURIComponent(activeId)}/attachments`,
+            item.file,
+            data.message.id,
+            (percent) => setReplyProgress((prev) => ({ ...prev, [item.id]: percent })),
+          )
+          if (!uploaded.ok) {
+            setReplyError(uploaded.error || 'Your reply was sent, but an attachment failed.')
+            break
+          }
+        }
+      }
       stickToBottomRef.current = true
-      setDetail((prev) =>
-        prev ? { ...prev, messages: [...prev.messages, data.message!], unread: false } : prev,
-      )
       setReply('')
+      revokePendingAttachments(replyFiles)
+      setReplyFiles([])
+      setReplyProgress({})
       setReplyOpen(false)
+      void openTicket(activeId)
       void loadTickets()
       requestAnimationFrame(() => scrollToLatest('smooth'))
     } catch {
@@ -741,6 +808,15 @@ export function SupportPortal() {
                   placeholder="Please describe how we can help you..."
                 />
 
+                {attachmentsEnabled ? (
+                  <SupportAttachmentPicker
+                    files={ticketFiles}
+                    onChange={setTicketFiles}
+                    disabled={submitting}
+                    progress={ticketProgress}
+                  />
+                ) : null}
+
                 {submitError ? (
                   <p className="support-auth__error" role="alert">
                     {submitError}
@@ -808,6 +884,37 @@ export function SupportPortal() {
                         <time dateTime={m.createdAt}>{formatDate(m.createdAt)}</time>
                       </header>
                       <p className="support-bubble__body">{m.body}</p>
+                      {m.attachments && m.attachments.length > 0 ? (
+                        <ul className="support-attach__list support-attach__list--thread">
+                          {m.attachments.map((file) => (
+                            <li key={file.id} className="support-attach__item">
+                              {isPreviewableImage(file.contentType) ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  className="support-attach__preview"
+                                  src={`/api/support-tickets/${encodeURIComponent(detail.id)}/attachments/${encodeURIComponent(file.id)}`}
+                                  alt=""
+                                />
+                              ) : (
+                                <span className="support-attach__icon" aria-hidden="true">
+                                  FILE
+                                </span>
+                              )}
+                              <span className="support-attach__meta">
+                                <a
+                                  className="support-attach__name"
+                                  href={`/api/support-tickets/${encodeURIComponent(detail.id)}/attachments/${encodeURIComponent(file.id)}`}
+                                >
+                                  {file.filename}
+                                </a>
+                                <span className="support-attach__size">
+                                  {formatAttachmentSize(file.size)}
+                                </span>
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </article>
                   ))}
                   {!detailLoading && detail && detail.messages.length === 0 ? (
@@ -845,6 +952,14 @@ export function SupportPortal() {
                         placeholder="Write a reply…"
                         aria-label="Reply message"
                       />
+                      {attachmentsEnabled ? (
+                        <SupportAttachmentPicker
+                          files={replyFiles}
+                          onChange={setReplyFiles}
+                          disabled={replyBusy}
+                          progress={replyProgress}
+                        />
+                      ) : null}
                       <div className="support-thread__composer-actions">
                         <button
                           type="button"
@@ -860,7 +975,7 @@ export function SupportPortal() {
                         <button
                           className="support-auth__submit"
                           type="submit"
-                          disabled={replyBusy || !reply.trim()}
+                          disabled={replyBusy || (!reply.trim() && replyFiles.length === 0)}
                         >
                           {replyBusy ? 'Sending…' : 'Send Reply'}
                         </button>

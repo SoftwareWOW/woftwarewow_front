@@ -15,6 +15,15 @@ function imagePopulate() {
 }
 
 function sectionPopulate(section: DivisionNavSectionDef): Record<string, unknown> {
+  if (section.contentMode === 'repeatableImages' || section.contentMode === 'repeatableCards') {
+    return {
+      populate: {
+        items: {
+          populate: { image: imagePopulate() },
+        },
+      },
+    };
+  }
   const fieldPopulate: Record<string, unknown> = {};
   for (const slot of section.slots) {
     fieldPopulate[slot.fieldName] = imagePopulate();

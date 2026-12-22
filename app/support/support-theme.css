@@ -861,6 +861,83 @@ html.dark body.support-shell {
   padding: 0.35rem 0.25rem;
 }
 
+.support-attach {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.support-attach__input {
+  font: inherit;
+  font-weight: 300;
+  color: var(--support-ink);
+}
+
+.support-attach__hint {
+  margin: 0;
+  color: var(--support-muted);
+  font-size: 0.875rem;
+}
+
+.support-attach__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.support-attach__item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--support-border);
+  border-radius: var(--radius-sm);
+}
+
+.support-attach__preview,
+.support-attach__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--support-primary) 12%, transparent);
+}
+
+.support-attach__icon {
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  color: var(--support-muted);
+}
+
+.support-attach__meta {
+  display: grid;
+  min-width: 0;
+}
+
+.support-attach__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.support-attach__size,
+.support-attach__progress {
+  color: var(--support-muted);
+  font-size: 0.8rem;
+}
+
+.support-attach__remove {
+  border: 0;
+  background: transparent;
+  color: var(--support-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
 @media (min-width: 768px) {
   .support-page__body {
     width: min(1100px, calc(100% - 2rem));

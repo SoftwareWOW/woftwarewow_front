@@ -18,6 +18,9 @@ import {
   isPostgresUrl,
 } from '@/lib/helpdesk-pool'
 import { identityTokenSecret } from '@/lib/support-auth/config'
+import { helpdeskAttachmentsEnabled } from '@/lib/helpdesk-private-storage'
+import { createHelpdeskStorageAdapter } from '@/lib/helpdesk-storage-adapter'
+import { HELPDESK_ATTACHMENT_MAX_BYTES } from '@/lib/helpdesk-attachment-limits'
 
 type HelpdeskDbAdapter = ReturnType<typeof postgresAdapter> | ReturnType<typeof sqliteAdapter>
 type HelpdeskInstance = ReturnType<typeof buildHelpdesk>
@@ -113,6 +116,7 @@ async function start(): Promise<HelpdeskInstance> {
   await migrate(db)
 
   const tokenSecret = identityTokenSecret()
+  const attachmentsOn = helpdeskAttachmentsEnabled()
 
   return buildHelpdesk({
     db,
@@ -123,7 +127,7 @@ async function start(): Promise<HelpdeskInstance> {
     inboxes: {
       support: {
         public: true,
-        uploads: false,
+        uploads: attachmentsOn,
         receipt: true,
         allowedOrigins: allowedOrigins(),
         title: { en: 'Support', fr: 'Assistance' },
@@ -132,7 +136,8 @@ async function start(): Promise<HelpdeskInstance> {
     },
     identify,
     identityTokenSecret: tokenSecret,
-    maxAttachmentBytes: 1,
+    storage: attachmentsOn ? createHelpdeskStorageAdapter() : undefined,
+    maxAttachmentBytes: attachmentsOn ? HELPDESK_ATTACHMENT_MAX_BYTES : 1,
     email: {
       send: sendHelpdeskBrevoEmail,
     },

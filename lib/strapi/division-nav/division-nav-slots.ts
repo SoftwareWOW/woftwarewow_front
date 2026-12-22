@@ -3,6 +3,7 @@
  */
 
 export type NavKind = 'svc' | 'sol' | 'uc';
+export type NavContentMode = 'imageSlots' | 'repeatableImages' | 'repeatableCards';
 
 export type DivisionNavImageSlot = {
   attributePath: string;
@@ -19,7 +20,8 @@ export type DivisionNavSectionDef = {
   componentDisplayName: string;
   componentUid: string;
   sectionKey: string;
-  contentMode: 'imageSlots';
+  contentMode: NavContentMode;
+  repeatableComponentUid?: string;
   slots: readonly DivisionNavImageSlot[];
   legacySlots: readonly DivisionNavImageSlot[];
 };
@@ -101,15 +103,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/nav/cards/pexels-pixabay-35208 1.png",
             "contentPath": "whatMattersMost.image"
-          },
-          {
-            "attributePath": "whatMattersMost.image2",
-            "fieldName": "image2",
-            "adminLabel": "What Matters Most — image 2",
-            "sectionKey": "wowaccelerate.nav.svc.appointment-setting-outreach.whatMattersMost",
-            "index": 1,
-            "staticFallback": "/images/wow/nav/cards/pexels-polina-tankilevitch-5386217 1.png",
-            "contentPath": "component:WhatMattersMost.tsx"
           }
         ],
         "legacySlots": []
@@ -238,24 +231,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/devision/Accelerate.jpg",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowaccelerate.nav.svc.lead-generation.hero",
-            "index": 1,
-            "staticFallback": "/images/hero-img/sales-hero-1.jpg",
-            "contentPath": "component:SalesRevenueHero.tsx"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowaccelerate.nav.svc.lead-generation.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/sales-hero-2.jpg",
-            "contentPath": "component:SalesRevenueHero.tsx"
           }
         ],
         "legacySlots": []
@@ -288,24 +263,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/devision/Accelerate.jpg",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowaccelerate.nav.svc.lead-qualification-nurturing.hero",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/career/team",
-            "contentPath": "component:MarketingGrowthHero.tsx"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowaccelerate.nav.svc.lead-qualification-nurturing.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/video-img.png",
-            "contentPath": "component:MarketingGrowthHero.tsx"
           }
         ],
         "legacySlots": []
@@ -338,15 +295,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/devision/Accelerate.jpg",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.hero",
-            "index": 1,
-            "staticFallback": "/images/wow/hero-banner.jpg",
-            "contentPath": "component:StrategyHero.tsx"
           }
         ],
         "legacySlots": []
@@ -366,43 +314,34 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "builtAroundYourBusiness.image"
-          },
-          {
-            "attributePath": "builtAroundYourBusiness.image2",
-            "fieldName": "image2",
-            "adminLabel": "Built Around Your Business — image 2",
-            "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.builtAroundYourBusiness",
-            "index": 1,
-            "staticFallback": "/images/home-5/why-rivor.png",
-            "contentPath": "component:BuiltAroundYourBusiness.tsx"
           }
         ],
         "legacySlots": []
       },
       {
-        "attributeName": "strategyPlaybooks",
-        "componentDisplayName": "Strategy Playbooks",
-        "componentUid": "division-nav.wowaccelerate-svc-sales-analytics-reporting-strategy-playbooks",
-        "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.strategyPlaybooks",
+        "attributeName": "strategyInAction",
+        "componentDisplayName": "Strategy In Action",
+        "componentUid": "division-nav.wowaccelerate-svc-sales-analytics-reporting-strategy-in-action",
+        "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.strategyInAction",
         "contentMode": "imageSlots",
         "slots": [
           {
-            "attributePath": "strategyPlaybooks.image1",
+            "attributePath": "strategyInAction.image1",
             "fieldName": "image1",
-            "adminLabel": "Strategy Playbooks — image 1",
-            "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.strategyPlaybooks",
+            "adminLabel": "Strategy In Action — image 1",
+            "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.strategyInAction",
             "index": 0,
-            "staticFallback": "/images/wow/Hero/Growth/image (1).png",
-            "contentPath": "component:StrategyPlaybooks.tsx"
+            "staticFallback": "/images/wow/blog/Blog card 3.jpg",
+            "contentPath": "strategyInAction.projects[0].thumbnail"
           },
           {
-            "attributePath": "strategyPlaybooks.image2",
+            "attributePath": "strategyInAction.image2",
             "fieldName": "image2",
-            "adminLabel": "Strategy Playbooks — image 2",
-            "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.strategyPlaybooks",
+            "adminLabel": "Strategy In Action — image 2",
+            "sectionKey": "wowaccelerate.nav.svc.sales-analytics-reporting.strategyInAction",
             "index": 1,
-            "staticFallback": "/images/wow/Hero/Growth/image (2).png",
-            "contentPath": "component:StrategyPlaybooks.tsx"
+            "staticFallback": "/images/wow/nav/cards/pexels-pixabay-35208 1.png",
+            "contentPath": "strategyInAction.projects[1].thumbnail"
           }
         ],
         "legacySlots": []
@@ -434,7 +373,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "sectionKey": "wowaccelerate.nav.svc.sales-automation.hero",
             "index": 0,
             "staticFallback": "/images/wow/LandingPageNaveBare/AI%20Automation%203.svg",
-            "contentPath": "component:AiAutomationHero.tsx"
+            "contentPath": "hero.images[0]"
           },
           {
             "attributePath": "hero.image2",
@@ -443,7 +382,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "sectionKey": "wowaccelerate.nav.svc.sales-automation.hero",
             "index": 1,
             "staticFallback": "/images/wow/LandingPageNaveBare/Intelligence%202.svg",
-            "contentPath": "component:AiAutomationHero.tsx"
+            "contentPath": "hero.images[1]"
           },
           {
             "attributePath": "hero.image3",
@@ -452,7 +391,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "sectionKey": "wowaccelerate.nav.svc.sales-automation.hero",
             "index": 2,
             "staticFallback": "/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg",
-            "contentPath": "component:AiAutomationHero.tsx"
+            "contentPath": "hero.images[2]"
           }
         ],
         "legacySlots": []
@@ -562,24 +501,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/devision/Accelerate.jpg",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowaccelerate.nav.svc.sales-process-optimization.hero",
-            "index": 1,
-            "staticFallback": "/images/hero-img/sales-hero-1.jpg",
-            "contentPath": "component:SalesRevenueHero.tsx"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowaccelerate.nav.svc.sales-process-optimization.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/sales-hero-2.jpg",
-            "contentPath": "component:SalesRevenueHero.tsx"
           }
         ],
         "legacySlots": []
@@ -639,42 +560,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 3,
             "staticFallback": "/images/wow/Hero/Growth/image%20(2).png",
             "contentPath": "hero.images[3]"
-          },
-          {
-            "attributePath": "hero.image5",
-            "fieldName": "image5",
-            "adminLabel": "Hero — image 5",
-            "sectionKey": "wowaccelerate.nav.sol.crm-sales-systems.hero",
-            "index": 4,
-            "staticFallback": "/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg",
-            "contentPath": "component:SoftwareTechHero.tsx"
-          },
-          {
-            "attributePath": "hero.image6",
-            "fieldName": "image6",
-            "adminLabel": "Hero — image 6",
-            "sectionKey": "wowaccelerate.nav.sol.crm-sales-systems.hero",
-            "index": 5,
-            "staticFallback": "/images/wow/LandingPageNaveBare/Intelligence%202.svg",
-            "contentPath": "component:SoftwareTechHero.tsx"
-          },
-          {
-            "attributePath": "hero.image7",
-            "fieldName": "image7",
-            "adminLabel": "Hero — image 7",
-            "sectionKey": "wowaccelerate.nav.sol.crm-sales-systems.hero",
-            "index": 6,
-            "staticFallback": "/images/wow/LandingPageNaveBare/Accelerate%202.svg",
-            "contentPath": "component:SoftwareTechHero.tsx"
-          },
-          {
-            "attributePath": "hero.image8",
-            "fieldName": "image8",
-            "adminLabel": "Hero — image 8",
-            "sectionKey": "wowaccelerate.nav.sol.crm-sales-systems.hero",
-            "index": 7,
-            "staticFallback": "/images/wow/LandingPageNaveBare/Website%201%202.svg",
-            "contentPath": "component:SoftwareTechHero.tsx"
           }
         ],
         "legacySlots": []
@@ -905,8 +790,10 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
         "componentDisplayName": "Brand experience",
         "componentUid": "division-nav.wowdesign-svc-brand-identity-strategy-brand-experience",
         "sectionKey": "wowdesign.nav.svc.brand-identity-strategy.brandExperience",
-        "contentMode": "imageSlots",
-        "slots": [
+        "contentMode": "repeatableCards",
+        "repeatableComponentUid": "division-nav.nav-content-card",
+        "slots": [],
+        "legacySlots": [
           {
             "attributePath": "brandExperience.coverImage1",
             "fieldName": "coverImage1",
@@ -943,36 +830,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "staticFallback": "/images/wow/Hero/devision/Design 1.jpg",
             "contentPath": "brandExperience.topics[3].coverImage"
           }
-        ],
-        "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowdesign-svc-brand-identity-strategy-our-work",
-        "sectionKey": "wowdesign.nav.svc.brand-identity-strategy.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowdesign.nav.svc.brand-identity-strategy.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowdesign.nav.svc.brand-identity-strategy.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/InityInc.png",
-            "contentPath": "ourWork.projects[1].image"
-          }
-        ],
-        "legacySlots": []
+        ]
       }
     ]
   },
@@ -992,8 +850,10 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
         "componentDisplayName": "Creative gallery",
         "componentUid": "division-nav.wowdesign-svc-graphic-marketing-design-creative-gallery",
         "sectionKey": "wowdesign.nav.svc.graphic-marketing-design.creativeGallery",
-        "contentMode": "imageSlots",
-        "slots": [
+        "contentMode": "repeatableImages",
+        "repeatableComponentUid": "division-nav.nav-gallery-item",
+        "slots": [],
+        "legacySlots": [
           {
             "attributePath": "creativeGallery.image1",
             "fieldName": "image1",
@@ -1039,16 +899,17 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "staticFallback": "/images/wow/Hero/Growth/image (1).png",
             "contentPath": "creativeGallery.images[4]"
           }
-        ],
-        "legacySlots": []
+        ]
       },
       {
         "attributeName": "designShowcaseGallery",
         "componentDisplayName": "Design showcase gallery",
         "componentUid": "division-nav.wowdesign-svc-graphic-marketing-design-design-showcase-gallery",
         "sectionKey": "wowdesign.nav.svc.graphic-marketing-design.designShowcaseGallery",
-        "contentMode": "imageSlots",
-        "slots": [
+        "contentMode": "repeatableImages",
+        "repeatableComponentUid": "division-nav.nav-gallery-item",
+        "slots": [],
+        "legacySlots": [
           {
             "attributePath": "designShowcaseGallery.image1",
             "fieldName": "image1",
@@ -1094,36 +955,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "staticFallback": "/images/wow/Hero/Growth/image (1).png",
             "contentPath": "designShowcaseGallery.images[4]"
           }
-        ],
-        "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowdesign-svc-graphic-marketing-design-our-work",
-        "sectionKey": "wowdesign.nav.svc.graphic-marketing-design.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowdesign.nav.svc.graphic-marketing-design.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowdesign.nav.svc.graphic-marketing-design.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/yodoner.png",
-            "contentPath": "ourWork.projects[1].image"
-          }
-        ],
-        "legacySlots": []
+        ]
       }
     ]
   },
@@ -1194,34 +1026,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
           }
         ],
         "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowdesign-svc-ui-ux-digital-design-our-work",
-        "sectionKey": "wowdesign.nav.svc.ui-ux-digital-design.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowdesign.nav.svc.ui-ux-digital-design.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowdesign.nav.svc.ui-ux-digital-design.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/smartek.png",
-            "contentPath": "ourWork.projects[1].image"
-          }
-        ],
-        "legacySlots": []
       }
     ]
   },
@@ -1257,11 +1061,13 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
       },
       {
         "attributeName": "whatWeCreate",
-        "componentDisplayName": "What We Create",
+        "componentDisplayName": "What we create",
         "componentUid": "division-nav.wowdesign-svc-video-motion-creative-content-what-we-create",
         "sectionKey": "wowdesign.nav.svc.video-motion-creative-content.whatWeCreate",
-        "contentMode": "imageSlots",
-        "slots": [
+        "contentMode": "repeatableCards",
+        "repeatableComponentUid": "division-nav.nav-content-card",
+        "slots": [],
+        "legacySlots": [
           {
             "attributePath": "whatWeCreate.image1",
             "fieldName": "image1",
@@ -1298,8 +1104,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "staticFallback": "/images/wow/Hero/devision/Events (1).jpg",
             "contentPath": "whatWeCreate.items[3].image"
           }
-        ],
-        "legacySlots": []
+        ]
       },
       {
         "attributeName": "powerOfMotion",
@@ -1316,34 +1121,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/devision/Mockup 2 Dark.png",
             "contentPath": "powerOfMotion.image"
-          }
-        ],
-        "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowdesign-svc-video-motion-creative-content-our-work",
-        "sectionKey": "wowdesign.nav.svc.video-motion-creative-content.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowdesign.nav.svc.video-motion-creative-content.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowdesign.nav.svc.video-motion-creative-content.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/yodoner.png",
-            "contentPath": "ourWork.projects[1].image"
           }
         ],
         "legacySlots": []
@@ -2298,34 +2075,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
           }
         ],
         "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowimpact-svc-personal-branding-our-work",
-        "sectionKey": "wowimpact.nav.svc.personal-branding.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowimpact.nav.svc.personal-branding.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowimpact.nav.svc.personal-branding.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/InityInc.png",
-            "contentPath": "ourWork.projects[1].image"
-          }
-        ],
-        "legacySlots": []
       }
     ]
   },
@@ -2499,34 +2248,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 3,
             "staticFallback": "/images/wow/Hero/devision/Design 1.jpg",
             "contentPath": "opportunities.items[3].image"
-          }
-        ],
-        "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowimpact-svc-speaking-media-presence-our-work",
-        "sectionKey": "wowimpact.nav.svc.speaking-media-presence.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowimpact.nav.svc.speaking-media-presence.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowimpact.nav.svc.speaking-media-presence.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/InityInc.png",
-            "contentPath": "ourWork.projects[1].image"
           }
         ],
         "legacySlots": []
@@ -2847,7 +2568,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
       },
       {
         "attributeName": "powered",
-        "componentDisplayName": "Powered",
+        "componentDisplayName": "AI-POWERED MARKETING",
         "componentUid": "division-nav.wowintelligence-uc-marketing-powered",
         "sectionKey": "wowintelligence.nav.uc.marketing.powered",
         "contentMode": "imageSlots",
@@ -2855,7 +2576,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
           {
             "attributePath": "powered.image1",
             "fieldName": "image1",
-            "adminLabel": "Powered — image 1",
+            "adminLabel": "AI-POWERED MARKETING — image",
             "sectionKey": "wowintelligence.nav.uc.marketing.powered",
             "index": 0,
             "staticFallback": "/images/wow/LandingPageNaveBare/AI and Automation 2.svg",
@@ -3140,15 +2861,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/Growth/image (1).png",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowmarketing.nav.svc.digital-strategy.hero",
-            "index": 1,
-            "staticFallback": "/images/wow/hero-banner.jpg",
-            "contentPath": "component:StrategyHero.tsx"
           }
         ],
         "legacySlots": []
@@ -3168,43 +2880,43 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "builtAroundYourBusiness.image"
-          },
-          {
-            "attributePath": "builtAroundYourBusiness.image2",
-            "fieldName": "image2",
-            "adminLabel": "Built Around Your Business — image 2",
-            "sectionKey": "wowmarketing.nav.svc.digital-strategy.builtAroundYourBusiness",
-            "index": 1,
-            "staticFallback": "/images/home-5/why-rivor.png",
-            "contentPath": "component:BuiltAroundYourBusiness.tsx"
           }
         ],
         "legacySlots": []
       },
       {
-        "attributeName": "strategyPlaybooks",
-        "componentDisplayName": "Strategy Playbooks",
-        "componentUid": "division-nav.wowmarketing-svc-digital-strategy-strategy-playbooks",
-        "sectionKey": "wowmarketing.nav.svc.digital-strategy.strategyPlaybooks",
+        "attributeName": "growthStrategies",
+        "componentDisplayName": "Growth Strategies",
+        "componentUid": "division-nav.wowmarketing-svc-digital-strategy-growth-strategies",
+        "sectionKey": "wowmarketing.nav.svc.digital-strategy.growthStrategies",
         "contentMode": "imageSlots",
         "slots": [
           {
-            "attributePath": "strategyPlaybooks.image1",
+            "attributePath": "growthStrategies.image1",
             "fieldName": "image1",
-            "adminLabel": "Strategy Playbooks — image 1",
-            "sectionKey": "wowmarketing.nav.svc.digital-strategy.strategyPlaybooks",
+            "adminLabel": "Growth Strategies — image 1",
+            "sectionKey": "wowmarketing.nav.svc.digital-strategy.growthStrategies",
             "index": 0,
             "staticFallback": "/images/wow/Hero/Growth/image (1).png",
-            "contentPath": "component:StrategyPlaybooks.tsx"
+            "contentPath": "growthStrategies.articles[0].thumbnail"
           },
           {
-            "attributePath": "strategyPlaybooks.image2",
+            "attributePath": "growthStrategies.image2",
             "fieldName": "image2",
-            "adminLabel": "Strategy Playbooks — image 2",
-            "sectionKey": "wowmarketing.nav.svc.digital-strategy.strategyPlaybooks",
+            "adminLabel": "Growth Strategies — image 2",
+            "sectionKey": "wowmarketing.nav.svc.digital-strategy.growthStrategies",
             "index": 1,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
-            "contentPath": "component:StrategyPlaybooks.tsx"
+            "contentPath": "growthStrategies.articles[1].thumbnail"
+          },
+          {
+            "attributePath": "growthStrategies.image3",
+            "fieldName": "image3",
+            "adminLabel": "Growth Strategies — image 3",
+            "sectionKey": "wowmarketing.nav.svc.digital-strategy.growthStrategies",
+            "index": 2,
+            "staticFallback": "/images/wow/Hero/Growth/image (3).png",
+            "contentPath": "growthStrategies.articles[2].thumbnail"
           }
         ],
         "legacySlots": []
@@ -3246,24 +2958,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 1,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "hero.images[1]"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowmarketing.nav.svc.email-marketing.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/social-hero-1.jpg",
-            "contentPath": "component:SocialCommunityHero.tsx"
-          },
-          {
-            "attributePath": "hero.image4",
-            "fieldName": "image4",
-            "adminLabel": "Hero — image 4",
-            "sectionKey": "wowmarketing.nav.svc.email-marketing.hero",
-            "index": 3,
-            "staticFallback": "/images/hero-img/social-hero-2.jpg",
-            "contentPath": "component:SocialCommunityHero.tsx"
           }
         ],
         "legacySlots": []
@@ -3477,15 +3171,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/nav/cards/pexels-pixabay-35208 1.png",
             "contentPath": "whatMattersMost.image"
-          },
-          {
-            "attributePath": "whatMattersMost.image2",
-            "fieldName": "image2",
-            "adminLabel": "What Matters Most — image 2",
-            "sectionKey": "wowmarketing.nav.svc.local-seo.whatMattersMost",
-            "index": 1,
-            "staticFallback": "/images/wow/nav/cards/pexels-polina-tankilevitch-5386217 1.png",
-            "contentPath": "component:WhatMattersMost.tsx"
           }
         ],
         "legacySlots": []
@@ -3536,7 +3221,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "sectionKey": "wowmarketing.nav.svc.marketing-automation.hero",
             "index": 0,
             "staticFallback": "/images/wow/LandingPageNaveBare/AI%20Automation%203.svg",
-            "contentPath": "component:AiAutomationHero.tsx"
+            "contentPath": "hero.images[0]"
           },
           {
             "attributePath": "hero.image2",
@@ -3545,7 +3230,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "sectionKey": "wowmarketing.nav.svc.marketing-automation.hero",
             "index": 1,
             "staticFallback": "/images/wow/LandingPageNaveBare/Intelligence%202.svg",
-            "contentPath": "component:AiAutomationHero.tsx"
+            "contentPath": "hero.images[1]"
           },
           {
             "attributePath": "hero.image3",
@@ -3554,7 +3239,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "sectionKey": "wowmarketing.nav.svc.marketing-automation.hero",
             "index": 2,
             "staticFallback": "/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg",
-            "contentPath": "component:AiAutomationHero.tsx"
+            "contentPath": "hero.images[2]"
           }
         ],
         "legacySlots": []
@@ -3587,24 +3272,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowmarketing.nav.svc.pay-per-click-advertising.hero",
-            "index": 1,
-            "staticFallback": "/images/hero-img/sales-hero-1.jpg",
-            "contentPath": "component:SalesRevenueHero.tsx"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowmarketing.nav.svc.pay-per-click-advertising.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/sales-hero-2.jpg",
-            "contentPath": "component:SalesRevenueHero.tsx"
           }
         ],
         "legacySlots": []
@@ -3637,24 +3304,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/Growth/image (1).png",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowmarketing.nav.svc.search-engine-optimization.hero",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/career/team",
-            "contentPath": "component:MarketingGrowthHero.tsx"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowmarketing.nav.svc.search-engine-optimization.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/video-img.png",
-            "contentPath": "component:MarketingGrowthHero.tsx"
           }
         ],
         "legacySlots": []
@@ -3715,24 +3364,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 1,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "hero.images[1]"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowmarketing.nav.svc.social-media-marketing.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/social-hero-1.jpg",
-            "contentPath": "component:SocialCommunityHero.tsx"
-          },
-          {
-            "attributePath": "hero.image4",
-            "fieldName": "image4",
-            "adminLabel": "Hero — image 4",
-            "sectionKey": "wowmarketing.nav.svc.social-media-marketing.hero",
-            "index": 3,
-            "staticFallback": "/images/hero-img/social-hero-2.jpg",
-            "contentPath": "component:SocialCommunityHero.tsx"
           }
         ],
         "legacySlots": []
@@ -3848,15 +3479,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "brandCapabilities.image"
-          },
-          {
-            "attributePath": "brandCapabilities.image2",
-            "fieldName": "image2",
-            "adminLabel": "Brand Capabilities — image 2",
-            "sectionKey": "wowmarketing.nav.sol.brand-awareness-visibility.brandCapabilities",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/Growth/image (3).png",
-            "contentPath": "component:BrandCapabilities.tsx"
           }
         ],
         "legacySlots": []
@@ -3898,24 +3520,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 1,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "hero.images[1]"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowmarketing.nav.sol.customer-retention-engagement.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/social-hero-1.jpg",
-            "contentPath": "component:SocialCommunityHero.tsx"
-          },
-          {
-            "attributePath": "hero.image4",
-            "fieldName": "image4",
-            "adminLabel": "Hero — image 4",
-            "sectionKey": "wowmarketing.nav.sol.customer-retention-engagement.hero",
-            "index": 3,
-            "staticFallback": "/images/hero-img/social-hero-2.jpg",
-            "contentPath": "component:SocialCommunityHero.tsx"
           }
         ],
         "legacySlots": []
@@ -3953,20 +3557,38 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
     "apiName": "wowmarketing-sol-ecommerce-sales-growth-page",
     "sections": [
       {
-        "attributeName": "devisionOverview",
-        "componentDisplayName": "Devision Overview",
-        "componentUid": "division-nav.wowmarketing-sol-ecommerce-sales-growth-devision-overview",
-        "sectionKey": "wowmarketing.nav.sol.ecommerce-sales-growth.devisionOverview",
+        "attributeName": "hero",
+        "componentDisplayName": "Hero",
+        "componentUid": "division-nav.wowmarketing-sol-ecommerce-sales-growth-hero",
+        "sectionKey": "wowmarketing.nav.sol.ecommerce-sales-growth.hero",
         "contentMode": "imageSlots",
         "slots": [
           {
-            "attributePath": "devisionOverview.image1",
+            "attributePath": "hero.image1",
             "fieldName": "image1",
-            "adminLabel": "Devision Overview — image 1",
-            "sectionKey": "wowmarketing.nav.sol.ecommerce-sales-growth.devisionOverview",
+            "adminLabel": "Hero — image 1",
+            "sectionKey": "wowmarketing.nav.sol.ecommerce-sales-growth.hero",
             "index": 0,
-            "staticFallback": "/images/wow/Hero/devision",
-            "contentPath": "component:DevisionOverview.tsx"
+            "staticFallback": "/images/wow/Hero/Growth/image (1).png",
+            "contentPath": "hero.marqueeImages[0]"
+          },
+          {
+            "attributePath": "hero.image2",
+            "fieldName": "image2",
+            "adminLabel": "Hero — image 2",
+            "sectionKey": "wowmarketing.nav.sol.ecommerce-sales-growth.hero",
+            "index": 1,
+            "staticFallback": "/images/wow/Hero/Growth/image (2).png",
+            "contentPath": "hero.marqueeImages[1]"
+          },
+          {
+            "attributePath": "hero.image3",
+            "fieldName": "image3",
+            "adminLabel": "Hero — image 3",
+            "sectionKey": "wowmarketing.nav.sol.ecommerce-sales-growth.hero",
+            "index": 2,
+            "staticFallback": "/images/wow/Hero/Growth/image (3).png",
+            "contentPath": "hero.marqueeImages[2]"
           }
         ],
         "legacySlots": []
@@ -4117,24 +3739,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 1,
             "staticFallback": "/images/wow/Hero/Growth/image (2).png",
             "contentPath": "hero.images[1]"
-          },
-          {
-            "attributePath": "hero.image3",
-            "fieldName": "image3",
-            "adminLabel": "Hero — image 3",
-            "sectionKey": "wowmarketing.nav.sol.product-launch-go-to-market.hero",
-            "index": 2,
-            "staticFallback": "/images/hero-img/startup-hero-1.jpg",
-            "contentPath": "component:BuildLaunchHero.tsx"
-          },
-          {
-            "attributePath": "hero.image4",
-            "fieldName": "image4",
-            "adminLabel": "Hero — image 4",
-            "sectionKey": "wowmarketing.nav.sol.product-launch-go-to-market.hero",
-            "index": 3,
-            "staticFallback": "/images/hero-img/startup-hero-2.jpg",
-            "contentPath": "component:BuildLaunchHero.tsx"
           }
         ],
         "legacySlots": []
@@ -4263,34 +3867,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
           }
         ],
         "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowsocial-svc-paid-social-advertising-community-management-our-work",
-        "sectionKey": "wowsocial.nav.svc.paid-social-advertising-community-management.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowsocial.nav.svc.paid-social-advertising-community-management.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/yodoner.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowsocial.nav.svc.paid-social-advertising-community-management.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[1].image"
-          }
-        ],
-        "legacySlots": []
       }
     ]
   },
@@ -4320,15 +3896,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/devision/DSCF0537.jpg",
             "contentPath": "hero.images[0]"
-          },
-          {
-            "attributePath": "hero.image2",
-            "fieldName": "image2",
-            "adminLabel": "Hero — image 2",
-            "sectionKey": "wowsocial.nav.svc.social-influencer-content-creation.hero",
-            "index": 1,
-            "staticFallback": "/images/hero-img/sales-hero-1.jpg",
-            "contentPath": "component:InfluencerContentHero.tsx"
           }
         ],
         "legacySlots": []
@@ -4394,61 +3961,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/Hero/devision/Intelligence.jpg",
             "contentPath": "contentWithPurpose.image"
-          }
-        ],
-        "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowsocial-svc-social-influencer-content-creation-our-work",
-        "sectionKey": "wowsocial.nav.svc.social-influencer-content-creation.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowsocial.nav.svc.social-influencer-content-creation.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowsocial.nav.svc.social-influencer-content-creation.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/Hero/project/case-study/yodoner.png",
-            "contentPath": "ourWork.projects[1].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage3",
-            "fieldName": "projectImage3",
-            "adminLabel": "Our work — project Image 3",
-            "sectionKey": "wowsocial.nav.svc.social-influencer-content-creation.ourWork",
-            "index": 2,
-            "staticFallback": "/images/wow/Hero/project/case-study/davinci.png",
-            "contentPath": "ourWork.projects[2].image"
-          },
-          {
-            "attributePath": "ourWork.image4",
-            "fieldName": "image4",
-            "adminLabel": "Our work — image 4",
-            "sectionKey": "wowsocial.nav.svc.social-influencer-content-creation.ourWork",
-            "index": 3,
-            "staticFallback": "/images/icons/top-arrow.svg",
-            "contentPath": "component:InfluencerSocialWorkSection.tsx"
-          },
-          {
-            "attributePath": "ourWork.image5",
-            "fieldName": "image5",
-            "adminLabel": "Our work — image 5",
-            "sectionKey": "wowsocial.nav.svc.social-influencer-content-creation.ourWork",
-            "index": 4,
-            "staticFallback": "/images/icons/top-arrow-dark.svg",
-            "contentPath": "component:InfluencerSocialWorkSection.tsx"
           }
         ],
         "legacySlots": []
@@ -4527,34 +4039,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 3,
             "staticFallback": "/images/wow/Hero/devision/Intelligence.jpg",
             "contentPath": "growthPieces.items[3].image"
-          }
-        ],
-        "legacySlots": []
-      },
-      {
-        "attributeName": "ourWork",
-        "componentDisplayName": "Our work",
-        "componentUid": "division-nav.wowsocial-svc-social-media-strategy-management-our-work",
-        "sectionKey": "wowsocial.nav.svc.social-media-strategy-management.ourWork",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "ourWork.projectImage1",
-            "fieldName": "projectImage1",
-            "adminLabel": "Our work — project Image 1",
-            "sectionKey": "wowsocial.nav.svc.social-media-strategy-management.ourWork",
-            "index": 0,
-            "staticFallback": "/images/wow/Hero/project/case-study/ccg.png",
-            "contentPath": "ourWork.projects[0].image"
-          },
-          {
-            "attributePath": "ourWork.projectImage2",
-            "fieldName": "projectImage2",
-            "adminLabel": "Our work — project Image 2",
-            "sectionKey": "wowsocial.nav.svc.social-media-strategy-management.ourWork",
-            "index": 1,
-            "staticFallback": "/images/wow/LandingPageNaveBare/Branding%20%26%20Creative%202.svg",
-            "contentPath": "ourWork.projects[1].image"
           }
         ],
         "legacySlots": []
@@ -5067,7 +4551,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "adminLabel": "Animated Saas Hero Image — image 1",
             "sectionKey": "softwarewow.nav.svc.software-support-improvement.animatedSaasHeroImage",
             "index": 0,
-            "staticFallback": "/images/wow/Hero/devision/Mockup%202%20Dark.png",
+            "staticFallback": "/images/wow/Hero/devision/Mockup 2 Dark.png",
             "contentPath": "component:AnimatedSaasHeroImage.tsx"
           }
         ],
@@ -5143,7 +4627,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
     "sections": [
       {
         "attributeName": "builtForYourBusiness",
-        "componentDisplayName": "Built For Your Business",
+        "componentDisplayName": "BUILT FOR YOUR BUSINESS",
         "componentUid": "division-nav.softwarewow-svc-web-applications-built-for-your-business",
         "sectionKey": "softwarewow.nav.svc.web-applications.builtForYourBusiness",
         "contentMode": "imageSlots",
@@ -5151,7 +4635,7 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
           {
             "attributePath": "builtForYourBusiness.image1",
             "fieldName": "image1",
-            "adminLabel": "Built For Your Business — image 1",
+            "adminLabel": "BUILT FOR YOUR BUSINESS — image",
             "sectionKey": "softwarewow.nav.svc.web-applications.builtForYourBusiness",
             "index": 0,
             "staticFallback": "/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg",
@@ -5207,25 +4691,6 @@ export const DIVISION_NAV_PAGE_DEFS: readonly DivisionNavPageDef[] = [
             "index": 0,
             "staticFallback": "/images/wow/LandingPageNaveBare/trading-workplace-with-monitor-and-laptop-with-sto-2026-01-08-22-10-11-utc%202.svg",
             "contentPath": "component:ConnectMyToolsHero.tsx"
-          }
-        ],
-        "legacySlots": []
-      },
-      {
-        "attributeName": "integrationHub",
-        "componentDisplayName": "Integration Hub",
-        "componentUid": "division-nav.softwarewow-sol-connect-my-tools-integration-hub",
-        "sectionKey": "softwarewow.nav.sol.connect-my-tools.integrationHub",
-        "contentMode": "imageSlots",
-        "slots": [
-          {
-            "attributePath": "integrationHub.image1",
-            "fieldName": "image1",
-            "adminLabel": "Integration Hub — image 1",
-            "sectionKey": "softwarewow.nav.sol.connect-my-tools.integrationHub",
-            "index": 0,
-            "staticFallback": "/images/logo-wow-white.svg",
-            "contentPath": "component:IntegrationHub.tsx"
           }
         ],
         "legacySlots": []

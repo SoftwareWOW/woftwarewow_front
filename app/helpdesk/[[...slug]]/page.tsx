@@ -1,8 +1,10 @@
 import { HelpdeskAdmin } from 'better-helpdesk/admin'
 import { headers } from 'next/headers'
 
+import HelpdeskAgentAttachments from '@/components/wow/helpdesk/HelpdeskAgentAttachments'
 import HelpdeskAgentGate from '@/components/wow/helpdesk/HelpdeskAgentGate'
 import { identify } from '@/lib/helpdesk-identify'
+import { helpdeskAttachmentsEnabled } from '@/lib/helpdesk-private-storage'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,5 +16,10 @@ export default async function HelpdeskPage() {
     return <HelpdeskAgentGate />
   }
 
-  return <HelpdeskAdmin api="/api/helpdesk" basePath="/helpdesk" locale="en" />
+  return (
+    <>
+      <HelpdeskAdmin api="/api/helpdesk" basePath="/helpdesk" locale="en" />
+      <HelpdeskAgentAttachments enabled={helpdeskAttachmentsEnabled()} />
+    </>
+  )
 }

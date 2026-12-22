@@ -3,6 +3,7 @@ import { getDivisionNavPage } from '@/lib/strapi/fetchers/division-nav';
 import {
   buildNavFallbackUrlMap,
   mapDivisionNavImages,
+  mapDivisionNavRepeatable,
 } from '@/lib/strapi/mappers/division-nav';
 import type { DivisionNavImageMap } from '@/lib/strapi/types/division-nav';
 
@@ -29,5 +30,14 @@ export async function loadNavImageBundle(pageId: string, locale: Locale) {
     imageMap: mapDivisionNavImages(page, pageId),
     fallbackUrlMap: fallbackMap,
     fallbackUrls: Object.fromEntries(fallbackMap),
+    repeatable: mapDivisionNavRepeatable(page, pageId),
+  };
+}
+
+export async function loadNavPageContent(pageId: string, locale: Locale) {
+  const page = await getDivisionNavPage(pageId, locale);
+  return {
+    fallbackUrlMap: buildNavFallbackUrlMap(page, pageId),
+    repeatable: mapDivisionNavRepeatable(page, pageId),
   };
 }

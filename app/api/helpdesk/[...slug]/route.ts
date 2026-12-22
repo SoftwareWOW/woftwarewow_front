@@ -1,4 +1,5 @@
 import { getHelpdesk } from '@/lib/helpdesk'
+import { helpdeskAttachmentsEnabled } from '@/lib/helpdesk-private-storage'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -7,8 +8,9 @@ function rejectsCustomerAttachments(request: Request, slug: string[]): Response 
   const path = slug.join('/')
   const method = request.method.toUpperCase()
   const contentType = request.headers.get('content-type')?.toLowerCase() ?? ''
+  const attachmentsOn = helpdeskAttachmentsEnabled()
 
-  // Block multipart / attachment upload routes for the customer widget.
+  // File bytes never go through the Helpdesk JSON handler.
   if (contentType.includes('multipart/form-data')) {
     return Response.json(
       { error: 'Attachments are disabled. Please send a text-only message.' },
@@ -17,6 +19,7 @@ function rejectsCustomerAttachments(request: Request, slug: string[]): Response 
   }
 
   if (
+    !attachmentsOn &&
     method !== 'GET' &&
     method !== 'HEAD' &&
     method !== 'OPTIONS' &&

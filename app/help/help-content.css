@@ -931,6 +931,11 @@
   line-height: 1.6;
 }
 
+.help-kb-article__body img {
+  max-width: 100%;
+  height: auto;
+}
+
 .help-kb-article-meta {
   margin: 0.75rem 0 1.25rem;
 }

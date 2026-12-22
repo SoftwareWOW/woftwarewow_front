@@ -11,7 +11,14 @@ export const CONTENT = {
     italicTitle: 'More meaningful connections.',
     description:
       'Automate your marketing, personalize customer journeys, and turn everyday interactions into growth opportunities.',
-    images: [],
+    images: [
+      { src: '/images/wow/LandingPageNaveBare/AI%20Automation%203.svg', alt: 'Marketing automation workflows' },
+      { src: '/images/wow/LandingPageNaveBare/Intelligence%202.svg', alt: 'AI-assisted marketing operations' },
+      {
+        src: '/images/wow/LandingPageNaveBare/engineer-and-coworker-use-ai-cognitive-computing-o-2026-01-11-10-54-36-utc%202.svg',
+        alt: 'Team using automated marketing systems',
+      },
+    ],
     primaryCta: { label: 'Automate Your Marketing', href: '/contact' },
     secondaryCta: { label: 'Explore Automation Solutions', href: '/contact' },
   },
