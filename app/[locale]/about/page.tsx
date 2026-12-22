@@ -80,7 +80,7 @@ const AboutPage = async ({ params }: Props) => {
           featuredMember={teamSection?.featuredMember}
           galleryMembers={teamSection?.galleryMembers}
         />
-        {/* marquee section  */}
+        
         <Marquee />
         <SolutionToChallenges
           {...(sections.solutionToChallenges ?? {})}
