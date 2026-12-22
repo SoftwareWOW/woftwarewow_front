@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     const helpdesk = await getHelpdesk()
     const messageResponse = await helpdesk.handler(
       new Request(
-        `http://helpdesk.local/api/helpdesk/conversations/${encodeURIComponent(conversationId)}/messages/`,
+        `http://helpdesk.local/api/helpdesk/agent/conversations/${encodeURIComponent(conversationId)}/messages/`,
         {
           method: 'POST',
           headers: {

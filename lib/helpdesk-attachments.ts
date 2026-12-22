@@ -205,6 +205,31 @@ export async function downloadCustomerAttachment(
   return downloadAuthorized(request, conversationId, attachmentId, { agent: false })
 }
 
+export async function downloadAgentAttachment(
+  request: Request,
+  conversationId: string,
+  attachmentId: string,
+) {
+  return downloadAuthorized(request, conversationId, attachmentId, { agent: true })
+}
+
+export function attachmentFileResponse(
+  attachment: { filename: string },
+  stored: { bytes: Buffer; contentType: string },
+): Response {
+  const inline = stored.contentType.startsWith('image/')
+  return new Response(new Uint8Array(stored.bytes), {
+    status: 200,
+    headers: {
+      'content-type': stored.contentType,
+      'content-length': String(stored.bytes.byteLength),
+      'cache-control': 'private, no-store',
+      'x-content-type-options': 'nosniff',
+      'content-disposition': `${inline ? 'inline' : 'attachment'}; filename="${attachment.filename.replace(/"/g, '')}"`,
+    },
+  })
+}
+
 export async function downloadByStorageKey(request: Request, key: string) {
   assertAttachmentsEnabled()
   const conversationId = conversationIdFromStorageKey(key)

@@ -7,6 +7,27 @@ import {
   revokePendingAttachments,
   type PendingAttachment,
 } from '@/components/support/SupportAttachmentPicker'
+import {
+  attachmentIconLabel,
+  attachmentTypeLabel,
+  formatAttachmentSize,
+  groupAttachmentsByMessage,
+  isPreviewableImage,
+} from '@/lib/helpdesk-attachment-limits'
+
+type AgentAttachment = {
+  id: string
+  messageId: string | null
+  filename: string
+  contentType: string
+  size: number
+}
+
+type AgentMessage = {
+  id: string
+  body: string
+  authorType?: string
+}
 
 function conversationIdFromPath(pathname: string): string | null {
   const match = /\/helpdesk\/conversations\/([0-9a-f-]{36})\/?/i.exec(pathname)
@@ -21,6 +42,8 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
   const [error, setError] = useState<string | null>(null)
   const [progress, setProgress] = useState<Record<string, number>>({})
   const [status, setStatus] = useState<string | null>(null)
+  const [messages, setMessages] = useState<AgentMessage[]>([])
+  const [attachments, setAttachments] = useState<AgentAttachment[]>([])
 
   useEffect(() => {
     const sync = () => setConversationId(conversationIdFromPath(window.location.pathname))
@@ -33,7 +56,54 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
     }
   }, [])
 
+  useEffect(() => {
+    if (!enabled || !conversationId) {
+      setMessages([])
+      setAttachments([])
+      return
+    }
+
+    let cancelled = false
+    const load = async () => {
+      try {
+        const response = await fetch(`/api/helpdesk/agent/conversations/${conversationId}`, {
+          credentials: 'include',
+          cache: 'no-store',
+        })
+        const data = (await response.json()) as {
+          messages?: AgentMessage[]
+          attachments?: AgentAttachment[]
+        }
+        if (cancelled || !response.ok) return
+        setMessages(data.messages ?? [])
+        setAttachments(
+          (data.attachments ?? []).map((file) => ({
+            id: file.id,
+            messageId: file.messageId,
+            filename: file.filename,
+            contentType: file.contentType,
+            size: file.size,
+          })),
+        )
+      } catch {
+        if (!cancelled) {
+          setMessages([])
+          setAttachments([])
+        }
+      }
+    }
+
+    void load()
+    const timer = window.setInterval(() => void load(), 4000)
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
+    }
+  }, [conversationId, enabled, status])
+
   if (!enabled || !conversationId) return null
+
+  const grouped = groupAttachmentsByMessage(messages, attachments)
 
   async function sendAttachments() {
     if (!conversationId || files.length === 0 || busy) return
@@ -76,7 +146,8 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
       setFiles([])
       setNote('')
       setProgress({})
-      setStatus('Attachments sent. Refresh the conversation to see them.')
+      setStatus('Attachments sent.')
+      window.location.reload()
     } finally {
       setBusy(false)
     }
@@ -84,6 +155,52 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
 
   return (
     <aside className="helpdesk-agent-attach" aria-label="Ticket attachments">
+      <h2 className="helpdesk-agent-attach__title">Conversation attachments</h2>
+      {attachments.length === 0 ? (
+        <p className="helpdesk-agent-attach__status">No attachments on this ticket yet.</p>
+      ) : (
+        <div className="helpdesk-agent-attach__thread">
+          {messages.map((message) => {
+            const owned = grouped.get(message.id) ?? []
+            if (owned.length === 0) return null
+            return (
+              <section key={message.id} className="helpdesk-agent-attach__group">
+                <p className="helpdesk-agent-attach__owner">
+                  {message.authorType === 'agent' ? 'Support reply' : 'Customer message'}
+                </p>
+                <ul className="support-attach__list">
+                  {owned.map((file) => {
+                    const href = `/api/helpdesk/agent/conversations/${encodeURIComponent(conversationId)}/attachments/${encodeURIComponent(file.id)}`
+                    return (
+                      <li key={file.id} className="support-attach__item">
+                        {isPreviewableImage(file.contentType) ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img className="support-attach__preview" src={href} alt={file.filename} />
+                        ) : (
+                          <span className="support-attach__icon" aria-hidden="true">
+                            {attachmentIconLabel(file.contentType, file.filename)}
+                          </span>
+                        )}
+                        <span className="support-attach__meta">
+                          <span className="support-attach__name">{file.filename}</span>
+                          <span className="support-attach__size">
+                            {attachmentTypeLabel(file.contentType, file.filename)} ·{' '}
+                            {formatAttachmentSize(file.size)}
+                          </span>
+                        </span>
+                        <a className="support-attach__download" href={href}>
+                          Download
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            )
+          })}
+        </div>
+      )}
+
       <h2 className="helpdesk-agent-attach__title">Reply attachments</h2>
       <SupportAttachmentPicker
         files={files}

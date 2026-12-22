@@ -175,6 +175,8 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   bottom: 1rem;
   z-index: 40;
   width: min(22rem, calc(100vw - 2rem));
+  max-height: min(70vh, 36rem);
+  overflow: auto;
   display: grid;
   gap: 0.55rem;
   padding: 0.9rem;
@@ -182,6 +184,56 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   border-radius: var(--radius-md);
   background: var(--helpdesk-surface);
   box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+}
+
+.helpdesk-agent-attach__thread,
+.helpdesk-agent-attach__group {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.helpdesk-agent-attach__owner {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--helpdesk-ink);
+}
+
+.helpdesk-agent-attach .support-attach__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.helpdesk-agent-attach .support-attach__item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--helpdesk-border);
+  border-radius: var(--radius-sm);
+}
+
+.helpdesk-agent-attach .support-attach__preview,
+.helpdesk-agent-attach .support-attach__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.helpdesk-agent-attach .support-attach__icon {
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+}
+
+.helpdesk-agent-attach .support-attach__download {
+  color: var(--helpdesk-accent);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .helpdesk-agent-attach__title {

@@ -7,6 +7,7 @@ import {
 } from '@/lib/support-auth/config'
 import { readSupportSessionToken } from '@/lib/support-auth/cookies'
 import { findCustomerBySessionToken, type SupportCustomer } from '@/lib/support-auth/session'
+import { groupAttachmentsByMessage } from '@/lib/helpdesk-attachment-limits'
 import { helpdeskAttachmentsEnabled } from '@/lib/helpdesk-private-storage'
 
 export type TicketSummary = {
@@ -210,14 +211,27 @@ export async function getCustomerTicket(
     throw Object.assign(new Error('Ticket not found.'), { status: 404 })
   }
 
-  const attachments = helpdeskAttachmentsEnabled() ? (data.attachments ?? []) : []
-  const messages: TicketMessage[] = (data.messages ?? []).map((m) => ({
+  const rawMessages = data.messages ?? []
+  const visibleIds = new Set(rawMessages.map((message) => message.id))
+  const attachments = helpdeskAttachmentsEnabled()
+    ? (await helpdesk.store.listAttachments(c.id))
+        .filter((file) => file.uploaded && (!file.messageId || visibleIds.has(file.messageId)))
+        .map((file) => ({
+          id: file.id,
+          messageId: file.messageId,
+          filename: file.filename,
+          contentType: file.contentType,
+          size: file.size,
+        }))
+    : []
+  const grouped = groupAttachmentsByMessage(rawMessages, attachments)
+  const messages: TicketMessage[] = rawMessages.map((m) => ({
     id: m.id,
     body: m.body,
     createdAt: m.createdAt,
     from: m.author === 'agent' ? 'agent' : 'customer',
     authorName: m.name ?? null,
-    attachments: attachments.filter((file) => file.messageId === m.id),
+    attachments: grouped.get(m.id) ?? [],
   }))
 
   const updatedAt = c.lastMessageAt || c.createdAt || new Date().toISOString()

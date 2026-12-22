@@ -226,10 +226,9 @@ export function verifyHelpdeskUploadSignature(fields: {
 }
 
 export function helpdeskDownloadUrl(key: string, filename: string): string {
-  const url = new URL(`${publicAppOrigin()}/api/helpdesk-storage/download`)
-  url.searchParams.set('key', key)
-  url.searchParams.set('filename', filename)
-  return url.toString()
+  const params = new URLSearchParams({ key, filename })
+  // Relative so agent and customer hosts keep the session cookie on download.
+  return `/api/helpdesk-storage/download?${params.toString()}`
 }
 
 export function conversationIdFromStorageKey(key: string): string | null {

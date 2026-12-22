@@ -12,7 +12,12 @@ import {
   uploadAttachmentWithProgress,
   type PendingAttachment,
 } from '@/components/support/SupportAttachmentPicker'
-import { formatAttachmentSize, isPreviewableImage } from '@/lib/helpdesk-attachment-limits'
+import {
+  attachmentIconLabel,
+  attachmentTypeLabel,
+  formatAttachmentSize,
+  isPreviewableImage,
+} from '@/lib/helpdesk-attachment-limits'
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 type Customer = { id: string; email: string; name: string | null }
@@ -101,7 +106,7 @@ export function SupportPortal() {
   const [ticketProgress, setTicketProgress] = useState<Record<string, number>>({})
   const [attachmentsEnabled, setAttachmentsEnabled] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const [confirmation, setConfirmation] = useState<{ reference: string } | null>(null)
+  const [confirmation, setConfirmation] = useState<{ reference: string; warning?: string } | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const divisionMenuRef = useRef<HTMLDivElement>(null)
   const divisionListRef = useRef<HTMLUListElement>(null)
@@ -406,11 +411,11 @@ export function SupportPortal() {
             (percent) => setTicketProgress((prev) => ({ ...prev, [item.id]: percent })),
           )
           if (!uploaded.ok) {
-            setSubmitError(
+            const warning =
               uploaded.error ||
-                'Your ticket was created, but an attachment could not be uploaded.',
-            )
-            setConfirmation({ reference: data.ticket.reference })
+              'Your ticket was created, but an attachment could not be uploaded.'
+            setSubmitError(warning)
+            setConfirmation({ reference: data.ticket.reference, warning })
             return
           }
         }
@@ -653,6 +658,11 @@ export function SupportPortal() {
                 <p className="support-confirm__ref">
                   Reference: <strong>{confirmation.reference}</strong>
                 </p>
+                {confirmation.warning ? (
+                  <p className="support-auth__error" role="alert">
+                    {confirmation.warning}
+                  </p>
+                ) : null}
                 <div className="support-confirm__actions">
                   <button
                     type="button"
@@ -886,33 +896,35 @@ export function SupportPortal() {
                       <p className="support-bubble__body">{m.body}</p>
                       {m.attachments && m.attachments.length > 0 ? (
                         <ul className="support-attach__list support-attach__list--thread">
-                          {m.attachments.map((file) => (
-                            <li key={file.id} className="support-attach__item">
-                              {isPreviewableImage(file.contentType) ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  className="support-attach__preview"
-                                  src={`/api/support-tickets/${encodeURIComponent(detail.id)}/attachments/${encodeURIComponent(file.id)}`}
-                                  alt=""
-                                />
-                              ) : (
-                                <span className="support-attach__icon" aria-hidden="true">
-                                  FILE
+                          {m.attachments.map((file) => {
+                            const href = `/api/support-tickets/${encodeURIComponent(detail.id)}/attachments/${encodeURIComponent(file.id)}`
+                            return (
+                              <li key={file.id} className="support-attach__item">
+                                {isPreviewableImage(file.contentType) ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img
+                                    className="support-attach__preview"
+                                    src={href}
+                                    alt={file.filename}
+                                  />
+                                ) : (
+                                  <span className="support-attach__icon" aria-hidden="true">
+                                    {attachmentIconLabel(file.contentType, file.filename)}
+                                  </span>
+                                )}
+                                <span className="support-attach__meta">
+                                  <span className="support-attach__name">{file.filename}</span>
+                                  <span className="support-attach__size">
+                                    {attachmentTypeLabel(file.contentType, file.filename)} ·{' '}
+                                    {formatAttachmentSize(file.size)}
+                                  </span>
                                 </span>
-                              )}
-                              <span className="support-attach__meta">
-                                <a
-                                  className="support-attach__name"
-                                  href={`/api/support-tickets/${encodeURIComponent(detail.id)}/attachments/${encodeURIComponent(file.id)}`}
-                                >
-                                  {file.filename}
+                                <a className="support-attach__download" href={href}>
+                                  Download
                                 </a>
-                                <span className="support-attach__size">
-                                  {formatAttachmentSize(file.size)}
-                                </span>
-                              </span>
-                            </li>
-                          ))}
+                              </li>
+                            )
+                          })}
                         </ul>
                       ) : null}
                     </article>

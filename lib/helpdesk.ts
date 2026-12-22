@@ -22,6 +22,29 @@ import { helpdeskAttachmentsEnabled } from '@/lib/helpdesk-private-storage'
 import { createHelpdeskStorageAdapter } from '@/lib/helpdesk-storage-adapter'
 import { HELPDESK_ATTACHMENT_MAX_BYTES } from '@/lib/helpdesk-attachment-limits'
 
+/** Admin origin Better Helpdesk uses for its same-origin POST check. */
+export function helpdeskAdminUrl(): string {
+  const configured = process.env.HELPDESK_ADMIN_URL?.trim()
+  const localOnly = Boolean(configured && /localhost|127\.0\.0\.1/i.test(configured))
+  if (configured && !(isProductionRuntime() && localOnly)) {
+    return configured.endsWith('/') ? configured : `${configured}/`
+  }
+
+  const site =
+    process.env.HELPWELL_APP_ORIGIN?.trim() ||
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (isProductionRuntime() ? 'https://wow.onl' : 'http://localhost:3000')
+  try {
+    const origin = new URL(site.startsWith('http') ? site : `https://${site}`).origin
+    if (isProductionRuntime() && /support\.wow\.onl$/i.test(new URL(origin).hostname)) {
+      return 'https://wow.onl/helpdesk/'
+    }
+    return `${origin}/helpdesk/`
+  } catch {
+    return isProductionRuntime() ? 'https://wow.onl/helpdesk/' : 'http://localhost:3000/helpdesk/'
+  }
+}
+
 type HelpdeskDbAdapter = ReturnType<typeof postgresAdapter> | ReturnType<typeof sqliteAdapter>
 type HelpdeskInstance = ReturnType<typeof buildHelpdesk>
 
@@ -122,7 +145,7 @@ async function start(): Promise<HelpdeskInstance> {
     db,
     referencePrefix: process.env.HELPDESK_REFERENCE_PREFIX?.trim() || 'WOW',
     teamName: { en: 'WOW Superagency Support', fr: 'Assistance WOW Superagency' },
-    adminUrl: process.env.HELPDESK_ADMIN_URL?.trim() || 'http://localhost:3000/helpdesk/',
+    adminUrl: helpdeskAdminUrl(),
     basePath: '/api/helpdesk',
     inboxes: {
       support: {
