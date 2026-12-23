@@ -103,7 +103,7 @@ const handle = async (
 
   if (request.method === 'GET' || request.method === 'HEAD') {
     const target = attachmentDownloadTarget(slug)
-    if (target && helpdeskAttachmentsEnabled()) {
+    if (target) {
       try {
         const downloaded = target.agent
           ? await downloadAgentAttachment(request, target.conversationId, target.attachmentId)

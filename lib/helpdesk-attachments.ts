@@ -179,7 +179,6 @@ async function downloadAuthorized(
   attachmentId: string,
   options: { agent: boolean },
 ) {
-  assertAttachmentsEnabled()
   const helpdesk = options.agent
     ? await conversationForAgent(request, conversationId)
     : await conversationForCustomer(request, conversationId)

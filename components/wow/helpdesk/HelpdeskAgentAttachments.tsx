@@ -57,7 +57,7 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
   }, [])
 
   useEffect(() => {
-    if (!enabled || !conversationId) {
+    if (!conversationId) {
       setMessages([])
       setAttachments([])
       return
@@ -99,9 +99,9 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
       cancelled = true
       window.clearInterval(timer)
     }
-  }, [conversationId, enabled, status])
+  }, [conversationId, status])
 
-  if (!enabled || !conversationId) return null
+  if (!conversationId) return null
 
   const grouped = groupAttachmentsByMessage(messages, attachments)
 
@@ -201,31 +201,35 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
         </div>
       )}
 
-      <h2 className="helpdesk-agent-attach__title">Reply attachments</h2>
-      <SupportAttachmentPicker
-        files={files}
-        onChange={setFiles}
-        disabled={busy}
-        progress={progress}
-        error={error}
-      />
-      <textarea
-        className="helpdesk-agent-attach__note"
-        value={note}
-        onChange={(event) => setNote(event.target.value)}
-        rows={2}
-        maxLength={2000}
-        placeholder="Optional note with these files"
-        disabled={busy}
-      />
-      <button
-        type="button"
-        className="helpdesk-agent-attach__send"
-        onClick={() => void sendAttachments()}
-        disabled={busy || files.length === 0}
-      >
-        {busy ? 'Uploading…' : 'Send attachments'}
-      </button>
+      {enabled ? (
+        <>
+          <h2 className="helpdesk-agent-attach__title">Reply attachments</h2>
+          <SupportAttachmentPicker
+            files={files}
+            onChange={setFiles}
+            disabled={busy}
+            progress={progress}
+            error={error}
+          />
+          <textarea
+            className="helpdesk-agent-attach__note"
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            rows={2}
+            maxLength={2000}
+            placeholder="Optional note with these files"
+            disabled={busy}
+          />
+          <button
+            type="button"
+            className="helpdesk-agent-attach__send"
+            onClick={() => void sendAttachments()}
+            disabled={busy || files.length === 0}
+          >
+            {busy ? 'Uploading…' : 'Send attachments'}
+          </button>
+        </>
+      ) : null}
       {status ? <p className="helpdesk-agent-attach__status">{status}</p> : null}
     </aside>
   )

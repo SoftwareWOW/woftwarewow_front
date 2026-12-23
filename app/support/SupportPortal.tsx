@@ -104,7 +104,6 @@ export function SupportPortal() {
   const [ticketBody, setTicketBody] = useState('')
   const [ticketFiles, setTicketFiles] = useState<PendingAttachment[]>([])
   const [ticketProgress, setTicketProgress] = useState<Record<string, number>>({})
-  const [attachmentsEnabled, setAttachmentsEnabled] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmation, setConfirmation] = useState<{
     id: string
@@ -280,7 +279,6 @@ export function SupportPortal() {
         setTickets([])
         return
       }
-      setAttachmentsEnabled(Boolean(data.attachmentsEnabled))
       setTickets(data.tickets ?? [])
     } catch {
       setTicketsError('Network error while loading tickets.')
@@ -457,7 +455,7 @@ export function SupportPortal() {
         setSubmitError(data.error || 'Could not submit ticket.')
         return
       }
-      if (attachmentsEnabled && ticketFiles.length > 0) {
+      if (ticketFiles.length > 0) {
         const warning = await uploadTicketFiles(data.ticket.id, ticketFiles)
         if (warning) {
           setSubmitError(warning)
@@ -555,7 +553,7 @@ export function SupportPortal() {
         }
         messageId = data.message.id
       }
-      if (attachmentsEnabled && replyFiles.length > 0) {
+      if (replyFiles.length > 0) {
         const warning = await uploadReplyAttachments(activeId, messageId, replyFiles)
         if (warning) {
           setPendingReplyUpload({ ticketId: activeId, messageId })
@@ -893,14 +891,12 @@ export function SupportPortal() {
                   placeholder="Please describe how we can help you..."
                 />
 
-                {attachmentsEnabled ? (
-                  <SupportAttachmentPicker
-                    files={ticketFiles}
-                    onChange={setTicketFiles}
-                    disabled={submitting}
-                    progress={ticketProgress}
-                  />
-                ) : null}
+                <SupportAttachmentPicker
+                  files={ticketFiles}
+                  onChange={setTicketFiles}
+                  disabled={submitting}
+                  progress={ticketProgress}
+                />
 
                 {submitError ? (
                   <p className="support-auth__error" role="alert">
@@ -1039,14 +1035,12 @@ export function SupportPortal() {
                         placeholder="Write a reply…"
                         aria-label="Reply message"
                       />
-                      {attachmentsEnabled ? (
-                        <SupportAttachmentPicker
-                          files={replyFiles}
-                          onChange={setReplyFiles}
-                          disabled={replyBusy}
-                          progress={replyProgress}
-                        />
-                      ) : null}
+                      <SupportAttachmentPicker
+                        files={replyFiles}
+                        onChange={setReplyFiles}
+                        disabled={replyBusy}
+                        progress={replyProgress}
+                      />
                       <div className="support-thread__composer-actions">
                         <button
                           type="button"

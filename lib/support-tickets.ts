@@ -213,17 +213,15 @@ export async function getCustomerTicket(
 
   const rawMessages = data.messages ?? []
   const visibleIds = new Set(rawMessages.map((message) => message.id))
-  const attachments = helpdeskAttachmentsEnabled()
-    ? (await helpdesk.store.listAttachments(c.id))
-        .filter((file) => file.uploaded && (!file.messageId || visibleIds.has(file.messageId)))
-        .map((file) => ({
-          id: file.id,
-          messageId: file.messageId,
-          filename: file.filename,
-          contentType: file.contentType,
-          size: file.size,
-        }))
-    : []
+  const attachments = (await helpdesk.store.listAttachments(c.id))
+    .filter((file) => file.uploaded && (!file.messageId || visibleIds.has(file.messageId)))
+    .map((file) => ({
+      id: file.id,
+      messageId: file.messageId,
+      filename: file.filename,
+      contentType: file.contentType,
+      size: file.size,
+    }))
   const grouped = groupAttachmentsByMessage(rawMessages, attachments)
   const messages: TicketMessage[] = rawMessages.map((m) => ({
     id: m.id,
