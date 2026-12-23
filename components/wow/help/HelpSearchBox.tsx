@@ -81,7 +81,12 @@ export function HelpSearchBox({
           aria-expanded={open}
         />
         {open ? (
-          <ul id={listId} className="help-kb-suggest" role="listbox">
+          <ul
+            id={listId}
+            className="help-kb-suggest"
+            role="listbox"
+            onMouseDown={(event) => event.preventDefault()}
+          >
             {suggestions.map((item) => (
               <li key={item.slug} role="option">
                 <a href={helpKbArticleHref(item.slug)}>

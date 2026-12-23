@@ -185,11 +185,11 @@ export async function searchHelpKbArticles(input: {
       .map((row) => row.article)
   }
 
-  if (input.query.sort === 'updated') {
+  if (input.query.sort === 'updated' || !input.query.q) {
     results = [...results].sort((a, b) => {
       const aTime = a.updatedAt ? Date.parse(a.updatedAt) : 0
       const bTime = b.updatedAt ? Date.parse(b.updatedAt) : 0
-      return bTime - aTime
+      return bTime - aTime || a.title.localeCompare(b.title)
     })
   }
 

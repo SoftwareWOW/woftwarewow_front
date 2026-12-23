@@ -20,6 +20,7 @@ import {
   writeArticleToPostgres,
 } from '@/lib/helpwell-content-source'
 import { helpCenterHref, helpCenterPublicUrl, siteHomeUrl } from '@/lib/help-support-urls'
+import { ensureHelpArticleFormat } from '@/lib/help-kb/article-format'
 import { helpwellDashboardUploadMarkup } from '@/lib/helpwell-dashboard-upload'
 import { createStrapiHelpwellAssetStore } from '@/lib/helpwell-strapi-assets'
 
@@ -433,13 +434,14 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
  * Local without Postgres URL: write into the repo docs/ folder.
  */
 async function writeArticle(path: string, markdown: string) {
+  const formatted = ensureHelpArticleFormat(path, markdown)
   if (neonContentEnabled && helpwellUsesPostgresContent()) {
-    await writeArticleToPostgres(path, markdown)
+    await writeArticleToPostgres(path, formatted)
     return
   }
   const file = join(DOCS, path)
   await mkdir(dirname(file), { recursive: true })
-  await writeFile(file, markdown, 'utf8')
+  await writeFile(file, formatted, 'utf8')
 }
 
 /** Drop localhost / loopback absolute URLs so prod never inherits .env.example values. */
@@ -624,17 +626,25 @@ export function getHelpWell(): ReturnType<typeof start> {
 export const api = async (request: Request) => (await getHelpWell()).api(request)
 export const help = async (request: Request) =>
   withWowHelpSkin(await (await getHelpWell()).help(request))
+/** HelpWell's locked dashboard page includes mount instructions meant for developers. */
+function stripHelpwellGateHelp(html: string): string {
+  return html
+    .replace(/<p>\s*HelpWell does not have its own accounts\.[\s\S]*?<\/p>/i, '')
+    .replace(/<pre class="db-code"[^>]*>\s*createDashboard\(\{[\s\S]*?<\/pre>/i, '')
+}
+
 export const dashboard = async (request: Request) => {
   const response = await (await getHelpWell()).dashboard(request)
   const contentType = response.headers.get('content-type') ?? ''
   if (!contentType.includes('text/html')) return response
 
   const html = await response.text()
-  let injected = html
-  if (html.includes('id="db-editor"')) {
+  let injected = stripHelpwellGateHelp(html)
+  const closed = html.includes('This dashboard is closed')
+  if (injected.includes('id="db-editor"')) {
     injected = injected.replace(/<\/body>/i, `${helpwellDashboardUploadMarkup()}</body>`)
   }
-  if (!html.includes('/admin/helpwell/knowledge')) {
+  if (!closed && !injected.includes('/admin/helpwell/knowledge')) {
     injected = injected.replace(
       /<\/body>/i,
       `<a href="/admin/helpwell/knowledge" style="position:fixed;right:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:8px;background:#615cce;color:#fff;text-decoration:none;font:14px/1.2 Outfit,sans-serif">Help metadata</a></body>`,
