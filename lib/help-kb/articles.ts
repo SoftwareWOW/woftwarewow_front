@@ -51,7 +51,7 @@ function mergeMeta(
   return {
     categories,
     category: categories[0] ?? null,
-    brands,
+    brands: brands.length ? brands : ['superagency'],
     tags,
     articleType: overlay?.articleType ?? inferred.articleType,
     related: unique(overlay?.related.length ? overlay.related : extra.related),

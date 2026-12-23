@@ -932,8 +932,40 @@
 }
 
 .help-kb-article__body img {
+  display: block;
+  width: 100%;
   max-width: 100%;
-  height: auto;
+  height: 292px;
+  object-fit: cover;
+  object-position: center;
+  margin: 1.25rem 0;
+}
+
+@media (min-width: 768px) {
+  .help-kb-article__body img {
+    height: 303px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .help-kb-article__body img {
+    width: min(100%, calc((min(1280px, 100vw - 160px) - 4rem) / 2));
+    height: 512px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .help-kb-article__body img {
+    width: min(100%, 541px);
+    height: 390px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .help-kb-article__body img {
+    width: min(100%, 619px);
+    height: 349px;
+  }
 }
 
 .help-kb-article-meta {

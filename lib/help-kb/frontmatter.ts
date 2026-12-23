@@ -127,7 +127,13 @@ export function inferHelpCategories(input: {
   const haystack = `${input.slug} ${input.title} ${input.collection}`.toLowerCase()
   if (/\b(rfq|quote|quotation|pricing|estimate)\b/.test(haystack)) return ['pricing-quotations']
   if (input.collection === 'getting-started') return ['getting-started']
-  if (input.collection === 'faq') return ['customer-support']
+  if (
+    input.collection === 'faq' ||
+    input.collection === 'frequently-asked-questions' ||
+    input.collection === 'frequently-asked-question'
+  ) {
+    return ['customer-support']
+  }
   const inferred = slugifyHelpValue(input.collection)
   return inferred ? [inferred] : []
 }
