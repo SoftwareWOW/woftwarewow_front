@@ -1,9 +1,18 @@
+import { Pool as NeonPool } from '@neondatabase/serverless'
 import pg from 'pg'
 
 import { isProductionRuntime } from '@/lib/is-production'
 
 const cache = globalThis as typeof globalThis & {
   helpdeskPool?: pg.Pool
+}
+
+/** Local networks that block Neon TCP 5432 can still reach the same database over WebSockets. */
+function useNeonServerless(url: string): boolean {
+  if (!url.includes('neon.tech')) return false
+  if (process.env.HELPDESK_NEON_SERVERLESS === '1') return true
+  if (process.env.HELPDESK_NEON_SERVERLESS === '0') return false
+  return !isProductionRuntime()
 }
 
 export function helpdeskDatabaseUrl(): string {
@@ -57,16 +66,23 @@ export function getHelpdeskPool(): pg.Pool {
   const url = normalizePostgresUrl(rawUrl)
 
   if (!cache.helpdeskPool) {
-    cache.helpdeskPool = new pg.Pool({
-      connectionString: url,
-      max: 5,
-      idleTimeoutMillis: 10_000,
-      connectionTimeoutMillis: 30_000,
-      ssl:
-        url.includes('sslmode=require') || url.includes('neon.tech')
-          ? { rejectUnauthorized: false }
-          : undefined,
-    })
+    cache.helpdeskPool = useNeonServerless(url)
+      ? (new NeonPool({
+          connectionString: url,
+          max: 5,
+          idleTimeoutMillis: 10_000,
+          connectionTimeoutMillis: 30_000,
+        }) as unknown as pg.Pool)
+      : new pg.Pool({
+          connectionString: url,
+          max: 5,
+          idleTimeoutMillis: 10_000,
+          connectionTimeoutMillis: 30_000,
+          ssl:
+            url.includes('sslmode=require') || url.includes('neon.tech')
+              ? { rejectUnauthorized: false }
+              : undefined,
+        })
     cache.helpdeskPool.on('connect', (client) =>
       client.on('error', (error) => console.error('[helpdesk] database connection lost', error)),
     )

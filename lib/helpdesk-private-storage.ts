@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 
 import {
   HELP_UPLOAD_MAX_BYTES,
@@ -52,12 +52,47 @@ export function publicAppOrigin(): string {
   }
 }
 
+function storageHost(): string {
+  try {
+    return new URL(privateBaseUrl()).host
+  } catch {
+    return 'invalid-private-storage-host'
+  }
+}
+
+function tokenFingerprint(token: string): string | null {
+  if (!token) return null
+  return createHash('sha256').update(token).digest('hex').slice(0, 12)
+}
+
+function logPrivateStorageFailure(path: string, status: number, upstreamError?: string) {
+  const token = privateToken()
+  console.error('[helpdesk-attachments] private storage request failed', {
+    host: storageHost(),
+    path,
+    status,
+    tokenConfigured: token.length >= 32,
+    tokenLength: token.length,
+    tokenFingerprint: tokenFingerprint(token),
+    upstreamError: upstreamError || null,
+    customerSession: 'accepted',
+    serviceAuth: status === 401 || status === 403 ? 'rejected' : 'unknown',
+  })
+}
+
 function authHeaders(): HeadersInit {
   const token = privateToken()
   if (token.length < 32) {
     throw new PrivateStorageError('Private attachment storage is not configured.', 503)
   }
   return { Authorization: `Bearer ${token}` }
+}
+
+function storageFailureMessage(status: number, upstreamError?: string): string {
+  if (status === 401 || status === 403 || upstreamError === 'Unauthorized.') {
+    return 'The file could not be stored.'
+  }
+  return upstreamError || 'The file could not be stored.'
 }
 
 export async function probePrivateHelpdeskStorage(): Promise<boolean> {
@@ -113,8 +148,9 @@ export async function putPrivateHelpdeskFile(input: {
     | { error?: string; key?: string; filename?: string; contentType?: string; size?: number }
     | null
   if (!response.ok || !payload?.key) {
+    logPrivateStorageFailure('/api/private-helpdesk/files', response.status, payload?.error)
     throw new PrivateStorageError(
-      payload?.error || 'The file could not be stored.',
+      storageFailureMessage(response.status, payload?.error),
       response.status === 413 || response.status === 415 ? response.status : 502,
     )
   }
@@ -155,6 +191,7 @@ export async function getPrivateHelpdeskFile(
     throw new PrivateStorageError('Attachment not found.', 404)
   }
   if (!response.ok) {
+    logPrivateStorageFailure('/api/private-helpdesk/files', response.status)
     throw new PrivateStorageError('The attachment could not be downloaded.', 502)
   }
   const bytes = Buffer.from(await response.arrayBuffer())

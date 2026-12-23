@@ -14,7 +14,15 @@ type Ctx = { params: Promise<{ id: string }> }
 export async function POST(request: Request, context: Ctx) {
   try {
     const { id } = await context.params
-    await requireSupportCustomer(request)
+    try {
+      await requireSupportCustomer(request)
+    } catch (error) {
+      console.error('[helpdesk-attachments] customer session authentication failed', {
+        ticketIdPresent: Boolean(id),
+        cookiePresent: Boolean(request.headers.get('cookie')),
+      })
+      throw error
+    }
     const form = await request.formData().catch(() => null)
     if (!form) {
       return NextResponse.json(
@@ -27,7 +35,7 @@ export async function POST(request: Request, context: Ctx) {
     if (!(file instanceof File)) {
       return NextResponse.json({ ok: false, error: 'Choose a file to upload.' }, { status: 400 })
     }
-    const messageId = requestedMessageId || (await firstCustomerMessageId(id))
+    const messageId = requestedMessageId || (await firstCustomerMessageId(request, id))
     if (!messageId) {
       return NextResponse.json({ ok: false, error: 'Message not found.' }, { status: 404 })
     }

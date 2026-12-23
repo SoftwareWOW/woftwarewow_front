@@ -106,7 +106,11 @@ export function SupportPortal() {
   const [ticketProgress, setTicketProgress] = useState<Record<string, number>>({})
   const [attachmentsEnabled, setAttachmentsEnabled] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const [confirmation, setConfirmation] = useState<{ reference: string; warning?: string } | null>(null)
+  const [confirmation, setConfirmation] = useState<{
+    id: string
+    reference: string
+    warning?: string
+  } | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const divisionMenuRef = useRef<HTMLDivElement>(null)
   const divisionListRef = useRef<HTMLUListElement>(null)
@@ -125,6 +129,10 @@ export function SupportPortal() {
   const [replyError, setReplyError] = useState<string | null>(null)
   const [replyFiles, setReplyFiles] = useState<PendingAttachment[]>([])
   const [replyProgress, setReplyProgress] = useState<Record<string, number>>({})
+  const [pendingReplyUpload, setPendingReplyUpload] = useState<{
+    ticketId: string
+    messageId: string
+  } | null>(null)
   const threadEndRef = useRef<HTMLDivElement>(null)
   const threadScrollRef = useRef<HTMLDivElement>(null)
   const replyTextareaRef = useRef<HTMLTextAreaElement>(null)
@@ -372,6 +380,53 @@ export function SupportPortal() {
     }
   }
 
+  async function uploadTicketFiles(ticketId: string, files: PendingAttachment[]) {
+    for (const item of files) {
+      const uploaded = await uploadAttachmentWithProgress(
+        `/api/support-tickets/${encodeURIComponent(ticketId)}/attachments`,
+        item.file,
+        undefined,
+        (percent) => setTicketProgress((prev) => ({ ...prev, [item.id]: percent })),
+      )
+      if (!uploaded.ok) {
+        return uploaded.error || 'Your ticket was created, but an attachment could not be uploaded.'
+      }
+    }
+    return null
+  }
+
+  async function finishTicketSubmit(ticket: { id: string; reference: string }) {
+    setConfirmation({ id: ticket.id, reference: ticket.reference })
+    setDivision('')
+    setSubject('')
+    setTicketBody('')
+    revokePendingAttachments(ticketFiles)
+    setTicketFiles([])
+    setTicketProgress({})
+    void loadTickets()
+  }
+
+  async function retryTicketAttachments() {
+    if (!confirmation?.id || ticketFiles.length === 0 || submitting) return
+    setSubmitting(true)
+    setSubmitError(null)
+    try {
+      const warning = await uploadTicketFiles(confirmation.id, ticketFiles)
+      if (warning) {
+        setSubmitError(warning)
+        setConfirmation({ id: confirmation.id, reference: confirmation.reference, warning })
+        return
+      }
+      await finishTicketSubmit({ id: confirmation.id, reference: confirmation.reference })
+    } catch {
+      const warning = 'Network error. Please try again.'
+      setSubmitError(warning)
+      setConfirmation({ id: confirmation.id, reference: confirmation.reference, warning })
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   async function submitTicket(event: FormEvent) {
     event.preventDefault()
     if (submitting) return
@@ -403,31 +458,14 @@ export function SupportPortal() {
         return
       }
       if (attachmentsEnabled && ticketFiles.length > 0) {
-        for (const item of ticketFiles) {
-          const uploaded = await uploadAttachmentWithProgress(
-            `/api/support-tickets/${encodeURIComponent(data.ticket.id)}/attachments`,
-            item.file,
-            undefined,
-            (percent) => setTicketProgress((prev) => ({ ...prev, [item.id]: percent })),
-          )
-          if (!uploaded.ok) {
-            const warning =
-              uploaded.error ||
-              'Your ticket was created, but an attachment could not be uploaded.'
-            setSubmitError(warning)
-            setConfirmation({ reference: data.ticket.reference, warning })
-            return
-          }
+        const warning = await uploadTicketFiles(data.ticket.id, ticketFiles)
+        if (warning) {
+          setSubmitError(warning)
+          setConfirmation({ id: data.ticket.id, reference: data.ticket.reference, warning })
+          return
         }
       }
-      setConfirmation({ reference: data.ticket.reference })
-      setDivision('')
-      setSubject('')
-      setTicketBody('')
-      revokePendingAttachments(ticketFiles)
-      setTicketFiles([])
-      setTicketProgress({})
-      void loadTickets()
+      await finishTicketSubmit(data.ticket)
     } catch {
       setSubmitError('Network error. Please try again.')
     } finally {
@@ -435,13 +473,16 @@ export function SupportPortal() {
     }
   }
 
-  async function openTicket(id: string) {
+  async function openTicket(id: string, options?: { preserveComposer?: boolean }) {
     setActiveId(id)
     setDetail(null)
     setDetailLoading(true)
-    setReply('')
-    setReplyOpen(false)
-    setReplyError(null)
+    if (!options?.preserveComposer) {
+      setReply('')
+      setReplyOpen(false)
+      setReplyError(null)
+      setPendingReplyUpload(null)
+    }
     stickToBottomRef.current = true
     try {
       const response = await fetch(`/api/support-tickets/${encodeURIComponent(id)}`, {
@@ -464,45 +505,69 @@ export function SupportPortal() {
     }
   }
 
+  async function uploadReplyAttachments(
+    ticketId: string,
+    messageId: string,
+    files: PendingAttachment[],
+  ) {
+    for (const item of files) {
+      const uploaded = await uploadAttachmentWithProgress(
+        `/api/support-tickets/${encodeURIComponent(ticketId)}/attachments`,
+        item.file,
+        messageId,
+        (percent) => setReplyProgress((prev) => ({ ...prev, [item.id]: percent })),
+      )
+      if (!uploaded.ok) {
+        return uploaded.error || 'Your reply was sent, but an attachment failed.'
+      }
+    }
+    return null
+  }
+
   async function sendReply(event: FormEvent) {
     event.preventDefault()
-    if (!activeId || replyBusy || (!reply.trim() && replyFiles.length === 0)) return
+    const retryingAttachments =
+      Boolean(pendingReplyUpload && pendingReplyUpload.ticketId === activeId && replyFiles.length > 0)
+    if (!activeId || replyBusy || (!retryingAttachments && !reply.trim() && replyFiles.length === 0)) {
+      return
+    }
     setReplyBusy(true)
     setReplyError(null)
     try {
-      const response = await fetch(
-        `/api/support-tickets/${encodeURIComponent(activeId)}/messages`,
-        {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ body: reply.trim() || 'Attached files.' }),
-        },
-      )
-      const data = (await response.json()) as {
-        ok: boolean
-        message?: TicketMessage
-        error?: string
-      }
-      if (!response.ok || !data.ok || !data.message) {
-        setReplyError(data.error || 'Could not send reply.')
-        return
+      let messageId = retryingAttachments ? pendingReplyUpload?.messageId ?? null : null
+      if (!messageId) {
+        const response = await fetch(
+          `/api/support-tickets/${encodeURIComponent(activeId)}/messages`,
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ body: reply.trim() || 'Attached files.' }),
+          },
+        )
+        const data = (await response.json()) as {
+          ok: boolean
+          message?: TicketMessage
+          error?: string
+        }
+        if (!response.ok || !data.ok || !data.message) {
+          setReplyError(data.error || 'Could not send reply.')
+          return
+        }
+        messageId = data.message.id
       }
       if (attachmentsEnabled && replyFiles.length > 0) {
-        for (const item of replyFiles) {
-          const uploaded = await uploadAttachmentWithProgress(
-            `/api/support-tickets/${encodeURIComponent(activeId)}/attachments`,
-            item.file,
-            data.message.id,
-            (percent) => setReplyProgress((prev) => ({ ...prev, [item.id]: percent })),
-          )
-          if (!uploaded.ok) {
-            setReplyError(uploaded.error || 'Your reply was sent, but an attachment failed.')
-            break
-          }
+        const warning = await uploadReplyAttachments(activeId, messageId, replyFiles)
+        if (warning) {
+          setPendingReplyUpload({ ticketId: activeId, messageId })
+          setReplyError(warning)
+          setReplyOpen(true)
+          void openTicket(activeId, { preserveComposer: true })
+          return
         }
       }
       stickToBottomRef.current = true
       setReply('')
+      setPendingReplyUpload(null)
       revokePendingAttachments(replyFiles)
       setReplyFiles([])
       setReplyProgress({})
@@ -664,6 +729,16 @@ export function SupportPortal() {
                   </p>
                 ) : null}
                 <div className="support-confirm__actions">
+                  {confirmation.warning && ticketFiles.length > 0 ? (
+                    <button
+                      type="button"
+                      className="support-auth__submit"
+                      onClick={() => void retryTicketAttachments()}
+                      disabled={submitting}
+                    >
+                      {submitting ? 'Retrying…' : 'Retry attachments'}
+                    </button>
+                  ) : null}
                   <button
                     type="button"
                     className="support-auth__submit"

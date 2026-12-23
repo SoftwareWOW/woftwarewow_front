@@ -254,8 +254,11 @@ export async function downloadByStorageKey(request: Request, key: string) {
   return { attachment, stored }
 }
 
-export async function firstCustomerMessageId(conversationId: string): Promise<string | null> {
-  const helpdesk = await getHelpdesk()
+export async function firstCustomerMessageId(
+  request: Request,
+  conversationId: string,
+): Promise<string | null> {
+  const helpdesk = await conversationForCustomer(request, conversationId)
   const messages = await helpdesk.store.listMessages(conversationId, { includeInternal: false })
   return messages.find((item) => item.message.authorType === 'contact')?.message.id ?? null
 }
