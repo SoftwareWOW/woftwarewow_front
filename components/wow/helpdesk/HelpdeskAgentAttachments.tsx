@@ -44,6 +44,7 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
   const [status, setStatus] = useState<string | null>(null)
   const [messages, setMessages] = useState<AgentMessage[]>([])
   const [attachments, setAttachments] = useState<AgentAttachment[]>([])
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const sync = () => setConversationId(conversationIdFromPath(window.location.pathname))
@@ -64,7 +65,10 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
     }
 
     let cancelled = false
+    let loading = false
     const load = async () => {
+      if (loading) return
+      loading = true
       try {
         const response = await fetch(`/api/helpdesk/agent/conversations/${conversationId}`, {
           credentials: 'include',
@@ -90,16 +94,31 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
           setMessages([])
           setAttachments([])
         }
+      } finally {
+        loading = false
       }
     }
 
     void load()
-    const timer = window.setInterval(() => void load(), 4000)
+    const timer = window.setInterval(() => void load(), 12000)
     return () => {
       cancelled = true
       window.clearInterval(timer)
     }
   }, [conversationId, status])
+
+  useEffect(() => {
+    setOpen(false)
+  }, [conversationId])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   if (!conversationId) return null
 
@@ -153,9 +172,45 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
     }
   }
 
+  const pendingCount = files.length
+  const toggleLabel =
+    attachments.length > 0
+      ? `Attachments (${attachments.length})`
+      : pendingCount > 0
+        ? `Attachments (${pendingCount} selected)`
+        : 'Attachments'
+
   return (
-    <aside className="helpdesk-agent-attach" aria-label="Ticket attachments">
-      <h2 className="helpdesk-agent-attach__title">Conversation attachments</h2>
+    <>
+      {open ? null : (
+        <button
+          type="button"
+          className="helpdesk-agent-attach-toggle"
+          aria-expanded="false"
+          aria-controls="helpdesk-agent-attach-panel"
+          onClick={() => setOpen(true)}
+        >
+          {toggleLabel}
+        </button>
+      )}
+      <aside
+        id="helpdesk-agent-attach-panel"
+        className="helpdesk-agent-attach"
+        aria-label="Ticket attachments"
+        hidden={!open}
+      >
+      <div className="helpdesk-agent-attach__bar">
+        <h2 className="helpdesk-agent-attach__title">Conversation attachments</h2>
+        <button
+          type="button"
+          className="helpdesk-agent-attach__close"
+          aria-expanded="true"
+          aria-controls="helpdesk-agent-attach-panel"
+          onClick={() => setOpen(false)}
+        >
+          Close
+        </button>
+      </div>
       {attachments.length === 0 ? (
         <p className="helpdesk-agent-attach__status">No attachments on this ticket yet.</p>
       ) : (
@@ -232,5 +287,6 @@ export default function HelpdeskAgentAttachments({ enabled }: { enabled: boolean
       ) : null}
       {status ? <p className="helpdesk-agent-attach__status">{status}</p> : null}
     </aside>
+    </>
   )
 }
