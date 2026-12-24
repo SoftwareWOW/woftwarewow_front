@@ -5,6 +5,7 @@ import { NavbarActionMenuItem } from '@/components/wow/nav/NavbarActionMenuItem'
 import {
   NavbarAiMenuIcon,
   NavbarLanguageMenuIcon,
+  NavbarParentHomeIcon,
 } from '@/components/wow/nav/NavbarActionMenuIcons'
 import { navbarSuperagencyLogoClass } from '@/components/wow/nav/nav-brand-assets'
 import { navPillActiveClass, navPillInactiveClass } from '@/components/wow/nav/nav-interaction-styles'
@@ -278,6 +279,17 @@ export function HelpSupportNavbar({
 
                 {actionMenuOpen ? (
                   <div className="absolute -left-[6px] top-full z-50 flex flex-col gap-2 rounded-bl-lg rounded-br-lg bg-white p-2 dark:bg-dark">
+                    <NavbarActionMenuItem hint="WOW Superagency">
+                      <a
+                        href={siteHome}
+                        className={actionBtnClass}
+                        aria-label="WOW Superagency"
+                        onClick={() => setActionMenuOpen(false)}
+                      >
+                        <NavbarParentHomeIcon className={actionMenuIconClass} />
+                      </a>
+                    </NavbarActionMenuItem>
+
                     {mounted ? (
                       <NavbarActionMenuItem hint={themeToggleHint}>
                         <button

@@ -28,6 +28,13 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   font-weight: 300;
 }
 
+/* Latest message first in the agent conversation thread. */
+body.helpdesk-shell .sa-thread {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 24px;
+}
+
 .helpdesk-agent-gate {
   display: grid;
   min-height: 100vh;

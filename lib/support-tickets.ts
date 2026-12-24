@@ -1,4 +1,5 @@
 import { getHelpdesk } from '@/lib/helpdesk'
+import { withoutAgentCookie } from '@/lib/helpdesk-identify'
 import {
   MESSAGE_MAX,
   NAME_MAX,
@@ -69,7 +70,7 @@ export async function requireSupportCustomer(request: Request): Promise<SupportC
 function forwardCustomerRequest(request: Request, path: string, init?: RequestInit): Request {
   const url = new URL(path, 'http://helpdesk.local')
   const headers = new Headers(init?.headers)
-  const cookie = request.headers.get('cookie')
+  const cookie = withoutAgentCookie(request.headers.get('cookie'))
   if (cookie) headers.set('cookie', cookie)
   if (!headers.has('content-type') && init?.body) {
     headers.set('content-type', 'application/json')

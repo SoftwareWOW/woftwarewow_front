@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import {
   buildHelpdesk,
+  memoryRealtime,
   migrate,
   postgresAdapter,
   sqliteAdapter,
@@ -161,6 +162,7 @@ async function start(): Promise<HelpdeskInstance> {
     },
     identify,
     identityTokenSecret: tokenSecret,
+    realtime: memoryRealtime(),
     storage: attachmentsOn ? createHelpdeskStorageAdapter() : undefined,
     maxAttachmentBytes: attachmentsOn ? HELPDESK_ATTACHMENT_MAX_BYTES : 1,
     email: {

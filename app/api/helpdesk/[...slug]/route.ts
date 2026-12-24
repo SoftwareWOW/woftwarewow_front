@@ -1,4 +1,5 @@
 import { getHelpdesk, helpdeskAdminUrl } from '@/lib/helpdesk'
+import { requestWithoutAgentCookie } from '@/lib/helpdesk-identify'
 import {
   attachmentFileResponse,
   downloadAgentAttachment,
@@ -127,7 +128,26 @@ const handle = async (
   }
 
   const helpdesk = await getHelpdesk()
-  return helpdesk.handler(withTrustedHelpdeskOrigin(request))
+  const inbound = slug[0] === 'widget' ? requestWithoutAgentCookie(request) : request
+  const response = await helpdesk.handler(withTrustedHelpdeskOrigin(inbound))
+
+  if (request.method === 'GET' && slug[0] === 'agent' && slug[1] === 'conversations' && !slug[2]) {
+    const data = (await response.json().catch(() => null)) as {
+      conversations?: Array<{ lastMessageAt?: string | null }>
+    } | null
+    const sort = new URL(request.url).searchParams.get('sort')
+    if (response.ok && data?.conversations && !sort) {
+      data.conversations.sort((left, right) => {
+        const rightAt = Date.parse(right.lastMessageAt || '') || 0
+        const leftAt = Date.parse(left.lastMessageAt || '') || 0
+        return rightAt - leftAt
+      })
+      return Response.json(data, { status: response.status })
+    }
+    return Response.json(data ?? { error: 'Could not load conversations.' }, { status: response.status })
+  }
+
+  return response
 }
 
 export {

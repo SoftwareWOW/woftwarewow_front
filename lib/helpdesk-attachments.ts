@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 
 import { getHelpdesk } from '@/lib/helpdesk'
-import { identify } from '@/lib/helpdesk-identify'
+import { identify, withoutAgentCookie } from '@/lib/helpdesk-identify'
 import {
   HELPDESK_ATTACHMENT_MAX_BYTES,
   HELPDESK_ATTACHMENT_MAX_FILES,
@@ -61,12 +61,9 @@ function attachmentKey(conversationId: string, filename: string): string {
 async function conversationForCustomer(request: Request, conversationId: string) {
   await requireSupportCustomer(request)
   const helpdesk = await getHelpdesk()
-  const identity = await identify(request)
-  if (!identity?.user || identity.isAgent) httpError('Sign in required.', 401)
-
   const response = await helpdesk.handler(
     new Request(`http://helpdesk.local/api/helpdesk/widget/conversations/${conversationId}/`, {
-      headers: { cookie: request.headers.get('cookie') || '' },
+      headers: { cookie: withoutAgentCookie(request.headers.get('cookie')) },
     }),
   )
   if (response.status === 404) httpError('Ticket not found.', 404)
