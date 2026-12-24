@@ -60,59 +60,25 @@ export async function sendSupportOtpEmail(input: {
 
 /** Better Helpdesk outbound email adapter → Brevo. Throws only on hard config errors; logs delivery failures. */
 export async function sendHelpdeskBrevoEmail(message: HelpdeskEmail): Promise<void> {
-  const supportUrl = supportPublicUrl()
-
-  if (message.kind === 'customer-receipt') {
-    const { html, text } = layout(
-      'We received your request',
-      `<p style="margin:0 0 12px;">Thanks for contacting WOW Superagency Support.</p>
-       <p style="margin:0 0 8px;"><strong>Reference:</strong> ${escapeHtml(message.reference)}</p>
-       <p style="margin:0 0 16px;">Our team will follow up as soon as possible. You can review this ticket anytime on the Support page.</p>
-       <p style="margin:0;"><a href="${escapeHtml(supportUrl)}" style="color:${ACCENT};">View your tickets</a></p>`,
-      `Thanks for contacting WOW Superagency Support.\n\nReference: ${message.reference}\n\nView your tickets: ${supportUrl}`,
-    )
-    const result = await sendBrevoRawEmail({
-      to: { email: message.to },
-      subject: `Support request ${message.reference}`,
-      htmlContent: html,
-      textContent: text,
-      replyTo: message.replyTo ? { email: message.replyTo } : undefined,
-    })
-    if (!result.ok) console.error('[support-email] receipt failed:', result.error)
-    return
-  }
-
-  if (message.kind === 'customer-reply') {
-    const subjectLine = message.subject?.trim() || message.reference
-    const { html, text } = layout(
-      'New reply from Support',
-      `<p style="margin:0 0 8px;"><strong>Reference:</strong> ${escapeHtml(message.reference)}</p>
-       ${message.subject ? `<p style="margin:0 0 8px;"><strong>Subject:</strong> ${escapeHtml(message.subject)}</p>` : ''}
-       <p style="margin:0 0 8px;"><strong>From:</strong> ${escapeHtml(message.agentName)}</p>
-       <p style="margin:16px 0;white-space:pre-wrap;">${escapeHtml(message.body)}</p>
-       <p style="margin:0;"><a href="${escapeHtml(supportUrl)}" style="color:${ACCENT};">Open conversation</a></p>`,
-      `New reply on ${message.reference}${message.subject ? ` — ${message.subject}` : ''}\nFrom: ${message.agentName}\n\n${message.body}\n\nOpen conversation: ${supportUrl}`,
-    )
-    const result = await sendBrevoRawEmail({
-      to: { email: message.to },
-      subject: `Re: ${subjectLine}`,
-      htmlContent: html,
-      textContent: text,
-      replyTo: message.replyTo ? { email: message.replyTo } : undefined,
-    })
-    if (!result.ok) console.error('[support-email] reply notify failed:', result.error)
-    return
-  }
-
-  // Agent-facing emails (new/reminder/mention/sla) — best-effort via Brevo.
+  // New-ticket, customer-reply, and receipt mail is sent from onEvent after the
+  // database write, with a duplicate lock. Skip the delayed helpdesk jobs so
+  // customers and admins are not emailed twice.
   if (
-    message.kind === 'agent-new' ||
+    message.kind === 'customer-receipt' ||
+    message.kind === 'customer-reply' ||
+    message.kind === 'agent-new'
+  ) {
+    return
+  }
+
+  // Agent-facing reminder, mention, and SLA mail stays on the existing adapter.
+  if (
     message.kind === 'agent-reminder' ||
     message.kind === 'agent-mention' ||
     message.kind === 'agent-sla'
   ) {
     const { html, text } = layout(
-      message.kind === 'agent-new' ? 'New support ticket' : 'Support update',
+      'Support update',
       `<p style="margin:0 0 8px;"><strong>Reference:</strong> ${escapeHtml(message.reference)}</p>
        <p style="margin:0 0 8px;"><strong>Subject:</strong> ${escapeHtml(message.subject)}</p>
        <p style="margin:16px 0;white-space:pre-wrap;">${escapeHtml(message.body)}</p>

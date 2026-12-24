@@ -9,6 +9,7 @@ import {
 } from 'better-helpdesk'
 
 import { sendHelpdeskBrevoEmail } from '@/lib/brevo/send-support-email'
+import { notifySupportTicketEvent } from '@/lib/support-ticket-notifications'
 import { identify } from '@/lib/helpdesk-identify'
 import { isProductionRuntime } from '@/lib/is-production'
 import {
@@ -141,7 +142,8 @@ async function start(): Promise<HelpdeskInstance> {
   const tokenSecret = identityTokenSecret()
   const attachmentsOn = helpdeskAttachmentsEnabled()
 
-  return buildHelpdesk({
+  const holder: { current?: HelpdeskInstance } = {}
+  const helpdesk = buildHelpdesk({
     db,
     referencePrefix: process.env.HELPDESK_REFERENCE_PREFIX?.trim() || 'WOW',
     teamName: { en: 'WOW Superagency Support', fr: 'Assistance WOW Superagency' },
@@ -164,7 +166,13 @@ async function start(): Promise<HelpdeskInstance> {
     email: {
       send: sendHelpdeskBrevoEmail,
     },
+    async onEvent(event) {
+      if (!holder.current) return
+      await notifySupportTicketEvent(holder.current, event)
+    },
   })
+  holder.current = helpdesk
+  return helpdesk
 }
 
 /** Better Helpdesk, migrated on first use so `next build` needs no database. */

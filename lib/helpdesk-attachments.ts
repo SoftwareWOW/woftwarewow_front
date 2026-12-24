@@ -13,6 +13,7 @@ import {
   putPrivateHelpdeskFile,
 } from '@/lib/helpdesk-private-storage'
 import { requireSupportCustomer } from '@/lib/support-tickets'
+import { notifySupportAttachmentUploaded } from '@/lib/support-ticket-notifications'
 import { sniffHelpUpload, sanitizeHelpUploadName } from '@/lib/strapi/upload-limits'
 
 export type TicketAttachment = {
@@ -138,7 +139,9 @@ export async function uploadCustomerAttachment(
   if (!target || target.authorType !== 'contact') {
     httpError('You can only attach files to your own messages.', 403)
   }
-  return bindUploadedFile({ conversationId, messageId, file })
+  const attachment = await bindUploadedFile({ conversationId, messageId, file })
+  await notifySupportAttachmentUploaded(helpdesk, conversationId, messageId)
+  return attachment
 }
 
 export async function uploadAgentAttachment(
