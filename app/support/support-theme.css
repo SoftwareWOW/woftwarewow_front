@@ -426,7 +426,7 @@ html.dark body.support-shell {
   flex-direction: column;
   height: var(--support-portal-height);
   max-height: var(--support-portal-height);
-  min-height: 28rem;
+  min-height: min(28rem, var(--support-portal-height));
   border: 1px solid var(--support-border);
   border-radius: var(--radius-sm);
   background: var(--support-surface);
@@ -517,17 +517,42 @@ html.dark body.support-shell {
   padding: 1.5rem 1.25rem;
 }
 
+.support-create,
+.support-create__form,
+.support-thread__composer {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .support-create__form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   max-width: 40rem;
   width: 100%;
   margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.support-create__form > *,
+.support-thread__composer > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.support-create__form .support-auth__input,
+.support-create__form .support-auth__submit,
+.support-thread__composer .support-auth__input {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .support-create__textarea {
-  min-height: 12rem;
-  resize: vertical;
+  min-height: 4.75rem;
+  max-height: 40vh;
+  resize: none;
+  overflow-y: hidden;
   line-height: 1.5;
 }
 
@@ -820,6 +845,7 @@ html.dark body.support-shell {
 .support-thread__composer {
   width: 100%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.45rem;
   animation: support-composer-in 0.2s ease;
 }
@@ -836,9 +862,10 @@ html.dark body.support-shell {
 }
 
 .support-thread__reply {
-  min-height: 4rem;
-  max-height: 7.5rem;
-  resize: vertical;
+  min-height: 4.75rem;
+  max-height: 40vh;
+  resize: none;
+  overflow-y: hidden;
   line-height: 1.5;
 }
 
@@ -867,6 +894,11 @@ html.dark body.support-shell {
 }
 
 .support-attach__input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   font: inherit;
   font-weight: 300;
   color: var(--support-ink);
@@ -874,6 +906,8 @@ html.dark body.support-shell {
 
 .support-attach__hint {
   margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: var(--support-muted);
   font-size: 0.875rem;
 }
@@ -892,12 +926,15 @@ html.dark body.support-shell {
 
 .support-attach__item {
   display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   gap: 0.6rem;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--support-border);
   border-radius: var(--radius-sm);
+  box-sizing: border-box;
 }
 
 .support-attach__preview,
@@ -957,11 +994,31 @@ html.dark body.support-shell {
   }
 }
 
+@media (max-height: 640px) {
+  .support-division__menu {
+    position: static;
+    margin-top: 0.35rem;
+    max-height: min(12rem, 50vh);
+  }
+}
+
 @media (max-width: 767px) {
   .support-portal {
     height: calc(var(--support-portal-height) - 0.5rem);
-    max-height: none;
-    min-height: 24rem;
+    max-height: calc(var(--support-portal-height) - 0.5rem);
+    min-height: min(24rem, calc(var(--support-portal-height) - 0.5rem));
+  }
+
+  .support-portal__identity {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .support-create,
+  .support-ticket-list,
+  .support-thread__scroll,
+  .support-thread__footer {
+    min-width: 0;
   }
 
   .support-portal__top {
@@ -973,6 +1030,12 @@ html.dark body.support-shell {
   .support-thread__scroll {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+
+  .support-division__menu {
+    position: static;
+    margin-top: 0.35rem;
+    max-height: min(16rem, 45vh);
   }
 
   .support-thread__header {

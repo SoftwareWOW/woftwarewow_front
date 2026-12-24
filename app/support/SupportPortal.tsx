@@ -114,6 +114,7 @@ export function SupportPortal() {
   const divisionMenuRef = useRef<HTMLDivElement>(null)
   const divisionListRef = useRef<HTMLUListElement>(null)
   const createScrollRef = useRef<HTMLDivElement>(null)
+  const ticketMessageRef = useRef<HTMLTextAreaElement>(null)
   const touchScrollYRef = useRef<number | null>(null)
 
   const [tickets, setTickets] = useState<TicketSummary[]>([])
@@ -306,6 +307,18 @@ export function SupportPortal() {
     const id = window.requestAnimationFrame(() => replyTextareaRef.current?.focus())
     return () => window.cancelAnimationFrame(id)
   }, [replyOpen])
+
+  useEffect(() => {
+    const fields = [ticketMessageRef.current, replyOpen ? replyTextareaRef.current : null]
+    const maxHeight = Math.round(window.innerHeight * 0.4)
+    for (const field of fields) {
+      if (!field) continue
+      field.style.height = 'auto'
+      const nextHeight = Math.min(field.scrollHeight, maxHeight)
+      field.style.height = `${nextHeight}px`
+      field.style.overflowY = field.scrollHeight > maxHeight ? 'auto' : 'hidden'
+    }
+  }, [ticketBody, reply, replyOpen, customer, tab])
 
   async function requestCode(event: FormEvent) {
     event.preventDefault()
@@ -881,13 +894,14 @@ export function SupportPortal() {
                   Message
                 </label>
                 <textarea
+                  ref={ticketMessageRef}
                   id={`${formId}-message`}
                   className="support-auth__input support-create__textarea"
                   required
                   value={ticketBody}
                   onChange={(e) => setTicketBody(e.target.value)}
                   maxLength={8000}
-                  rows={10}
+                  rows={2}
                   placeholder="Please describe how we can help you..."
                 />
 
@@ -1030,7 +1044,7 @@ export function SupportPortal() {
                         className="support-auth__input support-thread__reply"
                         value={reply}
                         onChange={(e) => setReply(e.target.value)}
-                        rows={3}
+                        rows={2}
                         maxLength={8000}
                         placeholder="Write a reply…"
                         aria-label="Reply message"
