@@ -28,7 +28,7 @@ import type { PointerEvent } from 'react'
 const DIVISION_BG_BASE = '/images/wow/Hero/devision'
 
 const DIVISIONS_SECTION_BG =
-  'bg-[#ebe6f4] dark:bg-[#ebe6f4]'
+  'bg-[#ebe6f4] dark:bg-dark'
 
 export type DevisionOverviewItem = {
   id: number
@@ -430,8 +430,6 @@ function DevisionOverviewContent({
                 <SectionLabel
                   className="
                     mb-2 sm:mb-3 lg:mb-4
-                    dark:bg-[#15151533]
-                    dark:text-[#0D0D0D]
                   "
                 >
                   Divisions Overview
@@ -443,9 +441,9 @@ function DevisionOverviewContent({
                   id="divisions-heading"
                   className="
                     text-appear text-left font-outfit font-light
-                    text-[#1a1a1a] dark:text-[#1a1a1a]
+                    text-[#1a1a1a] dark:text-[#F2F2F2]
                     [&_.word]:font-light
-                    dark:[&_.word]:text-[#1a1a1a]
+                    dark:[&_.word]:text-[#F2F2F2]
                     !text-[clamp(1.85rem,min(4.6vw,7svh),5.5rem)]
                     !leading-[1.12]
                     tracking-[-0.035em]
