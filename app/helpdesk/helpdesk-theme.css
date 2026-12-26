@@ -28,13 +28,6 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   font-weight: 300;
 }
 
-/* Latest message first in the agent conversation thread. */
-body.helpdesk-shell .sa-thread {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 24px;
-}
-
 .helpdesk-agent-gate {
   display: grid;
   min-height: 100vh;
@@ -176,166 +169,74 @@ body.helpdesk-shell .sa-thread {
   }
 }
 
-.helpdesk-agent-attach-toggle {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 40;
-  border: 1px solid var(--helpdesk-border);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.9rem;
-  background: var(--helpdesk-accent);
-  color: var(--helpdesk-accent-foreground);
-  font: inherit;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+/* Attachments in the reply editor and in messages. Markup: patches/better-helpdesk+1.3.1.patch */
+.sa .sa-msg-files {
+  gap: 8px;
+  max-width: 100%;
 }
 
-.helpdesk-agent-attach {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 40;
-  width: min(22rem, calc(100vw - 2rem));
-  max-height: min(70vh, 36rem);
-  overflow: auto;
+.sa .sa-file-image {
   display: grid;
-  gap: 0.55rem;
-  padding: 0.9rem;
-  border: 1px solid var(--helpdesk-border);
-  border-radius: var(--radius-md);
-  background: var(--helpdesk-surface);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+  gap: 4px;
+  margin: 0;
 }
 
-.helpdesk-agent-attach[hidden] {
-  display: none;
-}
-
-.helpdesk-agent-attach__bar {
+.sa .sa-file-image figcaption {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--a-muted);
 }
 
-.helpdesk-agent-attach__close {
-  border: 1px solid var(--helpdesk-border);
-  border-radius: var(--radius-sm);
-  padding: 0.3rem 0.65rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.helpdesk-agent-attach__thread,
-.helpdesk-agent-attach__group {
+.sa .sa-file {
   display: grid;
-  gap: 0.4rem;
-}
-
-.helpdesk-agent-attach__owner {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--helpdesk-ink);
-}
-
-.helpdesk-agent-attach .support-attach__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.45rem;
-}
-
-.helpdesk-agent-attach .support-attach__item {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
-  gap: 0.6rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--helpdesk-border);
-  border-radius: var(--radius-sm);
+  gap: 10px;
+  width: min(100%, 360px);
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-r-inner);
+  background: var(--a-bg);
 }
 
-.helpdesk-agent-attach .support-attach__preview,
-.helpdesk-agent-attach .support-attach__icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-}
-
-.helpdesk-agent-attach .support-attach__icon {
+.sa .sa-file-icon {
   display: grid;
   place-items: center;
-  font-size: 0.65rem;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: var(--a-r-inner);
+  background: var(--a-subtle);
+  font-size: 10px;
 }
 
-.helpdesk-agent-attach .support-attach__download {
-  color: var(--helpdesk-accent);
-  text-decoration: none;
+.sa .sa-file-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.sa .sa-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.helpdesk-agent-attach__title {
-  margin: 0;
-  font-size: 1rem;
+.sa .sa-file-size {
+  font-size: 12px;
+  color: var(--a-muted);
 }
 
-.helpdesk-agent-attach__note {
-  width: 100%;
-  resize: vertical;
-  font: inherit;
-  font-weight: 300;
-  padding: 0.5rem;
-  border: 1px solid var(--helpdesk-border);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: inherit;
+.sa .sa-staged small {
+  color: var(--a-muted);
 }
 
-.helpdesk-agent-attach__send {
-  justify-self: end;
-  border: 0;
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.9rem;
-  background: var(--helpdesk-accent);
-  color: var(--helpdesk-accent-foreground);
-  font: inherit;
-  cursor: pointer;
-}
-
-.helpdesk-agent-attach__send:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.helpdesk-agent-attach__status {
-  margin: 0;
-  font-size: 0.875rem;
-}
-
-.helpdesk-agent-attach .support-auth__label,
-.helpdesk-agent-attach .support-attach__hint,
-.helpdesk-agent-attach .support-attach__name,
-.helpdesk-agent-attach .support-attach__size,
-.helpdesk-agent-attach .support-attach__progress,
-.helpdesk-agent-attach .support-auth__error {
-  color: inherit;
-}
-
-.helpdesk-agent-attach .support-attach__item {
-  border-color: var(--helpdesk-border);
-}
-
-.helpdesk-agent-attach .support-attach__remove {
-  border: 0;
-  background: transparent;
-  color: var(--helpdesk-accent);
-  font: inherit;
-  cursor: pointer;
+.sa .sa-staged progress {
+  width: 64px;
+  height: 4px;
+  accent-color: var(--a-accent);
 }
 
 @media (prefers-color-scheme: dark) {

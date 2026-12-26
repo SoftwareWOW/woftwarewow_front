@@ -40,18 +40,6 @@ function signingSecret(): string {
   return identityTokenSecret() || privateToken()
 }
 
-export function publicAppOrigin(): string {
-  const raw =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    process.env.SUPPORT_PUBLIC_URL?.trim() ||
-    'http://localhost:3000'
-  try {
-    return new URL(raw.startsWith('http') ? raw : `https://${raw}`).origin
-  } catch {
-    return 'http://localhost:3000'
-  }
-}
-
 function storageHost(): string {
   try {
     return new URL(privateBaseUrl()).host
@@ -237,7 +225,8 @@ export function signHelpdeskUpload(input: {
   const exp = String(Math.floor(Date.now() / 1000) + (input.ttlSeconds ?? 300))
   const payload = `${input.key}.${input.contentType}.${input.maxBytes}.${exp}`
   return {
-    url: `${publicAppOrigin()}/api/helpdesk-storage/upload`,
+    // Relative so the browser sends the session cookie on whichever host serves the page.
+    url: '/api/helpdesk-storage/upload',
     fields: {
       key: input.key,
       contentType: input.contentType,

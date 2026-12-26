@@ -1,0 +1,2 @@
+# patch-package needs LF; autocrlf would break the patch on Windows checkouts.
+patches/*.patch -text

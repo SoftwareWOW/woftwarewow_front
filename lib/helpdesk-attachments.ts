@@ -217,6 +217,12 @@ export function attachmentFileResponse(
   stored: { bytes: Buffer; contentType: string },
 ): Response {
   const inline = stored.contentType.startsWith('image/')
+  // Header values are Latin-1 only; the original name travels in filename*.
+  const asciiName = attachment.filename.replace(/[^\x20-\x7e]|["\\]/g, '_')
+  const encodedName = encodeURIComponent(attachment.filename.toWellFormed()).replace(
+    /['()*]/g,
+    (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
+  )
   return new Response(new Uint8Array(stored.bytes), {
     status: 200,
     headers: {
@@ -224,7 +230,7 @@ export function attachmentFileResponse(
       'content-length': String(stored.bytes.byteLength),
       'cache-control': 'private, no-store',
       'x-content-type-options': 'nosniff',
-      'content-disposition': `${inline ? 'inline' : 'attachment'}; filename="${attachment.filename.replace(/"/g, '')}"`,
+      'content-disposition': `${inline ? 'inline' : 'attachment'}; filename="${asciiName}"; filename*=UTF-8''${encodedName}`,
     },
   })
 }

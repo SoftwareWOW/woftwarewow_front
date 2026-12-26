@@ -1,0 +1,449 @@
+diff --git a/node_modules/better-helpdesk/dist/admin/index.js b/node_modules/better-helpdesk/dist/admin/index.js
+index 3af089b..5ad522b 100644
+--- a/node_modules/better-helpdesk/dist/admin/index.js
++++ b/node_modules/better-helpdesk/dist/admin/index.js
+@@ -1,6 +1,5 @@
+ "use client";
+ import {
+-  ATTACHABLE,
+   ApiError,
+   CodeBlock,
+   RichEditor,
+@@ -21,8 +20,7 @@ import {
+   translator,
+   useEvents,
+   useFileDrop,
+-  useResource,
+-  useStagedFiles
++  useResource
+ } from "../chunks/client-FMSDXFBY.js";
+ 
+ // src/admin/index.tsx
+@@ -1232,6 +1230,205 @@ function writeAside(open) {
+   } catch {
+   }
+ }
++var FILES_ONLY_BODY = "Attached files.";
++var REPLY_MAX_FILES = 8;
++var REPLY_MAX_BYTES = 4 * 1024 * 1024;
++var REPLY_FILE_TYPES = {
++  png: "image/png",
++  jpg: "image/jpeg",
++  jpeg: "image/jpeg",
++  gif: "image/gif",
++  webp: "image/webp",
++  pdf: "application/pdf",
++  txt: "text/plain",
++  csv: "text/csv",
++  doc: "application/msword",
++  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
++  xls: "application/vnd.ms-excel",
++  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
++};
++var REPLY_ACCEPT = Object.keys(REPLY_FILE_TYPES).map((ext) => `.${ext}`).join(",");
++var fileExt = (name) => /\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? "";
++var fileSize = (bytes) => bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
++function putReplyFile(upload, file, jobs, key, onProgress) {
++  return new Promise((resolve, reject) => {
++    const form = new FormData();
++    for (const [name, value] of Object.entries(upload.fields)) form.append(name, value);
++    form.append("file", file);
++    const xhr = new XMLHttpRequest();
++    jobs.set(key, xhr);
++    xhr.open("POST", upload.url);
++    xhr.upload.onprogress = (e) => {
++      if (e.lengthComputable) onProgress(Math.round(e.loaded / e.total * 100));
++    };
++    xhr.onload = () => {
++      if (xhr.status >= 200 && xhr.status < 300) return resolve();
++      let message = "Upload failed. Try again.";
++      try {
++        message = JSON.parse(xhr.responseText).error || message;
++      } catch {
++      }
++      reject(new Error(message));
++    };
++    xhr.onerror = () => reject(new Error("Network error while uploading. Try again."));
++    xhr.onabort = () => reject(new Error("Upload cancelled."));
++    xhr.send(form);
++  });
++}
++function useReplyFiles(api, path) {
++  const [staged, setStaged] = useState7([]);
++  const [problem, setProblem] = useState7(null);
++  const live = useRef4([]);
++  const jobs = useRef4(/* @__PURE__ */ new Map());
++  const commit = (next) => {
++    live.current = next;
++    setStaged(next);
++  };
++  const drop = (keys) => {
++    for (const file of live.current) {
++      if (!keys.has(file.key)) continue;
++      jobs.current.get(file.key)?.abort();
++      jobs.current.delete(file.key);
++      if (file.url) URL.revokeObjectURL(file.url);
++    }
++    commit(live.current.filter((f) => !keys.has(f.key)));
++  };
++  useEffect5(
++    () => () => {
++      for (const job of jobs.current.values()) job.abort();
++      for (const file of live.current) if (file.url) URL.revokeObjectURL(file.url);
++    },
++    []
++  );
++  const isLive = (key) => live.current.some((f) => f.key === key);
++  const update = (key, values) => commit(live.current.map((f) => f.key === key ? { ...f, ...values } : f));
++  const report = (text) => setProblem((current) => current ? `${current} ${text}` : text);
++  const unstage = (files) => {
++    drop(new Set(files.map((f) => f.key)));
++    setProblem(null);
++  };
++  const upload = async (added, file, contentType) => {
++    try {
++      const started = await api(path, {
++        body: { filename: added.name, contentType, size: file.size }
++      });
++      if (!isLive(added.key)) return;
++      await putReplyFile(
++        started.upload,
++        file,
++        jobs.current,
++        added.key,
++        (progress) => update(added.key, { progress })
++      );
++      update(added.key, { id: started.id });
++    } catch (e) {
++      if (!isLive(added.key)) return;
++      drop(/* @__PURE__ */ new Set([added.key]));
++      report(`${added.name}: ${e instanceof Error && e.message ? e.message : "Upload failed. Try again."}`);
++    } finally {
++      jobs.current.delete(added.key);
++    }
++  };
++  const attach = (files) => {
++    setProblem(null);
++    for (const file of files) {
++      const name = (file.name || "pasted.png").slice(-200).trim();
++      const print = `${name}|${file.size}|${file.lastModified}`;
++      if (live.current.some((f) => f.print === print)) continue;
++      const contentType = REPLY_FILE_TYPES[fileExt(name)];
++      if (!contentType) {
++        report(`${name}: this file type is not supported. Use an image, PDF, Word, Excel, TXT or CSV file.`);
++        continue;
++      }
++      if (file.size === 0) {
++        report(`${name}: this file is empty.`);
++        continue;
++      }
++      if (file.size > REPLY_MAX_BYTES) {
++        report(`${name}: each file must be 4 MB or smaller.`);
++        continue;
++      }
++      if (live.current.length >= REPLY_MAX_FILES) {
++        report(`You can attach up to ${REPLY_MAX_FILES} files.`);
++        break;
++      }
++      const added = {
++        key: crypto.randomUUID(),
++        print,
++        name,
++        size: file.size,
++        progress: 0,
++        url: contentType.startsWith("image/") ? URL.createObjectURL(file) : void 0
++      };
++      commit([...live.current, added]);
++      void upload(added, file, contentType);
++    }
++  };
++  return { staged, uploading: staged.some((f) => !f.id), problem, attach, unstage };
++}
++function useThreadScroll(root, ready) {
++  const stick = useRef4(true);
++  const scroller = () => {
++    const pane = root.current?.closest(".sa-thread-pane");
++    return pane && getComputedStyle(pane).overflowY === "auto" ? pane : document.scrollingElement;
++  };
++  const toEnd = () => {
++    const el = scroller();
++    if (el) el.scrollTop = el.scrollHeight;
++  };
++  useLayoutEffect2(() => {
++    const view = root.current;
++    if (!ready || !view) return;
++    let last = scroller()?.scrollTop ?? 0;
++    const onScroll = () => {
++      const el = scroller();
++      if (!el) return;
++      const top = el.scrollTop;
++      if (el.scrollHeight - top - el.clientHeight < 120) stick.current = true;
++      else if (top < last - 1) stick.current = false;
++      last = top;
++    };
++    const observer = new ResizeObserver(() => {
++      if (stick.current) toEnd();
++    });
++    for (const el of [view.closest(".sa-thread-pane"), view, view.querySelector(".sa-thread"), view.querySelector(".sa-composer")])
++      if (el) observer.observe(el);
++    document.addEventListener("scroll", onScroll, true);
++    toEnd();
++    return () => {
++      observer.disconnect();
++      document.removeEventListener("scroll", onScroll, true);
++    };
++  }, [ready]);
++  return () => {
++    stick.current = true;
++    toEnd();
++  };
++}
++function MessageFiles({ files, base }) {
++  return /* @__PURE__ */ jsx7("div", { className: "sa-msg-files", children: files.map((a) => {
++    const href = `${base}/${a.id}/`;
++    const image = isInlineImage(a);
++    const ext = fileExt(a.filename).toUpperCase() || "FILE";
++    const download = /* @__PURE__ */ jsx7("a", { className: "sa-file-download", href, download: a.filename, "aria-label": `Download ${a.filename}`, children: "Download" });
++    if (image)
++      return /* @__PURE__ */ jsxs6("figure", { className: "sa-file-image", children: [
++        /* @__PURE__ */ jsx7("a", { href, target: "_blank", rel: "noreferrer", title: a.filename, children: /* @__PURE__ */ jsx7("img", { className: "sa-msg-image", src: href, alt: a.filename, loading: "lazy" }) }),
++        /* @__PURE__ */ jsxs6("figcaption", { children: [
++          /* @__PURE__ */ jsx7("span", { children: fileSize(a.size) }),
++          download
++        ] })
++      ] }, a.id);
++    return /* @__PURE__ */ jsxs6("div", { className: "sa-file", children: [
++      /* @__PURE__ */ jsx7("span", { className: "sa-file-icon", "aria-hidden": "true", children: ext }),
++      /* @__PURE__ */ jsxs6("span", { className: "sa-file-meta", children: [
++        /* @__PURE__ */ jsx7("span", { className: "sa-file-name", title: a.filename, children: a.filename }),
++        /* @__PURE__ */ jsx7("span", { className: "sa-file-size", children: `${ext} \xB7 ${fileSize(a.size)}` })
++      ] }),
++      download
++    ] }, a.id);
++  }) });
++}
+ function ConversationView({ id }) {
+   const {
+     api,
+@@ -1315,7 +1512,7 @@ function ConversationView({ id }) {
+   const composer = useRef4(null);
+   const toast = useToast();
+   const canAttach = !readOnly && me.uploads;
+-  const files = useStagedFiles(api, `agent/conversations/${id}/attachments`);
++  const files = useReplyFiles(api, `agent/conversations/${id}/attachments`);
+   const { staged, uploading, attach, unstage } = files;
+   const drop = useFileDrop(canAttach, attach);
+   const picker = useRef4(null);
+@@ -1360,6 +1557,7 @@ function ConversationView({ id }) {
+   const asideToggle = useRef4(null);
+   const asideId = useId2();
+   const shown = !!detail.data;
++  const scrollToEnd = useThreadScroll(root, shown);
+   useLayoutEffect2(() => {
+     if (shown && aside === null && root.current)
+       setAside(root.current.clientWidth >= 900);
+@@ -1383,15 +1581,16 @@ function ConversationView({ id }) {
+       }
+     );
+   const c = data.conversation;
++  const empty = !body.trim() && staged.length === 0;
+   const send = async (resolve) => {
+-    if (!body.trim() || busy || uploading) return;
++    if (empty || busy || uploading) return;
+     setBusy("send");
+     setError(null);
+     try {
+       const notify = internal ? mentioned.filter((m) => body.includes(`@${m.label}`)).map((m) => m.id) : [];
+       await api(`agent/conversations/${id}/messages`, {
+         body: {
+-          body,
++          body: body.trim() ? body : FILES_ONLY_BODY,
+           internal,
+           ...notify.length > 0 && { notify },
+           ...staged.length > 0 && { attachments: staged.map((f) => f.id) }
+@@ -1407,6 +1606,7 @@ function ConversationView({ id }) {
+     setUnsent((d) => ({ ...d, [mode]: "" }));
+     unstage(staged);
+     if (internal) setMentioned([]);
++    scrollToEnd();
+     try {
+       if (resolve) await patch({ status: "resolved" });
+       else await detail.refresh();
+@@ -1865,7 +2065,7 @@ ${text}`
+                         " ",
+                         relativeTime(m.createdAt, locale)
+                       ] }),
+-                      /* @__PURE__ */ jsx7("div", { className: "sa-msg-body", children: /* @__PURE__ */ jsx7(
++                      !(files2 && m.body === FILES_ONLY_BODY) && /* @__PURE__ */ jsx7("div", { className: "sa-msg-body", children: /* @__PURE__ */ jsx7(
+                         RichText,
+                         {
+                           text: m.body,
+@@ -1884,28 +2084,7 @@ ${text}`
+                           )
+                         }
+                       ) }),
+-                      files2 && /* @__PURE__ */ jsx7("div", { className: "sa-msg-files", children: files2.map((a) => {
+-                        const file = `${apiBase}/agent/conversations/${id}/attachments/${a.id}/`;
+-                        return /* @__PURE__ */ jsx7(
+-                          "a",
+-                          {
+-                            href: file,
+-                            target: "_blank",
+-                            rel: "noreferrer",
+-                            title: a.filename,
+-                            children: isInlineImage(a) ? /* @__PURE__ */ jsx7(
+-                              "img",
+-                              {
+-                                className: "sa-msg-image",
+-                                src: file,
+-                                alt: a.filename,
+-                                loading: "lazy"
+-                              }
+-                            ) : a.filename
+-                          },
+-                          a.id
+-                        );
+-                      }) })
++                      files2 && /* @__PURE__ */ jsx7(MessageFiles, { files: files2, base: `${apiBase}/agent/conversations/${id}/attachments` })
+                     ] })
+                   ]
+                 },
+@@ -2113,7 +2292,10 @@ ${text}`
+                 ),
+                 staged.length > 0 && /* @__PURE__ */ jsx7("ul", { className: "sa-staged", children: staged.map((file) => /* @__PURE__ */ jsxs6("li", { "aria-busy": !file.id, children: [
+                   file.url && /* @__PURE__ */ jsx7("img", { src: file.url, alt: "" }),
+-                  /* @__PURE__ */ jsx7("span", { children: file.name }),
++                  !file.url && /* @__PURE__ */ jsx7("span", { className: "sa-file-icon", "aria-hidden": "true", children: fileExt(file.name).toUpperCase() }),
++                  /* @__PURE__ */ jsx7("span", { title: file.name, children: file.name }),
++                  /* @__PURE__ */ jsx7("small", { children: file.id ? fileSize(file.size) : `${file.progress}%` }),
++                  !file.id && /* @__PURE__ */ jsx7("progress", { max: 100, value: file.progress, "aria-label": `Uploading ${file.name}` }),
+                   /* @__PURE__ */ jsx7(
+                     "button",
+                     {
+@@ -2125,9 +2307,7 @@ ${text}`
+                     }
+                   )
+                 ] }, file.key)) }),
+-                (error || files.failed) && /* @__PURE__ */ jsx7("p", { className: "sa-error", role: "alert", children: t(
+-                  error === "resolve" ? "admin.sentNotResolved" : error ? "admin.error" : "form.attachFailed"
+-                ) }),
++                (error || files.problem) && /* @__PURE__ */ jsx7("p", { className: "sa-error", role: "alert", children: error ? t(error === "resolve" ? "admin.sentNotResolved" : "admin.error") : files.problem }),
+                 /* @__PURE__ */ jsxs6("div", { className: "sa-composer-foot", children: [
+                   /* @__PURE__ */ jsxs6("div", { className: "sa-send", children: [
+                     /* @__PURE__ */ jsx7(
+@@ -2136,7 +2316,7 @@ ${text}`
+                         type: "submit",
+                         className: "sa-btn sa-primary",
+                         title: isMac() ? "\u2318 \u21B5" : "Ctrl \u21B5",
+-                        disabled: busy !== null || !body.trim() || uploading,
++                        disabled: busy !== null || empty || uploading,
+                         children: busy === "send" ? t("admin.sending") : t("admin.send")
+                       }
+                     ),
+@@ -2154,7 +2334,7 @@ ${text}`
+                               type: "button",
+                               className: "sa-btn sa-ghost",
+                               "aria-keyshortcuts": isMac() ? "Meta+Shift+Enter" : "Control+Shift+Enter",
+-                              disabled: busy !== null || !body.trim() || uploading,
++                              disabled: busy !== null || empty || uploading,
+                               onClick: () => {
+                                 close();
+                                 void send(true);
+@@ -2232,7 +2412,7 @@ ${text}`
+                       {
+                         ref: picker,
+                         type: "file",
+-                        accept: ATTACHABLE,
++                        accept: REPLY_ACCEPT,
+                         multiple: true,
+                         hidden: true,
+                         onChange: (e) => {
+@@ -3669,7 +3849,7 @@ function Inbox() {
+   const narrow = useNarrow(root, 720);
+   const filters = {
+     inbox: route.inbox ?? "",
+-    status: route.status ?? "open",
++    status: route.status ?? "active",
+     assignee: route.assignee ?? "",
+     q: route.q ?? "",
+     tag: route.tag ?? "",
+@@ -3728,7 +3908,7 @@ function Inbox() {
+     setQueue((current) => key(current) === key(next) ? current : next);
+   });
+   const trayActive = [
+-    filters.status !== "open",
++    filters.status !== "active",
+     filters.inbox,
+     !["", "me", "none"].includes(filters.assignee),
+     filters.tag,
+@@ -3741,7 +3921,7 @@ function Inbox() {
+   const visibleSelected = selected.filter((id) => rows.some((r) => r.id === id));
+   const filtered = Boolean(
+     filters.assignee || filters.inbox || filters.q || filters.tag || priority || filters.days || filters.tier || filters.channel
+-  ) || filters.status !== "open";
++  ) || filters.status !== "active";
+   const clear = () => {
+     setQuery("");
+     setTag("");
+@@ -3866,6 +4046,7 @@ function Inbox() {
+               value: filters.status,
+               onChange: (e) => set("status", e.target.value),
+               children: [
++                /* @__PURE__ */ jsx12("option", { value: "active", children: "Open and waiting" }),
+                 /* @__PURE__ */ jsx12("option", { value: "any", children: t("admin.all") }),
+                 me.statuses.map((s) => /* @__PURE__ */ jsx12("option", { value: s, children: t(`agentStatus.${s}`) }, s)),
+                 /* @__PURE__ */ jsx12("option", { value: "snoozed", children: t("admin.snoozed") }),
+@@ -3972,7 +4153,7 @@ function Inbox() {
+               value: filters.sort,
+               onChange: (e) => set("sort", e.target.value),
+               children: [
+-                /* @__PURE__ */ jsx12("option", { value: "", children: t("admin.sortWaiting") }),
++                /* @__PURE__ */ jsx12("option", { value: "", children: "Latest activity" }),
+                 /* @__PURE__ */ jsx12("option", { value: "priority", children: t("admin.sortPriority") }),
+                 me.sla && /* @__PURE__ */ jsx12("option", { value: "sla", children: t("admin.sortSla") })
+               ]
+diff --git a/node_modules/better-helpdesk/dist/chunks/server-SXLU4D7H.js b/node_modules/better-helpdesk/dist/chunks/server-SXLU4D7H.js
+index 8a1750e..cabcd72 100644
+--- a/node_modules/better-helpdesk/dist/chunks/server-SXLU4D7H.js
++++ b/node_modules/better-helpdesk/dist/chunks/server-SXLU4D7H.js
+@@ -653,7 +653,7 @@ function createStore(adapter, {
+     const number = q ? Number(q.replace(/^\D+-/, "")) : Number.NaN;
+     return and(
+       filter.inbox && eq("inbox", filter.inbox),
+-      filter.status === "snoozed" ? and(eq("status", "pending"), ne("snoozedUntil", null)) : filter.status === "rated-good" || filter.status === "rated-bad" ? eq("rating", filter.status.slice("rated-".length)) : filter.status && eq("status", filter.status),
++      filter.status === "active" ? or(eq("status", "open"), and(eq("status", "pending"), eq("snoozedUntil", null))) : filter.status === "snoozed" ? and(eq("status", "pending"), ne("snoozedUntil", null)) : filter.status === "rated-good" || filter.status === "rated-bad" ? eq("rating", filter.status.slice("rated-".length)) : filter.status && eq("status", filter.status),
+       filter.assigneeId === null ? eq("assigneeId", null) : filter.assigneeId && eq("assigneeId", filter.assigneeId),
+       filter.contactId && eq("contactId", filter.contactId),
+       filter.companyId && eq("companyId", filter.companyId),
+@@ -1490,7 +1490,7 @@ function createStore(adapter, {
+       } else {
+         rows = await adapter.findMany("conversation", {
+           where,
+-          orderBy: [...inboxOrder],
++          orderBy: [{ field: "lastMessageAt", direction: "desc" }],
+           limit
+         });
+       }
+diff --git a/node_modules/better-helpdesk/dist/index.js b/node_modules/better-helpdesk/dist/index.js
+index a7b57c2..4cc8aa7 100644
+--- a/node_modules/better-helpdesk/dist/index.js
++++ b/node_modules/better-helpdesk/dist/index.js
+@@ -2748,7 +2748,8 @@ var closedDates = (days) => days.map((d) => d.date);
+ var DAY_MS = 864e5;
+ var AGENT_IDLE_DAYS = 30;
+ var MAX_ATTACHMENTS = 20;
+-var ATTACHMENT_TYPES = /^(image\/(png|jpeg|gif|webp)|application\/pdf|text\/plain)$/;
++var ATTACHMENT_TYPES = /^(image\/(png|jpeg|gif|webp)|application\/pdf|text\/(plain|csv)|application\/msword|application\/vnd\.ms-excel|application\/vnd\.openxmlformats-officedocument\.(wordprocessingml\.document|spreadsheetml\.sheet))$/;
++var MAX_REPLY_ATTACHMENTS = 8;
+ var VISITOR_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+ var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ function hashToken(token) {
+@@ -5635,7 +5636,7 @@ function createHandler(support) {
+         body: z3.string().trim().min(1).max(2e4),
+         internal: z3.boolean().default(false),
+         notify: z3.array(uuid2).max(20).default([]),
+-        attachments: z3.array(uuid2).max(MAX_ATTACHMENTS).default([])
++        attachments: z3.array(uuid2).max(MAX_REPLY_ATTACHMENTS).default([])
+       }).parse(await body());
+       const message = await support.addAgentMessage(
+         agent.id,

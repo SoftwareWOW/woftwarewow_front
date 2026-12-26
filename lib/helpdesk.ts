@@ -162,7 +162,9 @@ async function start(): Promise<HelpdeskInstance> {
     },
     identify,
     identityTokenSecret: tokenSecret,
-    realtime: memoryRealtime(),
+    // In-memory events only reach the same process. On serverless the inbox polls every
+    // few seconds instead of trusting events that another instance never sees.
+    realtime: process.env.VERCEL === '1' ? undefined : memoryRealtime(),
     storage: attachmentsOn ? createHelpdeskStorageAdapter() : undefined,
     maxAttachmentBytes: attachmentsOn ? HELPDESK_ATTACHMENT_MAX_BYTES : 1,
     email: {
