@@ -124,8 +124,11 @@ export function adminTicketUrl(conversationId: string): string {
   return `${base}conversations/${encodeURIComponent(conversationId)}/`
 }
 
-function customerTicketUrl(): string {
-  return supportPublicUrl()
+/** The support portal opens this conversation after sign-in; ownership is checked by the ticket API. */
+export function customerTicketUrl(conversationId: string): string {
+  const url = new URL(supportPublicUrl())
+  url.searchParams.set('ticket', conversationId)
+  return url.toString()
 }
 
 function row(label: string, value: string): string {
@@ -412,7 +415,7 @@ async function notifyCustomerConfirmation(
   const content = renderCustomerConfirmationEmail({
     reference: helpdesk.reference(conversation),
     subject: ticketSubject(conversation),
-    ticketUrl: customerTicketUrl(),
+    ticketUrl: customerTicketUrl(conversation.id),
   })
   await sendTo([{ email: contact.email, name: contact.name }], content, 'new-customer')
 }
@@ -474,7 +477,7 @@ async function notifyCustomerAdminReply(
     subject: ticketSubject(conversation),
     agentName: agent?.name?.trim() || 'WOW Superagency Support',
     message: message.body,
-    ticketUrl: customerTicketUrl(),
+    ticketUrl: customerTicketUrl(conversation.id),
   })
   await sendTo([{ email: contact.email, name: contact.name }], content, 'agent-reply')
 }
@@ -503,7 +506,7 @@ async function notifyCustomerClosed(
   const content = renderCustomerClosedEmail({
     reference: helpdesk.reference(conversation),
     subject: ticketSubject(conversation),
-    ticketUrl: customerTicketUrl(),
+    ticketUrl: customerTicketUrl(conversation.id),
   })
   await sendTo([{ email: contact.email, name: contact.name }], content, 'closed')
 }

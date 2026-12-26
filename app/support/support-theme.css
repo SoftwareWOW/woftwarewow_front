@@ -645,7 +645,7 @@ html.dark body.support-shell {
 }
 
 /* Browsers tint autofilled fields and ignore background-color, so paint over the tint. */
-.support-create__form .support-auth__input:autofill {
+.support-auth__input:autofill {
   background-clip: padding-box;
   box-shadow: inset 0 0 0 100vmax var(--support-bg);
   -webkit-text-fill-color: var(--support-ink);

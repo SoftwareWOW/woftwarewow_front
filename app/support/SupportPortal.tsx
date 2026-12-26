@@ -405,7 +405,7 @@ export function SupportPortal() {
 
   async function uploadTicketFiles(ticketId: string, files: PendingAttachment[]) {
     setTicketProgress(startProgress(files))
-    for (const item of files) {
+    for (const [index, item] of files.entries()) {
       const uploaded = await uploadAttachmentWithProgress(
         `/api/support-tickets/${encodeURIComponent(ticketId)}/attachments`,
         item.file,
@@ -414,20 +414,28 @@ export function SupportPortal() {
       )
       setTicketProgress((prev) => (uploaded.ok ? withoutProgress(prev, item.id) : {}))
       if (!uploaded.ok) {
+        // A retry must not send the finished files again.
+        revokePendingAttachments(files.slice(0, index))
+        setTicketFiles(files.slice(index))
         return uploaded.error || 'Your ticket was created, but an attachment could not be uploaded.'
       }
     }
     return null
   }
 
-  async function finishTicketSubmit(ticket: { id: string; reference: string }) {
-    setConfirmation({ id: ticket.id, reference: ticket.reference })
+  function resetTicketForm() {
     setDivision('')
     setSubject('')
     setTicketBody('')
     revokePendingAttachments(ticketFiles)
     setTicketFiles([])
     setTicketProgress({})
+    setSubmitError(null)
+  }
+
+  async function finishTicketSubmit(ticket: { id: string; reference: string }) {
+    setConfirmation({ id: ticket.id, reference: ticket.reference })
+    resetTicketForm()
     void loadTickets()
   }
 
@@ -462,6 +470,7 @@ export function SupportPortal() {
     setSubmitting(true)
     setSubmitError(null)
     setConfirmation(null)
+    setTicketProgress(startProgress(ticketFiles))
     try {
       const message = `Division: ${division}\n\n${ticketBody}`
       const response = await fetch('/api/support-tickets', {
@@ -495,8 +504,22 @@ export function SupportPortal() {
       setSubmitError('Network error. Please try again.')
     } finally {
       setSubmitting(false)
+      setTicketProgress({})
     }
   }
+
+  // Email links carry ?ticket=<id>; open that conversation once the customer is signed in.
+  useEffect(() => {
+    if (!customer) return
+    const url = new URL(window.location.href)
+    const ticketId = url.searchParams.get('ticket')
+    if (!ticketId) return
+    url.searchParams.delete('ticket')
+    window.history.replaceState(null, '', url)
+    setTab('tickets')
+    void openTicket(ticketId)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [customer])
 
   async function openTicket(id: string, options?: { preserveComposer?: boolean }) {
     setActiveId(id)
@@ -536,7 +559,7 @@ export function SupportPortal() {
     files: PendingAttachment[],
   ) {
     setReplyProgress(startProgress(files))
-    for (const item of files) {
+    for (const [index, item] of files.entries()) {
       const uploaded = await uploadAttachmentWithProgress(
         `/api/support-tickets/${encodeURIComponent(ticketId)}/attachments`,
         item.file,
@@ -545,6 +568,8 @@ export function SupportPortal() {
       )
       setReplyProgress((prev) => (uploaded.ok ? withoutProgress(prev, item.id) : {}))
       if (!uploaded.ok) {
+        revokePendingAttachments(files.slice(0, index))
+        setReplyFiles(files.slice(index))
         return uploaded.error || 'Your reply was sent, but an attachment failed.'
       }
     }
@@ -780,7 +805,10 @@ export function SupportPortal() {
                   <button
                     type="button"
                     className="support-btn-secondary"
-                    onClick={() => setConfirmation(null)}
+                    onClick={() => {
+                      setConfirmation(null)
+                      resetTicketForm()
+                    }}
                   >
                     Create another
                   </button>
@@ -1011,6 +1039,11 @@ export function SupportPortal() {
                   onScroll={onThreadScroll}
                 >
                   {detailLoading ? <p className="support-auth__status">Loading conversation…</p> : null}
+                  {!detailLoading && !detail && replyError ? (
+                    <p className="support-auth__error" role="alert">
+                      {replyError}
+                    </p>
+                  ) : null}
                   {detail?.messages.map((m) => (
                     <article
                       key={m.id}

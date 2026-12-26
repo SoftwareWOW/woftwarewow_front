@@ -49,12 +49,19 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Keep the browser's own "N files" text in step with the attached list.
+  useEffect(() => {
+    if (!inputRef.current) return
+    const transfer = new DataTransfer()
+    for (const item of files) transfer.items.add(item.file)
+    inputRef.current.files = transfer.files
+  }, [files])
+
   const remaining = HELPDESK_ATTACHMENT_MAX_FILES - files.length
 
   function addFiles(list: FileList | null) {
-    if (!list?.length) return
     const next = [...files]
-    for (const file of Array.from(list)) {
+    for (const file of Array.from(list ?? [])) {
       if (next.length >= HELPDESK_ATTACHMENT_MAX_FILES) {
         setLocalError(`You can attach up to ${HELPDESK_ATTACHMENT_MAX_FILES} files.`)
         break
@@ -66,7 +73,6 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
       next.push(...createPendingAttachments([file]))
     }
     onChange(next)
-    if (inputRef.current) inputRef.current.value = ''
   }
 
   function removeFile(id: string) {
