@@ -4,6 +4,8 @@ import {
   DIVISION_SWITCHER_LABELS,
   DIVISION_SWITCHER_ORDER,
 } from '@/components/wow/nav/WowDivisionBrandSwitcher'
+import ButtonComponent from '@/components/wow/shared/ButtonComponent'
+import { WowLabel } from '@/components/wow/shared/WowTypography'
 import { WowDivisionLogo } from '@/components/wow/nav/WowDivisionLogo'
 import type { DivisionId } from '@/components/wow/nav/nav-brand-assets'
 import {
@@ -229,6 +231,7 @@ export function SupportPortal() {
     }
   }, [divisionOpen])
 
+  const firstName = customer?.name?.trim().split(/\s+/)[0] ?? ''
   const selectedDivision = SUPPORT_DIVISION_OPTIONS.find((option) => option.value === division)
 
   const scrollToLatest = useCallback((behavior: ScrollBehavior = 'smooth') => {
@@ -785,125 +788,145 @@ export function SupportPortal() {
               </div>
             ) : (
               <form className="support-create__form" onSubmit={submitTicket}>
-                <label className="support-auth__label" htmlFor={`${formId}-full-name`}>
-                  Full Name
-                </label>
-                <input
-                  id={`${formId}-full-name`}
-                  className="support-auth__input"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  autoComplete="name"
-                  maxLength={120}
-                  placeholder="Enter your full name"
-                />
+                <header className="support-create__intro">
+                  <WowLabel>Support ticket</WowLabel>
+                  <h2 className="support-create__title">
+                    {firstName ? `Hi ${firstName}, tell` : 'Tell'} us what you <em>need</em>
+                  </h2>
+                  <p className="support-create__lead">
+                    Share a few details and the right team will get back to you.
+                  </p>
+                </header>
 
-                <label className="support-auth__label" htmlFor={`${formId}-ro-email`}>
-                  Email Address
-                </label>
-                <input
-                  id={`${formId}-ro-email`}
-                  className="support-auth__input"
-                  value={customer.email}
-                  readOnly
-                  aria-readonly="true"
-                />
-
-                <span className="support-auth__label" id={`${formId}-division-label`}>
-                  Division
-                </span>
-                <div className="support-division" ref={divisionMenuRef}>
-                  <button
-                    id={`${formId}-division`}
-                    type="button"
-                    className="support-auth__input support-division__trigger"
-                    aria-haspopup="listbox"
-                    aria-expanded={divisionOpen}
-                    aria-labelledby={`${formId}-division-label`}
-                    onClick={() => setDivisionOpen((open) => !open)}
-                  >
-                    <span className="support-division__value">
-                      {selectedDivision?.kind === 'division' ? (
-                        <WowDivisionLogo
-                          divisionId={selectedDivision.divisionId}
-                          variant="menu"
-                          size="sm"
-                          className="h-[18px] w-auto max-w-[min(100%,220px)]"
-                        />
-                      ) : selectedDivision?.kind === 'text' ? (
-                        selectedDivision.label
-                      ) : (
-                        <span className="support-division__placeholder">Select a division</span>
-                      )}
-                    </span>
-                  </button>
-                  {divisionOpen ? (
-                    <ul
-                      ref={divisionListRef}
-                      className="support-division__menu"
-                      role="listbox"
-                      aria-labelledby={`${formId}-division-label`}
-                    >
-                      {SUPPORT_DIVISION_OPTIONS.map((option) => {
-                        const selected = option.value === division
-                        return (
-                          <li key={option.value} role="presentation">
-                            <button
-                              type="button"
-                              role="option"
-                              aria-selected={selected}
-                              className={`support-division__option${selected ? ' is-selected' : ''}`}
-                              onClick={() => {
-                                setDivision(option.value)
-                                setDivisionOpen(false)
-                                setSubmitError(null)
-                              }}
-                            >
-                              {option.kind === 'division' ? (
-                                <WowDivisionLogo
-                                  divisionId={option.divisionId}
-                                  variant="menu"
-                                  size="sm"
-                                  className="h-[18px] w-auto max-w-[min(100%,220px)]"
-                                />
-                              ) : (
-                                option.label
-                              )}
-                            </button>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  ) : null}
+                <div className="support-create__field">
+                  <label className="support-auth__label" htmlFor={`${formId}-full-name`}>
+                    Full Name
+                  </label>
+                  <input
+                    id={`${formId}-full-name`}
+                    className="support-auth__input"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    autoComplete="name"
+                    maxLength={120}
+                    placeholder="Enter your full name"
+                  />
                 </div>
 
-                <label className="support-auth__label" htmlFor={`${formId}-subject`}>
-                  Subject
-                </label>
-                <input
-                  id={`${formId}-subject`}
-                  className="support-auth__input"
-                  required
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  maxLength={200}
-                  placeholder="What do you need help with?"
-                />
+                <div className="support-create__field">
+                  <label className="support-auth__label" htmlFor={`${formId}-ro-email`}>
+                    Email Address
+                  </label>
+                  <input
+                    id={`${formId}-ro-email`}
+                    className="support-auth__input"
+                    value={customer.email}
+                    readOnly
+                    aria-readonly="true"
+                  />
+                </div>
 
-                <label className="support-auth__label" htmlFor={`${formId}-message`}>
-                  Message
-                </label>
-                <textarea
-                  ref={ticketMessageRef}
-                  id={`${formId}-message`}
-                  className="support-auth__input support-create__textarea"
-                  required
-                  value={ticketBody}
-                  onChange={(e) => setTicketBody(e.target.value)}
-                  maxLength={8000}
-                  rows={2}
-                  placeholder="Please describe how we can help you..."
-                />
+                <div className="support-create__field support-create__field--wide">
+                  <span className="support-auth__label" id={`${formId}-division-label`}>
+                    Division
+                  </span>
+                  <div className="support-division" ref={divisionMenuRef}>
+                    <button
+                      id={`${formId}-division`}
+                      type="button"
+                      className="support-auth__input support-division__trigger"
+                      aria-haspopup="listbox"
+                      aria-expanded={divisionOpen}
+                      aria-labelledby={`${formId}-division-label`}
+                      onClick={() => setDivisionOpen((open) => !open)}
+                    >
+                      <span className="support-division__value">
+                        {selectedDivision?.kind === 'division' ? (
+                          <WowDivisionLogo
+                            divisionId={selectedDivision.divisionId}
+                            variant="menu"
+                            size="sm"
+                            className="h-[18px] w-auto max-w-[min(100%,220px)]"
+                          />
+                        ) : selectedDivision?.kind === 'text' ? (
+                          selectedDivision.label
+                        ) : (
+                          <span className="support-division__placeholder">Select a division</span>
+                        )}
+                      </span>
+                    </button>
+                    {divisionOpen ? (
+                      <ul
+                        ref={divisionListRef}
+                        className="support-division__menu"
+                        role="listbox"
+                        aria-labelledby={`${formId}-division-label`}
+                      >
+                        {SUPPORT_DIVISION_OPTIONS.map((option) => {
+                          const selected = option.value === division
+                          return (
+                            <li key={option.value} role="presentation">
+                              <button
+                                type="button"
+                                role="option"
+                                aria-selected={selected}
+                                className={`support-division__option${selected ? ' is-selected' : ''}`}
+                                onClick={() => {
+                                  setDivision(option.value)
+                                  setDivisionOpen(false)
+                                  setSubmitError(null)
+                                }}
+                              >
+                                {option.kind === 'division' ? (
+                                  <WowDivisionLogo
+                                    divisionId={option.divisionId}
+                                    variant="menu"
+                                    size="sm"
+                                    className="h-[18px] w-auto max-w-[min(100%,220px)]"
+                                  />
+                                ) : (
+                                  option.label
+                                )}
+                              </button>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="support-create__field support-create__field--wide">
+                  <label className="support-auth__label" htmlFor={`${formId}-subject`}>
+                    Subject
+                  </label>
+                  <input
+                    id={`${formId}-subject`}
+                    className="support-auth__input"
+                    required
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    maxLength={200}
+                    placeholder="What do you need help with?"
+                  />
+                </div>
+
+                <div className="support-create__field support-create__field--wide">
+                  <label className="support-auth__label" htmlFor={`${formId}-message`}>
+                    Message
+                  </label>
+                  <textarea
+                    ref={ticketMessageRef}
+                    id={`${formId}-message`}
+                    className="support-auth__input support-create__textarea"
+                    required
+                    value={ticketBody}
+                    onChange={(e) => setTicketBody(e.target.value)}
+                    maxLength={8000}
+                    rows={2}
+                    placeholder="Please describe how we can help you..."
+                  />
+                </div>
 
                 <SupportAttachmentPicker
                   files={ticketFiles}
@@ -918,9 +941,15 @@ export function SupportPortal() {
                   </p>
                 ) : null}
 
-                <button className="support-auth__submit" type="submit" disabled={submitting}>
+                <ButtonComponent
+                  type="submit"
+                  variant="secondary"
+                  fullWidth
+                  disabled={submitting}
+                  className="support-create__submit"
+                >
                   {submitting ? 'Submitting…' : 'Submit Ticket'}
-                </button>
+                </ButtonComponent>
               </form>
             )}
           </div>

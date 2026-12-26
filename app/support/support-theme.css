@@ -312,11 +312,6 @@ html.dark body.support-shell {
   border: 1px solid var(--support-border);
   border-radius: var(--radius-sm);
   background: var(--support-bg);
-  box-shadow: 0 10px 28px rgba(15, 15, 15, 0.12);
-}
-
-.dark .support-division__menu {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 .support-division__option {
@@ -554,6 +549,160 @@ html.dark body.support-shell {
   resize: none;
   overflow-y: hidden;
   line-height: 1.5;
+}
+
+/* Ticket form: Superagency form language (see QuotationForm / WowContactForm). */
+.support-portal:has(.support-create__form) {
+  height: auto;
+  max-height: none;
+}
+
+.support-create:has(.support-create__form) {
+  padding: clamp(2rem, 5vw, 4rem) 1.25rem;
+}
+
+.support-create .support-create__form {
+  max-width: 800px;
+  gap: 1.75rem 1rem;
+}
+
+.support-create__intro {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.support-create__title {
+  margin: 0;
+  color: var(--support-ink);
+  font-size: clamp(1.875rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.support-create__title em {
+  font-family: var(--font-seasons), serif;
+  font-style: italic;
+}
+
+.support-page .support-create__lead {
+  margin: 0;
+  color: var(--support-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.support-create__field,
+.support-create__form .support-attach {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.support-create__form .support-auth__label {
+  margin: 0;
+  color: #666;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.dark .support-create__form .support-auth__label {
+  color: #ffffffb3;
+}
+
+.support-create__form .support-auth__input {
+  min-height: 3.75rem;
+  padding: 1rem 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  transition: border-color 0.3s ease;
+}
+
+.support-create__form .support-division__trigger {
+  padding-right: 3rem;
+  background-position: right 1.25rem center;
+}
+
+.support-create__form .support-auth__input::placeholder {
+  color: #808080;
+  opacity: 1;
+}
+
+.support-create__form .support-auth__input:hover:not([readonly]) {
+  border-color: color-mix(in srgb, var(--support-primary) 30%, transparent);
+}
+
+.support-create__form .support-auth__input:focus:not([readonly]),
+.support-create__form .support-division__trigger[aria-expanded='true'] {
+  border-color: var(--support-primary);
+}
+
+/* Browsers tint autofilled fields and ignore background-color, so paint over the tint. */
+.support-create__form .support-auth__input:autofill {
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 100vmax var(--support-bg);
+  -webkit-text-fill-color: var(--support-ink);
+  caret-color: var(--support-ink);
+}
+
+.support-create__form .support-create__textarea {
+  min-height: 11rem;
+}
+
+/* The native file input is the drop target; dropping files on it works without script. */
+.support-create__form .support-attach__input {
+  padding: 1.25rem;
+  border: 1px solid var(--support-border);
+  border-radius: var(--radius-sm);
+  color: var(--support-muted);
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.support-create__form .support-attach__input:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--support-primary) 30%, transparent);
+}
+
+.support-create__form .support-attach__input:focus-visible:not(:disabled) {
+  outline: none;
+  border-color: var(--support-primary);
+}
+
+.support-create__form .support-attach__input::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--support-primary);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.support-create__form .support-attach__hint {
+  font-size: 0.9375rem;
+}
+
+.support-create__form .support-create__submit :is(.rv-button-top, .rv-button-bottom) span {
+  letter-spacing: 0.18em;
+}
+
+@media (min-width: 640px) {
+  .support-create .support-create__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .support-create__form > :not(.support-create__field),
+  .support-create__field--wide {
+    grid-column: 1 / -1;
+  }
 }
 
 .support-confirm {
