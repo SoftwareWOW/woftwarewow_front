@@ -1120,6 +1120,34 @@ html.dark body.support-shell {
   font-size: 0.8rem;
 }
 
+.support-attach__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.support-attach__progress progress {
+  appearance: none;
+  width: 64px;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--support-border);
+}
+
+.support-attach__progress progress::-webkit-progress-bar {
+  background: var(--support-border);
+}
+
+.support-attach__progress progress::-webkit-progress-value {
+  background: var(--support-primary);
+}
+
+.support-attach__progress progress::-moz-progress-bar {
+  background: var(--support-primary);
+}
+
 .support-attach__remove,
 .support-attach__download {
   border: 0;

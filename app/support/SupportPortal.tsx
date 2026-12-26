@@ -87,6 +87,15 @@ function formatDate(value: string) {
   }
 }
 
+/** Every file counts from 0%; a finished file leaves the map and shows its size again. */
+function startProgress(files: PendingAttachment[]): Record<string, number> {
+  return Object.fromEntries(files.map((item) => [item.id, 0]))
+}
+
+function withoutProgress(progress: Record<string, number>, id: string): Record<string, number> {
+  return Object.fromEntries(Object.entries(progress).filter(([key]) => key !== id))
+}
+
 export function SupportPortal() {
   const [loading, setLoading] = useState(true)
   const [customer, setCustomer] = useState<Customer | null>(null)
@@ -395,6 +404,7 @@ export function SupportPortal() {
   }
 
   async function uploadTicketFiles(ticketId: string, files: PendingAttachment[]) {
+    setTicketProgress(startProgress(files))
     for (const item of files) {
       const uploaded = await uploadAttachmentWithProgress(
         `/api/support-tickets/${encodeURIComponent(ticketId)}/attachments`,
@@ -402,6 +412,7 @@ export function SupportPortal() {
         undefined,
         (percent) => setTicketProgress((prev) => ({ ...prev, [item.id]: percent })),
       )
+      setTicketProgress((prev) => (uploaded.ok ? withoutProgress(prev, item.id) : {}))
       if (!uploaded.ok) {
         return uploaded.error || 'Your ticket was created, but an attachment could not be uploaded.'
       }
@@ -524,6 +535,7 @@ export function SupportPortal() {
     messageId: string,
     files: PendingAttachment[],
   ) {
+    setReplyProgress(startProgress(files))
     for (const item of files) {
       const uploaded = await uploadAttachmentWithProgress(
         `/api/support-tickets/${encodeURIComponent(ticketId)}/attachments`,
@@ -531,6 +543,7 @@ export function SupportPortal() {
         messageId,
         (percent) => setReplyProgress((prev) => ({ ...prev, [item.id]: percent })),
       )
+      setReplyProgress((prev) => (uploaded.ok ? withoutProgress(prev, item.id) : {}))
       if (!uploaded.ok) {
         return uploaded.error || 'Your reply was sent, but an attachment failed.'
       }

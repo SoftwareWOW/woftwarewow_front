@@ -113,12 +113,14 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
               )}
               <span className="support-attach__meta">
                 <span className="support-attach__name">{item.file.name}</span>
-                <span className="support-attach__size">{formatAttachmentSize(item.file.size)}</span>
                 {typeof progress?.[item.id] === 'number' ? (
-                  <span className="support-attach__progress" aria-live="polite">
+                  <span className="support-attach__progress">
                     {progress[item.id]}%
+                    <progress max={100} value={progress[item.id]} aria-label={`Uploading ${item.file.name}`} />
                   </span>
-                ) : null}
+                ) : (
+                  <span className="support-attach__size">{formatAttachmentSize(item.file.size)}</span>
+                )}
               </span>
               <button
                 type="button"
