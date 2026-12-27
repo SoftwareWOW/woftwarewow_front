@@ -115,7 +115,8 @@ async function mergeDocs(pool, docsRoot) {
 }
 
 async function loadContentSource(pool) {
-  const result = await pool.query(`SELECT path, data FROM ${TABLE}`)
+  // Empty rows mark articles deleted in the dashboard (see lib/helpwell-content-source.ts).
+  const result = await pool.query(`SELECT path, data FROM ${TABLE} WHERE octet_length(data) > 0`)
   const files = {}
   for (const row of result.rows) {
     files[row.path] = new Uint8Array(row.data)

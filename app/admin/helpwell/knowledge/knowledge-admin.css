@@ -102,6 +102,12 @@
   background: #524dc0;
 }
 
+.kb-admin__button--danger {
+  border-color: #b3261e;
+  background: #b3261e;
+  color: #fff;
+}
+
 .kb-admin__button:disabled {
   opacity: 0.6;
   cursor: default;
@@ -113,6 +119,7 @@
 }
 
 .kb-admin .kb-admin__notice {
+  overflow-wrap: anywhere;
   margin-bottom: 1.25rem;
   padding: 0.75rem 1rem;
   border-radius: 5px;

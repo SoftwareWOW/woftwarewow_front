@@ -239,9 +239,42 @@ function ArticleSettings({
   )
 }
 
+function DeleteConfirm({ article, save, onClose }: { article: HelpKbArticle; save: Save; onClose: () => void }) {
+  const [deleting, setDeleting] = useState(false)
+
+  async function remove() {
+    setDeleting(true)
+    const deleted = await save({ action: 'delete-article', slug: article.slug }, `“${article.title}” was deleted.`)
+    setDeleting(false)
+    if (deleted) onClose()
+  }
+
+  return (
+    <div className="kb-admin__form" role="group" aria-label={`Delete ${article.title}`}>
+      <p>
+        Delete “{article.title}”? It disappears from your Help Center and you can’t undo this here. To only hide it,
+        choose Edit article and set the status to Archived.
+      </p>
+      <div className="kb-admin__actions">
+        <button
+          type="button"
+          className="kb-admin__button kb-admin__button--danger"
+          disabled={deleting}
+          onClick={remove}>
+          {deleting ? 'Deleting…' : 'Yes, delete it'}
+        </button>
+        <button type="button" className="kb-admin__button" autoFocus disabled={deleting} onClick={onClose}>
+          Keep it
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
   const { articles, brands, categories } = props
   const [open, setOpen] = useState<string | null>(null)
+  const [confirming, setConfirming] = useState<string | null>(null)
   const brandNames = new Map(brands.map((item) => [item.id, item.name]))
   const categoryNames = new Map(categories.map((item) => [item.slug, item.name]))
 
@@ -290,13 +323,30 @@ function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
                     className="kb-admin__button"
                     aria-expanded={open === article.slug}
                     aria-label={`Settings: ${article.title}`}
-                    onClick={() => setOpen(open === article.slug ? null : article.slug)}>
+                    onClick={() => {
+                      setConfirming(null)
+                      setOpen(open === article.slug ? null : article.slug)
+                    }}>
                     Settings
+                  </button>
+                  <button
+                    type="button"
+                    className="kb-admin__button"
+                    aria-expanded={confirming === article.slug}
+                    aria-label={`Delete: ${article.title}`}
+                    onClick={() => {
+                      setOpen(null)
+                      setConfirming(confirming === article.slug ? null : article.slug)
+                    }}>
+                    Delete
                   </button>
                 </div>
               </div>
               {open === article.slug ? (
                 <ArticleSettings {...props} article={article} onClose={() => setOpen(null)} />
+              ) : null}
+              {confirming === article.slug ? (
+                <DeleteConfirm article={article} save={props.save} onClose={() => setConfirming(null)} />
               ) : null}
             </li>
           )
@@ -508,16 +558,17 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
         credentials: 'include',
         body: JSON.stringify(body),
       })
-      if (!response.ok) {
-        const payload = (await response.json().catch(() => ({}))) as { error?: string }
-        throw new Error(payload.error)
-      }
-      setNotice({ text: done, failed: false })
+      const payload = (await response.json().catch(() => ({}))) as { error?: string; searchUpdated?: boolean }
+      if (!response.ok) throw new Error(payload.error)
+      const later = payload.searchUpdated === false ? ' Search may still show it until the site restarts.' : ''
+      setNotice({ text: done + later, failed: false })
       router.refresh()
       return true
     } catch (error) {
       const reason = error instanceof Error ? error.message : ''
-      setNotice({ text: `Not saved. ${reason || 'Please try again.'}`, failed: true })
+      setNotice({ text: `That did not work. ${reason || 'Please try again.'}`, failed: true })
+      // Show what is really stored now, whatever went wrong.
+      router.refresh()
       return false
     }
   }

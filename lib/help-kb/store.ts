@@ -558,6 +558,17 @@ export async function upsertHelpKbArticleMeta(input: HelpKbArticleMeta): Promise
   )
 }
 
+export async function deleteHelpKbArticleMeta(slug: string): Promise<void> {
+  await readyHelpKbStore()
+  if (!helpKbUsesPostgres()) {
+    const store = await readLocalStore()
+    delete store.articleMeta[slug]
+    await writeLocalStore(store)
+    return
+  }
+  await getPool().query(`DELETE FROM helpwell_host_kb_article_meta WHERE slug = $1`, [slug])
+}
+
 export async function recordHelpKbFeedback(slug: string, value: 'yes' | 'no'): Promise<void> {
   await readyHelpKbStore()
   if (!helpKbUsesPostgres()) {

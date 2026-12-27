@@ -8,6 +8,12 @@ import { isPostgresUrl, toNeonDirectUrl } from '@/lib/helpdesk-pool'
 
 const TABLE = 'helpwell_host_content'
 
+/**
+ * A removed path stays as an empty dashboard-managed row. Repo docs are merged again on every
+ * start and skip dashboard rows, so without it a deleted article would come back.
+ */
+const NOT_REMOVED = 'octet_length(data) > 0'
+
 type ManagedBy = 'repo' | 'dashboard'
 
 type ContentRow = {
@@ -136,7 +142,7 @@ export async function createPostgresContentSource(): Promise<ContentSource> {
     const clean = contentPath(path)
     if (!clean) return null
     const result = await pool.query<{ data: Buffer }>(
-      `SELECT data FROM ${TABLE} WHERE path = $1`,
+      `SELECT data FROM ${TABLE} WHERE path = $1 AND ${NOT_REMOVED}`,
       [clean],
     )
     const row = result.rows[0]
@@ -148,8 +154,8 @@ export async function createPostgresContentSource(): Promise<ContentSource> {
       const want = prefix?.replace(/^\/+/, '') ?? ''
       const result = await pool.query<ContentRow>(
         want
-          ? `SELECT path, data, managed_by, updated_at FROM ${TABLE} WHERE path LIKE $1 ORDER BY path`
-          : `SELECT path, data, managed_by, updated_at FROM ${TABLE} ORDER BY path`,
+          ? `SELECT path, data, managed_by, updated_at FROM ${TABLE} WHERE path LIKE $1 AND ${NOT_REMOVED} ORDER BY path`
+          : `SELECT path, data, managed_by, updated_at FROM ${TABLE} WHERE ${NOT_REMOVED} ORDER BY path`,
         want ? [`${want}%`] : [],
       )
       return result.rows.map(toEntry)
@@ -166,13 +172,16 @@ export async function createPostgresContentSource(): Promise<ContentSource> {
     async remove(path) {
       const clean = contentPath(path)
       if (!clean) return
-      await pool.query(`DELETE FROM ${TABLE} WHERE path = $1`, [clean])
+      await pool.query(
+        `UPDATE ${TABLE} SET data = ''::bytea, managed_by = 'dashboard', updated_at = NOW() WHERE path = $1`,
+        [clean],
+      )
     },
     async stat(path) {
       const clean = contentPath(path)
       if (!clean) return null
       const result = await pool.query<ContentRow>(
-        `SELECT path, data, managed_by, updated_at FROM ${TABLE} WHERE path = $1`,
+        `SELECT path, data, managed_by, updated_at FROM ${TABLE} WHERE path = $1 AND ${NOT_REMOVED}`,
         [clean],
       )
       const row = result.rows[0]

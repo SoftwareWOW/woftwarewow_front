@@ -1,4 +1,5 @@
 import { isHelpKbAdmin } from '@/lib/help-kb/admin-auth'
+import { deleteHelpArticle } from '@/lib/help-kb/delete-article'
 import { normalizeHelpDivisionId } from '@/lib/help-kb/divisions'
 import {
   listHelpKbArticleTypes,
@@ -58,6 +59,10 @@ export async function POST(request: Request) {
       await upsertHelpKbArticleMeta(next)
       if (path) await syncHelpArticleFrontmatter(path, next)
       return Response.json({ ok: true })
+    }
+    if (action === 'delete-article') {
+      const slug = typeof payload?.slug === 'string' ? payload.slug : ''
+      return Response.json({ ok: true, ...(await deleteHelpArticle(slug)) })
     }
     return Response.json({ error: 'Unknown action' }, { status: 400 })
   } catch (error) {
