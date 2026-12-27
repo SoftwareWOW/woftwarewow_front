@@ -95,6 +95,7 @@ const AboutPage = async ({ params }: Props) => {
             : undefined
           }
         />
+      {/* fixe issue */}
         <div className="mb-3">
           <WowGrowthCta
             accentText="Ready to"
