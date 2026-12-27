@@ -1,11 +1,10 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { mkdir, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { createHelpWellHandler } from '@helpwell/core'
 import { ADMIN_COOKIE, readCookie } from '@helpwell/core/api'
 import type { ContentSource } from '@helpwell/core/content'
-import { createFileContentSource } from '@helpwell/core/content'
 import { createDb, migrate } from '@helpwell/core/db'
 import { createDashboard } from '@helpwell/dashboard'
 import { createHelpCenter } from '@helpwell/helpcenter'
@@ -15,17 +14,15 @@ import { widgetAssets } from '@helpwell/widget/server'
 import { isPostgresUrl, toNeonDirectUrl } from '@/lib/helpdesk-pool'
 import {
   createPostgresContentSource,
-  helpwellUsesPostgresContent,
   mergeRepoDocsIntoContent,
+  useLocalContentDatabase,
   writeArticleToPostgres,
+  type ContentDatabase,
 } from '@/lib/helpwell-content-source'
 import { helpCenterHref, helpCenterPublicUrl, siteHomeUrl } from '@/lib/help-support-urls'
 import { ensureHelpArticleFormat } from '@/lib/help-kb/article-format'
 import { helpwellDashboardUploadMarkup } from '@/lib/helpwell-dashboard-upload'
 import { createStrapiHelpwellAssetStore } from '@/lib/helpwell-strapi-assets'
-
-/** Set during start() when Neon HelpWell DB opened successfully. */
-let neonContentEnabled = false
 
 /** A file `helpwell init` wrote, or '' when it is not there. */
 const read = (file: string) => {
@@ -429,19 +426,11 @@ async function withWowHelpSkin(response: Response): Promise<Response> {
 }
 
 /**
- * Persist articles for the dashboard editor.
- * On Vercel / Neon: write to Postgres (HELPWELL_DATABASE_URL).
- * Local without Postgres URL: write into the repo docs/ folder.
+ * Persist articles for the dashboard editor, always in the database and never in the repo:
+ * Neon when live (HELPWELL_DATABASE_URL), the embedded database under helpwell/data locally.
  */
 async function writeArticle(path: string, markdown: string) {
-  const formatted = ensureHelpArticleFormat(path, markdown)
-  if (neonContentEnabled && helpwellUsesPostgresContent()) {
-    await writeArticleToPostgres(path, formatted)
-    return
-  }
-  const file = join(DOCS, path)
-  await mkdir(dirname(file), { recursive: true })
-  await writeFile(file, formatted, 'utf8')
+  await writeArticleToPostgres(path, ensureHelpArticleFormat(path, markdown))
 }
 
 /** Drop localhost / loopback absolute URLs so prod never inherits .env.example values. */
@@ -453,13 +442,10 @@ function publicAbsoluteUrl(raw: string | undefined, fallback?: string): string |
 }
 
 async function resolveContentSource(): Promise<ContentSource> {
-  if (neonContentEnabled && helpwellUsesPostgresContent()) {
-    const content = await createPostgresContentSource()
-    // Seed / refresh repo docs without clobbering dashboard-authored paths.
-    await mergeRepoDocsIntoContent(DOCS)
-    return content
-  }
-  return createFileContentSource({ docs: 'docs', screenshots: 'docs/_screenshots' })
+  const content = await createPostgresContentSource()
+  // Seed / refresh repo docs without clobbering dashboard-authored paths.
+  await mergeRepoDocsIntoContent(DOCS)
+  return content
 }
 
 function helpwellCreateDbUrl(): string | undefined {
@@ -479,7 +465,6 @@ function isTransientDbError(error: unknown): boolean {
 
 async function openHelpwellDb(isProduction: boolean) {
   const url = helpwellCreateDbUrl()
-  neonContentEnabled = false
   // Neon migrate often ECONNRESET via the pooler; local defaults to pglite.
   const useNeon = Boolean(url) && (isProduction || process.env.HELPWELL_FORCE_NEON === '1')
 
@@ -487,7 +472,6 @@ async function openHelpwellDb(isProduction: boolean) {
     try {
       const handle = await createDb({ url })
       await migrate(handle.db)
-      neonContentEnabled = true
       return handle
     } catch (error) {
       if (!isTransientDbError(error)) throw error
@@ -495,7 +479,6 @@ async function openHelpwellDb(isProduction: boolean) {
       try {
         const handle = await createDb({ url })
         await migrate(handle.db)
-        neonContentEnabled = true
         return handle
       } catch (retryError) {
         if (isProduction) throw retryError
@@ -518,10 +501,10 @@ async function openHelpwellDb(isProduction: boolean) {
   }
 
   // createDb({}) still reads HELPWELL_DATABASE_URL from env — pass an explicit pglite URL.
-  neonContentEnabled = false
   const pgliteUrl = `pglite://${join(process.cwd(), 'helpwell', 'data')}`
   const handle = await createDb({ url: pgliteUrl })
   await migrate(handle.db)
+  useLocalContentDatabase((handle.db as unknown as { $client: ContentDatabase }).$client)
   return handle
 }
 

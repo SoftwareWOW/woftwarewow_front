@@ -23,7 +23,13 @@ type ContentRow = {
   updated_at: Date
 }
 
+/** The part of a database client this file needs: a Neon pool, or the embedded local database. */
+export type ContentDatabase = {
+  query<Row>(text: string, params?: unknown[]): Promise<{ rows: Row[] }>
+}
+
 const cache = globalThis as typeof globalThis & {
+  helpwellLocalContentDb?: ContentDatabase
   helpwellContentPool?: pg.Pool
   helpwellContentReady?: Promise<void>
 }
@@ -36,7 +42,14 @@ export function helpwellUsesPostgresContent(): boolean {
   return isPostgresUrl(helpwellDatabaseUrl())
 }
 
-function getContentPool(): pg.Pool {
+/** Local development: keep articles in the embedded HelpWell database instead of Neon. */
+export function useLocalContentDatabase(database: ContentDatabase): void {
+  cache.helpwellLocalContentDb = database
+  cache.helpwellContentReady = undefined
+}
+
+function getContentPool(): ContentDatabase {
+  if (cache.helpwellLocalContentDb) return cache.helpwellLocalContentDb
   const raw = helpwellDatabaseUrl()
   if (!isPostgresUrl(raw)) {
     throw new Error('HELPWELL_DATABASE_URL must be a postgres:// URL for durable article storage.')
@@ -59,7 +72,7 @@ function getContentPool(): pg.Pool {
   return cache.helpwellContentPool
 }
 
-async function ensureContentTable(pool: pg.Pool): Promise<void> {
+async function ensureContentTable(pool: ContentDatabase): Promise<void> {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS ${TABLE} (
       path TEXT PRIMARY KEY,
@@ -75,7 +88,7 @@ async function ensureContentTable(pool: pg.Pool): Promise<void> {
 }
 
 export async function readyHelpwellContentStore(): Promise<void> {
-  if (!helpwellUsesPostgresContent()) return
+  if (!cache.helpwellLocalContentDb && !helpwellUsesPostgresContent()) return
   cache.helpwellContentReady ??= (async () => {
     const pool = getContentPool()
     await ensureContentTable(pool)
@@ -131,7 +144,7 @@ async function upsertContent(
 }
 
 /**
- * Neon/Postgres ContentSource for HelpWell article + media files.
+ * Database ContentSource for HelpWell article + media files: Neon when live, embedded Postgres locally.
  * Durable across Vercel serverless invocations (no /var/task writes).
  */
 export async function createPostgresContentSource(): Promise<ContentSource> {

@@ -1,13 +1,7 @@
-import { mkdir, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
 import matter from 'gray-matter'
 
 import { getHelpKbRuntime } from '@/lib/help-kb/runtime'
 import type { HelpKbArticleMeta } from '@/lib/help-kb/types'
-import {
-  helpwellUsesPostgresContent,
-  writeArticleToPostgres,
-} from '@/lib/helpwell-content-source'
 
 /** Keep HelpWell markdown front matter aligned with admin metadata without rewriting the body. */
 export async function syncHelpArticleFrontmatter(
@@ -36,20 +30,6 @@ export async function syncHelpArticleFrontmatter(
   data.updated = new Date().toISOString().slice(0, 10)
 
   const markdown = matter.stringify(parsed.content.replace(/^\n/, ''), data)
-  const usePostgres =
-    helpwellUsesPostgresContent() &&
-    (process.env.NODE_ENV === 'production' ||
-      process.env.VERCEL === '1' ||
-      process.env.HELPWELL_FORCE_NEON === '1')
-  if (usePostgres) {
-    await writeArticleToPostgres(path, markdown)
-    return
-  }
-  if (content.write) {
-    await content.write(path, markdown)
-    return
-  }
-  const file = join(process.cwd(), 'docs', path)
-  await mkdir(dirname(file), { recursive: true })
-  await writeFile(file, markdown, 'utf8')
+  if (!content.write) throw new Error('Articles cannot be saved to this storage.')
+  await content.write(path, markdown)
 }

@@ -192,6 +192,15 @@ export async function uploadBytesToStrapi(input: {
     )
   }
 
+  // Strapi always answers with JSON. A web page with status 200 comes from the hosting in front of it.
+  if (!(response.headers.get('content-type') ?? '').includes('json')) {
+    console.error(`[strapi] Upload got a web page instead of JSON from ${base}: the hosting's bot protection may be blocking it.`)
+    throw new StrapiUploadError(
+      'The media server’s security check blocked this upload, so the file was not saved. Ask your hosting provider to allow requests to /api.',
+      502,
+    )
+  }
+
   return parseUploadResponse(payload)
 }
 
