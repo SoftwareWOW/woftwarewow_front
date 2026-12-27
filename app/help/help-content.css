@@ -1076,9 +1076,7 @@
   line-height: 1.5;
 }
 
-.help-kb-filters,
-.help-kb-admin form,
-.help-kb-admin section {
+.help-kb-filters {
   display: grid;
   gap: 1.1rem;
 }
@@ -1353,23 +1351,6 @@
   height: 0.85rem;
 }
 
-.help-kb-admin legend {
-  margin-bottom: 0.45rem;
-}
-
-.help-kb-admin input,
-.help-kb-admin select {
-  display: block;
-  width: 100%;
-  margin-top: 0.25rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid #1515151a;
-  border-radius: 5px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-
 .help-kb-breadcrumb {
   text-align: left;
 }
@@ -1537,8 +1518,7 @@
 }
 
 .help-kb-copy,
-.help-kb-helpful__buttons button,
-.help-kb-admin button {
+.help-kb-helpful__buttons button {
   width: fit-content;
   padding: 0.65rem 0.9rem;
   border: 1px solid #1515151a;
@@ -1552,15 +1532,6 @@
 .help-kb-helpful__buttons {
   display: flex;
   gap: 0.5rem;
-}
-
-.help-kb-admin fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.85rem;
-  border: 1px solid #1515151a;
-  border-radius: 8px;
-  padding: 0.75rem;
 }
 
 @media (max-width: 640px) {

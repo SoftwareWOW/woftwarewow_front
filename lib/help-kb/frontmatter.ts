@@ -1,4 +1,5 @@
 import { parseFrontmatter } from '@helpwell/core/content'
+import matter from 'gray-matter'
 
 import { normalizeHelpDivisionId } from '@/lib/help-kb/divisions'
 import type { HelpKbVisibility } from '@/lib/help-kb/types'
@@ -80,6 +81,12 @@ export function parseHelpArticleFrontmatter(source: string | undefined): HelpArt
   }
 
   const { data } = parseFrontmatter(source)
+  // Articles saved earlier can hold a YAML alias (`divisions: *ref_0`), which HelpWell's parser does not resolve.
+  if (/^brands: &ref_\d+\s*$/m.test(source)) {
+    const resolved = matter(source).data
+    data.brands = resolved.brands
+    data.divisions = resolved.divisions
+  }
   const categories = [
     ...asStringList(data.categories),
     ...asStringList(data.category),

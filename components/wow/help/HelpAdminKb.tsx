@@ -1,7 +1,9 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useState, type FormEvent, type ReactNode } from 'react'
 
+import { HelpCategoryIcon } from '@/components/wow/help/HelpCategoryIcon'
 import type {
   HelpKbArticle,
   HelpKbArticleMeta,
@@ -19,292 +21,582 @@ type HelpAdminKbProps = {
   articles: HelpKbArticle[]
 }
 
-async function postAdmin(body: Record<string, unknown>) {
-  const response = await fetch('/api/help/admin', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify(body),
-  })
-  if (!response.ok) {
-    const payload = (await response.json().catch(() => ({}))) as { error?: string }
-    throw new Error(payload.error || 'Save failed')
-  }
+type Save = (body: Record<string, unknown>, done: string) => Promise<boolean>
+
+type ListItem = {
+  slug: string
+  name: string
+  isActive: boolean
+  description?: string
+  icon?: string
+  order?: number
 }
 
-export function HelpAdminKb({ brands, categories, tags, types, articles }: HelpAdminKbProps) {
-  const [message, setMessage] = useState('')
-  const [selectedSlug, setSelectedSlug] = useState(articles[0]?.slug ?? '')
-  const selected = useMemo(
-    () => articles.find((article) => article.slug === selectedSlug) ?? articles[0] ?? null,
-    [articles, selectedSlug],
+const KNOWLEDGE = '/admin/helpwell/knowledge'
+
+const ICON_CHOICES = [
+  ['book-open', 'Book'],
+  ['building-2', 'Building'],
+  ['rocket', 'Rocket'],
+  ['layers', 'Layers'],
+  ['factory', 'Factory'],
+  ['receipt', 'Receipt'],
+  ['briefcase', 'Briefcase'],
+  ['wallet', 'Wallet'],
+  ['life-buoy', 'Life ring'],
+  ['headphones', 'Headphones'],
+] as const
+
+const STATUS_LABELS = { published: 'Published', draft: 'Draft', archived: 'Archived' } as const
+
+/** Same result as the server's slug, so a new item can never silently replace an existing one. */
+function toSlug(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/['"]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function text(form: FormData, name: string): string {
+  return String(form.get(name) ?? '').trim()
+}
+
+function editorHref(slug: string): string {
+  return `${KNOWLEDGE}/${slug.split('/').map(encodeURIComponent).join('/')}?edit=1`
+}
+
+function articleCount(count: number): string {
+  return count === 1 ? '1 article' : `${count} articles`
+}
+
+function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <label className="kb-admin__field">
+      <span className="kb-admin__label">{label}</span>
+      {children}
+      {hint ? <span className="kb-admin__hint">{hint}</span> : null}
+    </label>
   )
+}
 
-  async function saveCategory(form: FormData) {
-    await postAdmin({
-      action: 'upsert-category',
-      category: {
-        slug: String(form.get('slug') ?? ''),
-        name: String(form.get('name') ?? ''),
-        description: String(form.get('description') ?? ''),
-        icon: String(form.get('icon') ?? 'book-open'),
-        order: Number(form.get('order') ?? 0),
-        isActive: form.get('isActive') === 'on',
-      },
-    })
-    setMessage('Category saved.')
-    window.location.reload()
-  }
+function Choices({
+  legend,
+  hint,
+  name,
+  options,
+  selected,
+}: {
+  legend: string
+  hint: string
+  name: string
+  options: Array<{ value: string; label: string }>
+  selected: string[]
+}) {
+  return (
+    <fieldset className="kb-admin__choices">
+      <legend className="kb-admin__label">{legend}</legend>
+      <p className="kb-admin__hint">{hint}</p>
+      <div className="kb-admin__choice-list">
+        {options.map((option) => (
+          <label key={option.value} className="kb-admin__check">
+            <input
+              type="checkbox"
+              name={name}
+              value={option.value}
+              defaultChecked={selected.includes(option.value)}
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
 
-  async function saveTag(form: FormData) {
-    await postAdmin({
-      action: 'upsert-tag',
-      tag: {
-        slug: String(form.get('slug') ?? ''),
-        name: String(form.get('name') ?? ''),
-        isActive: form.get('isActive') === 'on',
-      },
-    })
-    setMessage('Tag saved.')
-    window.location.reload()
-  }
+function ArticleSettings({
+  article,
+  brands,
+  categories,
+  tags,
+  types,
+  articles,
+  save,
+  onClose,
+}: HelpAdminKbProps & { article: HelpKbArticle; save: Save; onClose: () => void }) {
+  const [saving, setSaving] = useState(false)
+  const others = articles.filter((item) => item.slug !== article.slug)
+  // Links written another way in the article file stay as they are.
+  const otherLinks = article.related.filter((slug) => !others.some((item) => item.slug === slug))
 
-  async function saveType(form: FormData) {
-    await postAdmin({
-      action: 'upsert-type',
-      articleType: {
-        slug: String(form.get('slug') ?? ''),
-        name: String(form.get('name') ?? ''),
-        order: Number(form.get('order') ?? 0),
-        isActive: form.get('isActive') === 'on',
-      },
-    })
-    setMessage('Article type saved.')
-    window.location.reload()
-  }
-
-  async function saveArticle(form: FormData) {
-    if (!selected) return
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
     const meta: HelpKbArticleMeta = {
-      slug: selected.slug,
+      slug: article.slug,
       categories: form.getAll('categories').map(String),
       divisions: form.getAll('divisions').map(String),
       tags: form.getAll('tags').map(String),
-      articleType: String(form.get('articleType') ?? '') || null,
-      related: String(form.get('related') ?? '')
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean),
+      articleType: text(form, 'articleType') || null,
+      related: [...otherLinks, ...form.getAll('related').map(String)],
       featured: form.get('featured') === 'on',
-      language: String(form.get('language') ?? 'en'),
+      language: text(form, 'language') || 'en',
       visibility: form.get('visibility') === 'private' ? 'private' : 'public',
-      seoTitle: String(form.get('seoTitle') ?? '') || null,
-      seoDescription: String(form.get('seoDescription') ?? '') || null,
+      seoTitle: text(form, 'seoTitle') || null,
+      seoDescription: text(form, 'seoDescription') || null,
     }
-    await postAdmin({ action: 'upsert-article-meta', meta, path: selected.path })
-    setMessage('Article metadata saved.')
+    setSaving(true)
+    const saved = await save(
+      { action: 'upsert-article-meta', meta, path: article.path },
+      `Settings saved for “${article.title}”.`,
+    )
+    setSaving(false)
+    if (saved) onClose()
   }
 
   return (
-    <main className="help-kb help-kb-admin">
-      <p>
-        <a href="/admin/helpwell">Back to HelpWell dashboard</a>
-      </p>
-      <h1>Help Center metadata</h1>
-      <p>Manage categories, tags, article types, and article relationships in the HelpWell database.</p>
-      {message ? <p role="status">{message}</p> : null}
-
-      <section>
-        <h2>Categories</h2>
-        <ul>
-          {categories.map((category) => (
-            <li key={category.slug}>
-              {category.order}. {category.name} ({category.slug})
-              {category.isActive ? '' : ' — inactive'}
-            </li>
-          ))}
-        </ul>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            void saveCategory(new FormData(event.currentTarget)).catch((error: unknown) =>
-              setMessage(error instanceof Error ? error.message : 'Save failed'),
-            )
-          }}
-        >
-          <input name="name" placeholder="Name" required />
-          <input name="slug" placeholder="Slug" />
-          <input name="description" placeholder="Description" />
-          <input name="icon" placeholder="Icon" defaultValue="book-open" />
-          <input name="order" type="number" placeholder="Order" defaultValue={categories.length + 1} />
-          <label>
-            <input name="isActive" type="checkbox" defaultChecked /> Active
-          </label>
-          <button type="submit">Save category</button>
-        </form>
-      </section>
-
-      <section>
-        <h2>Tags</h2>
-        <ul>
-          {tags.map((tag) => (
-            <li key={tag.slug}>
-              {tag.name} ({tag.slug}){tag.isActive ? '' : ' — inactive'}
-            </li>
-          ))}
-        </ul>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            void saveTag(new FormData(event.currentTarget)).catch((error: unknown) =>
-              setMessage(error instanceof Error ? error.message : 'Save failed'),
-            )
-          }}
-        >
-          <input name="name" placeholder="Name" required />
-          <input name="slug" placeholder="Slug" />
-          <label>
-            <input name="isActive" type="checkbox" defaultChecked /> Active
-          </label>
-          <button type="submit">Save tag</button>
-        </form>
-      </section>
-
-      <section>
-        <h2>Article types</h2>
-        <ul>
-          {types.map((type) => (
-            <li key={type.slug}>
-              {type.order}. {type.name} ({type.slug}){type.isActive ? '' : ' — inactive'}
-            </li>
-          ))}
-        </ul>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            void saveType(new FormData(event.currentTarget)).catch((error: unknown) =>
-              setMessage(error instanceof Error ? error.message : 'Save failed'),
-            )
-          }}
-        >
-          <input name="name" placeholder="Name" required />
-          <input name="slug" placeholder="Slug" />
-          <input name="order" type="number" defaultValue={types.length + 1} />
-          <label>
-            <input name="isActive" type="checkbox" defaultChecked /> Active
-          </label>
-          <button type="submit">Save article type</button>
-        </form>
-      </section>
-
-      <section>
-        <h2>Article metadata</h2>
-        <label>
-          Article
-          <select value={selected?.slug ?? ''} onChange={(event) => setSelectedSlug(event.target.value)}>
-            {articles.map((article) => (
-              <option key={article.slug} value={article.slug}>
-                {article.title} ({article.status})
-              </option>
-            ))}
-          </select>
-        </label>
-        {selected ? (
-          <form
-            key={selected.slug}
-            onSubmit={(event) => {
-              event.preventDefault()
-              void saveArticle(new FormData(event.currentTarget)).catch((error: unknown) =>
-                setMessage(error instanceof Error ? error.message : 'Save failed'),
-              )
-            }}
-          >
-            <fieldset>
-              <legend>Divisions</legend>
-              {brands.map((brand) => (
-                <label key={brand.id}>
-                  <input
-                    type="checkbox"
-                    name="divisions"
-                    value={brand.id}
-                    defaultChecked={selected.brands.includes(brand.id)}
-                  />
-                  {brand.name}
-                </label>
-              ))}
-            </fieldset>
-            <fieldset>
-              <legend>Categories</legend>
-              {categories.map((category) => (
-                <label key={category.slug}>
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value={category.slug}
-                    defaultChecked={selected.categories.includes(category.slug)}
-                  />
-                  {category.name}
-                </label>
-              ))}
-            </fieldset>
-            <fieldset>
-              <legend>Tags</legend>
-              {tags.map((tag) => (
-                <label key={tag.slug}>
-                  <input
-                    type="checkbox"
-                    name="tags"
-                    value={tag.slug}
-                    defaultChecked={selected.tags.includes(tag.slug)}
-                  />
-                  {tag.name}
-                </label>
-              ))}
-            </fieldset>
-            <label>
-              Article type
-              <select name="articleType" defaultValue={selected.articleType ?? ''}>
-                <option value="">None</option>
-                {types.map((type) => (
-                  <option key={type.slug} value={type.slug}>
-                    {type.name}
+    <form className="kb-admin__form" aria-label={`Settings for ${article.title}`} onSubmit={submit}>
+      <Choices
+        legend="Divisions"
+        hint="Which WOW companies is this article about?"
+        name="divisions"
+        options={brands.map((brand) => ({ value: brand.id, label: brand.name }))}
+        selected={article.brands}
+      />
+      <Choices
+        legend="Categories"
+        hint="Which topics should visitors find it under?"
+        name="categories"
+        options={categories
+          .filter((item) => item.isActive || article.categories.includes(item.slug))
+          .map((item) => ({ value: item.slug, label: item.name }))}
+        selected={article.categories}
+      />
+      <Field label="Who can see it" hint="Drafts and archived articles are always hidden from visitors.">
+        <select name="visibility" defaultValue={article.visibility}>
+          <option value="public">Everyone</option>
+          <option value="private">Hidden from visitors</option>
+        </select>
+      </Field>
+      <details className="kb-admin__more">
+        <summary>More options: tags, type, related articles, Google text</summary>
+        <div className="kb-admin__form">
+          <Choices
+            legend="Tags"
+            hint="Small labels that help visitors filter articles."
+            name="tags"
+            options={tags
+              .filter((item) => item.isActive || article.tags.includes(item.slug))
+              .map((item) => ({ value: item.slug, label: item.name }))}
+            selected={article.tags}
+          />
+          <Field label="Article type">
+            <select name="articleType" defaultValue={article.articleType ?? ''}>
+              <option value="">None</option>
+              {types
+                .filter((item) => item.isActive || item.slug === article.articleType)
+                .map((item) => (
+                  <option key={item.slug} value={item.slug}>
+                    {item.name}
                   </option>
                 ))}
-              </select>
-            </label>
-            <label>
-              Related article slugs
-              <input name="related" defaultValue={selected.related.join(', ')} />
-            </label>
-            <label>
-              Language
-              <input name="language" defaultValue={selected.language} />
-            </label>
-            <label>
-              Visibility
-              <select name="visibility" defaultValue={selected.visibility}>
-                <option value="public">Public</option>
-                <option value="private">Private</option>
-              </select>
-            </label>
-            <label>
-              SEO title
-              <input name="seoTitle" defaultValue={selected.seoTitle ?? ''} />
-            </label>
-            <label>
-              SEO description
-              <input name="seoDescription" defaultValue={selected.seoDescription ?? ''} />
-            </label>
-            <label>
-              <input name="featured" type="checkbox" defaultChecked={selected.featured} /> Featured
-            </label>
-            <p>Publication status is managed in the HelpWell article editor: {selected.status}.</p>
-            <button type="submit">Save article metadata</button>
-          </form>
-        ) : (
-          <p>No articles found.</p>
-        )}
-      </section>
+            </select>
+          </Field>
+          {others.length ? (
+            <Choices
+              legend="Related articles"
+              hint="Suggested to visitors at the end of this article. Tick none to choose them automatically."
+              name="related"
+              options={others.map((item) => ({ value: item.slug, label: item.title }))}
+              selected={article.related}
+            />
+          ) : null}
+          <label className="kb-admin__check">
+            <input name="featured" type="checkbox" defaultChecked={article.featured} />
+            Feature this article
+          </label>
+          <Field label="Title for Google" hint="Leave empty to use the article title.">
+            <input name="seoTitle" defaultValue={article.seoTitle ?? ''} />
+          </Field>
+          <Field label="Description for Google" hint="Leave empty to use the article description.">
+            <input name="seoDescription" defaultValue={article.seoDescription ?? ''} />
+          </Field>
+          <Field label="Language code" hint="For example: en for English.">
+            <input name="language" defaultValue={article.language} />
+          </Field>
+        </div>
+      </details>
+      <div className="kb-admin__actions">
+        <button type="submit" className="kb-admin__button kb-admin__button--primary" disabled={saving}>
+          {saving ? 'Saving…' : 'Save settings'}
+        </button>
+        <button type="button" className="kb-admin__button" onClick={onClose}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  )
+}
+
+function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
+  const { articles, brands, categories } = props
+  const [open, setOpen] = useState<string | null>(null)
+  const brandNames = new Map(brands.map((item) => [item.id, item.name]))
+  const categoryNames = new Map(categories.map((item) => [item.slug, item.name]))
+
+  return (
+    <section aria-labelledby="kb-articles">
+      <div className="kb-admin__head">
+        <div>
+          <h2 id="kb-articles">Articles</h2>
+          <p>The pages visitors read in your Help Center.</p>
+        </div>
+        <a className="kb-admin__button kb-admin__button--primary" href={`${KNOWLEDGE}/new`}>
+          + New article
+        </a>
+      </div>
+      {articles.length === 0 ? <p className="kb-admin__empty">No articles yet. Write your first one.</p> : null}
+      <ul className="kb-admin__list">
+        {articles.map((article) => {
+          const hidden = article.status === 'published' && article.visibility === 'private'
+          return (
+            <li key={article.slug} className="kb-admin__item">
+              <div className="kb-admin__row">
+                <div className="kb-admin__main">
+                  <h3>
+                    {article.title}
+                    <span className="kb-admin__badge" data-tone={hidden ? 'hidden' : article.status}>
+                      {hidden ? 'Hidden from visitors' : STATUS_LABELS[article.status]}
+                    </span>
+                  </h3>
+                  <p>
+                    <b>Divisions:</b> {article.brands.map((id) => brandNames.get(id) ?? id).join(', ') || 'None'}
+                  </p>
+                  <p>
+                    <b>Categories:</b>{' '}
+                    {article.categories.map((slug) => categoryNames.get(slug) ?? slug).join(', ') || 'None'}
+                  </p>
+                </div>
+                <div className="kb-admin__actions">
+                  <a
+                    className="kb-admin__button"
+                    href={editorHref(article.slug)}
+                    aria-label={`Edit article: ${article.title}`}>
+                    Edit article
+                  </a>
+                  <button
+                    type="button"
+                    className="kb-admin__button"
+                    aria-expanded={open === article.slug}
+                    aria-label={`Settings: ${article.title}`}
+                    onClick={() => setOpen(open === article.slug ? null : article.slug)}>
+                    Settings
+                  </button>
+                </div>
+              </div>
+              {open === article.slug ? (
+                <ArticleSettings {...props} article={article} onClose={() => setOpen(null)} />
+              ) : null}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function ItemForm({
+  item,
+  items,
+  noun,
+  withDetails,
+  withOrder,
+  onSave,
+  onClose,
+}: {
+  item: ListItem | null
+  items: ListItem[]
+  noun: string
+  withDetails: boolean
+  withOrder: boolean
+  onSave: (item: ListItem) => Promise<boolean>
+  onClose: () => void
+}) {
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const nextOrder = Math.max(0, ...items.map((entry) => entry.order ?? 0)) + 1
+  const iconKnown = !item?.icon || ICON_CHOICES.some(([value]) => value === item.icon)
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const name = text(form, 'name')
+    const slug = item?.slug ?? toSlug(name)
+    if (!name) return setError(`Give the ${noun} a name.`)
+    if (!slug) return setError('Use at least one English letter or number in the name.')
+    if (!item && items.some((entry) => entry.slug === slug)) {
+      return setError(`There is already a ${noun} with this name. Edit that one, or choose another name.`)
+    }
+    setError('')
+    setSaving(true)
+    const saved = await onSave({
+      slug,
+      name,
+      isActive: form.get('isActive') === 'on',
+      description: text(form, 'description'),
+      icon: text(form, 'icon') || 'book-open',
+      order: Number(form.get('order')) || 0,
+    })
+    setSaving(false)
+    if (saved) onClose()
+  }
+
+  return (
+    <form className="kb-admin__form" aria-label={item ? `Edit ${item.name}` : `New ${noun}`} onSubmit={submit}>
+      <Field label="Name">
+        <input name="name" defaultValue={item?.name ?? ''} required autoFocus />
+      </Field>
+      {withDetails ? (
+        <>
+          <Field label="Description" hint="One short line shown under the name.">
+            <input name="description" defaultValue={item?.description ?? ''} />
+          </Field>
+          <Field label="Icon">
+            <select name="icon" defaultValue={item?.icon || 'book-open'}>
+              {iconKnown ? null : <option value={item?.icon}>Current icon</option>}
+              {ICON_CHOICES.map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </>
+      ) : null}
+      {withOrder ? (
+        <Field label="Position in the list" hint="1 is shown first.">
+          <input name="order" type="number" defaultValue={item?.order ?? nextOrder} />
+        </Field>
+      ) : null}
+      <label className="kb-admin__check">
+        <input name="isActive" type="checkbox" defaultChecked={item?.isActive ?? true} />
+        In use (untick to switch it off without deleting it)
+      </label>
+      {error ? (
+        <p className="kb-admin__error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <div className="kb-admin__actions">
+        <button type="submit" className="kb-admin__button kb-admin__button--primary" disabled={saving}>
+          {saving ? 'Saving…' : `Save ${noun}`}
+        </button>
+        <button type="button" className="kb-admin__button" onClick={onClose}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  )
+}
+
+function ItemsPanel({
+  title,
+  about,
+  noun,
+  items,
+  count,
+  withDetails = false,
+  withOrder = false,
+  onSave,
+}: {
+  title: string
+  about: string
+  noun: string
+  items: ListItem[]
+  count: (slug: string) => number
+  withDetails?: boolean
+  withOrder?: boolean
+  onSave: (item: ListItem) => Promise<boolean>
+}) {
+  /** '' is the form for a new item. */
+  const [open, setOpen] = useState<string | null>(null)
+  const form = (item: ListItem | null) => (
+    <ItemForm
+      item={item}
+      items={items}
+      noun={noun}
+      withDetails={withDetails}
+      withOrder={withOrder}
+      onSave={onSave}
+      onClose={() => setOpen(null)}
+    />
+  )
+
+  return (
+    <section aria-labelledby="kb-items">
+      <div className="kb-admin__head">
+        <div>
+          <h2 id="kb-items">{title}</h2>
+          <p>{about}</p>
+        </div>
+        <button
+          type="button"
+          className="kb-admin__button kb-admin__button--primary"
+          aria-expanded={open === ''}
+          onClick={() => setOpen(open === '' ? null : '')}>
+          + New {noun}
+        </button>
+      </div>
+      {open === '' ? <div className="kb-admin__item kb-admin__item--new">{form(null)}</div> : null}
+      <ul className="kb-admin__list">
+        {items.map((item) => (
+          <li key={item.slug} className="kb-admin__item">
+            <div className="kb-admin__row">
+              {withDetails ? <HelpCategoryIcon name={item.icon ?? ''} className="kb-admin__icon" /> : null}
+              <div className="kb-admin__main">
+                <h3>
+                  {item.name}
+                  {item.isActive ? null : (
+                    <span className="kb-admin__badge" data-tone="hidden">
+                      Switched off
+                    </span>
+                  )}
+                </h3>
+                {item.description ? <p>{item.description}</p> : null}
+                <p>{articleCount(count(item.slug))}</p>
+              </div>
+              <div className="kb-admin__actions">
+                <button
+                  type="button"
+                  className="kb-admin__button"
+                  aria-expanded={open === item.slug}
+                  aria-label={`Edit ${noun}: ${item.name}`}
+                  onClick={() => setOpen(open === item.slug ? null : item.slug)}>
+                  Edit
+                </button>
+              </div>
+            </div>
+            {open === item.slug ? form(item) : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+const TABS = [
+  ['articles', 'Articles'],
+  ['categories', 'Categories'],
+  ['tags', 'Tags'],
+  ['types', 'Article types'],
+] as const
+
+export function HelpAdminKb(props: HelpAdminKbProps) {
+  const { categories, tags, types, articles } = props
+  const router = useRouter()
+  const [tab, setTab] = useState<(typeof TABS)[number][0]>('articles')
+  const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null)
+  const totals = { articles, categories, tags, types }
+
+  const save: Save = async (body, done) => {
+    setNotice(null)
+    try {
+      const response = await fetch('/api/help/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(body),
+      })
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => ({}))) as { error?: string }
+        throw new Error(payload.error)
+      }
+      setNotice({ text: done, failed: false })
+      router.refresh()
+      return true
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : ''
+      setNotice({ text: `Not saved. ${reason || 'Please try again.'}`, failed: true })
+      return false
+    }
+  }
+
+  return (
+    <main className="kb-admin">
+      <a className="kb-admin__back" href="/admin/helpwell">
+        ← Back to HelpWell dashboard
+      </a>
+      <h1>Help Center articles</h1>
+      <p>Write articles and choose where visitors find them.</p>
+
+      <nav className="kb-admin__tabs" aria-label="Help Center sections">
+        {TABS.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-current={tab === id ? 'page' : undefined}
+            onClick={() => {
+              setTab(id)
+              setNotice(null)
+            }}>
+            {label} <span>{totals[id].length}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div aria-live="polite">
+        {notice ? (
+          <p className="kb-admin__notice" data-failed={notice.failed || undefined}>
+            {notice.text}
+          </p>
+        ) : null}
+      </div>
+
+      {tab === 'articles' ? <ArticlesPanel {...props} save={save} /> : null}
+      {tab === 'categories' ? (
+        <ItemsPanel
+          key="categories"
+          title="Categories"
+          about="The topics visitors browse, such as “Getting Started”. An article can be in several."
+          noun="category"
+          items={categories}
+          count={(slug) => articles.filter((article) => article.categories.includes(slug)).length}
+          withDetails
+          withOrder
+          onSave={(category) => save({ action: 'upsert-category', category }, `Category “${category.name}” saved.`)}
+        />
+      ) : null}
+      {tab === 'tags' ? (
+        <ItemsPanel
+          key="tags"
+          title="Tags"
+          about="Small labels that help visitors filter articles, such as “FAQ”."
+          noun="tag"
+          items={tags}
+          count={(slug) => articles.filter((article) => article.tags.includes(slug)).length}
+          onSave={({ slug, name, isActive }) =>
+            save({ action: 'upsert-tag', tag: { slug, name, isActive } }, `Tag “${name}” saved.`)
+          }
+        />
+      ) : null}
+      {tab === 'types' ? (
+        <ItemsPanel
+          key="types"
+          title="Article types"
+          about="What kind of article it is, such as “How-to Guide”. Each article has one."
+          noun="article type"
+          items={types}
+          count={(slug) => articles.filter((article) => article.articleType === slug).length}
+          withOrder
+          onSave={({ slug, name, order, isActive }) =>
+            save(
+              { action: 'upsert-type', articleType: { slug, name, order, isActive } },
+              `Article type “${name}” saved.`,
+            )
+          }
+        />
+      ) : null}
     </main>
   )
 }

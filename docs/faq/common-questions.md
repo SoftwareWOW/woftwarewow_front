@@ -6,7 +6,7 @@ order: 0
 category: customer-support
 categories:
   - customer-support
-brands: &ref_0
+brands:
   - superagency
   - softwareWow
   - wowHub
@@ -22,7 +22,10 @@ keywords:
 related:
   - getting-started/contact-support
   - faq/request-a-quote
-divisions: *ref_0
+divisions:
+  - superagency
+  - softwareWow
+  - wowHub
 featured: false
 seoTitle: SS
 seoDescription: SSSSSSSSSSSSSSSS

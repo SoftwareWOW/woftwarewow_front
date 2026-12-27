@@ -23,7 +23,8 @@ export async function syncHelpArticleFrontmatter(
   data.categories = meta.categories
   data.category = meta.categories[0] ?? data.category
   data.brands = meta.divisions
-  data.divisions = meta.divisions
+  // A separate copy: one shared array is written as a YAML alias, which HelpWell cannot read.
+  data.divisions = [...meta.divisions]
   data.tags = meta.tags
   data.articleType = meta.articleType
   data.related = meta.related

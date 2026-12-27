@@ -1,3 +1,4 @@
+import { withArticleEditorFields } from '@/lib/help-kb/editor-fields'
 import { handleHelpwellDashboardImageUpload } from '@/lib/help-kb/handle-upload'
 import { dashboard } from '@/lib/helpwell'
 
@@ -14,8 +15,8 @@ async function handle(request: Request) {
   if (isDashboardImageUpload(request)) {
     return handleHelpwellDashboardImageUpload(request)
   }
-  return dashboard(request)
+  return withArticleEditorFields(request, dashboard)
 }
 
-export const GET = dashboard
+export const GET = handle
 export const POST = handle
