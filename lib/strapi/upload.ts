@@ -177,7 +177,7 @@ export async function uploadBytesToStrapi(input: {
       },
       body: form,
       cache: 'no-store',
-      signal: AbortSignal.timeout(Number(process.env.STRAPI_UPLOAD_TIMEOUT_MS ?? 30_000)),
+      signal: AbortSignal.timeout(Number(process.env.STRAPI_UPLOAD_TIMEOUT_MS ?? 120_000)),
     })
   } catch {
     throw new StrapiUploadError('The file store could not be reached. Try again.', 502)
