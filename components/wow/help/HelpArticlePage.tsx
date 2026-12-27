@@ -30,6 +30,12 @@ function bodyWithoutRepeatedTitle(body: string, title: string): string {
   return body.replace(new RegExp(`^\\s*#\\s+${escaped}\\s*\\n+`, 'i'), '')
 }
 
+function formatDate(value: string): string {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return date.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+}
+
 export function HelpArticlePage({
   article,
   brands,
@@ -47,6 +53,9 @@ export function HelpArticlePage({
   const categoryLabels = article.categories
     .map((slug) => resolveCategoryLabel(categories, slug))
     .filter((item): item is string => Boolean(item))
+  const details = [
+    ...new Set([article.updatedAt ? `Updated ${formatDate(article.updatedAt)}` : null, typeLabel, ...categoryLabels]),
+  ].filter((item): item is string => Boolean(item))
 
   return (
     <>
@@ -82,15 +91,13 @@ export function HelpArticlePage({
           <p className="help-kb-article-hero__label">Help Article</p>
           <h1>{article.title}</h1>
           {article.description ? <p className="help-kb-article-hero__lede">{article.description}</p> : null}
-          <p className="help-kb-article-hero__meta">
-            {[
-              article.updatedAt ? `Updated ${article.updatedAt.slice(0, 10)}` : null,
-              typeLabel,
-              categoryLabels.join(', ') || null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
+          {details.length ? (
+            <ul className="help-kb-article-tags" aria-label="Article details">
+              {details.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : null}
         </header>
 
         <div className={`help-kb-article__layout${toc.length || relatedBrands.length ? ' has-aside' : ''}`}>
@@ -111,7 +118,7 @@ export function HelpArticlePage({
               ) : null}
             </aside>
           ) : null}
-          <div className="help-kb-article__body career-details-body">
+          <div className="help-kb-article__body">
             <ReactMarkdown rehypePlugins={[rehypeSlug]}>{body}</ReactMarkdown>
           </div>
         </div>
