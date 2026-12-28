@@ -2,6 +2,9 @@ import { HelpCategoryIcon } from '@/components/wow/help/HelpCategoryIcon'
 import { HelpArticleCard } from '@/components/wow/help/HelpArticleCard'
 import { HelpSearchBox } from '@/components/wow/help/HelpSearchBox'
 import { HelpSupportCta } from '@/components/wow/help/HelpSupportCta'
+import type { Locale } from '@/i18n/config'
+import type { HelpCenterCopy } from '@/i18n/types'
+import { fillCopy } from '@/lib/help-kb/locale'
 import { helpKbSearchHref } from '@/lib/help-kb/urls'
 import type { HelpKbArticle, HelpKbBrand, HelpKbCategory } from '@/lib/help-kb/types'
 
@@ -9,22 +12,21 @@ type HelpCenterHomeProps = {
   brands: HelpKbBrand[]
   categories: HelpKbCategory[]
   featuredArticles: HelpKbArticle[]
+  locale: Locale
+  copy: HelpCenterCopy
 }
 
-export function HelpCenterHome({ brands, categories, featuredArticles }: HelpCenterHomeProps) {
+export function HelpCenterHome({ brands, categories, featuredArticles, locale, copy }: HelpCenterHomeProps) {
   return (
     <main className="help-kb">
       <section className="help-kb-hero" aria-labelledby="help-kb-hero-title">
-        <h1 id="help-kb-hero-title">How can we help you?</h1>
-        <p>
-          Explore our knowledge base, discover our brands and divisions, find answers to frequently
-          asked questions, and access helpful guides and resources.
-        </p>
-        <HelpSearchBox />
+        <h1 id="help-kb-hero-title">{copy.heroTitle}</h1>
+        <p>{copy.metaDescription}</p>
+        <HelpSearchBox locale={locale} copy={copy} />
       </section>
 
       <section className="help-kb-section" aria-labelledby="help-kb-categories-title">
-        <h2 id="help-kb-categories-title">Browse by Category</h2>
+        <h2 id="help-kb-categories-title">{copy.browseByCategory}</h2>
         <div className="help-kb-categories">
           {categories.map((category) => (
             <a
@@ -33,11 +35,11 @@ export function HelpCenterHome({ brands, categories, featuredArticles }: HelpCen
               href={helpKbSearchHref({
                 q: '',
                 brands: [],
-                categories: [category.slug],
+                categories: [category.urlSlug ?? category.slug],
                 type: null,
                 tag: null,
                 sort: 'relevance',
-              })}
+              }, locale)}
             >
               <HelpCategoryIcon name={category.icon} className="help-kb-category__icon" />
               <h3>{category.name}</h3>
@@ -48,7 +50,7 @@ export function HelpCenterHome({ brands, categories, featuredArticles }: HelpCen
       </section>
 
       <section className="help-kb-section" aria-labelledby="help-kb-divisions-title">
-        <h2 id="help-kb-divisions-title">Browse by Division</h2>
+        <h2 id="help-kb-divisions-title">{copy.browseByDivision}</h2>
         <div className="help-kb-divisions">
           {brands.map((brand) => (
             <a
@@ -61,8 +63,8 @@ export function HelpCenterHome({ brands, categories, featuredArticles }: HelpCen
                 type: null,
                 tag: null,
                 sort: 'relevance',
-              })}
-              aria-label={`${brand.name} help articles`}
+              }, locale)}
+              aria-label={fillCopy(copy.divisionLinkLabel, { name: brand.name })}
             >
               <img
                 className="help-kb-division__logo help-kb-division__logo--light"
@@ -80,19 +82,19 @@ export function HelpCenterHome({ brands, categories, featuredArticles }: HelpCen
       </section>
 
       <section className="help-kb-section" aria-labelledby="help-kb-featured-title">
-        <h2 id="help-kb-featured-title">Featured Articles</h2>
+        <h2 id="help-kb-featured-title">{copy.featuredArticles}</h2>
         {featuredArticles.length ? (
           <div className="help-kb-cards">
             {featuredArticles.map((article) => (
-              <HelpArticleCard key={article.slug} article={article} />
+              <HelpArticleCard key={article.slug} article={article} locale={locale} copy={copy} />
             ))}
           </div>
         ) : (
-          <p className="help-kb-empty">Featured articles will appear here once they are published.</p>
+          <p className="help-kb-empty">{copy.featuredEmpty}</p>
         )}
       </section>
 
-      <HelpSupportCta />
+      <HelpSupportCta copy={copy} />
     </main>
   )
 }

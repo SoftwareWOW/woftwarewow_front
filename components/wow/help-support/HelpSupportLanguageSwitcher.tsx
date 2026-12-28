@@ -2,23 +2,25 @@
 
 import { VisuallyHidden } from '@/components/shared/VisuallyHidden'
 import type { Locale } from '@/i18n/config'
+import { localeCookies } from '@/lib/help-support-cookie'
 import type { Dictionary } from '@/i18n/types'
 import * as Dialog from '@radix-ui/react-dialog'
 import { useLocale } from 'next-intl'
 import { useCallback, useTransition } from 'react'
 
-const LOCALE_COOKIE = 'NEXT_LOCALE'
-
 type HelpSupportLanguageSwitcherProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   dictionary: Dictionary['languageSwitcher']
+  /** This same page in each language. Without it, the page reloads in the new language. */
+  alternates?: Partial<Record<Locale, string>>
 }
 
 export function HelpSupportLanguageSwitcher({
   open,
   onOpenChange,
   dictionary,
+  alternates,
 }: HelpSupportLanguageSwitcherProps) {
   const currentLocale = useLocale() as Locale
   const [isPending, startTransition] = useTransition()
@@ -32,11 +34,13 @@ export function HelpSupportLanguageSwitcher({
 
       onOpenChange(false)
       startTransition(() => {
-        document.cookie = `${LOCALE_COOKIE}=${locale};path=/;max-age=31536000;samesite=lax`
-        window.location.reload()
+        for (const cookie of localeCookies(locale, window.location.hostname)) document.cookie = cookie
+        const target = alternates?.[locale]
+        if (target) window.location.assign(target)
+        else window.location.reload()
       })
     },
-    [currentLocale, onOpenChange],
+    [alternates, currentLocale, onOpenChange],
   )
 
   return (

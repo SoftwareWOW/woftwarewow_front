@@ -1,4 +1,5 @@
-import { loadHelpKbArticles } from '@/lib/help-kb/articles'
+import { defaultLocale, locales, type Locale } from '@/i18n/config'
+import { loadPublicHelpArticles } from '@/lib/help-kb/articles'
 import { helpKbCanonicalUrl } from '@/lib/help-kb/urls'
 
 export const dynamic = 'force-dynamic'
@@ -12,23 +13,45 @@ function xmlEscape(value: string): string {
     .replaceAll('"', '&quot;')
 }
 
+/** The same page in every language it is published in, itself included. */
+function alternateLinks(paths: Partial<Record<Locale, string>>): string {
+  const languages = Object.entries(paths) as Array<[Locale, string]>
+  if (languages.length < 2) return ''
+  const links = languages.map(([locale, path]) => [locale as string, helpKbCanonicalUrl(path, locale)])
+  const main = paths[defaultLocale]
+  if (main !== undefined) links.push(['x-default', helpKbCanonicalUrl(main)])
+  return links
+    .map(([lang, href]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(href!)}"/>`)
+    .join('')
+}
+
 export async function GET() {
-  const articles = await loadHelpKbArticles()
-  const urls = [
-    { loc: helpKbCanonicalUrl(), lastmod: new Date().toISOString() },
-    ...articles.map((article) => ({
-      loc: helpKbCanonicalUrl(`/${article.slug}`),
-      lastmod: article.updatedAt ?? new Date().toISOString(),
-    })),
-  ]
+  const now = new Date().toISOString()
+  const home = Object.fromEntries(locales.map((locale) => [locale, '']))
+  const urls: Array<{ loc: string; lastmod: string; paths: Partial<Record<Locale, string>> }> = locales.map(
+    (locale) => ({ loc: helpKbCanonicalUrl('', locale), lastmod: now, paths: home }),
+  )
+  for (const locale of locales) {
+    for (const article of await loadPublicHelpArticles(locale)) {
+      // English standing in for a missing translation has no address of its own to index.
+      if (article.contentLocale !== locale) continue
+      urls.push({
+        loc: helpKbCanonicalUrl(`/${article.urlSlug}`, locale),
+        lastmod: article.updatedAt ?? now,
+        paths: Object.fromEntries(
+          Object.entries(article.publishedSlugs).map(([item, slug]) => [item, `/${slug}`]),
+        ),
+      })
+    }
+  }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
   .map(
     (entry) => `  <url>
     <loc>${xmlEscape(entry.loc)}</loc>
-    <lastmod>${xmlEscape(entry.lastmod)}</lastmod>
+    <lastmod>${xmlEscape(entry.lastmod)}</lastmod>${alternateLinks(entry.paths)}
   </url>`,
   )
   .join('\n')}

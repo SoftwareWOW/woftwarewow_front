@@ -1,4 +1,6 @@
-import { helpCenterHref, supportPortalHref } from '@/lib/help-support-urls'
+import { defaultLocale, type Locale } from '@/i18n/config'
+import { helpLocaleHref } from '@/lib/help-kb/locale'
+import { supportPortalHref } from '@/lib/help-support-urls'
 import { cn } from '@/utils/cn'
 
 /** Matches footer section surface ([WowFooterShell] outer wrapper). */
@@ -17,11 +19,11 @@ export const footerLegalLinks = [
   { label: 'Cookie Settings', href: '/policy' },
 ] as const
 
-export function footerAccessTabs() {
+export function footerAccessTabs(locale: Locale = defaultLocale) {
   return [
     { label: 'Book a Meeting', href: '/meet' },
     { label: 'Get a Quote', href: '/quotation' },
-    { label: 'Help', href: helpCenterHref() },
+    { label: 'Help', href: helpLocaleHref(locale) },
     { label: 'Support', href: supportPortalHref() },
   ] as const
 }

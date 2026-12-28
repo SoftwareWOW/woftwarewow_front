@@ -1,6 +1,8 @@
 import { recordSearch, searchArticles } from '@helpwell/core/search'
 
+import { defaultLocale, type Locale } from '@/i18n/config'
 import { helpDivisionLabel } from '@/lib/help-kb/divisions'
+import { stripAccents } from '@/lib/help-kb/locale'
 import { getHelpKbRuntime } from '@/lib/help-kb/runtime'
 import { recordHelpKbSearch } from '@/lib/help-kb/store'
 import type {
@@ -9,18 +11,29 @@ import type {
   HelpKbBrand,
   HelpKbCategory,
   HelpKbQuery,
+  HelpKbTag,
 } from '@/lib/help-kb/types'
 import { isPublicHelpArticle } from '@/lib/help-kb/types'
 
 function normalize(value: string): string {
-  return value.toLowerCase().replace(/\s+/g, ' ').trim()
+  return stripAccents(value).toLowerCase().replace(/\s+/g, ' ').trim()
 }
 
-function tokens(value: string): string[] {
-  return normalize(value)
+/** French words that say nothing about the topic. Without this, « le » or « de » would match every article. */
+const FRENCH_FILLERS = new Set(
+  'au aux avec ce ces cette comment dans de des du en est et il je la le les leur ma mes mon ne nos notre nous on ou par pas pour qu que qui sa ses son sont sur un une vos votre vous'.split(
+    ' ',
+  ),
+)
+
+function tokens(value: string, locale: Locale): string[] {
+  const words = normalize(value)
     .split(/[^a-z0-9]+/i)
     .map((token) => token.trim())
     .filter((token) => token.length > 1)
+  if (!locale.startsWith('fr')) return words
+  const useful = words.filter((word) => !FRENCH_FILLERS.has(word))
+  return useful.length ? useful : words
 }
 
 function levenshtein(a: string, b: string): number {
@@ -50,11 +63,16 @@ function fuzzyIncludes(haystack: string, token: string): boolean {
   })
 }
 
+function tagNames(article: HelpKbArticle, tags: HelpKbTag[]): string[] {
+  return article.tags.map((slug) => tags.find((tag) => tag.slug === slug)?.name ?? slug)
+}
+
 function articleHaystack(
   article: HelpKbArticle,
   brands: HelpKbBrand[],
   categories: HelpKbCategory[],
   types: HelpKbArticleType[],
+  tags: HelpKbTag[],
 ): string {
   const brandNames = article.brands.map(
     (id) => brands.find((brand) => brand.id === id || brand.slug === id)?.name ?? helpDivisionLabel(id),
@@ -76,6 +94,7 @@ function articleHaystack(
       ...brandNames,
       ...article.brands,
       ...article.tags,
+      ...tagNames(article, tags),
       ...article.keywords,
     ].join(' '),
   )
@@ -130,6 +149,8 @@ export async function searchHelpKbArticles(input: {
   brands: HelpKbBrand[]
   categories: HelpKbCategory[]
   types: HelpKbArticleType[]
+  tags: HelpKbTag[]
+  locale: Locale
   query: HelpKbQuery
   log?: boolean
 }): Promise<HelpKbArticle[]> {
@@ -144,10 +165,10 @@ export async function searchHelpKbArticles(input: {
 
   let results = filtered
   if (input.query.q) {
-    const needleTokens = tokens(input.query.q)
+    const needleTokens = tokens(input.query.q, input.locale)
     const scored = filtered
       .map((article) => {
-        const haystack = articleHaystack(article, input.brands, input.categories, input.types)
+        const haystack = articleHaystack(article, input.brands, input.categories, input.types, input.tags)
         const title = normalize(article.title)
         let score = 0
         if (title.includes(normalize(input.query.q))) score += 12
@@ -156,7 +177,7 @@ export async function searchHelpKbArticles(input: {
           else if (fuzzyIncludes(title, token)) score += 4
           if (normalize(article.description).includes(token)) score += 4
           else if (fuzzyIncludes(normalize(article.description), token)) score += 2
-          if (article.tags.some((tag) => tag.includes(token) || fuzzyIncludes(tag, token))) score += 5
+          if ([...article.tags, ...tagNames(article, input.tags).map(normalize)].some((tag) => tag.includes(token) || fuzzyIncludes(tag, token))) score += 5
           if (article.keywords.some((keyword) => normalize(keyword).includes(token))) score += 6
           if (haystack.includes(token)) score += 2
           else if (fuzzyIncludes(haystack, token)) score += 1
@@ -180,8 +201,10 @@ export async function searchHelpKbArticles(input: {
       // HelpWell search is additive; local field matching still returns results.
     }
 
+    // Matches written in the visitor's language come first; English stands in after them.
+    const own = (article: HelpKbArticle) => (article.contentLocale === input.locale ? 1 : 0)
     results = scored
-      .sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title))
+      .sort((a, b) => own(b.article) - own(a.article) || b.score - a.score || a.article.title.localeCompare(b.article.title))
       .map((row) => row.article)
   }
 
@@ -201,6 +224,7 @@ export async function searchHelpKbArticles(input: {
         brands: input.query.brands,
         categories: input.query.categories,
         type: input.query.type,
+        ...(input.locale === defaultLocale ? {} : { locale: input.locale }),
       },
     }
     void recordHelpKbSearch(payload).catch(() => {})
@@ -224,16 +248,18 @@ export function suggestHelpKbArticles(input: {
   brands: HelpKbBrand[]
   categories: HelpKbCategory[]
   types: HelpKbArticleType[]
+  tags: HelpKbTag[]
+  locale: Locale
   q: string
   limit?: number
 }): Array<{ slug: string; title: string; description: string }> {
   const needle = normalize(input.q)
   if (needle.length < 2) return []
-  const needleTokens = tokens(input.q)
+  const needleTokens = tokens(input.q, input.locale)
   return input.articles
     .filter(isPublicHelpArticle)
     .map((article) => {
-      const haystack = articleHaystack(article, input.brands, input.categories, input.types)
+      const haystack = articleHaystack(article, input.brands, input.categories, input.types, input.tags)
       const title = normalize(article.title)
       let score = 0
       if (title.startsWith(needle) || title.includes(needle)) score += 10
@@ -244,10 +270,14 @@ export function suggestHelpKbArticles(input: {
       return { article, score }
     })
     .filter((row) => row.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort(
+      (a, b) =>
+        Number(b.article.contentLocale === input.locale) - Number(a.article.contentLocale === input.locale) ||
+        b.score - a.score,
+    )
     .slice(0, input.limit ?? 6)
     .map((row) => ({
-      slug: row.article.slug,
+      slug: row.article.urlSlug,
       title: row.article.title,
       description: row.article.description,
     }))

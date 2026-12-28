@@ -7,13 +7,13 @@ import type { HelpKbArticle, HelpKbArticleMeta } from '@/lib/help-kb/types'
 /** Present in the form only when the fields were shown, so other posts never clear a selection. */
 const MARKER = 'wowArticleFields'
 const FAILED = 'fields_failed'
-const KNOWLEDGE_PATH = '/admin/helpwell/knowledge/'
+export const KNOWLEDGE_PATH = '/admin/helpwell/knowledge/'
 /** The Details card's Save / Refresh preview / Cancel row in HelpWell's editor. */
-const BUTTON_ROW = '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+export const EDITOR_BUTTON_ROW = '<div style="display:flex;gap:8px;flex-wrap:wrap">'
 
 type Selection = { divisions: string[]; categories: string[] }
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -21,7 +21,7 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;')
 }
 
-function articleSlug(url: URL): string | null {
+export function articleSlug(url: URL): string | null {
   if (!url.pathname.startsWith(KNOWLEDGE_PATH)) return null
   const slug = decodeURIComponent(url.pathname.slice(KNOWLEDGE_PATH.length)).replace(/\/+$/, '')
   return slug && slug !== 'new' ? slug : null
@@ -104,7 +104,7 @@ async function withFields(
   }
   const markup = await fieldsMarkup(selection, !slug, url.searchParams.has(FAILED))
   const formStart = form.index + form[0].length
-  const buttons = html.indexOf(BUTTON_ROW, formStart)
+  const buttons = html.indexOf(EDITOR_BUTTON_ROW, formStart)
   const at = buttons === -1 ? formStart : buttons
   return reply(html.slice(0, at) + markup + html.slice(at))
 }

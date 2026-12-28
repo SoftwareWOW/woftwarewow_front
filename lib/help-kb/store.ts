@@ -9,10 +9,14 @@ import {
   HELP_KB_SEED_CATEGORIES,
   HELP_KB_SEED_TAGS,
 } from '@/lib/help-kb/seed'
+import { defaultLocale, type Locale } from '@/i18n/config'
+import { isHelpLocale, slugifyLocalized } from '@/lib/help-kb/locale'
 import type {
   HelpKbArticleMeta,
+  HelpKbArticleTranslation,
   HelpKbArticleType,
   HelpKbCategory,
+  HelpKbItemTranslations,
   HelpKbTag,
   HelpKbVisibility,
 } from '@/lib/help-kb/types'
@@ -33,14 +37,18 @@ type LocalStore = {
   tags: Deletable<HelpKbTag>[]
   articleTypes: Deletable<HelpKbArticleType>[]
   articleMeta: Record<string, HelpKbArticleMeta>
+  itemTranslations: Record<HelpKbItemKind, Record<string, HelpKbItemTranslations>>
+  articleTranslations: HelpKbArticleTranslation[]
   feedback: Array<{ slug: string; value: 'yes' | 'no'; createdAt: string }>
   searchLog: Array<{ query: string; resultsCount: number; createdAt: string }>
 }
 
+// These outlive a code change in `next dev`. Raise the V number when the stored data or tables change shape,
+// so a server that is already running loads them again.
 const cache = globalThis as typeof globalThis & {
   helpKbPool?: pg.Pool
-  helpKbReady?: Promise<void>
-  helpKbLocal?: LocalStore
+  helpKbReadyV2?: Promise<void>
+  helpKbLocalV2?: LocalStore
 }
 
 function helpwellDatabaseUrl(): string {
@@ -58,7 +66,7 @@ export function helpKbUsesPostgres(): boolean {
   return isProductionRuntime() || process.env.HELPWELL_FORCE_NEON === '1'
 }
 
-function getPool(): pg.Pool {
+export function getHelpKbPool(): pg.Pool {
   const raw = helpwellDatabaseUrl()
   if (!isPostgresUrl(raw)) {
     throw new Error('HELPWELL_DATABASE_URL must be a postgres:// URL for Help Center metadata.')
@@ -90,17 +98,19 @@ function emptyLocalStore(): LocalStore {
     tags: HELP_KB_SEED_TAGS.map((item) => ({ ...item })),
     articleTypes: HELP_KB_SEED_ARTICLE_TYPES.map((item) => ({ ...item })),
     articleMeta: {},
+    itemTranslations: { categories: {}, tags: {}, articleTypes: {} },
+    articleTranslations: [],
     feedback: [],
     searchLog: [],
   }
 }
 
-async function readLocalStore(): Promise<LocalStore> {
-  if (cache.helpKbLocal) return cache.helpKbLocal
+export async function readLocalStore(): Promise<LocalStore> {
+  if (cache.helpKbLocalV2) return cache.helpKbLocalV2
   try {
     const raw = await readFile(localStorePath(), 'utf8')
     const parsed = JSON.parse(raw) as Partial<LocalStore>
-    cache.helpKbLocal = {
+    cache.helpKbLocalV2 = {
       ...emptyLocalStore(),
       ...parsed,
       categories: parsed.categories?.length ? parsed.categories : emptyLocalStore().categories,
@@ -109,20 +119,22 @@ async function readLocalStore(): Promise<LocalStore> {
         ? parsed.articleTypes
         : emptyLocalStore().articleTypes,
       articleMeta: parsed.articleMeta ?? {},
+      itemTranslations: { ...emptyLocalStore().itemTranslations, ...parsed.itemTranslations },
+      articleTranslations: parsed.articleTranslations ?? [],
       feedback: parsed.feedback ?? [],
       searchLog: parsed.searchLog ?? [],
     }
   } catch {
-    cache.helpKbLocal = emptyLocalStore()
+    cache.helpKbLocalV2 = emptyLocalStore()
   }
-  return cache.helpKbLocal
+  return cache.helpKbLocalV2
 }
 
-async function writeLocalStore(store: LocalStore): Promise<void> {
+export async function writeLocalStore(store: LocalStore): Promise<void> {
   if (isProductionRuntime()) {
     throw new Error('Help Center metadata cannot be written to the local filesystem in production.')
   }
-  cache.helpKbLocal = store
+  cache.helpKbLocalV2 = store
   const file = localStorePath()
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, `${JSON.stringify(store, null, 2)}\n`, 'utf8')
@@ -178,6 +190,47 @@ async function ensurePostgresSchema(pool: pg.Pool): Promise<void> {
   for (const table of Object.values(ITEM_TABLES)) {
     await pool.query(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN NOT NULL DEFAULT FALSE`)
   }
+  await pool.query(
+    `ALTER TABLE helpwell_host_kb_article_types ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT ''`,
+  )
+  // The tables above and the article files hold English. Other languages are rows here, so a new one needs no change.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS helpwell_host_kb_item_translations (
+      kind TEXT NOT NULL,
+      item_slug TEXT NOT NULL,
+      locale TEXT NOT NULL,
+      name TEXT NOT NULL DEFAULT '',
+      description TEXT NOT NULL DEFAULT '',
+      slug TEXT NOT NULL DEFAULT '',
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (kind, item_slug, locale)
+    )
+  `)
+  await pool.query(
+    `CREATE UNIQUE INDEX IF NOT EXISTS helpwell_host_kb_item_translations_slug_idx
+       ON helpwell_host_kb_item_translations (kind, locale, slug) WHERE slug <> ''`,
+  )
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS helpwell_host_kb_article_translations (
+      article_slug TEXT NOT NULL,
+      locale TEXT NOT NULL,
+      slug TEXT NOT NULL,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      body TEXT NOT NULL DEFAULT '',
+      seo_title TEXT,
+      seo_description TEXT,
+      status TEXT NOT NULL DEFAULT 'draft'
+        CHECK (status IN ('draft', 'published', 'archived')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (article_slug, locale)
+    )
+  `)
+  await pool.query(
+    `CREATE UNIQUE INDEX IF NOT EXISTS helpwell_host_kb_article_translations_slug_idx
+       ON helpwell_host_kb_article_translations (locale, slug)`,
+  )
   await pool.query(`
     CREATE TABLE IF NOT EXISTS helpwell_host_kb_article_meta (
       slug TEXT PRIMARY KEY,
@@ -281,13 +334,116 @@ export async function readyHelpKbStore(): Promise<void> {
     await readLocalStore()
     return
   }
-  cache.helpKbReady ??= (async () => {
-    await ensurePostgresSchema(getPool())
+  cache.helpKbReadyV2 ??= (async () => {
+    await ensurePostgresSchema(getHelpKbPool())
   })().catch((error: unknown) => {
-    cache.helpKbReady = undefined
+    cache.helpKbReadyV2 = undefined
     throw error
   })
-  await cache.helpKbReady
+  await cache.helpKbReadyV2
+}
+
+/** Every language's texts for one kind of item, by item. */
+async function readItemTranslations(kind: HelpKbItemKind): Promise<Record<string, HelpKbItemTranslations>> {
+  if (!helpKbUsesPostgres()) return (await readLocalStore()).itemTranslations[kind]
+  const result = await getHelpKbPool().query<{
+    item_slug: string
+    locale: string
+    name: string
+    description: string
+    slug: string
+  }>(
+    `SELECT item_slug, locale, name, description, slug FROM helpwell_host_kb_item_translations WHERE kind = $1`,
+    [kind],
+  )
+  const all: Record<string, HelpKbItemTranslations> = {}
+  for (const row of result.rows) {
+    if (!isHelpLocale(row.locale)) continue
+    all[row.item_slug] = {
+      ...all[row.item_slug],
+      [row.locale]: { name: row.name, description: row.description, slug: row.slug },
+    }
+  }
+  return all
+}
+
+async function withTranslations<T extends { slug: string }>(kind: HelpKbItemKind, items: T[]) {
+  const translations = await readItemTranslations(kind)
+  return items.map((item) => ({ ...item, translations: translations[item.slug] ?? {} }))
+}
+
+/** Clean the submitted languages and refuse an address another item uses. Runs before anything is saved. */
+async function checkItemTranslations(
+  kind: HelpKbItemKind,
+  itemSlug: string,
+  input: HelpKbItemTranslations | undefined,
+): Promise<HelpKbItemTranslations | null> {
+  if (!input) return null
+  const [existing, deleted] = await Promise.all([readItemTranslations(kind), listDeletedHelpKbSlugs()])
+  const items =
+    kind === 'categories'
+      ? await listHelpKbCategories({ includeInactive: true })
+      : kind === 'tags'
+        ? await listHelpKbTags({ includeInactive: true })
+        : await listHelpKbArticleTypes({ includeInactive: true })
+  const clean: HelpKbItemTranslations = {}
+  for (const [locale, value] of Object.entries(input)) {
+    if (!isHelpLocale(locale) || !value) continue
+    // English names live on the item itself; only its address can differ from the permanent ID.
+    const name = locale === defaultLocale ? '' : String(value.name ?? '').trim()
+    const description = locale === defaultLocale ? '' : String(value.description ?? '').trim()
+    let slug = slugifyLocalized(String(value.slug ?? '')) || slugifyLocalized(name)
+    if (slug === itemSlug) slug = ''
+    const taken =
+      slug &&
+      (items.some((item) => item.slug === slug && item.slug !== itemSlug) ||
+        Object.entries(existing).some(
+          ([other, languages]) =>
+            other !== itemSlug && !deleted[kind].has(other) && languages[locale as Locale]?.slug === slug,
+        ))
+    if (taken) throw new Error(`The address “${slug}” is already used. Choose a different one.`)
+    clean[locale] = { name, description, slug }
+  }
+  return clean
+}
+
+async function saveItemTranslations(
+  kind: HelpKbItemKind,
+  itemSlug: string,
+  translations: HelpKbItemTranslations | null,
+): Promise<void> {
+  if (!translations) return
+  if (!helpKbUsesPostgres()) {
+    const store = await readLocalStore()
+    store.itemTranslations[kind][itemSlug] = { ...store.itemTranslations[kind][itemSlug], ...translations }
+    await writeLocalStore(store)
+    return
+  }
+  for (const [locale, value] of Object.entries(translations)) {
+    await getHelpKbPool().query(
+      `INSERT INTO helpwell_host_kb_item_translations (kind, item_slug, locale, name, description, slug, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, NOW())
+       ON CONFLICT (kind, item_slug, locale) DO UPDATE SET
+         name = EXCLUDED.name,
+         description = EXCLUDED.description,
+         slug = EXCLUDED.slug,
+         updated_at = NOW()`,
+      [kind, itemSlug, locale, value.name, value.description, value.slug],
+    )
+  }
+}
+
+async function removeItemTranslations(kind: HelpKbItemKind, itemSlug: string): Promise<void> {
+  if (!helpKbUsesPostgres()) {
+    const store = await readLocalStore()
+    delete store.itemTranslations[kind][itemSlug]
+    await writeLocalStore(store)
+    return
+  }
+  await getHelpKbPool().query(
+    `DELETE FROM helpwell_host_kb_item_translations WHERE kind = $1 AND item_slug = $2`,
+    [kind, itemSlug],
+  )
 }
 
 function mapCategory(row: {
@@ -314,11 +470,14 @@ export async function listHelpKbCategories(options?: {
   await readyHelpKbStore()
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
-    return store.categories
-      .filter((category) => !category.isDeleted && (options?.includeInactive || category.isActive))
-      .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
+    return withTranslations(
+      'categories',
+      store.categories
+        .filter((category) => !category.isDeleted && (options?.includeInactive || category.isActive))
+        .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)),
+    )
   }
-  const result = await getPool().query<{
+  const result = await getHelpKbPool().query<{
     slug: string
     name: string
     description: string
@@ -336,23 +495,26 @@ export async function listHelpKbCategories(options?: {
          WHERE is_active = TRUE AND is_deleted = FALSE
          ORDER BY sort_order ASC, name ASC`,
   )
-  return result.rows.map(mapCategory)
+  return withTranslations('categories', result.rows.map(mapCategory))
 }
 
 export async function upsertHelpKbCategory(input: HelpKbCategory): Promise<void> {
   await readyHelpKbStore()
   const slug = slugifyHelpValue(input.slug || input.name)
   if (!slug) throw new Error('Category slug is required.')
+  const translations = await checkItemTranslations('categories', slug, input.translations)
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
-    const next = { ...input, slug }
+    const { translations: _languages, urlSlug: _address, ...item } = input
+    const next = { ...item, slug }
     const index = store.categories.findIndex((item) => item.slug === slug)
     if (index >= 0) store.categories[index] = next
     else store.categories.push(next)
     await writeLocalStore(store)
+    await saveItemTranslations('categories', slug, translations)
     return
   }
-  await getPool().query(
+  await getHelpKbPool().query(
     `INSERT INTO helpwell_host_kb_categories
       (slug, name, description, icon, sort_order, is_active, updated_at)
      VALUES ($1, $2, $3, $4, $5, $6, NOW())
@@ -366,28 +528,36 @@ export async function upsertHelpKbCategory(input: HelpKbCategory): Promise<void>
        updated_at = NOW()`,
     [slug, input.name.trim(), input.description.trim(), input.icon.trim() || 'book-open', input.order, input.isActive],
   )
+  await saveItemTranslations('categories', slug, translations)
 }
 
 export async function listHelpKbTags(options?: { includeInactive?: boolean }): Promise<HelpKbTag[]> {
   await readyHelpKbStore()
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
-    return store.tags
-      .filter((tag) => !tag.isDeleted && (options?.includeInactive || tag.isActive))
-      .sort((a, b) => a.name.localeCompare(b.name))
+    return withTranslations(
+      'tags',
+      store.tags
+        .filter((tag) => !tag.isDeleted && (options?.includeInactive || tag.isActive))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    )
   }
-  const result = await getPool().query<{ slug: string; name: string; is_active: boolean }>(
+  const result = await getHelpKbPool().query<{ slug: string; name: string; is_active: boolean }>(
     options?.includeInactive
       ? `SELECT slug, name, is_active FROM helpwell_host_kb_tags WHERE is_deleted = FALSE ORDER BY name ASC`
       : `SELECT slug, name, is_active FROM helpwell_host_kb_tags WHERE is_active = TRUE AND is_deleted = FALSE ORDER BY name ASC`,
   )
-  return result.rows.map((row) => ({ slug: row.slug, name: row.name, isActive: row.is_active }))
+  return withTranslations(
+    'tags',
+    result.rows.map((row) => ({ slug: row.slug, name: row.name, isActive: row.is_active })),
+  )
 }
 
 export async function upsertHelpKbTag(input: HelpKbTag): Promise<void> {
   await readyHelpKbStore()
   const slug = slugifyHelpValue(input.slug || input.name)
   if (!slug) throw new Error('Tag slug is required.')
+  const translations = await checkItemTranslations('tags', slug, input.translations)
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
     const next = { slug, name: input.name.trim(), isActive: input.isActive }
@@ -395,9 +565,10 @@ export async function upsertHelpKbTag(input: HelpKbTag): Promise<void> {
     if (index >= 0) store.tags[index] = next
     else store.tags.push(next)
     await writeLocalStore(store)
+    await saveItemTranslations('tags', slug, translations)
     return
   }
-  await getPool().query(
+  await getHelpKbPool().query(
     `INSERT INTO helpwell_host_kb_tags (slug, name, is_active, updated_at)
      VALUES ($1, $2, $3, NOW())
      ON CONFLICT (slug) DO UPDATE SET
@@ -407,6 +578,7 @@ export async function upsertHelpKbTag(input: HelpKbTag): Promise<void> {
        updated_at = NOW()`,
     [slug, input.name.trim(), input.isActive],
   )
+  await saveItemTranslations('tags', slug, translations)
 }
 
 export async function listHelpKbArticleTypes(options?: {
@@ -415,52 +587,66 @@ export async function listHelpKbArticleTypes(options?: {
   await readyHelpKbStore()
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
-    return store.articleTypes
-      .filter((item) => !item.isDeleted && (options?.includeInactive || item.isActive))
-      .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
+    return withTranslations(
+      'articleTypes',
+      store.articleTypes
+        .filter((item) => !item.isDeleted && (options?.includeInactive || item.isActive))
+        .map((item) => ({ ...item, description: item.description ?? '' }))
+        .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)),
+    )
   }
-  const result = await getPool().query<{
+  const result = await getHelpKbPool().query<{
     slug: string
     name: string
+    description: string
     sort_order: number
     is_active: boolean
   }>(
     options?.includeInactive
-      ? `SELECT slug, name, sort_order, is_active FROM helpwell_host_kb_article_types WHERE is_deleted = FALSE ORDER BY sort_order ASC, name ASC`
-      : `SELECT slug, name, sort_order, is_active FROM helpwell_host_kb_article_types WHERE is_active = TRUE AND is_deleted = FALSE ORDER BY sort_order ASC, name ASC`,
+      ? `SELECT slug, name, description, sort_order, is_active FROM helpwell_host_kb_article_types WHERE is_deleted = FALSE ORDER BY sort_order ASC, name ASC`
+      : `SELECT slug, name, description, sort_order, is_active FROM helpwell_host_kb_article_types WHERE is_active = TRUE AND is_deleted = FALSE ORDER BY sort_order ASC, name ASC`,
   )
-  return result.rows.map((row) => ({
-    slug: row.slug,
-    name: row.name,
-    order: row.sort_order,
-    isActive: row.is_active,
-  }))
+  return withTranslations(
+    'articleTypes',
+    result.rows.map((row) => ({
+      slug: row.slug,
+      name: row.name,
+      description: row.description,
+      order: row.sort_order,
+      isActive: row.is_active,
+    })),
+  )
 }
 
 export async function upsertHelpKbArticleType(input: HelpKbArticleType): Promise<void> {
   await readyHelpKbStore()
   const slug = slugifyHelpValue(input.slug || input.name)
   if (!slug) throw new Error('Article type slug is required.')
+  const translations = await checkItemTranslations('articleTypes', slug, input.translations)
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
-    const next = { ...input, slug }
+    const { translations: _languages, urlSlug: _address, ...item } = input
+    const next = { ...item, slug }
     const index = store.articleTypes.findIndex((item) => item.slug === slug)
     if (index >= 0) store.articleTypes[index] = next
     else store.articleTypes.push(next)
     await writeLocalStore(store)
+    await saveItemTranslations('articleTypes', slug, translations)
     return
   }
-  await getPool().query(
-    `INSERT INTO helpwell_host_kb_article_types (slug, name, sort_order, is_active, updated_at)
-     VALUES ($1, $2, $3, $4, NOW())
+  await getHelpKbPool().query(
+    `INSERT INTO helpwell_host_kb_article_types (slug, name, sort_order, is_active, description, updated_at)
+     VALUES ($1, $2, $3, $4, $5, NOW())
      ON CONFLICT (slug) DO UPDATE SET
        name = EXCLUDED.name,
+       description = EXCLUDED.description,
        sort_order = EXCLUDED.sort_order,
        is_active = EXCLUDED.is_active,
        is_deleted = FALSE,
        updated_at = NOW()`,
-    [slug, input.name.trim(), input.order, input.isActive],
+    [slug, input.name.trim(), input.order, input.isActive, (input.description ?? '').trim()],
   )
+  await saveItemTranslations('articleTypes', slug, translations)
 }
 
 export async function deleteHelpKbItem(kind: HelpKbItemKind, slug: string): Promise<void> {
@@ -475,13 +661,14 @@ export async function deleteHelpKbItem(kind: HelpKbItemKind, slug: string): Prom
       await writeLocalStore(store)
     }
   } else {
-    const result = await getPool().query(
+    const result = await getHelpKbPool().query(
       `UPDATE ${ITEM_TABLES[kind]} SET is_deleted = TRUE, updated_at = NOW() WHERE slug = $1 AND is_deleted = FALSE`,
       [slug],
     )
     found = Boolean(result.rowCount)
   }
   if (!found) throw new Error('This item no longer exists. Refresh the page.')
+  await removeItemTranslations(kind, slug)
 }
 
 /** Slugs that articles may still mention but that must not be shown any more. */
@@ -500,7 +687,7 @@ export async function listDeletedHelpKbSlugs(): Promise<Record<HelpKbItemKind, S
     }
     return deleted
   }
-  const result = await getPool().query<{ kind: HelpKbItemKind; slug: string }>(
+  const result = await getHelpKbPool().query<{ kind: HelpKbItemKind; slug: string }>(
     kinds
       .map((kind) => `SELECT '${kind}' AS kind, slug FROM ${ITEM_TABLES[kind]} WHERE is_deleted = TRUE`)
       .join(' UNION ALL '),
@@ -543,7 +730,7 @@ export async function listHelpKbArticleMeta(): Promise<HelpKbArticleMeta[]> {
     const store = await readLocalStore()
     return Object.values(store.articleMeta)
   }
-  const result = await getPool().query<{
+  const result = await getHelpKbPool().query<{
     slug: string
     categories: unknown
     divisions: unknown
@@ -590,7 +777,7 @@ export async function upsertHelpKbArticleMeta(input: HelpKbArticleMeta): Promise
     return
   }
 
-  await getPool().query(
+  await getHelpKbPool().query(
     `INSERT INTO helpwell_host_kb_article_meta
       (slug, categories, divisions, tags, article_type, related, featured, language, visibility, seo_title, seo_description, updated_at)
      VALUES ($1, $2::jsonb, $3::jsonb, $4::jsonb, $5, $6::jsonb, $7, $8, $9, $10, $11, NOW())
@@ -630,7 +817,7 @@ export async function deleteHelpKbArticleMeta(slug: string): Promise<void> {
     await writeLocalStore(store)
     return
   }
-  await getPool().query(`DELETE FROM helpwell_host_kb_article_meta WHERE slug = $1`, [slug])
+  await getHelpKbPool().query(`DELETE FROM helpwell_host_kb_article_meta WHERE slug = $1`, [slug])
 }
 
 export async function recordHelpKbFeedback(slug: string, value: 'yes' | 'no'): Promise<void> {
@@ -641,7 +828,7 @@ export async function recordHelpKbFeedback(slug: string, value: 'yes' | 'no'): P
     await writeLocalStore(store)
     return
   }
-  await getPool().query(`INSERT INTO helpwell_host_kb_feedback (slug, value) VALUES ($1, $2)`, [
+  await getHelpKbPool().query(`INSERT INTO helpwell_host_kb_feedback (slug, value) VALUES ($1, $2)`, [
     slug,
     value,
   ])
@@ -666,7 +853,7 @@ export async function recordHelpKbSearch(input: {
     await writeLocalStore(store)
     return
   }
-  await getPool().query(
+  await getHelpKbPool().query(
     `INSERT INTO helpwell_host_kb_search_log (query, results_count, filters)
      VALUES ($1, $2, $3::jsonb)`,
     [query, input.resultsCount, JSON.stringify(input.filters ?? {})],

@@ -22,7 +22,9 @@ import { Link } from '@/i18n/navigation'
 import { cn } from '@/utils/cn'
 import { useFooterPanelMinHeight } from '@/components/wow/footer/useFooterPanelMinHeight'
 import { FooterAskWowTabIcon } from '@/components/wow/footer/FooterAskWowTabIcon'
+import type { Locale } from '@/i18n/config'
 import { House } from 'lucide-react'
+import { useLocale } from 'next-intl'
 import {
   useEffect,
   useMemo,
@@ -61,6 +63,7 @@ export default function WowFooterShell({
 }: WowFooterShellProps) {
   const footerRef = useStickyFooterHeight<HTMLElement>(!staticFooter)
   useFooterScrollChain(footerRef, !staticFooter)
+  const locale = useLocale() as Locale
   const meetDialog = useMeetDialogOptional()
   const [activeTab, setActiveTab] = useState(defaultTabId)
   const tablistRowRef = useRef<HTMLDivElement>(null)
@@ -342,7 +345,7 @@ export default function WowFooterShell({
                   <House className="size-5 sm:size-6 2xl:size-[30px]" strokeWidth={1.5} />
                 </button>
 
-                {footerAccessTabs().map((tab) => {
+                {footerAccessTabs(locale).map((tab) => {
                   // Help/Support live outside next-intl (subdomain or /help|/support).
                   if (tab.label === 'Help' || tab.label === 'Support') {
                     return (

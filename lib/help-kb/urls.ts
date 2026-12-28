@@ -1,3 +1,5 @@
+import { defaultLocale, type Locale } from '@/i18n/config'
+import { helpLocaleHref, helpLocalePath } from '@/lib/help-kb/locale'
 import { helpCenterHref, helpCenterPublicUrl, supportPortalHref } from '@/lib/help-support-urls'
 import type { HelpKbQuery } from '@/lib/help-kb/types'
 
@@ -7,11 +9,11 @@ function preferProductionCanonical(): boolean {
   return process.env.NODE_ENV === 'production' || process.env.VERCEL === '1'
 }
 
-export function helpKbArticleHref(slug: string): string {
-  return helpCenterHref(`/${slug}`)
+export function helpKbArticleHref(slug: string, locale: Locale = defaultLocale): string {
+  return helpLocaleHref(locale, `/${slug}`)
 }
 
-export function helpKbSearchHref(query: Partial<HelpKbQuery> = {}): string {
+export function helpKbSearchHref(query: Partial<HelpKbQuery> = {}, locale: Locale = defaultLocale): string {
   const params = new URLSearchParams()
   if (query.q) params.set('q', query.q)
   for (const brand of query.brands ?? []) params.append('division', brand)
@@ -20,10 +22,12 @@ export function helpKbSearchHref(query: Partial<HelpKbQuery> = {}): string {
   if (query.tag) params.set('tag', query.tag)
   if (query.sort && query.sort !== 'relevance') params.set('sort', query.sort)
   const search = params.toString()
-  return search ? `${helpCenterHref('/search')}?${search}` : helpCenterHref('/search')
+  const root = helpLocaleHref(locale, '/search')
+  return search ? `${root}?${search}` : root
 }
 
-export function helpKbCanonicalUrl(subpath?: string): string {
+export function helpKbCanonicalUrl(path?: string, locale: Locale = defaultLocale): string {
+  const subpath = helpLocalePath(locale, path)
   if (preferProductionCanonical()) {
     const rest = subpath ? (subpath.startsWith('/') ? subpath : `/${subpath}`) : ''
     return `${PROD_HELP}${rest}`

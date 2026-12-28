@@ -1,5 +1,6 @@
 import { syncContent } from '@helpwell/core/search'
 
+import { deleteHelpKbArticleTranslations } from '@/lib/help-kb/article-translations'
 import { loadHelpKbArticles } from '@/lib/help-kb/articles'
 import { getHelpKbRuntime } from '@/lib/help-kb/runtime'
 import { deleteHelpKbArticleMeta } from '@/lib/help-kb/store'
@@ -20,6 +21,7 @@ export async function deleteHelpArticle(slug: string): Promise<{ searchUpdated: 
   // The article is gone from here on, so a cleanup problem is logged, never reported as a failed delete.
   try {
     await deleteHelpKbArticleMeta(article.slug)
+    await deleteHelpKbArticleTranslations(article.slug)
   } catch (error) {
     console.error('[helpwell] Article deleted, but its saved settings were not removed.', error)
   }

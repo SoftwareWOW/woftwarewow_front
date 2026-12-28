@@ -2,7 +2,7 @@ import { HelpSupportProviders } from '@/components/wow/help-support/HelpSupportP
 import { staticFooterMainClass } from '@/components/wow/footer-layout'
 import WowFooter from '@/components/wow/WowFooter'
 import { getDictionary } from '@/i18n/dictionary'
-import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
+import { resolveHelpLocale } from '@/lib/help-support-locale'
 import { outfit, seasons } from '@/utils/fonts'
 import type { ReactNode } from 'react'
 import '@/scss/main.scss'
@@ -15,7 +15,7 @@ export const metadata = {
 }
 
 export default async function HelpLayout({ children }: { children: ReactNode }) {
-  const locale = await resolveHelpSupportLocale()
+  const locale = await resolveHelpLocale()
   const dictionary = await getDictionary(locale)
 
   return (

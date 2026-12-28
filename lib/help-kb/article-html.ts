@@ -1,3 +1,4 @@
+import { defaultLocale, type Locale } from '@/i18n/config'
 import { resolveBrandLabel, resolveCategoryLabel } from '@/lib/help-kb/catalog'
 import type { HelpKbArticle, HelpKbBrand, HelpKbCategory } from '@/lib/help-kb/types'
 import { helpKbCanonicalUrl } from '@/lib/help-kb/urls'
@@ -7,6 +8,9 @@ export function helpArticleJsonLd(input: {
   url: string
   brands: HelpKbBrand[]
   categories: HelpKbCategory[]
+  locale: Locale
+  homeLabel: string
+  tagNames: string[]
 }): string {
   const categoryNames = input.article.categories
     .map((slug) => resolveCategoryLabel(input.categories, slug))
@@ -20,9 +24,9 @@ export function helpArticleJsonLd(input: {
     datePublished: input.article.createdAt,
     dateModified: input.article.updatedAt,
     url: input.url,
-    inLanguage: input.article.language,
+    inLanguage: input.article.contentLocale === defaultLocale ? input.article.language : input.article.contentLocale,
     articleSection: categoryNames[0] ?? undefined,
-    keywords: [...input.article.tags, ...input.article.keywords, ...brandNames].join(', '),
+    keywords: [...input.tagNames, ...input.article.keywords, ...brandNames].join(', '),
     about: brandNames.map((name) => ({ '@type': 'Brand', name })),
     publisher: {
       '@type': 'Organization',
@@ -37,8 +41,8 @@ export function helpArticleJsonLd(input: {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Help Center',
-        item: helpKbCanonicalUrl(),
+        name: input.homeLabel,
+        item: helpKbCanonicalUrl('', input.locale),
       },
       {
         '@type': 'ListItem',

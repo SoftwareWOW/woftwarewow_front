@@ -2,7 +2,8 @@ import { HelpSupportNavbar } from '@/components/wow/help-support/HelpSupportNavb
 import { SupportPortal } from '@/app/support/SupportPortal'
 import { getDictionary } from '@/i18n/dictionary'
 import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
-import { helpCenterHref, siteHomeUrl, supportPortalHref } from '@/lib/help-support-urls'
+import { helpLocaleHref } from '@/lib/help-kb/locale'
+import { siteHomeUrl, supportPortalHref } from '@/lib/help-support-urls'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,7 +13,7 @@ export const dynamic = 'force-dynamic'
 export default async function SupportPage() {
   const locale = await resolveHelpSupportLocale()
   const dictionary = await getDictionary(locale)
-  const helpUrl = helpCenterHref()
+  const helpUrl = helpLocaleHref(locale)
   const supportUrl = supportPortalHref()
   const copy = dictionary.helpSupportChrome
 

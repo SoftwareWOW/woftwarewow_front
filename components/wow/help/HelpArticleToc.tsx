@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 import type { HelpTocItem } from '@/lib/help-kb/toc'
 
-export function HelpArticleToc({ items }: { items: HelpTocItem[] }) {
+export function HelpArticleToc({ items, title }: { items: HelpTocItem[]; title: string }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? '')
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export function HelpArticleToc({ items }: { items: HelpTocItem[] }) {
 
   return (
     <nav className="help-kb-toc" aria-labelledby="help-kb-toc-title">
-      <h2 id="help-kb-toc-title">Table of contents</h2>
+      <h2 id="help-kb-toc-title">{title}</h2>
       <ul>
         {items.map((item) => (
           <li key={item.id} className={item.depth === 3 ? 'is-nested' : undefined}>

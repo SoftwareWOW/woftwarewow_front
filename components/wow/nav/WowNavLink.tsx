@@ -4,7 +4,10 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { resolveSoftwareWowPublicHref } from '@/data/softwareWowMegaNavRoutes'
 import { resolveWowMarketingPublicHref } from '@/data/wowMarketingMegaNavRoutes'
 import { normalizeAppHref } from '@/i18n/division-paths'
-import { helpCenterHref, supportPortalHref } from '@/lib/help-support-urls'
+import type { Locale } from '@/i18n/config'
+import { helpLocaleHref } from '@/lib/help-kb/locale'
+import { supportPortalHref } from '@/lib/help-support-urls'
+import { useLocale } from 'next-intl'
 import type { ComponentProps, MouseEvent } from 'react'
 
 type WowNavLinkProps = ComponentProps<typeof Link>
@@ -27,14 +30,15 @@ function isHelpSupportPublicHref(href: string): boolean {
   )
 }
 
-function resolveHelpSupportHref(href: string): string {
-  if (href === '/help' || href.startsWith('/help/')) return helpCenterHref(href)
+function resolveHelpSupportHref(href: string, locale: Locale): string {
+  if (href === '/help' || href.startsWith('/help/')) return helpLocaleHref(locale, href.slice('/help'.length))
   if (href === '/support' || href.startsWith('/support/')) return supportPortalHref(href)
   return href
 }
 
 export function WowNavLink({ href, onClick, ...rest }: WowNavLinkProps) {
   const pathname = usePathname()
+  const locale = useLocale() as Locale
 
   if (typeof href !== 'string') {
     return <Link href={href} onClick={onClick} {...rest} />
@@ -44,7 +48,7 @@ export function WowNavLink({ href, onClick, ...rest }: WowNavLinkProps) {
   if (isHelpSupportPublicHref(href)) {
     return (
       <a
-        href={resolveHelpSupportHref(href)}
+        href={resolveHelpSupportHref(href, locale)}
         onClick={onClick as ComponentProps<'a'>['onClick']}
         className={rest.className}
         onMouseEnter={rest.onMouseEnter as ComponentProps<'a'>['onMouseEnter']}

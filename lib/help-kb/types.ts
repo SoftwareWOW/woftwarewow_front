@@ -1,3 +1,14 @@
+import type { Locale } from '@/i18n/config'
+
+/** One language of a category, tag or article type. Empty fields fall back to English. */
+export type HelpKbItemTranslation = {
+  name: string
+  description: string
+  slug: string
+}
+
+export type HelpKbItemTranslations = Partial<Record<Locale, HelpKbItemTranslation>>
+
 export type HelpKbBrand = {
   id: string
   name: string
@@ -15,26 +26,41 @@ export type HelpKbCategory = {
   icon: string
   order: number
   isActive: boolean
+  translations?: HelpKbItemTranslations
+  /** The address used in links for the current language. `slug` is the permanent ID. */
+  urlSlug?: string
 }
 
 export type HelpKbTag = {
   slug: string
   name: string
   isActive: boolean
+  translations?: HelpKbItemTranslations
+  urlSlug?: string
 }
 
 export type HelpKbArticleType = {
   slug: string
   name: string
+  description: string
   order: number
   isActive: boolean
+  translations?: HelpKbItemTranslations
+  urlSlug?: string
 }
 
 export type HelpKbVisibility = 'public' | 'private'
 export type HelpKbStatus = 'draft' | 'published' | 'archived'
 
 export type HelpKbArticle = {
+  /** The permanent ID, shared by every language. */
   slug: string
+  /** The address of the language shown. */
+  urlSlug: string
+  /** The language the text is really in. Differs from the page's language when English stands in. */
+  contentLocale: Locale
+  /** Address of every published language version. */
+  publishedSlugs: Partial<Record<Locale, string>>
   path: string
   collection: string
   title: string
@@ -56,6 +82,20 @@ export type HelpKbArticle = {
   createdAt: string | null
   updatedAt: string | null
   order: number
+}
+
+export type HelpKbArticleTranslation = {
+  articleSlug: string
+  locale: Locale
+  slug: string
+  title: string
+  description: string
+  body: string
+  seoTitle: string | null
+  seoDescription: string | null
+  status: HelpKbStatus
+  createdAt: string
+  updatedAt: string
 }
 
 export type HelpKbArticleMeta = {

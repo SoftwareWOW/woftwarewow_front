@@ -1,4 +1,5 @@
 import { divisionBrandLogos, navbarBrandLogo } from '@/components/wow/nav/nav-brand-assets'
+import { defaultLocale, type Locale } from '@/i18n/config'
 import { divisionHrefById, type DivisionId } from '@/i18n/division-paths'
 import { siteHomeUrl } from '@/lib/help-support-urls'
 import type { HelpKbBrand } from '@/lib/help-kb/types'
@@ -76,12 +77,14 @@ export const HELP_DIVISIONS: HelpDivisionConfig[] = [
 const DIVISION_BY_ID = new Map(HELP_DIVISIONS.map((division) => [division.id, division]))
 const DIVISION_BY_SLUG = new Map(HELP_DIVISIONS.map((division) => [division.slug, division]))
 
-export function listHelpDivisions(): HelpKbBrand[] {
+/** Names and logos are the same in every language; only the links follow the language. */
+export function listHelpDivisions(locale: Locale = defaultLocale): HelpKbBrand[] {
+  const home = siteHomeUrl()
   return HELP_DIVISIONS.map((division) => ({
     id: division.id,
     name: division.name,
     slug: division.slug,
-    href: division.href,
+    href: locale === defaultLocale ? division.href : division.href.replace(home, `${home}/${locale}`),
     logoLight: division.logoLight,
     logoDark: division.logoDark,
     order: division.order,

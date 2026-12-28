@@ -4,13 +4,14 @@ export type HelpTocItem = {
   depth: number
 }
 
+/** The same result as rehype-slug gives the headings themselves, accents included. */
 function slugifyHeading(value: string): string {
   return value
     .trim()
+    .replace(/[*`]/g, '')
     .toLowerCase()
-    .replace(/['"]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '')
+    .replace(/ /g, '-')
 }
 
 export function extractHelpToc(markdown: string): HelpTocItem[] {

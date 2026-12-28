@@ -1011,6 +1011,12 @@
   color: #ededed;
 }
 
+/* Break a very long word instead of letting it run out of its box. */
+.help-kb-card,
+.help-kb-category {
+  overflow-wrap: anywhere;
+}
+
 .help-kb-card {
   flex-direction: column;
   gap: 0.4rem;
@@ -1348,6 +1354,19 @@
   font-size: clamp(1.85rem, 5vw, 3.5rem);
   line-height: 1.12;
   text-wrap: balance;
+}
+
+.help-kb-article-notice {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  background: #615cce1a;
+  color: #171717;
+}
+
+.dark .help-kb-article-notice {
+  background: #615cce40;
+  color: #ededed;
 }
 
 .help-kb-article-tags {

@@ -1,3 +1,4 @@
+import type { Locale } from '@/i18n/config'
 import { listHelpDivisions } from '@/lib/help-kb/divisions'
 import {
   listHelpKbArticleTypes,
@@ -6,8 +7,8 @@ import {
 } from '@/lib/help-kb/store'
 import type { HelpKbArticleType, HelpKbBrand, HelpKbCategory, HelpKbTag } from '@/lib/help-kb/types'
 
-export async function loadHelpKbBrands(): Promise<HelpKbBrand[]> {
-  return listHelpDivisions()
+export async function loadHelpKbBrands(locale?: Locale): Promise<HelpKbBrand[]> {
+  return listHelpDivisions(locale)
 }
 
 export async function loadHelpKbCategories(options?: {
@@ -26,6 +27,34 @@ export async function loadHelpKbArticleTypes(options?: {
   includeInactive?: boolean
 }): Promise<HelpKbArticleType[]> {
   return listHelpKbArticleTypes(options)
+}
+
+type Localizable = Pick<HelpKbCategory, 'slug' | 'name' | 'translations' | 'urlSlug'> & { description?: string }
+
+/** Names, descriptions and addresses in one language. Anything not translated stays in English. */
+export function localizeHelpKbItems<T extends Localizable>(items: T[], locale: Locale): T[] {
+  return items.map((item) => {
+    const own = item.translations?.[locale]
+    const localized = { ...item, name: own?.name || item.name, urlSlug: own?.slug || item.slug }
+    if (own?.description) localized.description = own.description
+    return localized
+  })
+}
+
+/** Everything that describes articles, ready to show in one language. */
+export async function loadHelpKbCatalog(locale: Locale) {
+  const [brands, categories, types, tags] = await Promise.all([
+    loadHelpKbBrands(locale),
+    listHelpKbCategories(),
+    listHelpKbArticleTypes(),
+    listHelpKbTags(),
+  ])
+  return {
+    brands,
+    categories: localizeHelpKbItems(categories, locale),
+    types: localizeHelpKbItems(types, locale),
+    tags: localizeHelpKbItems(tags, locale),
+  }
 }
 
 export function resolveBrandLabel(brands: HelpKbBrand[], id: string): string {

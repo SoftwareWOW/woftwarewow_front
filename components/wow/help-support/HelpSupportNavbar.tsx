@@ -11,6 +11,7 @@ import { navbarSuperagencyLogoClass } from '@/components/wow/nav/nav-brand-asset
 import { navPillActiveClass, navPillInactiveClass } from '@/components/wow/nav/nav-interaction-styles'
 import { WowSuperagencyLogo } from '@/components/wow/nav/WowSuperagencyLogo'
 import { useContactDialogOptional } from '@/components/wow/shared/ContactDialogProvider'
+import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/types'
 import { siteHomeUrl } from '@/lib/help-support-urls'
 import { cn } from '@/utils/cn'
@@ -44,6 +45,8 @@ type HelpSupportNavbarProps = {
   activePath?: string
   navbar: Dictionary['navbar']
   languageSwitcher: Dictionary['languageSwitcher']
+  /** This same page in each language. */
+  alternates?: Partial<Record<Locale, string>>
 }
 
 export function HelpSupportNavbar({
@@ -53,6 +56,7 @@ export function HelpSupportNavbar({
   activePath = '',
   navbar,
   languageSwitcher,
+  alternates,
 }: HelpSupportNavbarProps) {
   const [actionMenuOpen, setActionMenuOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
@@ -364,6 +368,7 @@ export function HelpSupportNavbar({
         open={languageOpen}
         onOpenChange={setLanguageOpen}
         dictionary={languageSwitcher}
+        alternates={alternates}
       />
     </>
   )

@@ -1,15 +1,19 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { Fragment, useState, type FormEvent, type ReactNode } from 'react'
 
 import { HelpCategoryIcon } from '@/components/wow/help/HelpCategoryIcon'
+import { defaultLocale, type Locale } from '@/i18n/config'
+import { nativeLanguageName, slugifyLocalized, translationLocales } from '@/lib/help-kb/locale'
 import type {
   HelpKbArticle,
   HelpKbArticleMeta,
+  HelpKbArticleTranslation,
   HelpKbArticleType,
   HelpKbBrand,
   HelpKbCategory,
+  HelpKbItemTranslations,
   HelpKbTag,
 } from '@/lib/help-kb/types'
 
@@ -19,6 +23,7 @@ type HelpAdminKbProps = {
   tags: HelpKbTag[]
   types: HelpKbArticleType[]
   articles: HelpKbArticle[]
+  translations: Array<Pick<HelpKbArticleTranslation, 'articleSlug' | 'locale' | 'title' | 'status'>>
 }
 
 type Save = (body: Record<string, unknown>, done: string) => Promise<boolean>
@@ -30,6 +35,7 @@ type ListItem = {
   description?: string
   icon?: string
   order?: number
+  translations?: HelpKbItemTranslations
 }
 
 const KNOWLEDGE = '/admin/helpwell/knowledge'
@@ -63,8 +69,9 @@ function text(form: FormData, name: string): string {
   return String(form.get(name) ?? '').trim()
 }
 
-function editorHref(slug: string): string {
-  return `${KNOWLEDGE}/${slug.split('/').map(encodeURIComponent).join('/')}?edit=1`
+function editorHref(slug: string, locale: Locale = defaultLocale): string {
+  const lang = locale === defaultLocale ? '' : `&lang=${locale}`
+  return `${KNOWLEDGE}/${slug.split('/').map(encodeURIComponent).join('/')}?edit=1${lang}`
 }
 
 function articleCount(count: number): string {
@@ -101,12 +108,7 @@ function Choices({
       <div className="kb-admin__choice-list">
         {options.map((option) => (
           <label key={option.value} className="kb-admin__check">
-            <input
-              type="checkbox"
-              name={name}
-              value={option.value}
-              defaultChecked={selected.includes(option.value)}
-            />
+            <input type="checkbox" name={name} value={option.value} defaultChecked={selected.includes(option.value)} />
             {option.label}
           </label>
         ))}
@@ -279,7 +281,7 @@ function DeleteConfirm({
 }
 
 function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
-  const { articles, brands, categories } = props
+  const { articles, brands, categories, translations } = props
   const [open, setOpen] = useState<string | null>(null)
   const [confirming, setConfirming] = useState<string | null>(null)
   const brandNames = new Map(brands.map((item) => [item.id, item.name]))
@@ -317,6 +319,23 @@ function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
                     <b>Categories:</b>{' '}
                     {article.categories.map((slug) => categoryNames.get(slug) ?? slug).join(', ') || 'None'}
                   </p>
+                  {translationLocales.map((locale) => {
+                    const translation = translations.find(
+                      (item) => item.articleSlug === article.slug && item.locale === locale,
+                    )
+                    const language = nativeLanguageName(locale)
+                    return (
+                      <p key={locale}>
+                        <b>{language}:</b> {translation ? STATUS_LABELS[translation.status] : 'Not written yet'} ·{' '}
+                        <a
+                          className="kb-admin__back"
+                          href={editorHref(article.slug, locale)}
+                          aria-label={`${translation ? 'Edit' : 'Add'} ${language}: ${article.title}`}>
+                          {translation ? `Edit ${language}` : `Add ${language}`}
+                        </a>
+                      </p>
+                    )
+                  })}
                 </div>
                 <div className="kb-admin__actions">
                   <a
@@ -359,8 +378,9 @@ function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
                     props.save({ action: 'delete-article', slug: article.slug }, `“${article.title}” was deleted.`)
                   }
                   onClose={() => setConfirming(null)}>
-                  Delete “{article.title}”? It disappears from your Help Center and you can’t undo this here. To only
-                  hide it, choose Edit article and set the status to Archived.
+                  Delete “{article.title}”? It disappears from your Help Center and you can’t undo this here. Every
+                  language version is deleted with it. To only hide it, choose Settings and set “Who can see it” to
+                  Hidden from visitors.
                 </DeleteConfirm>
               ) : null}
             </li>
@@ -375,7 +395,8 @@ function ItemForm({
   item,
   items,
   noun,
-  withDetails,
+  withDescription,
+  withIcon,
   withOrder,
   onSave,
   onClose,
@@ -383,7 +404,8 @@ function ItemForm({
   item: ListItem | null
   items: ListItem[]
   noun: string
-  withDetails: boolean
+  withDescription: boolean
+  withIcon: boolean
   withOrder: boolean
   onSave: (item: ListItem) => Promise<boolean>
   onClose: () => void
@@ -412,6 +434,18 @@ function ItemForm({
       description: text(form, 'description'),
       icon: text(form, 'icon') || 'book-open',
       order: Number(form.get('order')) || 0,
+      translations: Object.fromEntries([
+        // The English name is the item itself; only its address is kept here.
+        [defaultLocale, { name: '', description: '', slug: slugifyLocalized(text(form, `slug:${defaultLocale}`)) }],
+        ...translationLocales.map((locale) => [
+          locale,
+          {
+            name: text(form, `name:${locale}`),
+            description: text(form, `description:${locale}`),
+            slug: slugifyLocalized(text(form, `slug:${locale}`)),
+          },
+        ]),
+      ]),
     })
     setSaving(false)
     if (saved) onClose()
@@ -419,25 +453,52 @@ function ItemForm({
 
   return (
     <form className="kb-admin__form" aria-label={item ? `Edit ${item.name}` : `New ${noun}`} onSubmit={submit}>
-      <Field label="Name">
+      <Field label={`Name (${nativeLanguageName(defaultLocale)})`}>
         <input name="name" defaultValue={item?.name ?? ''} required autoFocus />
       </Field>
-      {withDetails ? (
-        <>
-          <Field label="Description" hint="One short line shown under the name.">
-            <input name="description" defaultValue={item?.description ?? ''} />
-          </Field>
-          <Field label="Icon">
-            <select name="icon" defaultValue={item?.icon || 'book-open'}>
-              {iconKnown ? null : <option value={item?.icon}>Current icon</option>}
-              {ICON_CHOICES.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </Field>
-        </>
+      {withDescription ? (
+        <Field label={`Description (${nativeLanguageName(defaultLocale)})`} hint="One short line about it.">
+          <input name="description" defaultValue={item?.description ?? ''} />
+        </Field>
+      ) : null}
+      <Field
+        label={`Address (${nativeLanguageName(defaultLocale)})`}
+        hint="The word used in links. Leave it empty to make it from the name.">
+        <input
+          name={`slug:${defaultLocale}`}
+          defaultValue={item?.translations?.[defaultLocale]?.slug || item?.slug || ''}
+        />
+      </Field>
+      {translationLocales.map((locale) => {
+        const own = item?.translations?.[locale]
+        const language = nativeLanguageName(locale)
+        return (
+          <Fragment key={locale}>
+            <Field label={`Name (${language})`} hint="Leave empty to show the English name.">
+              <input name={`name:${locale}`} lang={locale} defaultValue={own?.name ?? ''} />
+            </Field>
+            {withDescription ? (
+              <Field label={`Description (${language})`}>
+                <input name={`description:${locale}`} lang={locale} defaultValue={own?.description ?? ''} />
+              </Field>
+            ) : null}
+            <Field label={`Address (${language})`} hint="Leave it empty to make it from the name.">
+              <input name={`slug:${locale}`} defaultValue={own?.slug ?? ''} />
+            </Field>
+          </Fragment>
+        )
+      })}
+      {withIcon ? (
+        <Field label="Icon">
+          <select name="icon" defaultValue={item?.icon || 'book-open'}>
+            {iconKnown ? null : <option value={item?.icon}>Current icon</option>}
+            {ICON_CHOICES.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </Field>
       ) : null}
       {withOrder ? (
         <Field label="Position in the list" hint="1 is shown first.">
@@ -471,7 +532,8 @@ function ItemsPanel({
   noun,
   items,
   count,
-  withDetails = false,
+  withDescription = false,
+  withIcon = false,
   withOrder = false,
   onSave,
   onDelete,
@@ -481,7 +543,8 @@ function ItemsPanel({
   noun: string
   items: ListItem[]
   count: (slug: string) => number
-  withDetails?: boolean
+  withDescription?: boolean
+  withIcon?: boolean
   withOrder?: boolean
   onSave: (item: ListItem) => Promise<boolean>
   onDelete: (item: ListItem) => Promise<boolean>
@@ -494,7 +557,8 @@ function ItemsPanel({
       item={item}
       items={items}
       noun={noun}
-      withDetails={withDetails}
+      withDescription={withDescription}
+      withIcon={withIcon}
       withOrder={withOrder}
       onSave={onSave}
       onClose={() => setOpen(null)}
@@ -525,7 +589,7 @@ function ItemsPanel({
         {items.map((item) => (
           <li key={item.slug} className="kb-admin__item">
             <div className="kb-admin__row">
-              {withDetails ? <HelpCategoryIcon name={item.icon ?? ''} className="kb-admin__icon" /> : null}
+              {withIcon ? <HelpCategoryIcon name={item.icon ?? ''} className="kb-admin__icon" /> : null}
               <div className="kb-admin__main">
                 <h3>
                   {item.name}
@@ -536,6 +600,11 @@ function ItemsPanel({
                   )}
                 </h3>
                 {item.description ? <p>{item.description}</p> : null}
+                {translationLocales.map((locale) => (
+                  <p key={locale}>
+                    <b>{nativeLanguageName(locale)}:</b> {item.translations?.[locale]?.name || 'Not written yet'}
+                  </p>
+                ))}
                 <p>{articleCount(count(item.slug))}</p>
               </div>
               <div className="kb-admin__actions">
@@ -658,7 +727,8 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
           noun="category"
           items={categories}
           count={(slug) => articles.filter((article) => article.categories.includes(slug)).length}
-          withDetails
+          withDescription
+          withIcon
           withOrder
           onSave={(category) => save({ action: 'upsert-category', category }, `Category “${category.name}” saved.`)}
           onDelete={({ slug, name }) => save({ action: 'delete-category', slug }, `Category “${name}” was deleted.`)}
@@ -672,8 +742,8 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
           noun="tag"
           items={tags}
           count={(slug) => articles.filter((article) => article.tags.includes(slug)).length}
-          onSave={({ slug, name, isActive }) =>
-            save({ action: 'upsert-tag', tag: { slug, name, isActive } }, `Tag “${name}” saved.`)
+          onSave={({ slug, name, isActive, translations }) =>
+            save({ action: 'upsert-tag', tag: { slug, name, isActive, translations } }, `Tag “${name}” saved.`)
           }
           onDelete={({ slug, name }) => save({ action: 'delete-tag', slug }, `Tag “${name}” was deleted.`)}
         />
@@ -686,10 +756,11 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
           noun="article type"
           items={types}
           count={(slug) => articles.filter((article) => article.articleType === slug).length}
+          withDescription
           withOrder
-          onSave={({ slug, name, order, isActive }) =>
+          onSave={({ slug, name, description, order, isActive, translations }) =>
             save(
-              { action: 'upsert-type', articleType: { slug, name, order, isActive } },
+              { action: 'upsert-type', articleType: { slug, name, description, order, isActive, translations } },
               `Article type “${name}” saved.`,
             )
           }

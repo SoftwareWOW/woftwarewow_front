@@ -1,5 +1,6 @@
 import { HelpAdminKb } from '@/components/wow/help/HelpAdminKb'
 import { helpKbRequestFromHeaders, isHelpKbAdmin } from '@/lib/help-kb/admin-auth'
+import { listHelpKbArticleTranslations } from '@/lib/help-kb/article-translations'
 import { loadHelpKbArticles } from '@/lib/help-kb/articles'
 import {
   loadHelpKbArticleTypes,
@@ -23,18 +24,31 @@ export default async function HelpKnowledgeAdminPage() {
     redirect('/admin/helpwell')
   }
 
-  const [brands, categories, tags, types, articles] = await Promise.all([
+  const [brands, categories, tags, types, articles, translations] = await Promise.all([
     loadHelpKbBrands(),
     loadHelpKbCategories({ includeInactive: true }),
     loadHelpKbTags({ includeInactive: true }),
     loadHelpKbArticleTypes({ includeInactive: true }),
     loadHelpKbArticles({ includeDrafts: true, includePrivate: true }),
+    listHelpKbArticleTranslations(),
   ])
 
   return (
     <html lang="en">
       <body className={`${outfit.variable} kb-admin-page`}>
-        <HelpAdminKb brands={brands} categories={categories} tags={tags} types={types} articles={articles} />
+        <HelpAdminKb
+          brands={brands}
+          categories={categories}
+          tags={tags}
+          types={types}
+          articles={articles}
+          translations={translations.map(({ articleSlug, locale, title, status }) => ({
+            articleSlug,
+            locale,
+            title,
+            status,
+          }))}
+        />
       </body>
     </html>
   )

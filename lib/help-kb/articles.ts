@@ -1,5 +1,7 @@
 import { readKnowledgeBaseFrom, rewriteMediaUrls } from '@helpwell/core/content'
 
+import { defaultLocale, type Locale } from '@/i18n/config'
+import { listHelpKbArticleTranslations } from '@/lib/help-kb/article-translations'
 import { normalizeHelpDivisionId } from '@/lib/help-kb/divisions'
 import {
   inferHelpArticleType,
@@ -8,7 +10,7 @@ import {
 } from '@/lib/help-kb/frontmatter'
 import { getHelpKbRuntime } from '@/lib/help-kb/runtime'
 import { listDeletedHelpKbSlugs, listHelpKbArticleMeta } from '@/lib/help-kb/store'
-import type { HelpKbArticle, HelpKbArticleMeta } from '@/lib/help-kb/types'
+import type { HelpKbArticle, HelpKbArticleMeta, HelpKbArticleTranslation } from '@/lib/help-kb/types'
 import { isPublicHelpArticle } from '@/lib/help-kb/types'
 
 function isoDate(value: Date | string | null | undefined): string | null {
@@ -105,6 +107,9 @@ export async function loadHelpKbArticles(options?: {
       const identified = identifiedCollections.has(article.collection)
       return {
         slug: article.slug,
+        urlSlug: article.slug,
+        contentLocale: defaultLocale,
+        publishedSlugs: article.status === 'published' ? { [defaultLocale]: article.slug } : {},
         path: article.path,
         collection: article.collection,
         title: article.title,
@@ -150,9 +155,58 @@ export function findHelpArticleBySlug(
   )
 }
 
-export async function loadPublishedHelpArticle(slug: string): Promise<HelpKbArticle | null> {
-  const articles = await loadHelpKbArticles()
-  return findHelpArticleBySlug(articles, slug)
+/**
+ * What visitors may read in one language, one entry per article: the published translation, or the
+ * published English version (`contentLocale` tells which). Unpublished versions never appear.
+ */
+export async function loadPublicHelpArticles(locale: Locale): Promise<HelpKbArticle[]> {
+  const [articles, translations] = await Promise.all([
+    loadHelpKbArticles({ includeDrafts: true, includePrivate: true }),
+    listHelpKbArticleTranslations().catch((error: unknown) => {
+      console.error('[helpwell] Translations could not be read; showing English only.', error)
+      return [] as HelpKbArticleTranslation[]
+    }),
+  ])
+  const byArticle = new Map<string, HelpKbArticleTranslation[]>()
+  for (const item of translations) {
+    if (item.status === 'published') byArticle.set(item.articleSlug, [...(byArticle.get(item.articleSlug) ?? []), item])
+  }
+
+  return articles
+    .filter((article) => article.visibility === 'public')
+    .flatMap((article): HelpKbArticle[] => {
+      const published = byArticle.get(article.slug) ?? []
+      const publishedSlugs = { ...article.publishedSlugs }
+      for (const item of published) publishedSlugs[item.locale] = item.slug
+      const translation = published.find((item) => item.locale === locale)
+      if (!translation) return article.status === 'published' ? [{ ...article, publishedSlugs }] : []
+      return [
+        {
+          ...article,
+          publishedSlugs,
+          urlSlug: translation.slug,
+          contentLocale: locale,
+          status: 'published',
+          title: translation.title,
+          description: translation.description,
+          body: rewriteMediaUrls(translation.body, article.path, { apiPath: '/api/helpwell' }),
+          seoTitle: translation.seoTitle,
+          seoDescription: translation.seoDescription,
+          createdAt: translation.createdAt,
+          updatedAt: translation.updatedAt,
+        },
+      ]
+    })
+}
+
+/** Find by this language's address, or by any other address of the same article. */
+export function findPublicHelpArticle(articles: HelpKbArticle[], address: string): HelpKbArticle | null {
+  return (
+    articles.find((article) => article.urlSlug === address) ??
+    findHelpArticleBySlug(articles, address) ??
+    articles.find((article) => Object.values(article.publishedSlugs).includes(address)) ??
+    null
+  )
 }
 
 export function relatedHelpArticles(

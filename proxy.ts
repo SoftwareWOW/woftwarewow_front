@@ -1,6 +1,9 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
+import { defaultLocale } from './i18n/config'
 import { routing } from './i18n/routing'
+import { HELP_LOCALE_HEADER, helpLocalePath, isHelpLocale, splitHelpLocale } from './lib/help-kb/locale'
+import { localeCookies, LOCALE_COOKIE } from './lib/help-support-cookie'
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -115,9 +118,44 @@ function shouldCanonicalRedirectToSupport(): boolean {
 function redirectPreservingQuery(request: NextRequest, targetBase: string, restPath: string) {
   const destination = new URL(targetBase)
   const path = restPath && restPath !== '/' ? restPath : ''
-  destination.pathname = `${stripTrailingSlash(destination.pathname)}${path}` || '/'
+  destination.pathname = `${destination.pathname.replace(/\/+$/, '')}${path}` || '/'
   destination.search = request.nextUrl.search
   return NextResponse.redirect(destination, 308)
+}
+
+/**
+ * Help Center languages: English has no prefix, others do (/fr-CA/...). `rest` is the path inside the
+ * Help Center and `base` what comes before it on this host.
+ */
+function helpResponse(
+  request: NextRequest,
+  base: string,
+  rest: string,
+  respond: (init: { request: { headers: Headers } }) => NextResponse,
+) {
+  const saved = request.cookies.get(LOCALE_COOKIE)?.value
+  const { locale, prefixed, slug } = splitHelpLocale(rest.split('/').filter(Boolean))
+  const redirectTo = (path: string) => {
+    const url = request.nextUrl.clone()
+    url.pathname = `${base}${path}` || '/'
+    return NextResponse.redirect(url, 307)
+  }
+  const remember = (response: NextResponse) => {
+    if (prefixed && saved !== locale) {
+      for (const cookie of localeCookies(locale, hostname(request))) response.headers.append('set-cookie', cookie)
+    }
+    return response
+  }
+
+  if (prefixed && locale === defaultLocale) return remember(redirectTo(slug?.length ? `/${slug.join('/')}` : ''))
+  // Keep the chosen language on addresses without a prefix. Search engines send no cookie, so they are never moved.
+  if (!prefixed && isHelpLocale(saved) && saved !== defaultLocale && /^(GET|HEAD)$/.test(request.method)) {
+    return redirectTo(helpLocalePath(saved, rest === '/' ? '' : rest))
+  }
+
+  const headers = new Headers(request.headers)
+  headers.set(HELP_LOCALE_HEADER, locale)
+  return remember(respond({ request: { headers } }))
 }
 
 export default function proxy(request: NextRequest) {
@@ -141,6 +179,9 @@ export default function proxy(request: NextRequest) {
     ) {
       const rest = pathname === '/support' ? '' : pathname.slice('/support'.length)
       return redirectPreservingQuery(request, supportPublicRoot(), rest)
+    }
+    if (pathname === '/help' || pathname.startsWith('/help/')) {
+      return helpResponse(request, '/help', pathname.slice('/help'.length), (init) => NextResponse.next(init))
     }
     return NextResponse.next()
   }
@@ -180,7 +221,7 @@ export default function proxy(request: NextRequest) {
       return NextResponse.rewrite(url)
     }
     url.pathname = pathname === '/' ? '/help' : `/help${pathname}`
-    return NextResponse.rewrite(url)
+    return helpResponse(request, '', pathname, (init) => NextResponse.rewrite(url, init))
   }
 
   if (SUPPORT_HOSTS.has(host)) {

@@ -3,14 +3,21 @@
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 
+import type { Locale } from '@/i18n/config'
+import type { HelpCenterCopy } from '@/i18n/types'
+import { fillCopy } from '@/lib/help-kb/locale'
+import { addressHelpKbQuery } from '@/lib/help-kb/query-address'
 import { helpKbSearchHref } from '@/lib/help-kb/urls'
-import type { HelpKbArticleType, HelpKbBrand, HelpKbCategory, HelpKbQuery } from '@/lib/help-kb/types'
+import type { HelpKbArticleType, HelpKbBrand, HelpKbCategory, HelpKbQuery, HelpKbTag } from '@/lib/help-kb/types'
 
 type HelpSearchFiltersProps = {
   brands: HelpKbBrand[]
   categories: HelpKbCategory[]
   types: HelpKbArticleType[]
+  tags: HelpKbTag[]
   query: HelpKbQuery
+  locale: Locale
+  copy: HelpCenterCopy
 }
 
 type FilterOption = {
@@ -25,10 +32,6 @@ type DraftFilters = {
   categories: string[]
   type: string
   sort: HelpKbQuery['sort']
-}
-
-function go(query: HelpKbQuery) {
-  window.location.assign(helpKbSearchHref(query))
 }
 
 function draftFromQuery(query: HelpKbQuery): DraftFilters {
@@ -264,8 +267,10 @@ function SingleSelect({
   )
 }
 
-export function HelpSearchFilters({ brands, categories, types, query }: HelpSearchFiltersProps) {
+export function HelpSearchFilters({ brands, categories, types, tags, query, locale, copy }: HelpSearchFiltersProps) {
   const [draft, setDraft] = useState<DraftFilters>(() => draftFromQuery(query))
+  const href = (next: HelpKbQuery) => helpKbSearchHref(addressHelpKbQuery(next, { categories, types, tags }), locale)
+  const go = (next: HelpKbQuery) => window.location.assign(href(next))
 
   useEffect(() => {
     setDraft(draftFromQuery(query))
@@ -312,7 +317,7 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
     draft.type === (query.type ?? '') &&
     draft.sort === query.sort
 
-  const resetHref = helpKbSearchHref({
+  const resetHref = href({
     q: query.q,
     brands: [],
     categories: [],
@@ -326,18 +331,20 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
       <div className="help-kb-filters__head">
         <h2 id="help-kb-filters-title">
           <SlidersHorizontal aria-hidden className="help-kb-filters__icon" />
-          Filter articles
+          {copy.filterArticles}
         </h2>
         <a className="help-kb-clear" href={resetHref}>
-          Reset filters
+          {copy.resetFilters}
         </a>
       </div>
 
       <div className="help-kb-filters__grid">
         <MultiSelect
-          label="Division"
-          allLabel="All divisions"
-          selectedLabel={(count) => `${count} ${count === 1 ? 'division' : 'divisions'} selected`}
+          label={copy.division}
+          allLabel={copy.allDivisions}
+          selectedLabel={(count) =>
+            fillCopy(count === 1 ? copy.divisionsSelectedOne : copy.divisionsSelectedOther, { count })
+          }
           options={brands.map((brand) => ({
             id: brand.id,
             name: brand.name,
@@ -355,9 +362,11 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
           }
         />
         <MultiSelect
-          label="Category"
-          allLabel="All categories"
-          selectedLabel={(count) => `${count} ${count === 1 ? 'category' : 'categories'} selected`}
+          label={copy.category}
+          allLabel={copy.allCategories}
+          selectedLabel={(count) =>
+            fillCopy(count === 1 ? copy.categoriesSelectedOne : copy.categoriesSelectedOther, { count })
+          }
           options={categories.map((category) => ({ id: category.slug, name: category.name }))}
           selected={draft.categories}
           onToggle={(slug) =>
@@ -370,20 +379,20 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
           }
         />
         <SingleSelect
-          label="Article type"
+          label={copy.articleType}
           value={draft.type}
           options={[
-            { id: '', name: 'All article types' },
+            { id: '', name: copy.allArticleTypes },
             ...types.map((type) => ({ id: type.slug, name: type.name })),
           ]}
           onChange={(id) => setDraft((current) => ({ ...current, type: id }))}
         />
         <SingleSelect
-          label="Sort by"
+          label={copy.sortBy}
           value={draft.sort}
           options={[
-            { id: 'relevance', name: 'Most relevant' },
-            { id: 'updated', name: 'Recently updated' },
+            { id: 'relevance', name: copy.sortRelevance },
+            { id: 'updated', name: copy.sortUpdated },
           ]}
           onChange={(id) =>
             setDraft((current) => ({ ...current, sort: id === 'updated' ? 'updated' : 'relevance' }))
@@ -406,19 +415,19 @@ export function HelpSearchFilters({ brands, categories, types, query }: HelpSear
             })
           }
         >
-          Apply
+          {copy.apply}
         </button>
       </div>
 
       {chips.length ? (
         <div className="help-kb-filters__active">
-          <p>Active filters</p>
+          <p>{copy.activeFilters}</p>
           <div className="help-kb-chip-row">
             {chips.map((chip) => (
               <button key={chip.key} type="button" className="help-kb-chip" onClick={chip.clear}>
                 <span>{chip.label}</span>
                 <X aria-hidden className="help-kb-chip__close" />
-                <span className="sr-only">Remove {chip.label}</span>
+                <span className="sr-only">{fillCopy(copy.removeFilter, { name: chip.label })}</span>
               </button>
             ))}
           </div>
