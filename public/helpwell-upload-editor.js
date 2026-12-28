@@ -1,4 +1,4 @@
-(function () {
+;(function () {
   var root = document.getElementById('wow-help-uploads')
   var form = document.getElementById('db-editor')
   if (!root || !form) return
@@ -20,10 +20,18 @@
   if (bodyField) bodyField.after(root)
   else form.appendChild(root)
 
+  // The same article in its other languages: one upload can be used in all of them.
+  var others = document.querySelector('[data-wow-help-other-languages]')
+  var otherLanguages = others ? JSON.parse(others.getAttribute('data-wow-help-other-languages')) : []
+
   var inArticle = document.createElement('div')
   inArticle.setAttribute('data-wow-help-in-article', '')
   inArticle.style.cssText = 'display:grid;gap:8px;margin-top:12px'
   list.before(inArticle)
+  var inOthers = document.createElement('div')
+  inOthers.setAttribute('data-wow-help-in-others', '')
+  inOthers.style.cssText = inArticle.style.cssText
+  list.before(inOthers)
 
   function say(text) {
     if (status) status.textContent = text || ''
@@ -63,9 +71,12 @@
     form.setAttribute('data-helpwell-dirty', '')
   }
 
-  /** The images and uploaded documents the article text uses, in order. The text is the only source. */
   function filesInArticle() {
-    var text = body ? body.value : ''
+    return filesIn(body ? body.value : '')
+  }
+
+  /** The images and uploaded documents a text uses, in order. The text is the only source. */
+  function filesIn(text) {
     // Code examples are blanked out, keeping every position the same.
     var scan = text.replace(/```[\s\S]*?(```|$)/g, function (code) {
       return code.replace(/[^\n]/g, ' ')
@@ -171,6 +182,62 @@
     return button
   }
 
+  function fileHeading(text) {
+    var heading = document.createElement('p')
+    heading.style.cssText = 'margin:0;font:400 14px/1.4 Outfit,sans-serif;color:#171717'
+    heading.textContent = text
+    return heading
+  }
+
+  /** Thumbnail and link of one file. */
+  function fileRow(item) {
+    var row = document.createElement('div')
+    row.style.cssText =
+      'display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px;border:1px solid #1717171a;border-radius:8px'
+    if (item.image) {
+      var img = document.createElement('img')
+      img.src = item.url
+      img.alt = item.name
+      img.style.cssText =
+        'width:96px;height:96px;object-fit:contain;border-radius:6px;background:#ededed;font-size:12px'
+      row.appendChild(img)
+    }
+    var link = document.createElement('a')
+    link.href = item.url
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = item.name || (item.image ? 'Image' : 'File')
+    link.style.cssText =
+      'flex:1 1 120px;min-width:0;overflow-wrap:anywhere;color:#615cce;font:300 13px/1.4 Outfit,sans-serif'
+    row.appendChild(link)
+    return row
+  }
+
+  /** Files another language has and this one does not, ready to use without uploading them again. */
+  function drawOthers(files) {
+    inOthers.textContent = ''
+    var seen = files.map(function (file) {
+      return file.url
+    })
+    otherLanguages.forEach(function (other) {
+      var missing = filesIn(other.body).filter(function (file) {
+        return seen.indexOf(file.url) === -1 && seen.push(file.url)
+      })
+      if (!missing.length) return
+      inOthers.appendChild(fileHeading('In the ' + other.language + ' version, not used here'))
+      missing.forEach(function (item) {
+        var row = fileRow(item)
+        row.appendChild(
+          rowButton('Use here', item, function () {
+            insert(item.raw)
+            say('Added to the article. Save to keep this change.')
+          }),
+        )
+        inOthers.appendChild(row)
+      })
+    })
+  }
+
   var drawn = null
   function drawFiles() {
     var files = filesInArticle()
@@ -181,32 +248,12 @@
       .join('\n')
     if (key === drawn) return
     drawn = key
+    drawOthers(files)
     inArticle.textContent = ''
     if (!files.length) return
-    var heading = document.createElement('p')
-    heading.style.cssText = 'margin:0;font:400 14px/1.4 Outfit,sans-serif;color:#171717'
-    heading.textContent = 'In this article'
-    inArticle.appendChild(heading)
+    inArticle.appendChild(fileHeading('In this article'))
     files.forEach(function (item, position) {
-      var row = document.createElement('div')
-      row.style.cssText =
-        'display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px;border:1px solid #1717171a;border-radius:8px'
-      if (item.image) {
-        var img = document.createElement('img')
-        img.src = item.url
-        img.alt = item.name
-        img.style.cssText =
-          'width:96px;height:96px;object-fit:contain;border-radius:6px;background:#ededed;font-size:12px'
-        row.appendChild(img)
-      }
-      var link = document.createElement('a')
-      link.href = item.url
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
-      link.textContent = item.name || (item.image ? 'Image' : 'File')
-      link.style.cssText =
-        'flex:1 1 120px;min-width:0;overflow-wrap:anywhere;color:#615cce;font:300 13px/1.4 Outfit,sans-serif'
-      row.appendChild(link)
+      var row = fileRow(item)
       row.appendChild(
         rowButton('Replace', item, function () {
           replaceFile(item, position)
@@ -348,5 +395,19 @@
   }
 
   if (body) body.addEventListener('input', drawFiles)
+  // A language that is not written yet starts with the files of the others.
+  if (body && others && others.hasAttribute('data-start-with-files') && !body.value.trim()) {
+    var shared = []
+    otherLanguages.forEach(function (other) {
+      filesIn(other.body).forEach(function (file) {
+        if (shared.indexOf(file.raw) === -1) shared.push(file.raw)
+      })
+    })
+    if (shared.length) {
+      body.value = shared.join('\n\n')
+      body.dispatchEvent(new Event('input', { bubbles: true }))
+      say('The images and documents of the other language are already here. Write your text around them.')
+    }
+  }
   drawFiles()
 })()

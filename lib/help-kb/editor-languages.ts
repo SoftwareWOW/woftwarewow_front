@@ -102,6 +102,18 @@ function notice(tone: 'good' | 'bad', text: string): string {
   return `<div class="db-notice db-notice--${tone}" role="${tone === 'bad' ? 'alert' : 'status'}">${escapeHtml(text)}</div>`
 }
 
+/** The article's text in its other languages, for the editor to offer their images and documents. */
+async function otherLanguages(article: HelpKbArticle, current: Locale, startWithFiles = false): Promise<string> {
+  const others = (await listHelpKbArticleTranslations())
+    .filter((item) => item.articleSlug === article.slug && item.locale !== current)
+    .map((item) => ({ language: nativeLanguageName(item.locale), body: item.body }))
+  if (current !== defaultLocale) {
+    others.unshift({ language: nativeLanguageName(defaultLocale), body: await englishBody(article) })
+  }
+  if (!others.length) return ''
+  return `<div hidden data-wow-help-other-languages="${escapeHtml(JSON.stringify(others))}"${startWithFiles ? ' data-start-with-files' : ''}></div>`
+}
+
 /**
  * HelpWell's own editor page, filled with this language. Asking HelpWell for a preview of the text
  * gives the same toolbar, image tools and preview as English, and stores nothing.
@@ -112,7 +124,7 @@ async function renderEditor(
   article: HelpKbArticle,
   locale: Locale,
   fields: Fields,
-  options: { dirty?: boolean; notice?: string; status?: number; canCopy?: boolean } = {},
+  options: { dirty?: boolean; notice?: string; status?: number; canCopy?: boolean; startWithFiles?: boolean } = {},
 ): Promise<Response> {
   const url = new URL(editorUrl(article.slug, defaultLocale), request.url)
   const headers = new Headers()
@@ -171,11 +183,14 @@ async function renderEditor(
   html = html.slice(0, at) + extra + html.slice(at)
 
   const copy = options.canCopy
-    ? `<p style="margin:0 0 14px"><a ${LANGUAGE_BUTTON} href="${escapeHtml(editorUrl(article.slug, locale, '&copy=1'))}">Start from the English text and images</a></p>`
+    ? `<p style="margin:0 0 14px"><a ${LANGUAGE_BUTTON} href="${escapeHtml(editorUrl(article.slug, locale, '&copy=1'))}">Start from the English text too</a></p>`
     : ''
   html = insertBeforeForm(
     html,
-    (options.notice ?? '') + (await languageBar(article.slug, locale, article.status)) + copy,
+    (options.notice ?? '') +
+      (await languageBar(article.slug, locale, article.status)) +
+      copy +
+      (await otherLanguages(article, locale, options.startWithFiles)),
   )
   return htmlResponse(html, response, options.status ?? 200)
 }
@@ -210,6 +225,7 @@ async function translationEditor(
     return renderEditor(request, dashboard, article, locale, fields, {
       dirty: copying,
       canCopy: !existing && !copying,
+      startWithFiles: !existing && !copying,
       notice: url.searchParams.has('saved')
         ? notice(
             'good',
@@ -290,6 +306,9 @@ export async function withArticleLanguages(request: Request, dashboard: Dashboar
   const html = await response.text()
   if (!EDITOR_FORM.test(html)) return htmlResponse(html, response)
   const articles = slug ? await loadHelpKbArticles({ includeDrafts: true, includePrivate: true }) : []
-  const status = articles.find((item) => item.slug === slug)?.status ?? null
-  return htmlResponse(insertBeforeForm(html, await languageBar(slug, defaultLocale, status)), response)
+  const article = articles.find((item) => item.slug === slug)
+  const markup =
+    (await languageBar(slug, defaultLocale, article?.status ?? null)) +
+    (article ? await otherLanguages(article, defaultLocale) : '')
+  return htmlResponse(insertBeforeForm(html, markup), response)
 }
