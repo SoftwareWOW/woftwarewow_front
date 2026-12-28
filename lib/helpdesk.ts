@@ -187,3 +187,16 @@ export function getHelpdesk(): Promise<HelpdeskInstance> {
   })
   return cache.__helpdeskReady
 }
+
+/** Gets the inbox ready ahead of its first request. The inbox opens with several requests at once. */
+export async function warmHelpdesk(): Promise<void> {
+  try {
+    const connections = isPostgresUrl(helpdeskDatabaseUrl())
+      ? [1, 2, 3].map(() => getHelpdeskPool().query('select 1'))
+      : []
+    await Promise.all([getHelpdesk(), ...connections])
+  } catch (error) {
+    // The inbox's own request tries again and shows the error.
+    console.error('[helpdesk] could not get ready early', error)
+  }
+}

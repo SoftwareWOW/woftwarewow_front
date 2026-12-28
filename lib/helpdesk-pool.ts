@@ -7,6 +7,12 @@ const cache = globalThis as typeof globalThis & {
   helpdeskPool?: pg.Pool
 }
 
+/**
+ * A new connection to a distant database takes seconds, so a running server keeps them between clicks.
+ * Under Neon's five minutes to sleep. Serverless instances let go sooner.
+ */
+const IDLE_TIMEOUT_MS = process.env.VERCEL === '1' ? 10_000 : 240_000
+
 /** Local networks that block Neon TCP 5432 can still reach the same database over WebSockets. */
 function useNeonServerless(url: string): boolean {
   if (!url.includes('neon.tech')) return false
@@ -70,13 +76,13 @@ export function getHelpdeskPool(): pg.Pool {
       ? (new NeonPool({
           connectionString: url,
           max: 5,
-          idleTimeoutMillis: 10_000,
+          idleTimeoutMillis: IDLE_TIMEOUT_MS,
           connectionTimeoutMillis: 30_000,
         }) as unknown as pg.Pool)
       : new pg.Pool({
           connectionString: url,
           max: 5,
-          idleTimeoutMillis: 10_000,
+          idleTimeoutMillis: IDLE_TIMEOUT_MS,
           connectionTimeoutMillis: 30_000,
           ssl:
             url.includes('sslmode=require') || url.includes('neon.tech')

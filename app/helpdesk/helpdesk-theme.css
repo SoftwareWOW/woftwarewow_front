@@ -42,6 +42,41 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   font-size: 1.125rem;
 }
 
+.helpdesk-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 20vh 16px;
+}
+
+.helpdesk-loading:not(:only-child) {
+  display: none;
+}
+
+.helpdesk-loading::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--helpdesk-border);
+  border-top-color: var(--helpdesk-accent);
+  border-radius: 50%;
+  animation: helpdesk-loading 0.8s linear infinite;
+}
+
+@keyframes helpdesk-loading {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpdesk-loading::before {
+    animation: none;
+  }
+}
+
 .helpdesk-agent-gate {
   display: grid;
   min-height: 100vh;
