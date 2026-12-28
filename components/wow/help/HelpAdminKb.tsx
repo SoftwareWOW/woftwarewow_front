@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { Fragment, useState, type FormEvent, type ReactNode } from 'react'
 
+import { AdminControls } from '@/components/wow/admin/AdminControls'
 import { HelpCategoryIcon } from '@/components/wow/help/HelpCategoryIcon'
 import { defaultLocale, type Locale } from '@/i18n/config'
 import { nativeLanguageName, slugifyLocalized, translationLocales } from '@/lib/help-kb/locale'
@@ -689,9 +690,12 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
 
   return (
     <main className="kb-admin">
-      <a className="kb-admin__back" href="/admin/helpwell">
-        ← Back to HelpWell dashboard
-      </a>
+      <div className="kb-admin__top">
+        <a className="kb-admin__back" href="/admin/helpwell">
+          ← Back to HelpWell dashboard
+        </a>
+        <AdminControls signOut="help" />
+      </div>
       <h1>Help Center articles</h1>
       <p>Write articles and choose where visitors find them.</p>
 

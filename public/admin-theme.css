@@ -1,0 +1,129 @@
+/* Shared by the admin pages: /helpdesk and /admin/helpwell. admin-theme.js sets data-hw-theme. */
+
+:root {
+  --wow-page: #ededed;
+  --wow-surface: #fff;
+  --wow-soft: #ededed;
+  --wow-ink: #171717;
+  --wow-muted: #5c5c5c;
+  --wow-line: #1515151a;
+  --wow-field-line: #15151540;
+  --wow-link: #615cce;
+  --wow-good: #dff1e4;
+  --wow-good-ink: #14532d;
+  --wow-warn: #fdf0cf;
+  --wow-warn-ink: #6b4700;
+  --wow-bad: #fbe3e3;
+  --wow-bad-ink: #8f1d1d;
+}
+
+:root[data-hw-theme='dark'] {
+  --wow-page: #171717;
+  --wow-surface: #1f1f1f;
+  --wow-soft: #2e2e2e;
+  --wow-ink: #ededed;
+  --wow-muted: #a8a8a8;
+  --wow-line: #edf0f51f;
+  --wow-field-line: #edf0f540;
+  --wow-link: #a9a5f2;
+  --wow-good: #16352b;
+  --wow-good-ink: #a5e3c4;
+  --wow-warn: #3a2d12;
+  --wow-warn-ink: #f3c77a;
+  --wow-bad: #3d1f22;
+  --wow-bad-ink: #ffb4ab;
+}
+
+.wow-admin-controls,
+.wow-admin-controls form {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.db-top > .wow-admin-controls:nth-child(2) {
+  margin-inline-start: auto;
+}
+
+.wow-admin-controls--floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+}
+
+.wow-admin-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  border: 1px solid var(--wow-line);
+  border-radius: 5px;
+  background: var(--wow-surface);
+  padding: 0 12px;
+  min-height: 38px;
+  color: var(--wow-ink);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.wow-admin-controls button:hover {
+  border-color: #615cce;
+}
+
+.wow-admin-controls button:focus-visible {
+  outline: 2px solid var(--wow-link);
+  outline-offset: 2px;
+}
+
+.wow-admin-controls button:disabled {
+  opacity: 0.6;
+}
+
+.wow-admin-controls svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* The button names the mode it switches to. */
+:root:not([data-hw-theme='dark']) [data-wow-theme='light'],
+:root[data-hw-theme='dark'] [data-wow-theme='dark'] {
+  display: none;
+}
+
+[data-wow-theme] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 640px) {
+  .wow-admin-controls button {
+    justify-content: center;
+    padding: 0 10px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* Icons only, still read out by a screen reader. */
+  .wow-admin-controls button b {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+.wow-admin-controls button b {
+  font-weight: inherit;
+}
+
+/* HelpWell keeps its light-mode purple here, too dark to read on a dark page. */
+:root[data-hw-theme='dark'] .db-step__fold[open] .db-step__title {
+  color: var(--wow-link);
+}

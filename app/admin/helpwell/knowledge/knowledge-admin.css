@@ -1,10 +1,9 @@
-/* Only for /admin/helpwell/knowledge. The public Help Center has its own stylesheet. */
+/* Only for /admin/helpwell/knowledge. Colours come from public/admin-theme.css. */
 
 .kb-admin-page {
   margin: 0;
-  background: #ededed;
-  color: #171717;
-  color-scheme: light;
+  background: var(--wow-page);
+  color: var(--wow-ink);
   font: 300 16px/1.5 var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
 }
 
@@ -50,7 +49,7 @@
 
 .kb-admin p,
 .kb-admin__hint {
-  color: #5c5c5c;
+  color: var(--wow-muted);
 }
 
 .kb-admin b {
@@ -58,7 +57,15 @@
 }
 
 .kb-admin__back {
-  color: #615cce;
+  color: var(--wow-link);
+}
+
+.kb-admin__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .kb-admin__tabs {
@@ -76,10 +83,10 @@
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.5rem 1rem;
-  border: 1px solid #1515151a;
+  border: 1px solid var(--wow-line);
   border-radius: 5px;
-  background: #fff;
-  color: #171717;
+  background: var(--wow-surface);
+  color: var(--wow-ink);
   font: inherit;
   text-decoration: none;
   white-space: nowrap;
@@ -123,16 +130,16 @@
   margin-bottom: 1.25rem;
   padding: 0.75rem 1rem;
   border-radius: 5px;
-  background: #dff1e4;
-  color: #14532d;
+  background: var(--wow-good);
+  color: var(--wow-good-ink);
 }
 
 .kb-admin .kb-admin__notice[data-failed],
 .kb-admin .kb-admin__error {
   padding: 0.75rem 1rem;
   border-radius: 5px;
-  background: #fbe3e3;
-  color: #8f1d1d;
+  background: var(--wow-bad);
+  color: var(--wow-bad-ink);
 }
 
 .kb-admin__head,
@@ -158,9 +165,9 @@
 .kb-admin__item {
   min-width: 0;
   padding: 1rem 1.15rem;
-  border: 1px solid #1515151a;
+  border: 1px solid var(--wow-line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--wow-surface);
 }
 
 .kb-admin__item--new {
@@ -184,25 +191,25 @@
   flex: none;
   width: 1.5rem;
   height: 1.5rem;
-  color: #615cce;
+  color: var(--wow-link);
 }
 
 .kb-admin__badge {
   padding: 0.1rem 0.55rem;
   border-radius: 5px;
-  background: #ededed;
-  color: #4a4a4a;
+  background: var(--wow-soft);
+  color: var(--wow-muted);
   font-size: 0.85rem;
 }
 
 .kb-admin__badge[data-tone='published'] {
-  background: #dff1e4;
-  color: #14532d;
+  background: var(--wow-good);
+  color: var(--wow-good-ink);
 }
 
 .kb-admin__badge[data-tone='draft'] {
-  background: #fdf0cf;
-  color: #6b4700;
+  background: var(--wow-warn);
+  color: var(--wow-warn-ink);
 }
 
 .kb-admin__actions {
@@ -219,7 +226,7 @@
 .kb-admin__row + .kb-admin__form {
   margin-top: 1rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #1515151a;
+  border-top: 1px solid var(--wow-line);
 }
 
 .kb-admin__field {
@@ -241,9 +248,9 @@
   width: 100%;
   min-height: 44px;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #15151540;
+  border: 1px solid var(--wow-field-line);
   border-radius: 5px;
-  background: #fff;
+  background: var(--wow-surface);
   color: inherit;
   font: inherit;
 }
@@ -283,7 +290,7 @@
 .kb-admin__more summary {
   width: fit-content;
   padding: 0.4rem 0;
-  color: #615cce;
+  color: var(--wow-link);
   cursor: pointer;
 }
 

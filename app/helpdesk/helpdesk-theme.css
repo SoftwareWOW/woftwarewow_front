@@ -28,6 +28,20 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   font-weight: 300;
 }
 
+/* Above the inbox: its name, light / dark and sign out. */
+.helpdesk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.helpdesk-bar p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
 .helpdesk-agent-gate {
   display: grid;
   min-height: 100vh;
@@ -106,6 +120,7 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   border: 1px solid var(--helpdesk-border);
   border-radius: var(--radius-sm);
   background: var(--helpdesk-bg);
+  color: inherit;
   font: inherit;
   font-weight: 300;
 }
@@ -117,7 +132,7 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
 
 .helpdesk-agent-gate__error {
   margin: 0;
-  color: #b42318;
+  color: var(--helpdesk-danger, #b42318);
   font-size: 0.875rem;
   font-weight: 300;
 }
@@ -243,24 +258,43 @@ body.helpdesk-shell :where(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input
   accent-color: var(--a-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --helpdesk-bg: #171717;
-    --helpdesk-surface: #1f1f1f;
-    --helpdesk-ink: #ededed;
-    --helpdesk-border: #edf0f51a;
-  }
+/* admin-theme.js sets data-hw-theme. */
+:root[data-hw-theme='dark'] {
+  --helpdesk-bg: #171717;
+  --helpdesk-surface: #1f1f1f;
+  --helpdesk-ink: #ededed;
+  --helpdesk-border: #edf0f51f;
+  --helpdesk-fg: #ededed;
+  --helpdesk-muted: #a8a8a8;
+  --helpdesk-subtle: #242424;
+  --helpdesk-header-bg: #2e2e2e;
+  --helpdesk-danger: #ff9a8f;
+  --helpdesk-warning: #f3a96b;
+}
 
-  .helpdesk-agent-gate__logo--light {
-    display: none;
-  }
+:root[data-hw-theme='dark'] .sa :is(.rich a, .rt-input a, .sa-msg-files a, .sa-stats a, .sa-link, .sa-type[data-type='lead']) {
+  color: #a9a5f2;
+}
 
-  .helpdesk-agent-gate__logo--dark {
-    display: block;
-  }
+/* The package mixes its shadows and the shade behind a dialog from the text colour, which is light here. */
+:root[data-hw-theme='dark'] .sa {
+  --a-shadow-color: #00000073;
+  --a-shadow-dialog: var(--a-highlight), 0 24px 64px #00000099;
+}
 
-  .helpdesk-agent-gate__eyebrow {
-    background: #edf0f533;
-    color: #f2f2f2;
-  }
+:root[data-hw-theme='dark'] .sa-dialog::backdrop {
+  background: #000000a6;
+}
+
+:root[data-hw-theme='dark'] .helpdesk-agent-gate__logo--light {
+  display: none;
+}
+
+:root[data-hw-theme='dark'] .helpdesk-agent-gate__logo--dark {
+  display: block;
+}
+
+:root[data-hw-theme='dark'] .helpdesk-agent-gate__eyebrow {
+  background: #edf0f533;
+  color: #f2f2f2;
 }

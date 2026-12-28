@@ -184,7 +184,7 @@
 
   function fileHeading(text) {
     var heading = document.createElement('p')
-    heading.style.cssText = 'margin:0;font:400 14px/1.4 Outfit,sans-serif;color:#171717'
+    heading.style.cssText = 'margin:0;font:400 14px/1.4 Outfit,sans-serif;color:var(--wow-ink)'
     heading.textContent = text
     return heading
   }
@@ -193,13 +193,13 @@
   function fileRow(item) {
     var row = document.createElement('div')
     row.style.cssText =
-      'display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px;border:1px solid #1717171a;border-radius:8px'
+      'display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px;border:1px solid var(--wow-line);border-radius:8px'
     if (item.image) {
       var img = document.createElement('img')
       img.src = item.url
       img.alt = item.name
       img.style.cssText =
-        'width:96px;height:96px;object-fit:contain;border-radius:6px;background:#ededed;font-size:12px'
+        'width:96px;height:96px;object-fit:contain;border-radius:6px;background:var(--wow-soft);font-size:12px'
       row.appendChild(img)
     }
     var link = document.createElement('a')
@@ -208,7 +208,7 @@
     link.rel = 'noopener noreferrer'
     link.textContent = item.name || (item.image ? 'Image' : 'File')
     link.style.cssText =
-      'flex:1 1 120px;min-width:0;overflow-wrap:anywhere;color:#615cce;font:300 13px/1.4 Outfit,sans-serif'
+      'flex:1 1 120px;min-width:0;overflow-wrap:anywhere;color:var(--wow-link);font:300 13px/1.4 Outfit,sans-serif'
     row.appendChild(link)
     return row
   }

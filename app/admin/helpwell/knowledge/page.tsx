@@ -1,3 +1,4 @@
+import { AdminThemeHead } from '@/components/wow/admin/AdminControls'
 import { HelpAdminKb } from '@/components/wow/help/HelpAdminKb'
 import { helpKbRequestFromHeaders, isHelpKbAdmin } from '@/lib/help-kb/admin-auth'
 import { listHelpKbArticleTranslations } from '@/lib/help-kb/article-translations'
@@ -34,7 +35,10 @@ export default async function HelpKnowledgeAdminPage() {
   ])
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <AdminThemeHead />
+      </head>
       <body className={`${outfit.variable} kb-admin-page`}>
         <HelpAdminKb
           brands={brands}

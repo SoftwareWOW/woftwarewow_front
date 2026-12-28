@@ -21,6 +21,7 @@ import {
 } from '@/lib/helpwell-content-source'
 import { helpCenterHref, helpCenterPublicUrl, siteHomeUrl } from '@/lib/help-support-urls'
 import { ensureHelpArticleFormat } from '@/lib/help-kb/article-format'
+import { ADMIN_THEME_SCRIPT, ADMIN_THEME_STYLES, adminControlsHtml } from '@/lib/admin-controls'
 import { helpwellDashboardUploadMarkup } from '@/lib/helpwell-dashboard-upload'
 import { createStrapiHelpwellAssetStore } from '@/lib/helpwell-strapi-assets'
 
@@ -609,6 +610,33 @@ export function getHelpWell(): ReturnType<typeof start> {
 export const api = async (request: Request) => (await getHelpWell()).api(request)
 export const help = async (request: Request) =>
   withWowHelpSkin(await (await getHelpWell()).help(request))
+/**
+ * Light and dark follow the admin's own choice instead of the computer's: admin-theme.js always sets
+ * data-hw-theme, and the rules HelpWell keeps for a dark computer now apply to that.
+ */
+function withAdminTheme(html: string, signedIn: boolean): string {
+  const themed = html
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, (style) =>
+      style
+        .replace(/@media\s*\(prefers-color-scheme:\s*dark\)/g, '@media all')
+        .replace(/:root:not\(\[data-hw-theme=(['"])light\1\]\)/g, ":root[data-hw-theme='dark']"),
+    )
+    .replace(
+      /<\/head>/i,
+      `<link rel="stylesheet" href="${ADMIN_THEME_STYLES}"><script src="${ADMIN_THEME_SCRIPT}"></script></head>`,
+    )
+  const controls = adminControlsHtml(signedIn ? 'help' : undefined)
+  const header = /<header class="db-top\b[\s\S]*?<\/header>/.exec(themed)
+  if (!header) {
+    return themed.replace(
+      /<\/body>/i,
+      () => `<div class="wow-admin-controls wow-admin-controls--floating">${controls}</div></body>`,
+    )
+  }
+  const end = header.index + header[0].length - '</header>'.length
+  return `${themed.slice(0, end)}<div class="wow-admin-controls">${controls}</div>${themed.slice(end)}`
+}
+
 /** HelpWell's locked dashboard page includes mount instructions meant for developers. */
 function stripHelpwellGateHelp(html: string): string {
   return html
@@ -622,7 +650,7 @@ export const dashboard = async (request: Request) => {
   if (!contentType.includes('text/html')) return response
 
   const html = await response.text()
-  let injected = stripHelpwellGateHelp(html)
+  let injected = withAdminTheme(stripHelpwellGateHelp(html), isAdmin(request))
   const closed = html.includes('This dashboard is closed')
   if (injected.includes('id="db-editor"')) {
     injected = injected.replace(/<\/body>/i, `${helpwellDashboardUploadMarkup()}</body>`)
@@ -632,13 +660,6 @@ export const dashboard = async (request: Request) => {
       /<\/body>/i,
       `<a href="/admin/helpwell/knowledge" style="position:fixed;right:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:8px;background:#615cce;color:#fff;text-decoration:none;font:14px/1.2 Outfit,sans-serif">Help metadata</a></body>`,
     )
-  }
-  if (injected === html) {
-    return new Response(html, {
-      status: response.status,
-      statusText: response.statusText,
-      headers: response.headers,
-    })
   }
   const headers = new Headers(response.headers)
   headers.delete('content-length')
