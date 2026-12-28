@@ -139,7 +139,7 @@ export function HelpSupportNavbar({
   }
 
   const handleToggleTheme = () => setTheme(currentTheme === 'dark' ? 'light' : 'dark')
-  const themeToggleHint = currentTheme === 'dark' ? 'Light' : 'Dark'
+  const themeToggleHint = currentTheme === 'dark' ? navbar.lightHint : navbar.darkHint
   // On help/support subdomains, brand must leave the host for the main marketing site.
   const siteHome = `${siteHomeUrl()}/${locale}`
 
@@ -307,7 +307,7 @@ export function HelpSupportNavbar({
                       </NavbarActionMenuItem>
                     ) : null}
 
-                    <NavbarActionMenuItem hint="Language">
+                    <NavbarActionMenuItem hint={navbar.languageHint}>
                       <button
                         type="button"
                         className={actionBtnClass}
@@ -321,7 +321,7 @@ export function HelpSupportNavbar({
                       </button>
                     </NavbarActionMenuItem>
 
-                    <NavbarActionMenuItem hint="Chat">
+                    <NavbarActionMenuItem hint={navbar.chatHint}>
                       <button
                         type="button"
                         className={actionBtnClass}

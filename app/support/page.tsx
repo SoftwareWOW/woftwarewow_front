@@ -35,7 +35,7 @@ export default async function SupportPage() {
           <h1 className="support-page__title">{copy.supportTitle}</h1>
         </header>
 
-        <SupportPortal />
+        <SupportPortal locale={locale} copy={dictionary.supportPortal} />
       </div>
     </main>
   )

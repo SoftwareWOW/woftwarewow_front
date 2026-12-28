@@ -29,10 +29,13 @@ export const HELPDESK_ATTACHMENT_ACCEPT = [
   '.xlsx',
 ].join(',')
 
-export function formatAttachmentSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+export function formatAttachmentSize(bytes: number, locale = 'en-US'): string {
+  const [b, kb, mb] = locale.startsWith('fr') ? ['o', 'Ko', 'Mo'] : ['B', 'KB', 'MB']
+  const oneDecimal = (value: number) =>
+    value.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false })
+  if (bytes < 1024) return `${bytes} ${b}`
+  if (bytes < 1024 * 1024) return `${oneDecimal(bytes / 1024)} ${kb}`
+  return `${oneDecimal(bytes / (1024 * 1024))} ${mb}`
 }
 
 export function isPreviewableImage(type: string): boolean {

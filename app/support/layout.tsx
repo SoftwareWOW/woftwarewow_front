@@ -4,13 +4,14 @@ import WowFooter from '@/components/wow/WowFooter'
 import { getDictionary } from '@/i18n/dictionary'
 import { resolveHelpSupportLocale } from '@/lib/help-support-locale'
 import { outfit, seasons } from '@/utils/fonts'
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import '@/scss/main.scss'
 import '@/app/support/support-theme.css'
 
-export const metadata = {
-  title: 'Support · WOW Superagency',
-  description: 'Create and track WOW Superagency support tickets.',
+export async function generateMetadata(): Promise<Metadata> {
+  const { supportPortal } = await getDictionary(await resolveHelpSupportLocale())
+  return { title: supportPortal.metaTitle, description: supportPortal.metaDescription }
 }
 
 export default async function SupportLayout({ children }: { children: ReactNode }) {

@@ -2,6 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 
+import type { Locale } from '@/i18n/config'
+import type { SupportPortalCopy } from '@/i18n/types'
+import { fillCopy } from '@/lib/help-kb/locale'
 import {
   formatAttachmentSize,
   HELPDESK_ATTACHMENT_ACCEPT,
@@ -19,6 +22,8 @@ export type PendingAttachment = {
 type Props = {
   files: PendingAttachment[]
   onChange: (files: PendingAttachment[]) => void
+  locale: Locale
+  copy: SupportPortalCopy
   disabled?: boolean
   progress?: Record<string, number>
   error?: string | null
@@ -38,7 +43,7 @@ export function revokePendingAttachments(files: PendingAttachment[]) {
   }
 }
 
-export function SupportAttachmentPicker({ files, onChange, disabled, progress, error }: Props) {
+export function SupportAttachmentPicker({ files, onChange, locale, copy, disabled, progress, error }: Props) {
   const inputId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const [localError, setLocalError] = useState<string | null>(null)
@@ -63,11 +68,11 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
     const next = [...files]
     for (const file of Array.from(list ?? [])) {
       if (next.length >= HELPDESK_ATTACHMENT_MAX_FILES) {
-        setLocalError(`You can attach up to ${HELPDESK_ATTACHMENT_MAX_FILES} files.`)
+        setLocalError(fillCopy(copy.attachments.tooMany, { count: HELPDESK_ATTACHMENT_MAX_FILES }))
         break
       }
       if (file.size > HELPDESK_ATTACHMENT_MAX_BYTES) {
-        setLocalError('Each file must be 4 MB or smaller.')
+        setLocalError(copy.errors.fileTooBig)
         continue
       }
       next.push(...createPendingAttachments([file]))
@@ -87,7 +92,7 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
   return (
     <div className="support-attach">
       <label className="support-auth__label" htmlFor={inputId}>
-        Attachments (Optional)
+        {copy.attachments.label}
       </label>
       <input
         ref={inputRef}
@@ -103,7 +108,7 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
         }}
       />
       <p className="support-attach__hint">
-        Images, screenshots, PDFs, Word and Excel files. Up to {HELPDESK_ATTACHMENT_MAX_FILES} files, 4 MB each.
+        {fillCopy(copy.attachments.hint, { count: HELPDESK_ATTACHMENT_MAX_FILES })}
       </p>
       {files.length > 0 ? (
         <ul className="support-attach__list">
@@ -114,7 +119,7 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
                 <img className="support-attach__preview" src={item.previewUrl} alt="" />
               ) : (
                 <span className="support-attach__icon" aria-hidden="true">
-                  FILE
+                  {copy.attachments.fileIcon}
                 </span>
               )}
               <span className="support-attach__meta">
@@ -122,19 +127,22 @@ export function SupportAttachmentPicker({ files, onChange, disabled, progress, e
                 {typeof progress?.[item.id] === 'number' ? (
                   <span className="support-attach__progress">
                     {progress[item.id]}%
-                    <progress max={100} value={progress[item.id]} aria-label={`Uploading ${item.file.name}`} />
+                    <progress
+                      max={100}
+                      value={progress[item.id]}
+                      aria-label={fillCopy(copy.attachments.uploading, { name: item.file.name })}
+                    />
                   </span>
                 ) : (
-                  <span className="support-attach__size">{formatAttachmentSize(item.file.size)}</span>
+                  <span className="support-attach__size">{formatAttachmentSize(item.file.size, locale)}</span>
                 )}
               </span>
               <button
                 type="button"
                 className="support-attach__remove"
                 onClick={() => removeFile(item.id)}
-                disabled={disabled}
-              >
-                Remove
+                disabled={disabled}>
+                {copy.attachments.remove}
               </button>
             </li>
           ))}
@@ -178,4 +186,3 @@ export function uploadAttachmentWithProgress(
     xhr.send(form)
   })
 }
-

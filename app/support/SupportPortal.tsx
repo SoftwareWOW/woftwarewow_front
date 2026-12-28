@@ -20,6 +20,10 @@ import {
   formatAttachmentSize,
   isPreviewableImage,
 } from '@/lib/helpdesk-attachment-limits'
+import type { Locale } from '@/i18n/config'
+import type { SupportPortalCopy } from '@/i18n/types'
+import { fillCopy } from '@/lib/help-kb/locale'
+import { supportErrorText } from '@/lib/support-errors'
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 type Customer = { id: string; email: string; name: string | null }
@@ -60,10 +64,13 @@ type TicketDetail = TicketSummary & {
 type Tab = 'create' | 'tickets'
 
 type SupportDivisionOption =
-  | { kind: 'text'; value: string; label: string }
+  | { kind: 'text'; value: string; label: 'generalSupport' | 'notSure' }
   | { kind: 'division'; value: string; divisionId: DivisionId }
 
-/** Same logo assets as Superagency header Divisions, then portal extras. */
+/** Saved as the reply text when a customer sends only files. Staff read it, so it stays in English. */
+const FILES_ONLY_REPLY = 'Attached files.'
+
+/** Same logo assets as Superagency header Divisions, then portal extras. `value` is saved on the ticket for staff. */
 const SUPPORT_DIVISION_OPTIONS: SupportDivisionOption[] = [
   ...DIVISION_SWITCHER_ORDER.map(
     (id): SupportDivisionOption => ({
@@ -72,13 +79,13 @@ const SUPPORT_DIVISION_OPTIONS: SupportDivisionOption[] = [
       divisionId: id,
     }),
   ),
-  { kind: 'text', value: 'General Support', label: 'General Support' },
-  { kind: 'text', value: 'Not Sure', label: 'Not Sure' },
+  { kind: 'text', value: 'General Support', label: 'generalSupport' },
+  { kind: 'text', value: 'Not Sure', label: 'notSure' },
 ]
 
-function formatDate(value: string) {
+function formatDate(value: string, locale: Locale) {
   try {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat(locale, {
       dateStyle: 'medium',
       timeStyle: 'short',
     }).format(new Date(value))
@@ -96,7 +103,12 @@ function withoutProgress(progress: Record<string, number>, id: string): Record<s
   return Object.fromEntries(Object.entries(progress).filter(([key]) => key !== id))
 }
 
-export function SupportPortal() {
+export function SupportPortal({ locale, copy }: { locale: Locale; copy: SupportPortalCopy }) {
+  const errorText = useCallback(
+    (message: string | undefined, fallback: keyof SupportPortalCopy['errors']) =>
+      supportErrorText(message, fallback, copy.errors, locale),
+    [copy, locale],
+  )
   const [loading, setLoading] = useState(true)
   const [customer, setCustomer] = useState<Customer | null>(null)
   const [email, setEmail] = useState('')
@@ -243,6 +255,11 @@ export function SupportPortal() {
   const firstName = customer?.name?.trim().split(/\s+/)[0] ?? ''
   const selectedDivision = SUPPORT_DIVISION_OPTIONS.find((option) => option.value === division)
 
+  const statusText = (ticket: TicketSummary) =>
+    copy.statuses[ticket.status as keyof SupportPortalCopy['statuses']] ?? ticket.statusLabel
+  const fileLabel = (label: string) =>
+    ({ FILE: copy.attachments.fileIcon, File: copy.attachments.file, Text: copy.attachments.text })[label] ?? label
+
   const scrollToLatest = useCallback((behavior: ScrollBehavior = 'smooth') => {
     const scroller = threadScrollRef.current
     const end = threadEndRef.current
@@ -288,17 +305,17 @@ export function SupportPortal() {
         error?: string
       }
       if (!response.ok || !data.ok) {
-        setTicketsError(data.error || 'Could not load tickets.')
+        setTicketsError(errorText(data.error, 'loadTickets'))
         setTickets([])
         return
       }
       setTickets(data.tickets ?? [])
     } catch {
-      setTicketsError('Network error while loading tickets.')
+      setTicketsError(copy.errors.networkTickets)
     } finally {
       setTicketsLoading(false)
     }
-  }, [])
+  }, [copy, errorText])
 
   useEffect(() => {
     void refreshMe()
@@ -345,13 +362,13 @@ export function SupportPortal() {
       })
       const data = (await response.json()) as { ok: boolean; error?: string; message?: string }
       if (!response.ok || !data.ok) {
-        setError(data.error || 'Could not send verification code.')
+        setError(errorText(data.error, 'sendCode'))
         return
       }
-      setMessage(data.message || 'Check your email for a 6-digit code.')
+      setMessage(copy.codeSentNotice)
       setStep('code')
     } catch {
-      setError('Network error. Please try again.')
+      setError(copy.errors.network)
     } finally {
       setBusy(false)
     }
@@ -373,7 +390,7 @@ export function SupportPortal() {
         customer?: Customer
       }
       if (!response.ok || !data.ok || !data.customer) {
-        setError(data.error || 'Invalid verification code.')
+        setError(errorText(data.error, 'invalidCode'))
         return
       }
       await refreshMe()
@@ -381,7 +398,7 @@ export function SupportPortal() {
       setCode('')
       setMessage(null)
     } catch {
-      setError('Network error. Please try again.')
+      setError(copy.errors.network)
     } finally {
       setBusy(false)
     }
@@ -417,7 +434,7 @@ export function SupportPortal() {
         // A retry must not send the finished files again.
         revokePendingAttachments(files.slice(0, index))
         setTicketFiles(files.slice(index))
-        return uploaded.error || 'Your ticket was created, but an attachment could not be uploaded.'
+        return errorText(uploaded.error, 'ticketFile')
       }
     }
     return null
@@ -452,7 +469,7 @@ export function SupportPortal() {
       }
       await finishTicketSubmit({ id: confirmation.id, reference: confirmation.reference })
     } catch {
-      const warning = 'Network error. Please try again.'
+      const warning = copy.errors.network
       setSubmitError(warning)
       setConfirmation({ id: confirmation.id, reference: confirmation.reference, warning })
     } finally {
@@ -464,7 +481,7 @@ export function SupportPortal() {
     event.preventDefault()
     if (submitting) return
     if (!division) {
-      setSubmitError('Please select a division.')
+      setSubmitError(copy.errors.chooseDivision)
       return
     }
     setSubmitting(true)
@@ -488,7 +505,7 @@ export function SupportPortal() {
         ticket?: { id: string; reference: string }
       }
       if (!response.ok || !data.ok || !data.ticket) {
-        setSubmitError(data.error || 'Could not submit ticket.')
+        setSubmitError(errorText(data.error, 'submitTicket'))
         return
       }
       if (ticketFiles.length > 0) {
@@ -501,7 +518,7 @@ export function SupportPortal() {
       }
       await finishTicketSubmit(data.ticket)
     } catch {
-      setSubmitError('Network error. Please try again.')
+      setSubmitError(copy.errors.network)
     } finally {
       setSubmitting(false)
       setTicketProgress({})
@@ -542,12 +559,12 @@ export function SupportPortal() {
         error?: string
       }
       if (!response.ok || !data.ok || !data.ticket) {
-        setReplyError(data.error || 'Could not open ticket.')
+        setReplyError(errorText(data.error, 'openTicket'))
         return
       }
       setDetail(data.ticket)
     } catch {
-      setReplyError('Network error while opening ticket.')
+      setReplyError(copy.errors.networkOpen)
     } finally {
       setDetailLoading(false)
     }
@@ -570,7 +587,7 @@ export function SupportPortal() {
       if (!uploaded.ok) {
         revokePendingAttachments(files.slice(0, index))
         setReplyFiles(files.slice(index))
-        return uploaded.error || 'Your reply was sent, but an attachment failed.'
+        return errorText(uploaded.error, 'replyFile')
       }
     }
     return null
@@ -593,7 +610,7 @@ export function SupportPortal() {
           {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ body: reply.trim() || 'Attached files.' }),
+            body: JSON.stringify({ body: reply.trim() || FILES_ONLY_REPLY }),
           },
         )
         const data = (await response.json()) as {
@@ -602,7 +619,7 @@ export function SupportPortal() {
           error?: string
         }
         if (!response.ok || !data.ok || !data.message) {
-          setReplyError(data.error || 'Could not send reply.')
+          setReplyError(errorText(data.error, 'sendReply'))
           return
         }
         messageId = data.message.id
@@ -628,7 +645,7 @@ export function SupportPortal() {
       void loadTickets()
       requestAnimationFrame(() => scrollToLatest('smooth'))
     } catch {
-      setReplyError('Network error. Please try again.')
+      setReplyError(copy.errors.network)
     } finally {
       setReplyBusy(false)
     }
@@ -637,19 +654,19 @@ export function SupportPortal() {
   if (loading) {
     return (
       <section className="support-shell-panel">
-        <p className="support-auth__status">Checking your session…</p>
+        <p className="support-auth__status">{copy.checkingSession}</p>
       </section>
     )
   }
 
   if (!customer) {
     return (
-      <section className="support-shell-panel support-auth" aria-label="Login">
-        <h2 className="support-auth__title">Login</h2>
+      <section className="support-shell-panel support-auth" aria-label={copy.login}>
+        <h2 className="support-auth__title">{copy.login}</h2>
         {step === 'email' ? (
           <form className="support-auth__form" onSubmit={requestCode}>
             <label className="support-auth__label" htmlFor={`${formId}-name`}>
-              Full name <span className="support-auth__optional">(optional)</span>
+              {copy.fullName} <span className="support-auth__optional">{copy.optional}</span>
             </label>
             <input
               id={`${formId}-name`}
@@ -658,10 +675,10 @@ export function SupportPortal() {
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
               maxLength={120}
-              placeholder="Enter your full name"
+              placeholder={copy.fullNamePlaceholder}
             />
             <label className="support-auth__label" htmlFor={`${formId}-email`}>
-              Email
+              {copy.email}
             </label>
             <input
               id={`${formId}-email`}
@@ -672,19 +689,19 @@ export function SupportPortal() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               inputMode="email"
-              placeholder="you@company.com"
+              placeholder={copy.emailPlaceholder}
             />
             <button className="support-auth__submit" type="submit" disabled={busy}>
-              {busy ? 'Sending…' : 'Send verification code'}
+              {busy ? copy.sending : copy.sendCode}
             </button>
           </form>
         ) : (
           <form className="support-auth__form" onSubmit={verifyCode}>
             <p className="support-auth__hint">
-              Code sent to <strong>{email}</strong>
+              {copy.codeSentTo} <strong>{email}</strong>
             </p>
             <label className="support-auth__label" htmlFor={`${formId}-code`}>
-              6-digit code
+              {copy.codeLabel}
             </label>
             <input
               id={`${formId}-code`}
@@ -702,7 +719,7 @@ export function SupportPortal() {
               type="submit"
               disabled={busy || code.length !== 6}
             >
-              {busy ? 'Verifying…' : 'Verify and continue'}
+              {busy ? copy.verifying : copy.verify}
             </button>
             <button
               type="button"
@@ -714,7 +731,7 @@ export function SupportPortal() {
                 setError(null)
               }}
             >
-              Use a different email
+              {copy.differentEmail}
             </button>
           </form>
         )}
@@ -729,9 +746,9 @@ export function SupportPortal() {
   }
 
   return (
-    <section className="support-portal" aria-label="Support portal">
+    <section className="support-portal" aria-label={copy.portalLabel}>
       <div className="support-portal__top">
-        <div className="support-portal__tabs" role="tablist" aria-label="Support sections">
+        <div className="support-portal__tabs" role="tablist" aria-label={copy.sectionsLabel}>
           <button
             type="button"
             role="tab"
@@ -743,7 +760,7 @@ export function SupportPortal() {
               setDetail(null)
             }}
           >
-            Create a Ticket
+            {copy.createTicket}
           </button>
           <button
             type="button"
@@ -755,13 +772,13 @@ export function SupportPortal() {
               setConfirmation(null)
             }}
           >
-            My Tickets
+            {copy.myTickets}
           </button>
         </div>
         <div className="support-portal__bar">
           <p className="support-portal__identity">{customer.email}</p>
           <button type="button" className="support-portal__signout" onClick={signOut} disabled={busy}>
-            Sign out
+            {copy.signOut}
           </button>
         </div>
       </div>
@@ -771,9 +788,9 @@ export function SupportPortal() {
           <div className="support-create" role="tabpanel" ref={createScrollRef}>
             {confirmation ? (
               <div className="support-confirm" role="status">
-                <h2 className="support-confirm__title">Ticket submitted</h2>
+                <h2 className="support-confirm__title">{copy.ticketSubmitted}</h2>
                 <p className="support-confirm__ref">
-                  Reference: <strong>{confirmation.reference}</strong>
+                  {copy.reference} <strong>{confirmation.reference}</strong>
                 </p>
                 {confirmation.warning ? (
                   <p className="support-auth__error" role="alert">
@@ -788,7 +805,7 @@ export function SupportPortal() {
                       onClick={() => void retryTicketAttachments()}
                       disabled={submitting}
                     >
-                      {submitting ? 'Retrying…' : 'Retry attachments'}
+                      {submitting ? copy.retrying : copy.retryAttachments}
                     </button>
                   ) : null}
                   <button
@@ -800,7 +817,7 @@ export function SupportPortal() {
                       await loadTickets()
                     }}
                   >
-                    View My Tickets
+                    {copy.viewMyTickets}
                   </button>
                   <button
                     type="button"
@@ -810,7 +827,7 @@ export function SupportPortal() {
                       resetTicketForm()
                     }}
                   >
-                    Create another
+                    {copy.createAnother}
                   </button>
                   <button
                     type="button"
@@ -823,25 +840,25 @@ export function SupportPortal() {
                       }
                     }}
                   >
-                    Copy reference
+                    {copy.copyReference}
                   </button>
                 </div>
               </div>
             ) : (
               <form className="support-create__form" onSubmit={submitTicket}>
                 <header className="support-create__intro">
-                  <WowLabel>Support ticket</WowLabel>
+                  <WowLabel>{copy.ticketLabel}</WowLabel>
                   <h2 className="support-create__title">
-                    {firstName ? `Hi ${firstName}, tell` : 'Tell'} us what you <em>need</em>
+                    {firstName ? fillCopy(copy.introNamed, { name: firstName }) : copy.intro} <em>{copy.introEmphasis}</em>
                   </h2>
                   <p className="support-create__lead">
-                    Share a few details and the right team will get back to you.
+                    {copy.introLead}
                   </p>
                 </header>
 
                 <div className="support-create__field">
                   <label className="support-auth__label" htmlFor={`${formId}-full-name`}>
-                    Full Name
+                    {copy.ticketFullName}
                   </label>
                   <input
                     id={`${formId}-full-name`}
@@ -850,13 +867,13 @@ export function SupportPortal() {
                     onChange={(e) => setFullName(e.target.value)}
                     autoComplete="name"
                     maxLength={120}
-                    placeholder="Enter your full name"
+                    placeholder={copy.fullNamePlaceholder}
                   />
                 </div>
 
                 <div className="support-create__field">
                   <label className="support-auth__label" htmlFor={`${formId}-ro-email`}>
-                    Email Address
+                    {copy.emailAddress}
                   </label>
                   <input
                     id={`${formId}-ro-email`}
@@ -869,7 +886,7 @@ export function SupportPortal() {
 
                 <div className="support-create__field support-create__field--wide">
                   <span className="support-auth__label" id={`${formId}-division-label`}>
-                    Division
+                    {copy.division}
                   </span>
                   <div className="support-division" ref={divisionMenuRef}>
                     <button
@@ -890,9 +907,9 @@ export function SupportPortal() {
                             className="h-[18px] w-auto max-w-[min(100%,220px)]"
                           />
                         ) : selectedDivision?.kind === 'text' ? (
-                          selectedDivision.label
+                          copy[selectedDivision.label]
                         ) : (
-                          <span className="support-division__placeholder">Select a division</span>
+                          <span className="support-division__placeholder">{copy.selectDivision}</span>
                         )}
                       </span>
                     </button>
@@ -926,7 +943,7 @@ export function SupportPortal() {
                                     className="h-[18px] w-auto max-w-[min(100%,220px)]"
                                   />
                                 ) : (
-                                  option.label
+                                  copy[option.label]
                                 )}
                               </button>
                             </li>
@@ -939,7 +956,7 @@ export function SupportPortal() {
 
                 <div className="support-create__field support-create__field--wide">
                   <label className="support-auth__label" htmlFor={`${formId}-subject`}>
-                    Subject
+                    {copy.subject}
                   </label>
                   <input
                     id={`${formId}-subject`}
@@ -948,13 +965,13 @@ export function SupportPortal() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     maxLength={200}
-                    placeholder="What do you need help with?"
+                    placeholder={copy.subjectPlaceholder}
                   />
                 </div>
 
                 <div className="support-create__field support-create__field--wide">
                   <label className="support-auth__label" htmlFor={`${formId}-message`}>
-                    Message
+                    {copy.message}
                   </label>
                   <textarea
                     ref={ticketMessageRef}
@@ -965,13 +982,15 @@ export function SupportPortal() {
                     onChange={(e) => setTicketBody(e.target.value)}
                     maxLength={8000}
                     rows={2}
-                    placeholder="Please describe how we can help you..."
+                    placeholder={copy.messagePlaceholder}
                   />
                 </div>
 
                 <SupportAttachmentPicker
                   files={ticketFiles}
                   onChange={setTicketFiles}
+                  locale={locale}
+                  copy={copy}
                   disabled={submitting}
                   progress={ticketProgress}
                 />
@@ -989,7 +1008,7 @@ export function SupportPortal() {
                   disabled={submitting}
                   className="support-create__submit"
                 >
-                  {submitting ? 'Submitting…' : 'Submit Ticket'}
+                  {submitting ? copy.submitting : copy.submitTicket}
                 </ButtonComponent>
               </form>
             )}
@@ -1009,7 +1028,7 @@ export function SupportPortal() {
                       void loadTickets()
                     }}
                   >
-                    ← My Tickets
+                    ← {copy.myTickets}
                   </button>
                   {detail ? (
                     <>
@@ -1027,7 +1046,7 @@ export function SupportPortal() {
                         |
                       </span>
                       <span className={`support-status support-status--${detail.status}`}>
-                        {detail.statusLabel}
+                        {statusText(detail)}
                       </span>
                     </>
                   ) : null}
@@ -1038,7 +1057,7 @@ export function SupportPortal() {
                   ref={threadScrollRef}
                   onScroll={onThreadScroll}
                 >
-                  {detailLoading ? <p className="support-auth__status">Loading conversation…</p> : null}
+                  {detailLoading ? <p className="support-auth__status">{copy.loadingConversation}</p> : null}
                   {!detailLoading && !detail && replyError ? (
                     <p className="support-auth__error" role="alert">
                       {replyError}
@@ -1050,10 +1069,12 @@ export function SupportPortal() {
                       className={`support-bubble support-bubble--${m.from}`}
                     >
                       <header className="support-bubble__meta">
-                        <span>{m.from === 'agent' ? m.authorName || 'Support' : 'You'}</span>
-                        <time dateTime={m.createdAt}>{formatDate(m.createdAt)}</time>
+                        <span>{m.from === 'agent' ? m.authorName || copy.supportAuthor : copy.you}</span>
+                        <time dateTime={m.createdAt}>{formatDate(m.createdAt, locale)}</time>
                       </header>
-                      <p className="support-bubble__body">{m.body}</p>
+                      <p className="support-bubble__body">
+                        {m.from === 'customer' && m.body === FILES_ONLY_REPLY ? copy.attachedFiles : m.body}
+                      </p>
                       {m.attachments && m.attachments.length > 0 ? (
                         <ul className="support-attach__list support-attach__list--thread">
                           {m.attachments.map((file) => {
@@ -1069,18 +1090,18 @@ export function SupportPortal() {
                                   />
                                 ) : (
                                   <span className="support-attach__icon" aria-hidden="true">
-                                    {attachmentIconLabel(file.contentType, file.filename)}
+                                    {fileLabel(attachmentIconLabel(file.contentType, file.filename))}
                                   </span>
                                 )}
                                 <span className="support-attach__meta">
                                   <span className="support-attach__name">{file.filename}</span>
                                   <span className="support-attach__size">
-                                    {attachmentTypeLabel(file.contentType, file.filename)} ·{' '}
-                                    {formatAttachmentSize(file.size)}
+                                    {fileLabel(attachmentTypeLabel(file.contentType, file.filename))} ·{' '}
+                                    {formatAttachmentSize(file.size, locale)}
                                   </span>
                                 </span>
                                 <a className="support-attach__download" href={href}>
-                                  Download
+                                  {copy.download}
                                 </a>
                               </li>
                             )
@@ -1090,7 +1111,7 @@ export function SupportPortal() {
                     </article>
                   ))}
                   {!detailLoading && detail && detail.messages.length === 0 ? (
-                    <p className="support-auth__status">No messages yet.</p>
+                    <p className="support-auth__status">{copy.noMessages}</p>
                   ) : null}
                   <div ref={threadEndRef} />
                 </div>
@@ -1105,7 +1126,7 @@ export function SupportPortal() {
                         setReplyOpen(true)
                       }}
                     >
-                      Reply
+                      {copy.reply}
                     </button>
                   ) : (
                     <form className="support-thread__composer" onSubmit={sendReply}>
@@ -1121,12 +1142,14 @@ export function SupportPortal() {
                         onChange={(e) => setReply(e.target.value)}
                         rows={2}
                         maxLength={8000}
-                        placeholder="Write a reply…"
-                        aria-label="Reply message"
+                        placeholder={copy.replyPlaceholder}
+                        aria-label={copy.replyLabel}
                       />
                       <SupportAttachmentPicker
                         files={replyFiles}
                         onChange={setReplyFiles}
+                        locale={locale}
+                        copy={copy}
                         disabled={replyBusy}
                         progress={replyProgress}
                       />
@@ -1140,14 +1163,14 @@ export function SupportPortal() {
                           }}
                           disabled={replyBusy}
                         >
-                          Cancel
+                          {copy.cancel}
                         </button>
                         <button
                           className="support-auth__submit"
                           type="submit"
                           disabled={replyBusy || (!reply.trim() && replyFiles.length === 0)}
                         >
-                          {replyBusy ? 'Sending…' : 'Send Reply'}
+                          {replyBusy ? copy.sending : copy.sendReply}
                         </button>
                       </div>
                     </form>
@@ -1156,7 +1179,7 @@ export function SupportPortal() {
               </div>
             ) : (
               <div className="support-ticket-list">
-                {ticketsLoading ? <p className="support-auth__status">Loading tickets…</p> : null}
+                {ticketsLoading ? <p className="support-auth__status">{copy.loadingTickets}</p> : null}
                 {ticketsError ? (
                   <p className="support-auth__error" role="alert">
                     {ticketsError}
@@ -1164,13 +1187,13 @@ export function SupportPortal() {
                 ) : null}
                 {!ticketsLoading && !ticketsError && tickets.length === 0 ? (
                   <div className="support-empty">
-                    <p>No tickets yet.</p>
+                    <p>{copy.noTickets}</p>
                     <button
                       type="button"
                       className="support-auth__submit"
                       onClick={() => setTab('create')}
                     >
-                      Create a Ticket
+                      {copy.createTicket}
                     </button>
                   </div>
                 ) : null}
@@ -1185,13 +1208,13 @@ export function SupportPortal() {
                         <span className="support-ticket-card__ref">{t.reference}</span>
                         <span className="support-ticket-card__subject">
                           {t.subject}
-                          {t.unread ? <span className="support-ticket-card__unread">New</span> : null}
+                          {t.unread ? <span className="support-ticket-card__unread">{copy.new}</span> : null}
                         </span>
                         <span className="support-ticket-card__row">
                           <span className={`support-status support-status--${t.status}`}>
-                            {t.statusLabel}
+                            {statusText(t)}
                           </span>
-                          <time dateTime={t.updatedAt}>{formatDate(t.updatedAt)}</time>
+                          <time dateTime={t.updatedAt}>{formatDate(t.updatedAt, locale)}</time>
                         </span>
                       </button>
                     </li>
