@@ -7,7 +7,7 @@ import {
   parseHelpArticleFrontmatter,
 } from '@/lib/help-kb/frontmatter'
 import { getHelpKbRuntime } from '@/lib/help-kb/runtime'
-import { listHelpKbArticleMeta } from '@/lib/help-kb/store'
+import { listDeletedHelpKbSlugs, listHelpKbArticleMeta } from '@/lib/help-kb/store'
 import type { HelpKbArticle, HelpKbArticleMeta } from '@/lib/help-kb/types'
 import { isPublicHelpArticle } from '@/lib/help-kb/types'
 
@@ -25,6 +25,7 @@ function mergeMeta(
   extra: ReturnType<typeof parseHelpArticleFrontmatter>,
   overlay: HelpKbArticleMeta | undefined,
   inferred: { categories: string[]; articleType: string | null },
+  deleted: Awaited<ReturnType<typeof listDeletedHelpKbSlugs>> | null,
 ): Pick<
   HelpKbArticle,
   | 'categories'
@@ -41,19 +42,22 @@ function mergeMeta(
 > {
   const categories = unique(
     overlay?.categories.length ? overlay.categories : inferred.categories,
-  )
+  ).filter((slug) => !deleted?.categories.has(slug))
   const brands = unique(
     (overlay?.divisions.length ? overlay.divisions : extra.brands)
       .map((item) => normalizeHelpDivisionId(item) ?? item)
       .filter(Boolean),
   )
-  const tags = unique(overlay?.tags.length ? overlay.tags : extra.tags)
+  const tags = unique(overlay?.tags.length ? overlay.tags : extra.tags).filter(
+    (slug) => !deleted?.tags.has(slug),
+  )
+  const articleType = overlay?.articleType ?? inferred.articleType
   return {
     categories,
     category: categories[0] ?? null,
     brands: brands.length ? brands : ['superagency'],
     tags,
-    articleType: overlay?.articleType ?? inferred.articleType,
+    articleType: articleType && deleted?.articleTypes.has(articleType) ? null : articleType,
     related: unique(overlay?.related.length ? overlay.related : extra.related),
     featured: overlay ? overlay.featured : extra.featured,
     language: overlay?.language || extra.language || 'en',
@@ -68,9 +72,10 @@ export async function loadHelpKbArticles(options?: {
   includePrivate?: boolean
 }): Promise<HelpKbArticle[]> {
   const { content } = await getHelpKbRuntime()
-  const [knowledgeBase, overlays] = await Promise.all([
+  const [knowledgeBase, overlays, deleted] = await Promise.all([
     readKnowledgeBaseFrom(content, { media: false }),
     listHelpKbArticleMeta().catch(() => [] as HelpKbArticleMeta[]),
+    listDeletedHelpKbSlugs().catch(() => null),
   ])
   const overlayBySlug = new Map(overlays.map((item) => [item.slug, item]))
   const identifiedCollections = new Set(
@@ -95,7 +100,7 @@ export async function loadHelpKbArticles(options?: {
         title: article.title,
       })
       const overlay = overlayBySlug.get(article.slug)
-      const merged = mergeMeta(extra, overlay, { categories, articleType })
+      const merged = mergeMeta(extra, overlay, { categories, articleType }, deleted)
       const updatedAt = extra.updatedAt ?? isoDate(article.updatedAt)
       const identified = identifiedCollections.has(article.collection)
       return {

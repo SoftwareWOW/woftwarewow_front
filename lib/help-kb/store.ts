@@ -17,10 +17,21 @@ import type {
   HelpKbVisibility,
 } from '@/lib/help-kb/types'
 
+/** Deleted items stay as marked rows, so the starter lists are not added again and articles can skip them. */
+type Deletable<T> = T & { isDeleted?: boolean }
+
+export type HelpKbItemKind = 'categories' | 'tags' | 'articleTypes'
+
+const ITEM_TABLES: Record<HelpKbItemKind, string> = {
+  categories: 'helpwell_host_kb_categories',
+  tags: 'helpwell_host_kb_tags',
+  articleTypes: 'helpwell_host_kb_article_types',
+}
+
 type LocalStore = {
-  categories: HelpKbCategory[]
-  tags: HelpKbTag[]
-  articleTypes: HelpKbArticleType[]
+  categories: Deletable<HelpKbCategory>[]
+  tags: Deletable<HelpKbTag>[]
+  articleTypes: Deletable<HelpKbArticleType>[]
   articleMeta: Record<string, HelpKbArticleMeta>
   feedback: Array<{ slug: string; value: 'yes' | 'no'; createdAt: string }>
   searchLog: Array<{ query: string; resultsCount: number; createdAt: string }>
@@ -164,6 +175,9 @@ async function ensurePostgresSchema(pool: pg.Pool): Promise<void> {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `)
+  for (const table of Object.values(ITEM_TABLES)) {
+    await pool.query(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN NOT NULL DEFAULT FALSE`)
+  }
   await pool.query(`
     CREATE TABLE IF NOT EXISTS helpwell_host_kb_article_meta (
       slug TEXT PRIMARY KEY,
@@ -301,7 +315,7 @@ export async function listHelpKbCategories(options?: {
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
     return store.categories
-      .filter((category) => options?.includeInactive || category.isActive)
+      .filter((category) => !category.isDeleted && (options?.includeInactive || category.isActive))
       .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
   }
   const result = await getPool().query<{
@@ -315,10 +329,11 @@ export async function listHelpKbCategories(options?: {
     options?.includeInactive
       ? `SELECT slug, name, description, icon, sort_order, is_active
          FROM helpwell_host_kb_categories
+         WHERE is_deleted = FALSE
          ORDER BY sort_order ASC, name ASC`
       : `SELECT slug, name, description, icon, sort_order, is_active
          FROM helpwell_host_kb_categories
-         WHERE is_active = TRUE
+         WHERE is_active = TRUE AND is_deleted = FALSE
          ORDER BY sort_order ASC, name ASC`,
   )
   return result.rows.map(mapCategory)
@@ -347,6 +362,7 @@ export async function upsertHelpKbCategory(input: HelpKbCategory): Promise<void>
        icon = EXCLUDED.icon,
        sort_order = EXCLUDED.sort_order,
        is_active = EXCLUDED.is_active,
+       is_deleted = FALSE,
        updated_at = NOW()`,
     [slug, input.name.trim(), input.description.trim(), input.icon.trim() || 'book-open', input.order, input.isActive],
   )
@@ -357,13 +373,13 @@ export async function listHelpKbTags(options?: { includeInactive?: boolean }): P
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
     return store.tags
-      .filter((tag) => options?.includeInactive || tag.isActive)
+      .filter((tag) => !tag.isDeleted && (options?.includeInactive || tag.isActive))
       .sort((a, b) => a.name.localeCompare(b.name))
   }
   const result = await getPool().query<{ slug: string; name: string; is_active: boolean }>(
     options?.includeInactive
-      ? `SELECT slug, name, is_active FROM helpwell_host_kb_tags ORDER BY name ASC`
-      : `SELECT slug, name, is_active FROM helpwell_host_kb_tags WHERE is_active = TRUE ORDER BY name ASC`,
+      ? `SELECT slug, name, is_active FROM helpwell_host_kb_tags WHERE is_deleted = FALSE ORDER BY name ASC`
+      : `SELECT slug, name, is_active FROM helpwell_host_kb_tags WHERE is_active = TRUE AND is_deleted = FALSE ORDER BY name ASC`,
   )
   return result.rows.map((row) => ({ slug: row.slug, name: row.name, isActive: row.is_active }))
 }
@@ -387,6 +403,7 @@ export async function upsertHelpKbTag(input: HelpKbTag): Promise<void> {
      ON CONFLICT (slug) DO UPDATE SET
        name = EXCLUDED.name,
        is_active = EXCLUDED.is_active,
+       is_deleted = FALSE,
        updated_at = NOW()`,
     [slug, input.name.trim(), input.isActive],
   )
@@ -399,7 +416,7 @@ export async function listHelpKbArticleTypes(options?: {
   if (!helpKbUsesPostgres()) {
     const store = await readLocalStore()
     return store.articleTypes
-      .filter((item) => options?.includeInactive || item.isActive)
+      .filter((item) => !item.isDeleted && (options?.includeInactive || item.isActive))
       .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
   }
   const result = await getPool().query<{
@@ -409,8 +426,8 @@ export async function listHelpKbArticleTypes(options?: {
     is_active: boolean
   }>(
     options?.includeInactive
-      ? `SELECT slug, name, sort_order, is_active FROM helpwell_host_kb_article_types ORDER BY sort_order ASC, name ASC`
-      : `SELECT slug, name, sort_order, is_active FROM helpwell_host_kb_article_types WHERE is_active = TRUE ORDER BY sort_order ASC, name ASC`,
+      ? `SELECT slug, name, sort_order, is_active FROM helpwell_host_kb_article_types WHERE is_deleted = FALSE ORDER BY sort_order ASC, name ASC`
+      : `SELECT slug, name, sort_order, is_active FROM helpwell_host_kb_article_types WHERE is_active = TRUE AND is_deleted = FALSE ORDER BY sort_order ASC, name ASC`,
   )
   return result.rows.map((row) => ({
     slug: row.slug,
@@ -440,9 +457,56 @@ export async function upsertHelpKbArticleType(input: HelpKbArticleType): Promise
        name = EXCLUDED.name,
        sort_order = EXCLUDED.sort_order,
        is_active = EXCLUDED.is_active,
+       is_deleted = FALSE,
        updated_at = NOW()`,
     [slug, input.name.trim(), input.order, input.isActive],
   )
+}
+
+export async function deleteHelpKbItem(kind: HelpKbItemKind, slug: string): Promise<void> {
+  await readyHelpKbStore()
+  let found: boolean
+  if (!helpKbUsesPostgres()) {
+    const store = await readLocalStore()
+    const item = store[kind].find((entry) => entry.slug === slug && !entry.isDeleted)
+    found = Boolean(item)
+    if (item) {
+      item.isDeleted = true
+      await writeLocalStore(store)
+    }
+  } else {
+    const result = await getPool().query(
+      `UPDATE ${ITEM_TABLES[kind]} SET is_deleted = TRUE, updated_at = NOW() WHERE slug = $1 AND is_deleted = FALSE`,
+      [slug],
+    )
+    found = Boolean(result.rowCount)
+  }
+  if (!found) throw new Error('This item no longer exists. Refresh the page.')
+}
+
+/** Slugs that articles may still mention but that must not be shown any more. */
+export async function listDeletedHelpKbSlugs(): Promise<Record<HelpKbItemKind, Set<string>>> {
+  await readyHelpKbStore()
+  const deleted = {
+    categories: new Set<string>(),
+    tags: new Set<string>(),
+    articleTypes: new Set<string>(),
+  }
+  const kinds = Object.keys(ITEM_TABLES) as HelpKbItemKind[]
+  if (!helpKbUsesPostgres()) {
+    const store = await readLocalStore()
+    for (const kind of kinds) {
+      for (const item of store[kind]) if (item.isDeleted) deleted[kind].add(item.slug)
+    }
+    return deleted
+  }
+  const result = await getPool().query<{ kind: HelpKbItemKind; slug: string }>(
+    kinds
+      .map((kind) => `SELECT '${kind}' AS kind, slug FROM ${ITEM_TABLES[kind]} WHERE is_deleted = TRUE`)
+      .join(' UNION ALL '),
+  )
+  for (const row of result.rows) deleted[row.kind].add(row.slug)
+  return deleted
 }
 
 function mapMeta(row: {

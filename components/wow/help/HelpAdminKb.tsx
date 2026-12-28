@@ -239,22 +239,29 @@ function ArticleSettings({
   )
 }
 
-function DeleteConfirm({ article, save, onClose }: { article: HelpKbArticle; save: Save; onClose: () => void }) {
+function DeleteConfirm({
+  name,
+  children,
+  onDelete,
+  onClose,
+}: {
+  name: string
+  children: ReactNode
+  onDelete: () => Promise<boolean>
+  onClose: () => void
+}) {
   const [deleting, setDeleting] = useState(false)
 
   async function remove() {
     setDeleting(true)
-    const deleted = await save({ action: 'delete-article', slug: article.slug }, `“${article.title}” was deleted.`)
+    const deleted = await onDelete()
     setDeleting(false)
     if (deleted) onClose()
   }
 
   return (
-    <div className="kb-admin__form" role="group" aria-label={`Delete ${article.title}`}>
-      <p>
-        Delete “{article.title}”? It disappears from your Help Center and you can’t undo this here. To only hide it,
-        choose Edit article and set the status to Archived.
-      </p>
+    <div className="kb-admin__form" role="group" aria-label={`Delete ${name}`}>
+      <p>{children}</p>
       <div className="kb-admin__actions">
         <button
           type="button"
@@ -346,7 +353,15 @@ function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
                 <ArticleSettings {...props} article={article} onClose={() => setOpen(null)} />
               ) : null}
               {confirming === article.slug ? (
-                <DeleteConfirm article={article} save={props.save} onClose={() => setConfirming(null)} />
+                <DeleteConfirm
+                  name={article.title}
+                  onDelete={() =>
+                    props.save({ action: 'delete-article', slug: article.slug }, `“${article.title}” was deleted.`)
+                  }
+                  onClose={() => setConfirming(null)}>
+                  Delete “{article.title}”? It disappears from your Help Center and you can’t undo this here. To only
+                  hide it, choose Edit article and set the status to Archived.
+                </DeleteConfirm>
               ) : null}
             </li>
           )
@@ -459,6 +474,7 @@ function ItemsPanel({
   withDetails = false,
   withOrder = false,
   onSave,
+  onDelete,
 }: {
   title: string
   about: string
@@ -468,9 +484,11 @@ function ItemsPanel({
   withDetails?: boolean
   withOrder?: boolean
   onSave: (item: ListItem) => Promise<boolean>
+  onDelete: (item: ListItem) => Promise<boolean>
 }) {
   /** '' is the form for a new item. */
   const [open, setOpen] = useState<string | null>(null)
+  const [confirming, setConfirming] = useState<string | null>(null)
   const form = (item: ListItem | null) => (
     <ItemForm
       item={item}
@@ -494,11 +512,15 @@ function ItemsPanel({
           type="button"
           className="kb-admin__button kb-admin__button--primary"
           aria-expanded={open === ''}
-          onClick={() => setOpen(open === '' ? null : '')}>
+          onClick={() => {
+            setConfirming(null)
+            setOpen(open === '' ? null : '')
+          }}>
           + New {noun}
         </button>
       </div>
       {open === '' ? <div className="kb-admin__item kb-admin__item--new">{form(null)}</div> : null}
+      {items.length === 0 ? <p className="kb-admin__empty">Nothing here yet.</p> : null}
       <ul className="kb-admin__list">
         {items.map((item) => (
           <li key={item.slug} className="kb-admin__item">
@@ -522,12 +544,35 @@ function ItemsPanel({
                   className="kb-admin__button"
                   aria-expanded={open === item.slug}
                   aria-label={`Edit ${noun}: ${item.name}`}
-                  onClick={() => setOpen(open === item.slug ? null : item.slug)}>
+                  onClick={() => {
+                    setConfirming(null)
+                    setOpen(open === item.slug ? null : item.slug)
+                  }}>
                   Edit
+                </button>
+                <button
+                  type="button"
+                  className="kb-admin__button"
+                  aria-expanded={confirming === item.slug}
+                  aria-label={`Delete ${noun}: ${item.name}`}
+                  onClick={() => {
+                    setOpen(null)
+                    setConfirming(confirming === item.slug ? null : item.slug)
+                  }}>
+                  Delete
                 </button>
               </div>
             </div>
             {open === item.slug ? form(item) : null}
+            {confirming === item.slug ? (
+              <DeleteConfirm name={item.name} onDelete={() => onDelete(item)} onClose={() => setConfirming(null)}>
+                Delete the {noun} “{item.name}”?{' '}
+                {count(item.slug)
+                  ? `It is removed from ${articleCount(count(item.slug))}. The articles themselves stay.`
+                  : 'No article uses it.'}{' '}
+                To keep it but stop using it, choose Edit and untick “In use”.
+              </DeleteConfirm>
+            ) : null}
           </li>
         ))}
       </ul>
@@ -616,6 +661,7 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
           withDetails
           withOrder
           onSave={(category) => save({ action: 'upsert-category', category }, `Category “${category.name}” saved.`)}
+          onDelete={({ slug, name }) => save({ action: 'delete-category', slug }, `Category “${name}” was deleted.`)}
         />
       ) : null}
       {tab === 'tags' ? (
@@ -629,6 +675,7 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
           onSave={({ slug, name, isActive }) =>
             save({ action: 'upsert-tag', tag: { slug, name, isActive } }, `Tag “${name}” saved.`)
           }
+          onDelete={({ slug, name }) => save({ action: 'delete-tag', slug }, `Tag “${name}” was deleted.`)}
         />
       ) : null}
       {tab === 'types' ? (
@@ -646,6 +693,7 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
               `Article type “${name}” saved.`,
             )
           }
+          onDelete={({ slug, name }) => save({ action: 'delete-type', slug }, `Article type “${name}” was deleted.`)}
         />
       ) : null}
     </main>

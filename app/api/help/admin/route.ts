@@ -2,6 +2,7 @@ import { isHelpKbAdmin } from '@/lib/help-kb/admin-auth'
 import { deleteHelpArticle } from '@/lib/help-kb/delete-article'
 import { normalizeHelpDivisionId } from '@/lib/help-kb/divisions'
 import {
+  deleteHelpKbItem,
   listHelpKbArticleTypes,
   listHelpKbCategories,
   listHelpKbTags,
@@ -12,6 +13,12 @@ import {
 } from '@/lib/help-kb/store'
 import { syncHelpArticleFrontmatter } from '@/lib/help-kb/sync-frontmatter'
 import type { HelpKbArticleMeta, HelpKbArticleType, HelpKbCategory, HelpKbTag } from '@/lib/help-kb/types'
+
+const DELETE_ITEM_KINDS = {
+  'delete-category': 'categories',
+  'delete-tag': 'tags',
+  'delete-type': 'articleTypes',
+} as const
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -63,6 +70,10 @@ export async function POST(request: Request) {
     if (action === 'delete-article') {
       const slug = typeof payload?.slug === 'string' ? payload.slug : ''
       return Response.json({ ok: true, ...(await deleteHelpArticle(slug)) })
+    }
+    if (action === 'delete-category' || action === 'delete-tag' || action === 'delete-type') {
+      await deleteHelpKbItem(DELETE_ITEM_KINDS[action], typeof payload?.slug === 'string' ? payload.slug : '')
+      return Response.json({ ok: true })
     }
     return Response.json({ error: 'Unknown action' }, { status: 400 })
   } catch (error) {
