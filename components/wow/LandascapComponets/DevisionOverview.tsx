@@ -346,6 +346,8 @@ function DevisionOverviewContent({
 
       if (updateFrameRef.current !== null) {
         cancelAnimationFrame(updateFrameRef.current)
+        // Without this, no later scroll could schedule an update.
+        updateFrameRef.current = null
       }
 
       if (idleTimerRef.current) {
@@ -580,7 +582,7 @@ function DevisionOverviewContent({
 
                     ${
                       isActive
-                        ? 'bg-white dark:bg-[#121212]'
+                        ? 'bg-[#ded7fa] dark:bg-[#232038]'
                         : 'bg-white/80 dark:bg-[#121212]/90'
                     }
                   `}
@@ -605,12 +607,12 @@ function DevisionOverviewContent({
                   </h3>
 
                   <p
-                    className="
+                    className={`
                       mt-3 flex-1 font-outfit font-light
-                      text-[#777777] dark:text-[#888888]
+                      ${isActive ? 'text-[#5c5c5c]' : 'text-[#777777]'} dark:text-[#888888]
                       text-[clamp(0.875rem,1.25vw,1.35rem)]
                       leading-[1.5]
-                    "
+                    `}
                   >
                     {item.description}
                   </p>
