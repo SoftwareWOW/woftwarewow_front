@@ -182,7 +182,7 @@ function DivisionPreviewImages({
           <div
             key={item.id}
             className={`
-              pointer-events-none absolute inset-0 mix-blend-screen
+              pointer-events-none absolute inset-0
               transition-opacity duration-500 ease-in-out
               ${
                 activeBgId === item.id
@@ -545,7 +545,7 @@ function DevisionOverviewContent({
                   xl:w-[clamp(360px,32vw,510px)]
                   2xl:w-[clamp(450px,33vw,590px)]
 
-                  rounded-radius-sm border-t-2
+                  rounded-radius-sm
                   transition-transform duration-500
                   focus:outline-none
                   focus-visible:ring-2
@@ -553,8 +553,8 @@ function DevisionOverviewContent({
 
                   ${
                     isActive
-                      ? 'z-10 scale-[1.01] border-white'
-                      : 'z-0 scale-100 border-transparent'
+                      ? 'z-10 scale-[1.01]'
+                      : 'z-0 scale-100'
                   }
                 `}
               >
