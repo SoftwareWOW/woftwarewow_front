@@ -223,6 +223,34 @@ export async function findStrapiUploadFile(id: number): Promise<StrapiUploadedFi
   return asUploadedFile(await response.json().catch(() => null))
 }
 
+/** Delete a stored file and its smaller sizes. A file that is already gone counts as deleted. */
+export async function deleteStrapiUploadFile(id: number, url: string): Promise<void> {
+  const token = uploadToken()
+  if (!token) throw new StrapiUploadError('File uploads are not configured.', 503)
+
+  // The same id on another media server would be somebody else's file.
+  const base = resolveStrapiBaseUrl()
+  if (!url.startsWith(`${base}/`)) {
+    throw new StrapiUploadError(`File ${id} is not on the media server in use.`, 409)
+  }
+
+  const response = await fetch(`${base}/api/upload/files/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+    cache: 'no-store',
+    signal: AbortSignal.timeout(15_000),
+  })
+  if (response.status === 404) return
+  // Strapi always answers with JSON. A web page with status 200 comes from the hosting in front of it.
+  if (!response.ok || (response.headers.get('content-type') ?? '').includes('html')) {
+    const hint =
+      response.status === 401 || response.status === 403
+        ? ' In Strapi, allow Upload → destroy for the STRAPI_UPLOAD_TOKEN token.'
+        : ''
+    throw new StrapiUploadError(`The media server did not delete file ${id} (${response.status}).${hint}`, 502)
+  }
+}
+
 /** Validate a Help Center file and store the bytes on Strapi. */
 export async function uploadHelpCenterFile(input: {
   bytes: Uint8Array

@@ -380,8 +380,8 @@ function ArticlesPanel(props: HelpAdminKbProps & { save: Save }) {
                   }
                   onClose={() => setConfirming(null)}>
                   Delete “{article.title}”? It disappears from your Help Center and you can’t undo this here. Every
-                  language version is deleted with it. To only hide it, choose Settings and set “Who can see it” to
-                  Hidden from visitors.
+                  language version is deleted with it, and so are its images, unless another article uses them. To only
+                  hide it, choose Settings and set “Who can see it” to Hidden from visitors.
                 </DeleteConfirm>
               ) : null}
             </li>
@@ -673,10 +673,17 @@ export function HelpAdminKb(props: HelpAdminKbProps) {
         credentials: 'include',
         body: JSON.stringify(body),
       })
-      const payload = (await response.json().catch(() => ({}))) as { error?: string; searchUpdated?: boolean }
+      const payload = (await response.json().catch(() => ({}))) as {
+        error?: string
+        searchUpdated?: boolean
+        imagesNotDeleted?: number
+      }
       if (!response.ok) throw new Error(payload.error)
       const later = payload.searchUpdated === false ? ' Search may still show it until the site restarts.' : ''
-      setNotice({ text: done + later, failed: false })
+      const images = payload.imagesNotDeleted
+        ? ` ${payload.imagesNotDeleted} of its images could not be deleted from the media server.`
+        : ''
+      setNotice({ text: done + later + images, failed: false })
       router.refresh()
       return true
     } catch (error) {

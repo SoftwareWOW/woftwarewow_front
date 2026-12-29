@@ -254,6 +254,31 @@ export async function listHelpKbAttachments(articlePath?: string | null): Promis
   return result.rows.map(mapRow)
 }
 
+/** Uploaded images whose address appears in a text. */
+export async function findHelpKbImagesIn(text: string): Promise<HelpKbAttachment[]> {
+  await readyHelpKbAttachments()
+  if (!helpKbUsesPostgres()) {
+    return (await readLocal()).filter((row) => row.kind === 'image' && text.includes(row.url))
+  }
+  const result = await getPool().query<AttachmentRow>(
+    `SELECT * FROM helpwell_host_kb_attachments WHERE kind = 'image' AND position(url in $1) > 0`,
+    [text],
+  )
+  return result.rows.map(mapRow)
+}
+
+/** Drop the records of files that were deleted from the media server. */
+export async function forgetHelpKbAttachments(strapiFileIds: number[]): Promise<void> {
+  await readyHelpKbAttachments()
+  if (!helpKbUsesPostgres()) {
+    await writeLocal((await readLocal()).filter((row) => !strapiFileIds.includes(row.strapiFileId)))
+    return
+  }
+  await getPool().query(`DELETE FROM helpwell_host_kb_attachments WHERE strapi_file_id = ANY($1::int[])`, [
+    strapiFileIds,
+  ])
+}
+
 export function helpKbAttachmentMarkdown(file: {
   kind: HelpUploadKind
   name: string
