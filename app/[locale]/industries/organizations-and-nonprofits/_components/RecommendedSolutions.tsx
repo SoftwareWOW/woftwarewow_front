@@ -6,7 +6,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems, mergeSectionHeader } from '@/lib/strapi/cms-section-props'
 import { ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 const DEFAULT_PACKAGES = [
   {

@@ -9,7 +9,8 @@ import {
   MARKETING_DIVISION_APP_SEGMENT,
   SOFTWARE_DIVISION_APP_SEGMENT,
 } from './division-paths'
-import { locales } from './config'
+import { MOVED_PATHS } from '../lib/seo/moved-paths'
+import { defaultLocale, locales } from './config'
 
 type Redirect = {
   source: string
@@ -115,6 +116,14 @@ export function getDivisionRedirects(): Redirect[] {
   }
 
   return rules
+}
+
+export function getPageRedirects(): Redirect[] {
+  return Object.entries(MOVED_PATHS).flatMap(([from, to]) => [
+    ...locales.map((locale) => ({ source: `/${locale}${from}`, destination: `/${locale}${to}`, permanent: true })),
+    // Straight to English: going through the language redirect would make a chain.
+    { source: from, destination: `/${defaultLocale}${to}`, permanent: true },
+  ])
 }
 
 export function getDivisionRewrites(): Rewrite[] {

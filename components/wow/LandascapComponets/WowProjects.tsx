@@ -11,7 +11,7 @@ import {
 import { isAllowedNextImageSrc } from '@/lib/strapi/client'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useEffect, useMemo, useState } from 'react'
 import ButtonComponent, {
   ButtonComponentList,
@@ -41,7 +41,7 @@ const wowProjects: WowProjectItem[] = [
       'A unified website, patient portal, and marketing system that increased appointment bookings by 47% in six months.',
     thumbnail: '/images/wow/Hero/project/Rectangle 10101 (1).png',
     alt: 'Healthcare digital transformation project by WOW Superagency',
-    href: '/case-studies/healthcare-digital-transformation',
+    href: '/case-study',
   },
   {
     id: 2,
@@ -50,7 +50,7 @@ const wowProjects: WowProjectItem[] = [
       'Complete rebrand, high-performance website, and lead-generation funnel for a regional construction firm expanding into new markets.',
     thumbnail: '/images/wow/Hero/project/Worls Card (1).png',
     alt: 'Construction brand and website project by WOW Superagency',
-    href: '/case-studies/construction-brand-overhaul',
+    href: '/case-study',
   },
   {
     id: 3,
@@ -59,7 +59,7 @@ const wowProjects: WowProjectItem[] = [
       'Custom AI tools and intake automation that cut manual document processing time by 60% while improving client response speed.',
     thumbnail: '/images/wow/Hero/project/Rectangle 40115 (2).png',
     alt: 'Legal firm AI automation project by WOW Superagency',
-    href: '/case-studies/legal-ai-automation',
+    href: '/case-study',
   },
   {
     id: 4,
@@ -68,7 +68,7 @@ const wowProjects: WowProjectItem[] = [
       'End-to-end booking software, secure hosting, and conversion-focused design for a boutique hotel group across three locations.',
     thumbnail: '/images/wow/Hero/project/Rectangle40115(1).png',
     alt: 'Hospitality booking platform project by WOW Superagency',
-    href: '/case-studies/hospitality-booking-platform',
+    href: '/case-study',
   },
   {
     id: 5,
@@ -77,7 +77,7 @@ const wowProjects: WowProjectItem[] = [
       'Integrated social, paid media, and email strategy that doubled online revenue for an independent retailer in one holiday season.',
     thumbnail: '/images/wow/Hero/project/Rectangle 10101 (1).png',
     alt: 'Retail eCommerce growth campaign by WOW Superagency',
-    href: '/case-studies/retail-ecommerce-growth',
+    href: '/case-study',
   },
   {
     id: 6,
@@ -86,7 +86,7 @@ const wowProjects: WowProjectItem[] = [
       'WOW Hub deployment with CRM integration, team training, and accelerated lead nurturing for a multi-office advisory firm.',
     thumbnail: '/images/wow/Hero/project/Worls Card (1).png',
     alt: 'Professional services growth hub project by WOW Superagency',
-    href: '/case-studies/professional-services-hub',
+    href: '/case-study',
   },
 ]
 
@@ -248,7 +248,7 @@ const WowProjects = ({
             <RevealWrapper className="mt-5 flex justify-start max-md:w-full md:mt-10 md:justify-end">
               <ButtonComponentList>
                 <ButtonComponent
-                  href="/case-studies"
+                  href="/case-study"
                   variant="white"
                 >
                   View All Case Studies

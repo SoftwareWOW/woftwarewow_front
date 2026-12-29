@@ -20,6 +20,8 @@ export type CaseStudyListItem = {
   year: number;
   image: string;
   alt: string;
+  /** Address when it is not `{basePath}/{slug}`. */
+  href?: string;
 };
 
 export { resolveCaseStudySlug };

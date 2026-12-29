@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
@@ -24,7 +26,7 @@ const title = 'Software & System Integration Solutions | SoftwareWOW'
 const description =
   'Connect your business tools with custom integrations, APIs, workflow automation, and connected data solutions from SoftwareWOW.'
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
 
   return {
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ConnectMyToolsSolutionPage({ params }: Props) {
+async function ConnectMyToolsSolutionPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -92,3 +94,7 @@ export default async function ConnectMyToolsSolutionPage({ params }: Props) {
     </DivisionNavImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/software/solutions/connect-my-tools', pageMetadata)
+
+export default withPageSchema(ConnectMyToolsSolutionPage, generateMetadata)

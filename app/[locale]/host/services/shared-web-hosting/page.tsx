@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import IntelligentAutomationHero from '@/app/[locale]/intelligence/services/intelligent-automation/_components/IntelligentAutomationHero'
 import LandingPagesProcessSection from '@/app/[locale]/websites/services/landing-pages/_components/LandingPagesProcessSection'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'host.services.shared-web-hosting' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: SHARED_WEB_HOSTING_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function SharedWebHostingPage({ params }: Props) {
+async function SharedWebHostingPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -105,3 +107,7 @@ export default async function SharedWebHostingPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/host/services/shared-web-hosting', pageMetadata)
+
+export default withPageSchema(SharedWebHostingPage, generateMetadata)

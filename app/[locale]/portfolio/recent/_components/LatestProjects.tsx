@@ -1,6 +1,6 @@
 import ButtonComponent from '@/components/wow/shared/ButtonComponent'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import type { PortfolioProject } from '../../_data/projects'
 
 type LatestProjectsProps = {

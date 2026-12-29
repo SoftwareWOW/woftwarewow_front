@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 
 import WowSuperAgencyClient from '@/components/wow/sections/WowSuperAgencyClient'
@@ -51,7 +53,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
   const { locale } = await params
   const dictionary = await getDictionary(locale as Locale)
   const { title, description } = dictionary.divisionLandings.host.metadata
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }: Props) {
   return divisionPageMetadata(locale, '/host', title, description)
 }
 
-export default async function WowHostPage({ params }: Props) {
+async function WowHostPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -123,3 +125,7 @@ export default async function WowHostPage({ params }: Props) {
     </DivisionLandingImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/host', pageMetadata)
+
+export default withPageSchema(WowHostPage, generateMetadata)

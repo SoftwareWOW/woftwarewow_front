@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import MarketingUseCaseApproachSection from '@/app/[locale]/intelligence/use-cases/marketing/_components/MarketingUseCaseApproachSection'
 import BiPredictiveDecisionsSection from '@/app/[locale]/intelligence/services/business-intelligence-predictive-insights/_components/BiPredictiveDecisionsSection'
 import IntelligentAutomationHero from '@/app/[locale]/intelligence/services/intelligent-automation/_components/IntelligentAutomationHero'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'host.services.dedicated-servers' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: DEDICATED_SERVERS_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function DedicatedServersPage({ params }: Props) {
+async function DedicatedServersPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -106,3 +108,7 @@ export default async function DedicatedServersPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/host/services/dedicated-servers', pageMetadata)
+
+export default withPageSchema(DedicatedServersPage, generateMetadata)

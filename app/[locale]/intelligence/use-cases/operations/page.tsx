@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
 import type { Metadata } from 'next'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'intelligence.use-cases.operations' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: OPERATIONS_USE_CASE_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function IntelligenceOperationsUseCasePage({ params }: Props) {
+async function IntelligenceOperationsUseCasePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -96,3 +98,7 @@ export default async function IntelligenceOperationsUseCasePage({ params }: Prop
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/intelligence/use-cases/operations', pageMetadata)
+
+export default withPageSchema(IntelligenceOperationsUseCasePage, generateMetadata)

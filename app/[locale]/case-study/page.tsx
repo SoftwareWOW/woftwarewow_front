@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import CaseStudyListPageContent from '@/components/wow/case-study/CaseStudyListPageContent'
 import { buildCaseStudyListMetadata } from '@/components/wow/case-study/caseStudyPageHelpers'
 import type { Locale } from '@/i18n/config'
@@ -10,7 +12,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return buildCaseStudyListMetadata(locale as Locale)
 }
@@ -28,4 +30,6 @@ const CaseStudyPage = async ({ params }: Props) => {
   )
 }
 
-export default CaseStudyPage
+export const generateMetadata = withPageSeo('/case-study', pageMetadata)
+
+export default withPageSchema(CaseStudyPage, generateMetadata)

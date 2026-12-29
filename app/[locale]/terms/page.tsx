@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LegalPageLayout from '@/components/shared/LegalPageLayout'
 import PageHero from '@/components/shared/PageHero'
 import TermsOfServiceBody from '@/components/shared/TermsOfServiceBody'
@@ -23,7 +25,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return buildLegalPageMetadata('terms', locale as Locale, {
     title: 'Terms of Service | WOW Superagency',
@@ -42,7 +44,7 @@ const TermsPage = async ({ params }: Props) => {
   await loadLegalPage('terms', locale as Locale)
 
   const markdownPage = fallbackTermsPages[0]
-  const content = markdownPage?.content ?? ''
+  const content = (markdownPage?.content ?? '').replaceAll('](/policy)', `](/${locale}/policy)`)
   const lastUpdated =
     typeof markdownPage?.lastUpdated === 'string' ? markdownPage.lastUpdated : 'October 12, 2026'
 
@@ -65,4 +67,6 @@ const TermsPage = async ({ params }: Props) => {
   )
 }
 
-export default TermsPage
+export const generateMetadata = withPageSeo('/terms', pageMetadata)
+
+export default withPageSchema(TermsPage, generateMetadata)

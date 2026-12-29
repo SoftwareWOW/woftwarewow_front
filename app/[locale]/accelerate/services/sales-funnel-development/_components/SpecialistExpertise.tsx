@@ -6,7 +6,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import WowText from '@/components/wow/shared/WowText'
 import { WowDivisionLogo } from '@/components/wow/nav/WowDivisionLogo'
 import type { DivisionId } from '@/components/wow/nav/nav-brand-assets'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { mergeFeatureItems } from '@/lib/strapi/cms-section-props'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
 

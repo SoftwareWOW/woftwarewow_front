@@ -1,12 +1,7 @@
 'use client'
 
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import { HopinToolMark, SlidoToolMark, WhovaToolMark } from './EventsToolBrandIcons'
-
-addCollection(simpleIcons)
-addCollection(logos)
 
 const iconSize = 'h-8 w-auto sm:h-9'
 

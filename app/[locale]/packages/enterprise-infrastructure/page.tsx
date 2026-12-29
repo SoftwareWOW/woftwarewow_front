@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 
 const PAGE_SLUG = 'enterprise-infrastructure' as const
 
@@ -29,13 +31,13 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const cms = await loadSuperagencyPage(PAGE_SLUG, locale as Locale)
   return buildSuperagencyPageMetadata(cms, { title: 'Enterprise Infrastructure' })
 }
 
-export default async function EnterpriseInfrastructurePackagePage({ params }: Props) {
+async function EnterpriseInfrastructurePackagePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -66,3 +68,7 @@ export default async function EnterpriseInfrastructurePackagePage({ params }: Pr
     </LayoutOne>
   )
 }
+
+export const generateMetadata = withPageSeo('/packages/enterprise-infrastructure', pageMetadata)
+
+export default withPageSchema(EnterpriseInfrastructurePackagePage, generateMetadata)

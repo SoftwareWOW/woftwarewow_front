@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import AmbientGlow from '@/components/shared/AmbientGlow'
 
 const PAGE_SLUG = 'healthcare-and-wellness' as const
@@ -35,13 +37,13 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const cms = await loadSuperagencyPage(PAGE_SLUG, locale as Locale)
   return buildSuperagencyPageMetadata(cms, { title: 'Healthcare & Wellness' })
 }
 
-export default async function HealthcareAndWellnessPage({ params }: Props) {
+async function HealthcareAndWellnessPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -88,3 +90,7 @@ export default async function HealthcareAndWellnessPage({ params }: Props) {
     </LayoutOne>
   )
 }
+
+export const generateMetadata = withPageSeo('/industries/healthcare-and-wellness', pageMetadata)
+
+export default withPageSchema(HealthcareAndWellnessPage, generateMetadata)

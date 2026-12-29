@@ -7,7 +7,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { resolveEventDetailsHref } from '@/lib/events/event-slug'
 import type { CmsPageEventsSection } from '@/lib/strapi/mappers/page-sections'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 /** Layout: GrowthStrategies — header + divided event list rows. */
 const UpcomingEvents = ({

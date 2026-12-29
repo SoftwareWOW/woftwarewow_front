@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LearningEventsHero from '@/app/[locale]/for-you/learning-and-events/_components/LearningEventsHero'
 import PlatformPresence from '@/app/[locale]/for-you/social-and-community/_components/PlatformPresence'
 import BuiltAroundPeople from '@/app/[locale]/softwarewow/services/product-design-prototyping/_components/BuiltAroundPeople'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'design.services.ui-ux-digital-design' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: UI_UX_DIGITAL_DESIGN_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function UiUxDigitalDesignPage({ params }: Props) {
+async function UiUxDigitalDesignPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -101,3 +103,7 @@ export default async function UiUxDigitalDesignPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/design/services/ui-ux-digital-design', pageMetadata)
+
+export default withPageSchema(UiUxDigitalDesignPage, generateMetadata)

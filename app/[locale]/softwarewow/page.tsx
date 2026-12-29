@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 
 
 import SoftwareWowHero from '@/components/wow/softwarewow/SoftwareWowHero'
@@ -71,7 +73,7 @@ type Props = {
 
 
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
 
   const { locale } = await params
 
@@ -85,7 +87,7 @@ export async function generateMetadata({ params }: Props) {
 
 
 
-export default async function SoftwareWowPage({ params }: Props) {
+async function SoftwareWowPage({ params }: Props) {
 
   const { locale } = await params
 
@@ -169,3 +171,7 @@ export default async function SoftwareWowPage({ params }: Props) {
   )
 
 }
+
+export const generateMetadata = withPageSeo('/software', pageMetadata)
+
+export default withPageSchema(SoftwareWowPage, generateMetadata)

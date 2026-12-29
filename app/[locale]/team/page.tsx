@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import type { Metadata } from 'next'
 import TeamHero from './_components/TeamHero'
@@ -31,7 +33,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const cms = await loadSuperagencyPage(PAGE_SLUG, locale as Locale)
   return buildSuperagencyPageMetadata(cms, { title: 'Team' })
@@ -66,4 +68,6 @@ const TeamPage = async ({ params }: Props) => {
   )
 }
 
-export default TeamPage
+export const generateMetadata = withPageSeo('/team', pageMetadata)
+
+export default withPageSchema(TeamPage, generateMetadata)

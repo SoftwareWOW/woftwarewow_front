@@ -8,7 +8,7 @@ import youtubeLogo from '@/public/images/icons/youtube.svg'
 import youtubeDarkLogo from '@/public/images/icons/youtube-dark.svg'
 import facebookLogo from '@/public/images/icons/facebook.svg'
 import facebookDarkLogo from '@/public/images/icons/facebook-dark.svg'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TeamGallery from '@/components/aboutpage/TeamGallery'
 interface TeamMember {

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
 import type { Metadata } from 'next'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'intelligence.services.business-intelligence-predictive-insi
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: BI_PREDICTIVE_INSIGHTS_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function BusinessIntelligencePredictiveInsightsPage({ params }: Props) {
+async function BusinessIntelligencePredictiveInsightsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -96,3 +98,7 @@ export default async function BusinessIntelligencePredictiveInsightsPage({ param
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/intelligence/services/business-intelligence-predictive-insights', pageMetadata)
+
+export default withPageSchema(BusinessIntelligencePredictiveInsightsPage, generateMetadata)

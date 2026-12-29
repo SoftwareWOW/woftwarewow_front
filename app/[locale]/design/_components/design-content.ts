@@ -20,7 +20,7 @@ export const DESIGN_PORTFOLIO = {
   titleBefore: 'Success stories in Digital',
   titleAccent: 'innovation.',
   description:
-    'Discover how Rivor brings brands to life with impactful digital solutions. Our portfolio showcases quality and creativity in every project.',
+    'Discover how WOW Design brings brands to life with impactful digital solutions. Our portfolio showcases quality and creativity in every project.',
   ctaLabel: 'View All Projects',
   ctaHref: '/portfolio',
   projects: [

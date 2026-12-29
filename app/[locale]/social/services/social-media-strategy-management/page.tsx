@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LearningEventsHero from '@/app/[locale]/for-you/learning-and-events/_components/LearningEventsHero'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'social.services.social-media-strategy-management' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: SOCIAL_MEDIA_STRATEGY_MANAGEMENT_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function SocialMediaStrategyManagementPage({ params }: Props) {
+async function SocialMediaStrategyManagementPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -105,3 +107,7 @@ export default async function SocialMediaStrategyManagementPage({ params }: Prop
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/social/services/social-media-strategy-management', pageMetadata)
+
+export default withPageSchema(SocialMediaStrategyManagementPage, generateMetadata)

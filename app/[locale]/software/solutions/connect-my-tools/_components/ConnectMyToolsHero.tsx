@@ -36,7 +36,7 @@ const ConnectMyToolsHero = () => {
               </ButtonComponent>
             </ButtonComponentList>
             <ButtonComponentList className="flex" itemClassName="block w-full lg:inline-block lg:w-auto">
-              <ButtonComponent href="/software/solutions" variant="secondary">
+              <ButtonComponent href="/software#solutions" variant="secondary">
                 Explore Solutions
               </ButtonComponent>
             </ButtonComponentList>

@@ -2,7 +2,7 @@
 import faqData from '@/data/faq.json'
 import gradientBg from '@/public/images/gradient-bg.png'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useState } from 'react'
 import RevealWrapper from '../animation/RevealWrapper'
 import TextAppearAnimation from '../animation/TextAppearAnimation'
@@ -16,9 +16,14 @@ type FaqItem = {
 interface FaqProps {
   bigTitleWithBadge?: boolean
   items?: FaqItem[] | null
+  heading?: { before: string; accent: string }
 }
 
-const FAQ = ({ bigTitleWithBadge = false, items }: FaqProps) => {
+const FAQ = ({
+  bigTitleWithBadge = false,
+  items,
+  heading = { before: 'Frequently Asked', accent: 'Questions' },
+}: FaqProps) => {
   const faqItems = items?.length ?
       items.map((item, index) => ({ id: item.id ?? index + 1, question: item.question, answer: item.answer }))
     : faqData
@@ -32,7 +37,7 @@ const FAQ = ({ bigTitleWithBadge = false, items }: FaqProps) => {
     <section
       className={`relative overflow-hidden pb-14 md:pb-16 lg:pb-[88px] xl:pb-[100px] ${bigTitleWithBadge ? 'pt-28 sm:pt-32 xl:pt-32' : 'pt-14 md:pt-16 lg:pt-[88px] xl:pt-[100px]'}`}>
       <div className="absolute left-1/2 top-1/2 -z-30 -translate-x-1/2 -translate-y-1/2 scale-x-[2.8] scale-y-[3.4] sm:scale-y-[1.6] md:scale-x-[1.9] md:scale-y-[1.5] lg:scale-x-[1.7] lg:scale-y-[1.5] xl:scale-y-[1.4] 2xl:scale-y-[1]">
-        <Image src={gradientBg} alt="gradient-bg" />
+        <Image src={gradientBg} alt="" />
       </div>
       <div className="container">
         {bigTitleWithBadge ? (
@@ -42,9 +47,9 @@ const FAQ = ({ bigTitleWithBadge = false, items }: FaqProps) => {
             </RevealWrapper>
             <TextAppearAnimation>
               <h1 className="text-appear text-center">
-                Frequently Asked{' '}
+                {heading.before}{' '}
                 <span className="font-instrument italic ">
-                  Questions
+                  {heading.accent}
                 </span>
               </h1>
             </TextAppearAnimation>

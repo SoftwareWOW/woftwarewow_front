@@ -3,7 +3,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import type { CaseStudyHighlight, CaseStudyTestimonial } from '@/lib/case-study/types'
 import { cn } from '@/utils/cn'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import type { ReactNode } from 'react'
 import { caseStudySectionClass, caseStudySectionInnerClass } from './caseStudySectionSpacing'
 

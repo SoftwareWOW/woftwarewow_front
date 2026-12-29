@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import SpeakingMediaPresenceHero from '@/app/[locale]/events/_components/SpeakingMediaPresenceHero'
 import CustomerServiceUseCaseExperienceSection from '@/app/[locale]/intelligence/use-cases/customer-service/_components/CustomerServiceUseCaseExperienceSection'
 import OperationsUseCasePoweredSection from '@/app/[locale]/intelligence/use-cases/operations/_components/OperationsUseCasePoweredSection'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'events.solutions.brand-product-launches' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: BRAND_PRODUCT_LAUNCHES_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function BrandProductLaunchesPage({ params }: Props) {
+async function BrandProductLaunchesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -99,3 +101,7 @@ export default async function BrandProductLaunchesPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/events/solutions/brand-product-launches', pageMetadata)
+
+export default withPageSchema(BrandProductLaunchesPage, generateMetadata)

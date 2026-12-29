@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import AccessibleWebHero from './_components/AccessibleWebHero'
 import AccessibleWebAdvantageSection from './_components/AccessibleWebAdvantageSection'
 import { CONTENT, ACCESSIBLE_WEB_EXPERIENCES_PAGE_METADATA } from './_content/page-content'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'websites.services.accessible-web-experiences' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: ACCESSIBLE_WEB_EXPERIENCES_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function AccessibleWebExperiencesPage({ params }: Props) {
+async function AccessibleWebExperiencesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -99,3 +101,7 @@ export default async function AccessibleWebExperiencesPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/websites/services/accessible-web-experiences', pageMetadata)
+
+export default withPageSchema(AccessibleWebExperiencesPage, generateMetadata)

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import DesignApproachSection from './_components/DesignApproachSection'
 
 import DesignChallengeSection from './_components/DesignChallengeSection'
@@ -49,7 +51,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
   const { locale } = await params
   const dictionary = await getDictionary(locale as Locale)
   const { title, description } = dictionary.divisionLandings.design.metadata
@@ -57,7 +59,7 @@ export async function generateMetadata({ params }: Props) {
   return divisionPageMetadata(locale, '/design', title, description)
 }
 
-export default async function WowDesignPage({ params }: Props) {
+async function WowDesignPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -103,3 +105,7 @@ export default async function WowDesignPage({ params }: Props) {
     </DivisionLandingImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/design', pageMetadata)
+
+export default withPageSchema(WowDesignPage, generateMetadata)

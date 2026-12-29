@@ -5,7 +5,7 @@ import WowText from '@/components/wow/shared/WowText'
 import type { CmsPackageOfferSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems } from '@/lib/strapi/cms-section-props'
 import FeaturedCardGlow from '@/components/wow/shared/FeaturedCardGlow'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 type Plan = {
   id: number

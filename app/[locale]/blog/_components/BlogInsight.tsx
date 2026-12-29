@@ -7,7 +7,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent from '@/components/wow/shared/ButtonComponent'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { FC, useMemo, useState } from 'react'
 
 interface BlogsProps {

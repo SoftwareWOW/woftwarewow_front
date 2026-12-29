@@ -12,7 +12,7 @@ import {
   Palette,
   TrendingUp,
 } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 type ServiceItem = {
   slug: string

@@ -35,11 +35,12 @@ export default function SoftwareWowHero({ content = SOFTWAREWOW_HERO }: Software
       <div className="container relative">
         <div className={`softwarewow-hero__outer-frame ${panelBg}`}>
           {/* Mobile heading */}
-          <h1 className="softwarewow-hero-title px-[clamp(1rem,3.428571429vw,1.5rem)] pb-3 pt-[clamp(1rem,3.428571429vw,1.5rem)] font-light text-secondary md:hidden dark:text-backgroundBody">
+          {/* Phone copy of the heading below. A div, so the page keeps one H1. */}
+          <div role="heading" aria-level={1} className="softwarewow-hero-title px-[clamp(1rem,3.428571429vw,1.5rem)] pb-3 pt-[clamp(1rem,3.428571429vw,1.5rem)] font-light text-secondary md:hidden dark:text-backgroundBody">
             <TextAppearAnimation>
               {HERO_TITLE}
             </TextAppearAnimation>
-          </h1>
+          </div>
 
           {/* Hero image and text */}
           <div className="softwarewow-hero__stage relative">

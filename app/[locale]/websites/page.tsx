@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { SOFTWAREWOW_INDUSTRIES } from '@/app/[locale]/softwarewow/_components/softwarewow-content'
 import SoftwareWowIndustriesCarousel from '@/app/[locale]/softwarewow/_components/SoftwareWowIndustriesCarousel'
 import Faq from '@/components/wow/LandascapComponets/Faq'
@@ -35,7 +37,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
   const { locale } = await params
   const dictionary = await getDictionary(locale as Locale)
   const { title, description } = dictionary.divisionLandings.websites.metadata
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: Props) {
   return divisionPageMetadata(locale, '/websites', title, description)
 }
 
-export default async function WowWebsitesPage({ params }: Props) {
+async function WowWebsitesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -89,3 +91,7 @@ export default async function WowWebsitesPage({ params }: Props) {
     </DivisionLandingImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/websites', pageMetadata)
+
+export default withPageSchema(WowWebsitesPage, generateMetadata)

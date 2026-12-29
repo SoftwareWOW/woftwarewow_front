@@ -1,7 +1,7 @@
 import bigArrowDarkIcon from '@/public/images/icons/big-arrow-Icon-dark.svg'
 import bigArrowIcon from '@/public/images/icons/big-arrow-Icon.svg'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import RevealWrapper from '../animation/RevealWrapper'
 
 const CtaV2 = () => {

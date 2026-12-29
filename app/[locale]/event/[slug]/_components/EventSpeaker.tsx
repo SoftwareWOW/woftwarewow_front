@@ -6,7 +6,7 @@ import { mapSocialLinks } from '@/lib/strapi/social-icons'
 import type { CmsSocialLink } from '@/lib/strapi/social-icons'
 import type { CmsTeamMember } from '@/lib/strapi/mappers/page-sections'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { EVENT_DETAILS_INNER, EVENT_DETAILS_SECTION_X } from './event-details-layout'
 import { EVENT_DETAIL_SURFACE_LG } from './event-detail-surfaces'
 

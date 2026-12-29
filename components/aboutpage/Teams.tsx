@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { FC, useState } from 'react'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ITeamMember } from './TeamGallery'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 interface TeamsProps {
   team: ITeamMember[]

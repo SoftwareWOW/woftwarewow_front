@@ -2,7 +2,7 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import type { CmsProjectCard } from '@/lib/strapi/mappers/page-sections'
 import { cn } from '@/utils/cn'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 /** Layout: Home-16 ProjectServicesV4 — one-row header + image/title case cards. */
 const GrowthInAction = ({

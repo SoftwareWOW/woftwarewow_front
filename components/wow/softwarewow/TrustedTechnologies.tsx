@@ -46,7 +46,7 @@ const TrustedTechnologies: React.FC = () => {
 
         <RevealWrapper className="mt-7 flex justify-center md:mt-14">
           <ButtonComponentList>
-            <ButtonComponent href="/solutions" variant="white">
+            <ButtonComponent href="/services" variant="white">
               Explore Our Solutions
             </ButtonComponent>
           </ButtonComponentList>

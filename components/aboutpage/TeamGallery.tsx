@@ -1,7 +1,7 @@
 import teamMemberV2 from '@/data/teamMemberV2.json'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import RevealWrapper from '../animation/RevealWrapper'
 import Teams from './Teams'
 

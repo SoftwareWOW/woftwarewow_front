@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import SoftwareWowServiceDetail from '@/components/wow/softwarewow/SoftwareWowServiceDetail'
 import {
   SOFTWARE_WOW_NAV_SERVICE_SLUGS,
@@ -26,7 +28,7 @@ export function generateStaticParams() {
   }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const service = getSoftwareWowNavService(slug)
 
@@ -48,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function SoftwareWowServicePage({ params }: Props) {
+async function SoftwareWowServicePage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale as Locale)
 
@@ -57,3 +59,7 @@ export default async function SoftwareWowServicePage({ params }: Props) {
 
   return <SoftwareWowServiceDetail service={service} />
 }
+
+export const generateMetadata = withPageSeo('/software/services/[slug]', pageMetadata)
+
+export default withPageSchema(SoftwareWowServicePage, generateMetadata)

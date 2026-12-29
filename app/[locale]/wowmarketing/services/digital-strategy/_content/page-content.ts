@@ -197,14 +197,14 @@ export const CONTENT = {
         description:
           'Connecting audience insights, messaging, and digital experiences.',
         thumbnail: WORK_IMG_A,
-        slug: 'digital-presence',
+        href: '/case-study',
       },
       {
         title: 'Creating a More Connected Marketing Journey',
         description:
           'Bringing channels, campaigns, and customer touchpoints together.',
         thumbnail: WORK_IMG_B,
-        slug: 'connected-marketing-journey',
+        href: '/case-study',
       },
     ],
   },

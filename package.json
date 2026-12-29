@@ -13,6 +13,8 @@
     "helpwell:sync": "node scripts/helpwell-safe-sync.mjs",
     "helpwell:sync:repo-only": "helpwell sync",
     "helpdesk:migrate": "better-helpdesk-migrate",
+    "icons": "node scripts/brand-icons.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
     "postinstall": "patch-package"
   },
   "dependencies": {

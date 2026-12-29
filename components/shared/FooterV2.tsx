@@ -1,5 +1,5 @@
 import footerData from '@/data/footer.json'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 const FooterV2 = () => {
   return (

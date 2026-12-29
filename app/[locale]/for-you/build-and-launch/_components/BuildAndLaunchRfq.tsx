@@ -10,7 +10,7 @@ import type { CmsRfqAccordionSection } from '@/lib/strapi/mappers/page-sections'
 import type { CmsImageProps } from '@/lib/strapi/cms-section-props'
 import { ArrowDown } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useState } from 'react'
 
 const INITIAL_VISIBLE_COUNT = 3

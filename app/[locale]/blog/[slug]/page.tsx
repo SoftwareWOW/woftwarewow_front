@@ -1,3 +1,6 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { blogPostNodes, blogPostSeo } from '@/lib/seo/cms-seo'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import type { Locale } from '@/i18n/config'
 import {
@@ -31,14 +34,20 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+function blogImage(post: { title: string; featureImage?: string; thumbnail?: string }): Metadata {
+  const url = post.featureImage || post.thumbnail
+  return url ? { openGraph: { images: [{ url, alt: post.title }] } } : {}
+}
+
+async function pageMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, locale } = await params
   const cms = await loadBlogPostBySlug(slug, locale as Locale)
 
   if (cms?.seo?.title || cms?.seo?.description) {
     return {
-      title: cms.seo.title,
-      description: cms.seo.description,
+      title: cms.seo.title ?? cms.post.title,
+      description: cms.seo.description ?? cms.post.description,
+      ...blogImage(cms.post),
     }
   }
 
@@ -46,6 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: `${cms.post.title} | Blog`,
       description: cms.post.description,
+      ...blogImage(cms.post),
     }
   }
 
@@ -82,4 +92,6 @@ const BlogDetails = async ({ params }: PageProps) => {
   )
 }
 
-export default BlogDetails
+export const generateMetadata = withPageSeo('/blog/[slug]', pageMetadata, blogPostSeo)
+
+export default withPageSchema(BlogDetails, generateMetadata, blogPostNodes)

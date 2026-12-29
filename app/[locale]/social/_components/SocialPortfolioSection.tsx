@@ -6,7 +6,7 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import type { CmsLandingWorkExplorer } from '@/lib/strapi/types/division-landing'
 import { mapWorkExplorerToSocialPortfolio } from '@/lib/strapi/division-landing/map-social-portfolio-work'
 import { useMemo, useState } from 'react'

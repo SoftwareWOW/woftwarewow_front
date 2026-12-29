@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
@@ -24,7 +26,7 @@ const title = 'Customer Experience Software Solutions | SoftwareWOW'
 const description =
   'Build customer portals, mobile apps, support platforms, booking systems, and smart assistance that make every customer interaction count.'
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
 
   return {
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ServeMyCustomersSolutionPage({ params }: Props) {
+async function ServeMyCustomersSolutionPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -92,3 +94,7 @@ export default async function ServeMyCustomersSolutionPage({ params }: Props) {
     </DivisionNavImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/software/solutions/serve-my-customers', pageMetadata)
+
+export default withPageSchema(ServeMyCustomersSolutionPage, generateMetadata)

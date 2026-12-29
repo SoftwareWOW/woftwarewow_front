@@ -5,12 +5,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems } from '@/lib/strapi/cms-section-props'
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
-
-addCollection(logos)
-addCollection(simpleIcons)
+import { Icon } from '@/components/shared/brand-icon'
 
 const DEFAULT_TOOLS = [
   { name: 'Photoshop', icon: 'logos:adobe-photoshop' },

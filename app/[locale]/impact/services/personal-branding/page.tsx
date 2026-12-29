@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BrandExperience from '@/app/[locale]/design/services/brand-identity-strategy/_components/BrandExperience'
 import BrandIdentityHero from '@/app/[locale]/design/services/brand-identity-strategy/_components/BrandIdentityHero'
 import BrandIdentityWorkSection from '@/app/[locale]/design/services/brand-identity-strategy/_components/BrandIdentityWorkSection'
@@ -19,7 +21,7 @@ const NAV_PAGE_ID = 'impact.services.personal-branding' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: PERSONAL_BRANDING_PAGE_METADATA.title,
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function PersonalBrandingPage({ params }: Props) {
+async function PersonalBrandingPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -94,3 +96,7 @@ export default async function PersonalBrandingPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/impact/services/personal-branding', pageMetadata)
+
+export default withPageSchema(PersonalBrandingPage, generateMetadata)

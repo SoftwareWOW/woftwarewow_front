@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { WowMarketingServiceRoute } from '@/app/[locale]/marketing/_lib/wowMarketingOfferingRoute'
 import WhyChooseUsV6 from '@/components/homepage-17/WhyChooseUsV6'
 import ServiceContent from '@/components/services-page/ServiceContent'
@@ -32,7 +34,7 @@ export async function generateStaticParams() {
   return [...slugs].map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
 
   if (isWowMarketingServiceSegment(slug)) {
@@ -101,4 +103,6 @@ const ServiceDetails = async ({ params }: Props) => {
   )
 }
 
-export default ServiceDetails
+export const generateMetadata = withPageSeo('/marketing/services/[slug]', pageMetadata)
+
+export default withPageSchema(ServiceDetails, generateMetadata)

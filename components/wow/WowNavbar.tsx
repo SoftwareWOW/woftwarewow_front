@@ -24,6 +24,7 @@ import { WowSuperagencyLogo } from './nav/WowSuperagencyLogo'
 import WowDivisionBrandSwitcher from './nav/WowDivisionBrandSwitcher'
 import { navPillActiveClass, navPillInactiveClass } from './nav/nav-interaction-styles'
 import WowMegaMenuPanel from './nav/WowMegaMenuPanel'
+import WowMenuCrawlLinks from './nav/WowMenuCrawlLinks'
 import WowMobileBottomNav from './nav/WowMobileBottomNav'
 import WowMobileMenuSheet from './nav/WowMobileMenuSheet'
 import { mobileNavInsetClass } from './nav/mobile-nav-shell'
@@ -487,6 +488,8 @@ export default function WowNavbar({
                 )}
             </div>
           </nav>
+
+          {useMegaMenu ? <WowMenuCrawlLinks items={menuItems} /> : null}
 
           {useMegaMenu && activeMenuId && menuItems.some((item) => item.id === activeMenuId) && (
             <div className="hidden md:block" onMouseEnter={clearCloseTimer}>

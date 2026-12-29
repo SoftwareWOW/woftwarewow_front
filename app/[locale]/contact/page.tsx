@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import ContactForm from '@/components/contactpage/ContactForm'
 import LayoutOne from '@/components/shared/LayoutOne'
 import PageHero from '@/components/shared/PageHero'
@@ -25,7 +27,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return buildFooterResourceMetadata(PAGE_KEY, locale as Locale, { title: 'Contact' })
 }
@@ -48,4 +50,6 @@ const ContactPage = async ({ params }: Props) => {
   )
 }
 
-export default ContactPage
+export const generateMetadata = withPageSeo('/contact', pageMetadata)
+
+export default withPageSchema(ContactPage, generateMetadata)

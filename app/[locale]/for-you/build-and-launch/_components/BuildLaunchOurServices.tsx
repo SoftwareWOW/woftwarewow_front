@@ -4,7 +4,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
 import useHorizontalScroll from '@/hooks/useHorizontalScroll'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 type ServiceItem = {
   slug: string
@@ -84,7 +84,7 @@ const BuildLaunchOurServices = ({
             className="group rounded-radius-sm border p-5 dark:border-dark md:w-[740px] md:p-[30px] lg:w-[890px]"
             key={service.slug}
           >
-            <Link href={`/event-planner/${service.slug}`} className="block w-full">
+            <Link href="/quotation" className="block w-full">
               <div className="flex w-full flex-col gap-y-7 md:flex-row md:gap-x-12">
                 <figure className="relative size-[270px] shrink-0 overflow-hidden rounded-radius-sm">
                   <Image

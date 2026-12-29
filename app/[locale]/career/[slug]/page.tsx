@@ -1,3 +1,6 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { careerSeo } from '@/lib/seo/cms-seo'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import type { Locale } from '@/i18n/config'
 import { loadCareerPostBySlug, loadCareerPostSlugs } from '@/lib/strapi/load-career-post'
@@ -23,7 +26,7 @@ export async function generateStaticParams() {
   return cmsSlugs.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function pageMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, locale } = await params
   const cms = await loadCareerPostBySlug(slug, locale as Locale)
 
@@ -71,4 +74,6 @@ const CareerDetailsPage = async ({ params }: PageProps) => {
   )
 }
 
-export default CareerDetailsPage
+export const generateMetadata = withPageSeo('/career/[slug]', pageMetadata, careerSeo)
+
+export default withPageSchema(CareerDetailsPage, generateMetadata)

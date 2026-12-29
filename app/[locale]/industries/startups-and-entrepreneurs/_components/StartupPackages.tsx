@@ -4,7 +4,7 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import type { CmsPackageListSection } from '@/lib/strapi/mappers/page-sections'
 import { mergePackageListItems, mergeSectionHeader } from '@/lib/strapi/cms-section-props'
 

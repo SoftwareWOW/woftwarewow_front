@@ -5,12 +5,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { cn } from '@/utils/cn'
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
-
-addCollection(logos)
-addCollection(simpleIcons)
+import { Icon } from '@/components/shared/brand-icon'
 
 type Tool = { name: string; icon: string }
 

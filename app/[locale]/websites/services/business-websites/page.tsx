@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BusinessWebsitesTechnologiesSection from './_components/BusinessWebsitesTechnologiesSection'
 import IntelligentAutomationHero from '@/app/[locale]/intelligence/services/intelligent-automation/_components/IntelligentAutomationHero'
 import AiAssistantsFasterAnswersSection from '@/app/[locale]/intelligence/services/ai-assistants-chatbots/_components/AiAssistantsFasterAnswersSection'
@@ -18,7 +20,7 @@ const NAV_PAGE_ID = 'websites.services.business-websites' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: BUSINESS_WEBSITES_PAGE_METADATA.title,
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function BusinessWebsitesPage({ params }: Props) {
+async function BusinessWebsitesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -113,3 +115,7 @@ export default async function BusinessWebsitesPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/websites/services/business-websites', pageMetadata)
+
+export default withPageSchema(BusinessWebsitesPage, generateMetadata)

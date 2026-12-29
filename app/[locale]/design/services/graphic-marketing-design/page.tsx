@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import AiAndAutomationGallery from '@/app/[locale]/for-you/ai-and-automation/_components/AiGallery'
 import SocialGallery from '@/app/[locale]/for-you/social-and-community/_components/SocialGallery'
 import SalesVisibility from '@/app/[locale]/wowmarketing/services/pay-per-click-advertising/_components/SalesVisibility'
@@ -21,7 +23,7 @@ const NAV_PAGE_ID = 'design.services.graphic-marketing-design' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: GRAPHIC_MARKETING_DESIGN_PAGE_METADATA.title,
@@ -37,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function GraphicMarketingDesignPage({ params }: Props) {
+async function GraphicMarketingDesignPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -86,3 +88,7 @@ export default async function GraphicMarketingDesignPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/design/services/graphic-marketing-design', pageMetadata)
+
+export default withPageSchema(GraphicMarketingDesignPage, generateMetadata)

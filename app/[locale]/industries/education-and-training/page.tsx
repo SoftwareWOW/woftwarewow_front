@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 
 const PAGE_SLUG = 'education-and-training' as const
 
@@ -33,13 +35,13 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const cms = await loadSuperagencyPage(PAGE_SLUG, locale as Locale)
   return buildSuperagencyPageMetadata(cms, { title: 'Education & Training' })
 }
 
-export default async function EducationAndTrainingPage({ params }: Props) {
+async function EducationAndTrainingPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -74,3 +76,7 @@ export default async function EducationAndTrainingPage({ params }: Props) {
     </LayoutOne>
   )
 }
+
+export const generateMetadata = withPageSeo('/industries/education-and-training', pageMetadata)
+
+export default withPageSchema(EducationAndTrainingPage, generateMetadata)

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import SharedHostingIncludedSection from '@/app/[locale]/host/services/shared-web-hosting/_components/SharedHostingIncludedSection'
 import VpsHostingChallengeSection from '@/app/[locale]/host/services/vps-hosting/_components/VpsHostingChallengeSection'
 import LandingPagesProcessSection from '@/app/[locale]/websites/services/landing-pages/_components/LandingPagesProcessSection'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'host.solutions.professional-email-for-your-business' as con
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: PROFESSIONAL_EMAIL_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ProfessionalEmailForYourBusinessPage({ params }: Props) {
+async function ProfessionalEmailForYourBusinessPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -99,3 +101,7 @@ export default async function ProfessionalEmailForYourBusinessPage({ params }: P
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/host/solutions/professional-email-for-your-business', pageMetadata)
+
+export default withPageSchema(ProfessionalEmailForYourBusinessPage, generateMetadata)

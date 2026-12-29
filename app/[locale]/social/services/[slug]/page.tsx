@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import WowSocialServiceDetail from '@/components/wow/wowsocial/WowSocialServiceDetail'
 import {
   WOW_SOCIAL_NAV_SERVICE_SLUGS,
@@ -17,7 +19,7 @@ export function generateStaticParams() {
   return WOW_SOCIAL_NAV_SERVICE_SLUGS.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
 
   if (!isWowSocialServiceSegment(slug)) {
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function WowSocialServicePage({ params }: Props) {
+async function WowSocialServicePage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale as Locale)
 
@@ -52,3 +54,7 @@ export default async function WowSocialServicePage({ params }: Props) {
 
   return <WowSocialServiceDetail service={service} />
 }
+
+export const generateMetadata = withPageSeo('/social/services/[slug]', pageMetadata)
+
+export default withPageSchema(WowSocialServicePage, generateMetadata)

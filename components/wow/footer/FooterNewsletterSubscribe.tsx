@@ -2,7 +2,7 @@
 
 import { footerSectionBgClass } from '@/components/wow/footer/footer-shell-styles'
 import { useToastOptional } from '@/components/wow/shared/ToastProvider'
-import { Link } from '@/i18n/navigation'
+import Link from '@/components/shared/SiteLink'
 import { cn } from '@/utils/cn'
 import { useLenis } from 'lenis/react'
 import { useLocale } from 'next-intl'

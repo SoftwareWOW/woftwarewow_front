@@ -89,7 +89,7 @@ const AutomationFaq = ({ items }: Props = {}) => {
 
           <RevealWrapper className="flex justify-start lg:justify-end">
             <ButtonComponentList>
-              <ButtonComponent href="/rfq" variant="white">
+              <ButtonComponent href="/faq" variant="white">
                 View All FAQ
               </ButtonComponent>
             </ButtonComponentList>

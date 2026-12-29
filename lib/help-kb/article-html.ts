@@ -28,8 +28,10 @@ export function helpArticleJsonLd(input: {
     articleSection: categoryNames[0] ?? undefined,
     keywords: [...input.tagNames, ...input.article.keywords, ...brandNames].join(', '),
     about: brandNames.map((name) => ({ '@type': 'Brand', name })),
+    mainEntityOfPage: input.url,
     publisher: {
       '@type': 'Organization',
+      '@id': 'https://wow.onl/#organization',
       name: 'WOW Superagency',
       url: 'https://wow.onl',
     },
@@ -52,5 +54,6 @@ export function helpArticleJsonLd(input: {
       },
     ],
   }
-  return JSON.stringify([article, breadcrumbs])
+  // Escaped so article text can never close the script tag.
+  return JSON.stringify([article, breadcrumbs]).replace(/</g, '\\u003c')
 }

@@ -4,7 +4,7 @@ import logoDark from '@/public/images/logo-wow-white.svg'
 import logo from '@/public/images/logo-wow.svg'
 import { gsap } from 'gsap'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 

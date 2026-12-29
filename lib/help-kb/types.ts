@@ -126,6 +126,11 @@ export type HelpKbPopularSection = {
   articles: HelpKbArticle[]
 }
 
+/** Left over from testing: the title is one character repeated ("wwwwww", "111111"). Readable, but never indexed. */
+export function isTestHelpArticle(article: Pick<HelpKbArticle, 'title'>): boolean {
+  return /^(.)\1{3,}$/.test(article.title.trim())
+}
+
 export function isPublicHelpArticle(article: HelpKbArticle): boolean {
   return article.status === 'published' && article.visibility === 'public'
 }

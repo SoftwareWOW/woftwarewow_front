@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { getDictionary } from '@/i18n/dictionary'
 import type { Locale } from '@/i18n/config'
 import { DivisionLandingImageProvider } from '@/lib/strapi/division-landing/DivisionLandingImageContext'
@@ -33,7 +35,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const dictionary = await getDictionary(locale as Locale)
   const { title, description } = dictionary.divisionLandings.marketing.metadata
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return divisionPageMetadata(locale, '/marketing', title, description)
 }
 
-export default async function WowMarketingPage({ params }: Props) {
+async function WowMarketingPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -92,3 +94,7 @@ export default async function WowMarketingPage({ params }: Props) {
     </DivisionLandingImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/marketing', pageMetadata)
+
+export default withPageSchema(WowMarketingPage, generateMetadata)

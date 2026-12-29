@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import {
   CONTENT,
   SALES_AUTOMATION_ENABLEMENT_PAGE_METADATA,
@@ -19,7 +21,7 @@ const NAV_PAGE_ID = 'accelerate.solutions.sales-automation-enablement' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: SALES_AUTOMATION_ENABLEMENT_PAGE_METADATA.title,
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props) {
+async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -69,3 +71,7 @@ export default async function Page({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/accelerate/solutions/sales-automation-enablement', pageMetadata)
+
+export default withPageSchema(Page, generateMetadata)

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import SocialGallery from '@/app/[locale]/for-you/social-and-community/_components/SocialGallery'
 
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
@@ -65,7 +67,7 @@ type Props = {
 
 
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
 
   const { locale } = await params
 
@@ -79,7 +81,7 @@ export async function generateMetadata({ params }: Props) {
 
 
 
-export default async function WowSocialPage({ params }: Props) {
+async function WowSocialPage({ params }: Props) {
 
   const { locale } = await params
 
@@ -176,3 +178,7 @@ export default async function WowSocialPage({ params }: Props) {
   )
 
 }
+
+export const generateMetadata = withPageSeo('/social', pageMetadata)
+
+export default withPageSchema(WowSocialPage, generateMetadata)

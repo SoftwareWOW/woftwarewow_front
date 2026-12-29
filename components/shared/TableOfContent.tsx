@@ -38,7 +38,7 @@ const TableOfContent = ({ tableOfContents, children }: TableOfContentProps) => {
 
   return (
     <div>
-      <h3 className="text-3xl md:text-4xl">Table of contents</h3>
+      <h3 aria-level={2} className="text-3xl md:text-4xl">Table of contents</h3>
       <ul className="mt-3.5 md:mt-5 lg:mt-10 [&>*:not(:last-child)]:mb-2 md:[&>*:not(:last-child)]:mb-5">
         {tableOfContents.map((content) => {
           const slug = slugify(content)

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
@@ -29,7 +31,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return buildFooterResourceMetadata(PAGE_KEY, locale as Locale, { title: 'Services' })
 }
@@ -57,4 +59,6 @@ const ServicesPage = async ({ params }: Props) => {
   )
 }
 
-export default ServicesPage
+export const generateMetadata = withPageSeo('/services', pageMetadata)
+
+export default withPageSchema(ServicesPage, generateMetadata)

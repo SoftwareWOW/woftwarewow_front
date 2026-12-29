@@ -9,7 +9,7 @@ import { useDivisionLandingImages } from '@/lib/strapi/division-landing/Division
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import { resolveLandingImage } from '@/lib/strapi/division-landing/resolve-landing-image'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { EVENTS_SERVICES } from './events-content'
 import type { LocalizedEventsContent } from './localize-events-content'
 

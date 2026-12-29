@@ -36,6 +36,7 @@ export default async function CaseStudyListPageContent({
         <Projects
           projects={projects.length ? projects : undefined}
           basePath={basePath}
+          locale={locale}
           allowStaticFallback={!divisionId}
         />
         <WowGrowthCta

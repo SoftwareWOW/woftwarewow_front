@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import SalesJourneyGap from '@/app/[locale]/accelerate/services/sales-process-optimization/_components/SalesJourneyGap'
 import MarketingUseCaseAdvantageSection from '@/app/[locale]/intelligence/use-cases/marketing/_components/MarketingUseCaseAdvantageSection'
 import LandingPagesAdvantageSection from '@/app/[locale]/websites/services/landing-pages/_components/LandingPagesAdvantageSection'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'events.solutions.networking-community' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: NETWORKING_COMMUNITY_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function NetworkingCommunityPage({ params }: Props) {
+async function NetworkingCommunityPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -93,3 +95,7 @@ export default async function NetworkingCommunityPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/events/solutions/networking-community', pageMetadata)
+
+export default withPageSchema(NetworkingCommunityPage, generateMetadata)

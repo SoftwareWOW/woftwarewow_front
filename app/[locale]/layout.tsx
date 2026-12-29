@@ -22,6 +22,16 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
+/** Ownership tags for Google Search Console and Bing. Not needed when the domain is verified by DNS. */
+function siteVerification(): Pick<Metadata, 'verification'> {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim()
+  const bing = process.env.BING_SITE_VERIFICATION?.trim()
+  if (!google && !bing) return {}
+  return {
+    verification: { ...(google ? { google } : {}), ...(bing ? { other: { 'msvalidate.01': bing } } : {}) },
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
 
@@ -32,22 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const messages = (await import(`@/messages/${locale}.json`)).default
   const siteUrl = getSiteUrl()
 
-  const languageAlternates = Object.fromEntries(
-    routing.locales.map((loc) => [loc, `${siteUrl}/${loc}`]),
-  )
-
+  // Page addresses (canonical, hreflang, og:url) are set per page by withPageSeo. Anything set here would be
+  // inherited by every page that forgets its own.
   return {
     metadataBase: new URL(siteUrl),
+    ...siteVerification(),
     title: messages.metadata.siteName,
-    description: messages.metadata.description,
-    alternates: {
-      canonical: `${siteUrl}/${locale}`,
-      languages: languageAlternates,
-    },
     openGraph: {
       type: 'website',
       locale,
-      url: `${siteUrl}/${locale}`,
       siteName: messages.metadata.siteName,
       title: messages.metadata.siteName,
       description: messages.metadata.description,

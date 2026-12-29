@@ -2,7 +2,7 @@ import footerData from '@/data/footer.json'
 import arrowIcon from '@/public/images/icons/arrow-Icon.svg'
 import logo from '@/public/images/logo.svg'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import FooterProvider from './FooterProvider'
 
 const Footer = () => {

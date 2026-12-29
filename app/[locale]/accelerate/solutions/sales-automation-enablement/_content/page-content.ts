@@ -77,7 +77,7 @@ export const CONTENT = {
     title: 'Everything you need to know',
     accentTitle: 'before you automate.',
     ctaLabel: 'View All FAQs',
-    ctaHref: '/rfq',
+    ctaHref: '/faq',
     items: [
       {
         question: 'What sales tasks can be automated?',

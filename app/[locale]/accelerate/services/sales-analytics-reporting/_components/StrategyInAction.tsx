@@ -1,5 +1,5 @@
 import getMarkDownData from '@/utils/GetMarkDownData'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import HeadingWithInstrument from '@/components/wow/shared/HeadingWithInstrument'

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import AuthorityFoundation from '@/app/[locale]/packages/brand-authority/_components/AuthorityFoundation'
 import AccelerateFlexibleStartSection from './_components/AccelerateFlexibleStartSection'
 import AccelerateFrameworkSection from './_components/AccelerateFrameworkSection'
@@ -28,7 +30,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
   const { locale } = await params
   const dictionary = await getDictionary(locale as Locale)
   const { title, description } = dictionary.divisionLandings.accelerate.metadata
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: Props) {
   return divisionPageMetadata(locale, '/accelerate', title, description)
 }
 
-export default async function WowAcceleratePage({ params }: Props) {
+async function WowAcceleratePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -88,3 +90,7 @@ export default async function WowAcceleratePage({ params }: Props) {
     </DivisionLandingImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/accelerate', pageMetadata)
+
+export default withPageSchema(WowAcceleratePage, generateMetadata)

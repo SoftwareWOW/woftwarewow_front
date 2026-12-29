@@ -4,14 +4,9 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import { mergeFeatureItems } from '@/lib/strapi/cms-section-props'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
-
-addCollection(logos)
-addCollection(simpleIcons)
 
 const DEFAULT_ITEMS = [
   { name: 'Salesforce', icon: 'logos:salesforce' },

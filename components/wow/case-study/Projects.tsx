@@ -1,5 +1,7 @@
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
+import type { Locale } from '@/i18n/config'
 import type { CaseStudyListItem } from '@/lib/strapi/mappers/case-study'
+import { cachedStrapiImage } from '@/lib/strapi/strapi-media'
 
 const DEFAULT_PROJECTS: CaseStudyListItem[] = [
   {
@@ -58,13 +60,15 @@ type ProjectsProps = {
   basePath?: string
   /** Superagency may fall back to local defaults; divisions stay empty until CMS has data. */
   allowStaticFallback?: boolean
+  locale: Locale
 }
 
 const Projects = ({
   projects,
   basePath = '/case-study',
   allowStaticFallback = true,
-}: ProjectsProps = {}) => {
+  locale,
+}: ProjectsProps) => {
   const displayProjects = projects?.length
     ? projects
     : allowStaticFallback
@@ -82,14 +86,14 @@ const Projects = ({
         {displayProjects.map((project) => (
           <RevealWrapperV2
             as="a"
-            href={`${detailBase}/${project.slug}`}
+            href={`/${locale}${project.href ?? `${detailBase}/${project.slug}`}`}
             key={project.slug}
             className="reveal-me project-item underline-hover-effect group col-span-full flex flex-col gap-x-10 gap-y-6 lg:items-center"
           >
             <figure className="overflow-hidden max-lg:w-full">
               {project.image ?
                 <img
-                  src={project.image}
+                  src={cachedStrapiImage(project.image)}
                   alt={project.alt}
                   className="h-full w-full object-cover transition-all duration-500 group-hover:rotate-3 group-hover:scale-125"
                 />
@@ -100,7 +104,7 @@ const Projects = ({
                 {project.category}
               </p>
               <div className="blog-title mb-2 mt-3 md:mt-4 lg:mb-4 lg:mt-5 xl:mt-7">
-                <h3 className="text-3xl sm:text-4xl md:text-[40px] lg:text-[56px] lg:leading-[1.2] lg:tracking-[-1.68px]">
+                <h3 aria-level={2} className="text-3xl sm:text-4xl md:text-[40px] lg:text-[56px] lg:leading-[1.2] lg:tracking-[-1.68px]">
                   {project.title}
                 </h3>
               </div>

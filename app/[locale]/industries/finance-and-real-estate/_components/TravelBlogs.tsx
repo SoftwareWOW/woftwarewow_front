@@ -2,7 +2,7 @@ import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import type { CmsPackageListSection } from '@/lib/strapi/mappers/page-sections'
 import { legacyNavCardSrc } from '@/components/wow/nav/landing-nav-images'
 import { CMS_IMAGE_SIZES, CmsResponsiveImage, mergePackageListItems, mergeSectionHeader } from '@/lib/strapi/cms-section-props'
@@ -63,7 +63,7 @@ const TravelBlogs = (cmsSection: TravelBlogsProps = {}) => {
             </TextAppearAnimation>
             <RevealWrapper className="reveal-me mt-5 justify-self-end max-md:w-full md:mt-10">
               <ButtonComponentList className="flex justify-end max-md:justify-center" itemClassName="block">
-                <ButtonComponent href="/packages" variant="white">
+                <ButtonComponent href="/services" variant="white">
                   Explore All
                 </ButtonComponent>
               </ButtonComponentList>

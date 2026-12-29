@@ -15,7 +15,7 @@ import {
 } from '@/lib/help-kb/search'
 import { helpLocaleHref, splitHelpLocale } from '@/lib/help-kb/locale'
 import { addressHelpKbQuery, resolveHelpKbQuery } from '@/lib/help-kb/query-address'
-import type { HelpKbArticle } from '@/lib/help-kb/types'
+import { type HelpKbArticle, isTestHelpArticle } from '@/lib/help-kb/types'
 import { helpKbArticleHref, helpKbCanonicalUrl, helpKbSearchHref } from '@/lib/help-kb/urls'
 import { supportPortalHref } from '@/lib/help-support-urls'
 import { loadHelpCenterDocument } from '@/lib/helpwell-content'
@@ -93,6 +93,13 @@ function articleAlternates(article: HelpKbArticle): Partial<Record<Locale, strin
   )
 }
 
+const HELP_OG_IMAGE = {
+  url: 'https://wow.onl/images/wow/og-default.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'WOW Superagency',
+}
+
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const [{ slug: path }, query] = await Promise.all([params, searchParams])
   const { locale, slug } = splitHelpLocale(path)
@@ -113,7 +120,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     return {
       title: `${article.seoTitle || article.title} · ${copy.metaSuffix}`,
       description: article.seoDescription || article.description || article.title,
-      ...(standsIn
+      ...(standsIn || isTestHelpArticle(article)
         ? { robots: { index: false, follow: true } }
         : {
             alternates: {
@@ -130,7 +137,10 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
         url,
         type: 'article',
         locale: article.contentLocale.replace('-', '_'),
+        siteName: copy.metaSuffix,
+        images: [HELP_OG_IMAGE],
       },
+      twitter: { card: 'summary_large_image', images: [HELP_OG_IMAGE.url] },
       keywords: [
         ...names(article.tags, tags),
         ...article.keywords,
@@ -151,6 +161,16 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
       languages:
         isHelpHome(slug) && !searching ? languageAlternates((item) => helpKbCanonicalUrl('', item)) : undefined,
     },
+    openGraph: {
+      title: copy.metaHomeTitle,
+      description: copy.metaDescription,
+      url: helpKbCanonicalUrl('', locale),
+      type: 'website',
+      locale: locale.replace('-', '_'),
+      siteName: copy.metaSuffix,
+      images: [HELP_OG_IMAGE],
+    },
+    twitter: { card: 'summary_large_image', images: [HELP_OG_IMAGE.url] },
     robots: searching ? { index: false, follow: true } : { index: true, follow: true },
   }
 }

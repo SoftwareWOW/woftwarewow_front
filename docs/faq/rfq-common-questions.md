@@ -1,4 +1,6 @@
 ---
+created: 2026-12-14
+updated: 2026-12-20
 title: RFQ common questions
 description: Short answers about quotations, timelines, and what happens after you request a quote.
 status: published

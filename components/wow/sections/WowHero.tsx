@@ -445,38 +445,20 @@ export default function WowHero({
             opacity: introOpacity,
           }}
         >
-          {serverHeadline ? (
-            <div
-              aria-hidden
-              className="
-                max-w-4xl
-                break-words
-                font-outfit
-                text-[clamp(1.85rem,8vw,4.5rem)]
-                font-light
-                leading-[1.05]
-                tracking-tight
-                text-white
-              "
-            >
-              {activeCopy.headline}
-            </div>
-          ) : (
-            <h1
-              className="
-                max-w-4xl
-                break-words
-                font-outfit
-                text-[clamp(1.85rem,8vw,4.5rem)]
-                font-light
-                leading-[1.05]
-                tracking-tight
-                text-white
-              "
-            >
-              {activeCopy.headline}
-            </h1>
-          )}
+          <h1
+            className="
+              max-w-4xl
+              break-words
+              font-outfit
+              text-[clamp(1.85rem,8vw,4.5rem)]
+              font-light
+              leading-[1.05]
+              tracking-tight
+              text-white
+            "
+          >
+            {activeCopy.headline}
+          </h1>
 
           <p
             className="

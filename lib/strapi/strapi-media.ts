@@ -2,6 +2,7 @@ import type { ImageLoader } from 'next/image';
 
 import {
   getStrapiMediaUrl,
+  isAllowedNextImageSrc,
   type StrapiMedia,
   type StrapiMediaFormatKey,
   type StrapiMediaFormatVariant,
@@ -101,7 +102,7 @@ export function createStrapiImageLoader(
     return ({ src }) => src;
   }
 
-  return ({ width }) => pickStrapiUrlForWidth(image, width);
+  return ({ width }) => cachedStrapiImage(pickStrapiUrlForWidth(image, width));
 }
 
 export function hasResponsiveStrapiFormats(
@@ -186,6 +187,15 @@ export function resolveStrapiMediaSrc(media?: StrapiMedia | null): string | unde
   return mapStrapiMediaToCmsImage(media)?.src ?? getStrapiMediaUrl(media ?? undefined);
 }
 
+/**
+ * Strapi needs seconds to answer, so pictures in plain `<img>` tags go through the site's own image cache as well.
+ * 3840 is only an upper limit (pictures are never enlarged): the size in pixels, and so the layout, stays the same.
+ */
+export function cachedStrapiImage(url: string): string {
+  if (!/^https:\/\/[^/]+\/uploads\/[^?#]+\.(jpe?g|png|webp)$/i.test(url) || !isAllowedNextImageSrc(url)) return url;
+  return `/_next/image?url=${encodeURIComponent(url)}&w=3840&q=90`;
+}
+
 /** Build a width-based `srcSet` from Strapi format variants. */
 export function buildStrapiSrcSet(
   image: Pick<CmsHeroImage, 'formats' | 'original' | 'src'>,
@@ -195,5 +205,5 @@ export function buildStrapiSrcSet(
   );
   if (variants.length < 2) return undefined;
 
-  return variants.map((variant) => `${variant.url} ${variant.width}w`).join(', ');
+  return variants.map((variant) => `${cachedStrapiImage(variant.url)} ${variant.width}w`).join(', ');
 }

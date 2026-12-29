@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import IntelligentAutomationHero from '@/app/[locale]/intelligence/services/intelligent-automation/_components/IntelligentAutomationHero'
 import MarketingUseCaseAdvantageSection from '@/app/[locale]/intelligence/use-cases/marketing/_components/MarketingUseCaseAdvantageSection'
 import MarketingUseCaseApproachSection from '@/app/[locale]/intelligence/use-cases/marketing/_components/MarketingUseCaseApproachSection'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'events.solutions.hybrid-virtual-events' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: HYBRID_VIRTUAL_EVENTS_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function HybridVirtualEventsPage({ params }: Props) {
+async function HybridVirtualEventsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -108,3 +110,7 @@ export default async function HybridVirtualEventsPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/events/solutions/hybrid-virtual-events', pageMetadata)
+
+export default withPageSchema(HybridVirtualEventsPage, generateMetadata)

@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/carousel'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useEffect, useMemo, useState } from 'react'
 import ButtonComponent from '../shared/ButtonComponent'
 import HeadingWithInstrument from '../shared/HeadingWithInstrument'

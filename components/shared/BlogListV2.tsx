@@ -1,6 +1,6 @@
 import { MarkdownData } from '@/interface'
 import getMarkDownData from '@/utils/GetMarkDownData'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import RevealWrapper from '../animation/RevealWrapper'
 import TextAppearAnimation from '../animation/TextAppearAnimation'
 import BlogList from './BlogList'

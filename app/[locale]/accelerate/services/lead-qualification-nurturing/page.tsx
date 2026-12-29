@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { CONTENT, LEAD_QUALIFICATION_NURTURING_PAGE_METADATA } from './_content/page-content'
 import MarketingGrowthHero from './_components/MarketingGrowthHero'
 import GrowthChallenges from './_components/GrowthChallenges'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'accelerate.services.lead-qualification-nurturing' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: LEAD_QUALIFICATION_NURTURING_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props) {
+async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -64,3 +66,7 @@ export default async function Page({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/accelerate/services/lead-qualification-nurturing', pageMetadata)
+
+export default withPageSchema(Page, generateMetadata)

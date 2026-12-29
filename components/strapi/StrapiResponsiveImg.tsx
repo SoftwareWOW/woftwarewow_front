@@ -3,7 +3,7 @@
 import { forwardRef } from 'react';
 
 import type { CmsHeroImage } from '@/lib/strapi/cms-image';
-import { buildStrapiSrcSet, pickStrapiUrlForWidth } from '@/lib/strapi/strapi-media';
+import { buildStrapiSrcSet, cachedStrapiImage, pickStrapiUrlForWidth } from '@/lib/strapi/strapi-media';
 
 export type StrapiResponsiveImgProps = {
   image?: CmsHeroImage | null;
@@ -46,7 +46,7 @@ const StrapiResponsiveImg = forwardRef<HTMLImageElement, StrapiResponsiveImgProp
     const resolved = resolveImage(image, fallbackSrc);
     if (!resolved?.src) return null;
 
-    const src = pickStrapiUrlForWidth(resolved, displayWidth);
+    const src = cachedStrapiImage(pickStrapiUrlForWidth(resolved, displayWidth));
     const srcSet = buildStrapiSrcSet(resolved);
 
     return (
@@ -74,7 +74,7 @@ export function applyStrapiResponsiveToImgElement(
   sizes: string,
   displayWidth = 640,
 ): void {
-  element.src = pickStrapiUrlForWidth(image, displayWidth);
+  element.src = cachedStrapiImage(pickStrapiUrlForWidth(image, displayWidth));
   const srcSet = buildStrapiSrcSet(image);
   if (srcSet) {
     element.srcset = srcSet;

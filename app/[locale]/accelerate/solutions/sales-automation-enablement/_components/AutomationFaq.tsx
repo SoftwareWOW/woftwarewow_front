@@ -63,7 +63,7 @@ const AutomationFaq = ({
   title = 'Everything you need to know',
   accentTitle = 'before you automate.',
   ctaLabel = 'View All FAQ',
-  ctaHref = '/rfq',
+  ctaHref = '/faq',
 }: Props = {}) => {
   const faqData =
     items?.length ?

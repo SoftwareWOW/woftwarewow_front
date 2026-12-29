@@ -1,4 +1,6 @@
 ---
+created: 2026-12-13
+updated: 2026-12-20
 title: Welcome to WOW Superagency
 description: What WOW Superagency does and how to get going.
 status: published

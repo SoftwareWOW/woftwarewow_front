@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import TeamDetailsBody from '@/components/shared/TeamDetailsBody'
 import staticTeamMembers from '@/data/teamMemberV2.json'
@@ -55,7 +57,7 @@ export async function generateStaticParams() {
   )
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params
   const cmsMember = await getSuperagencyTeamMemberByRef(id, locale as Locale)
   const staticMember = staticTeamMembers.find((item) => item.id === id)
@@ -95,4 +97,6 @@ const TeamDetailsPage = async ({ params }: Props) => {
   )
 }
 
-export default TeamDetailsPage
+export const generateMetadata = withPageSeo('/team/[id]', pageMetadata)
+
+export default withPageSchema(TeamDetailsPage, generateMetadata)

@@ -3,7 +3,7 @@ import { data } from '@/data/logo/logo'
 import useScrollingMarquee from '@/hooks/useScrollingMarquee'
 import gradientBg from '@/public/images/gradient-bg.png'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import React from 'react'
 import RevealWrapper from '../animation/RevealWrapper'
 
@@ -38,7 +38,7 @@ const Marquee: React.FC<WithBorderProps> = ({ withBorder }) => {
           onMouseLeave={handleMouseLeave}
           className="relative -z-0 overflow-hidden pb-14 pt-14 md:pb-16 md:pt-16 lg:pb-[88px] lg:pt-[88px] xl:pb-[100px] xl:pt-[100px]">
           <div className="absolute left-1/2 top-1/2 -z-30 -translate-x-1/2 -translate-y-1/2 scale-x-[2.5] scale-y-50 lg:scale-y-[0.3]">
-            <Image src={gradientBg} alt="gradient-bg" />
+            <Image src={gradientBg} alt="" />
           </div>
           <div className="relative overflow-hidden">
             <div ref={marqueeRef} className="z-50 flex w-fit flex-nowrap gap-2.5 whitespace-nowrap">

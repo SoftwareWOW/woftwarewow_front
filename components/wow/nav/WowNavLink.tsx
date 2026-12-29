@@ -1,6 +1,7 @@
 'use client'
 
-import { Link, usePathname } from '@/i18n/navigation'
+import Link from '@/components/shared/SiteLink'
+import { usePathname } from '@/i18n/navigation'
 import { resolveSoftwareWowPublicHref } from '@/data/softwareWowMegaNavRoutes'
 import { resolveWowMarketingPublicHref } from '@/data/wowMarketingMegaNavRoutes'
 import { normalizeAppHref } from '@/i18n/division-paths'

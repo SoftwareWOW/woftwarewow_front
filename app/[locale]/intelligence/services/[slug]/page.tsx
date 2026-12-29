@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import WowIntelligenceOfferingDetail from '@/components/wow/wowintelligence/WowIntelligenceOfferingDetail'
 import {
   WOW_INTELLIGENCE_NAV_SERVICE_SLUGS,
@@ -17,7 +19,7 @@ export function generateStaticParams() {
   return WOW_INTELLIGENCE_NAV_SERVICE_SLUGS.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
 
   if (!isWowIntelligenceServiceSegment(slug)) {
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function WowIntelligenceServicePage({ params }: Props) {
+async function WowIntelligenceServicePage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale as Locale)
 
@@ -52,3 +54,7 @@ export default async function WowIntelligenceServicePage({ params }: Props) {
 
   return <WowIntelligenceOfferingDetail offering={service} />
 }
+
+export const generateMetadata = withPageSeo('/intelligence/services/[slug]', pageMetadata)
+
+export default withPageSchema(WowIntelligenceServicePage, generateMetadata)

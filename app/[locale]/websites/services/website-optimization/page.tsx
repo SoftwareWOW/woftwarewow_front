@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BiPredictiveHero from '@/app/[locale]/intelligence/services/business-intelligence-predictive-insights/_components/BiPredictiveHero'
 import SalesUseCaseAdvantageSection from '@/app/[locale]/intelligence/use-cases/sales/_components/SalesUseCaseAdvantageSection'
 import BusinessWebsitesChallengeSection from '@/app/[locale]/websites/services/business-websites/_components/BusinessWebsitesChallengeSection'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'websites.services.website-optimization' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: WEBSITE_OPTIMIZATION_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function WebsiteOptimizationPage({ params }: Props) {
+async function WebsiteOptimizationPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -105,3 +107,7 @@ export default async function WebsiteOptimizationPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/websites/services/website-optimization', pageMetadata)
+
+export default withPageSchema(WebsiteOptimizationPage, generateMetadata)

@@ -1,7 +1,7 @@
 'use client'
 
 import { WowNavLink } from '@/components/wow/nav/WowNavLink'
-import { Link } from '@/i18n/navigation'
+import Link from '@/components/shared/SiteLink'
 import { ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import { MenuItemIcon } from './MenuItemIcon'

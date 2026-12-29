@@ -194,7 +194,8 @@ export function siteHomeUrl(): string {
   try {
     const url = new URL(raw.startsWith('http') ? raw : `https://${raw}`)
     if (preferProductionDefaults() && isLocalhostHost(url.hostname)) return 'https://wow.onl'
-    return url.origin
+    // www only redirects to the main address, so links skip that hop.
+    return url.hostname === 'www.wow.onl' ? 'https://wow.onl' : url.origin
   } catch {
     return preferProductionDefaults() ? 'https://wow.onl' : 'http://localhost:3000'
   }

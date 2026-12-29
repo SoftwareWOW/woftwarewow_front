@@ -2,7 +2,8 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 import bundleAnalyzer from '@next/bundle-analyzer'
 import { withHelpdesk } from 'better-helpdesk/next'
-import { getDivisionRedirects, getDivisionRewrites } from './i18n/division-redirects-config'
+import { getDivisionRedirects, getDivisionRewrites, getPageRedirects } from './i18n/division-redirects-config'
+import { getNoindexHeaders } from './lib/seo/page-policy'
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
@@ -84,6 +85,8 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: getStrapiImageRemotePatterns(),
+    // 75 is the default; 90 is for the Strapi pictures in plain <img> tags (cachedStrapiImage).
+    qualities: [75, 90],
   },
   async redirects() {
     return [
@@ -92,6 +95,7 @@ const nextConfig: NextConfig = {
         destination: '/images/wow/wowlogo.png',
         permanent: false,
       },
+      ...getPageRedirects(),
       ...getDivisionRedirects(),
     ]
   },
@@ -104,6 +108,7 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      ...getNoindexHeaders(),
     ]
   },
 }

@@ -1,6 +1,6 @@
 import ContactForm from '@/components/shared/ContactForm'
 import { cn } from '@/utils/cn'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { FC, ReactNode } from 'react'
 import RevealWrapper from '../animation/RevealWrapper'
 

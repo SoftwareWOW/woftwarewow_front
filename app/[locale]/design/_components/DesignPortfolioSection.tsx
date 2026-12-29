@@ -5,7 +5,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { DESIGN_PORTFOLIO } from './design-content'
 import type { LocalizedDesignContent } from './localize-design-content'
 

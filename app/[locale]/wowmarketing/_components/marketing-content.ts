@@ -55,7 +55,7 @@ export const MARKETING_PORTFOLIO = {
       category: 'BUSINESS & PROFESSIONAL SERVICES',
       year: '2025',
       title: 'Sonic Group Inc.',
-      href: '/case-study/sonic-group-inc',
+      href: '/case-study',
       image: '/images/wow/Hero/project/case-study/smartek.png',
     },
   ],

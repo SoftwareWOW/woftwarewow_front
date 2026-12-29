@@ -3,10 +3,7 @@
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import { Icon, addCollection } from '@iconify/react'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
-
-addCollection(simpleIcons)
+import { Icon } from '@/components/shared/brand-icon'
 
 type Tool = {
   name: string

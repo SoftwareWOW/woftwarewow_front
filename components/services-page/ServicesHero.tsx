@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import HeroGradientAnimation from '../shared/HeroGradientAnimation'
 
 interface PropsType {

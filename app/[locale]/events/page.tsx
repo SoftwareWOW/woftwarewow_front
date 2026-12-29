@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import TestimonialV2 from '@/components/shared/TestimonialV2'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import WowEcosystem from '@/components/wow/WowEcosystem'
@@ -27,7 +29,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
   const { locale } = await params
   const dictionary = await getDictionary(locale as Locale)
   const { title, description } = dictionary.divisionLandings.events.metadata
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props) {
   return divisionPageMetadata(locale, '/events', title, description)
 }
 
-export default async function WowEventsPage({ params }: Props) {
+async function WowEventsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -75,3 +77,7 @@ export default async function WowEventsPage({ params }: Props) {
     </DivisionLandingImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/events', pageMetadata)
+
+export default withPageSchema(WowEventsPage, generateMetadata)

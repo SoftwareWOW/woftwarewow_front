@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import SharedHostingIncludedSection from '@/app/[locale]/host/services/shared-web-hosting/_components/SharedHostingIncludedSection'
 import VpsHostingChallengeSection from '@/app/[locale]/host/services/vps-hosting/_components/VpsHostingChallengeSection'
 import VpsHostingTechnologySection from '@/app/[locale]/host/services/vps-hosting/_components/VpsHostingTechnologySection'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'host.services.cloud-hosting' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: CLOUD_HOSTING_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function CloudHostingPage({ params }: Props) {
+async function CloudHostingPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -106,3 +108,7 @@ export default async function CloudHostingPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/host/services/cloud-hosting', pageMetadata)
+
+export default withPageSchema(CloudHostingPage, generateMetadata)

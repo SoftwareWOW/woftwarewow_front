@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { FC } from 'react'
 import RevealWrapper from '../animation/RevealWrapper'
 

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import CreativeProcessSection from '@/app/[locale]/design/services/brand-identity-strategy/_components/CreativeProcessSection'
 import BiPredictiveChallengeSection from '@/app/[locale]/intelligence/services/business-intelligence-predictive-insights/_components/BiPredictiveChallengeSection'
 import BiPredictiveDecisionsSection from '@/app/[locale]/intelligence/services/business-intelligence-predictive-insights/_components/BiPredictiveDecisionsSection'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'events.solutions.corporate-experiences' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: CORPORATE_EXPERIENCES_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function CorporateExperiencesPage({ params }: Props) {
+async function CorporateExperiencesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -97,3 +99,7 @@ export default async function CorporateExperiencesPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/events/solutions/corporate-experiences', pageMetadata)
+
+export default withPageSchema(CorporateExperiencesPage, generateMetadata)

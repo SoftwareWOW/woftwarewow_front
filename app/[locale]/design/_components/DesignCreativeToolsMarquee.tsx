@@ -1,13 +1,8 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import { DESIGN_CREATIVE_TOOL_ICONS } from './design-content'
-
-addCollection(logos)
-addCollection(simpleIcons)
 
 function CreativeToolLogo({ icon, name }: { icon: string; name: string }) {
   return (

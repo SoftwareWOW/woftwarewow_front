@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LegalPageLayout from '@/components/shared/LegalPageLayout'
 import PageHero from '@/components/shared/PageHero'
 import PrivacyPolicyBody from '@/components/shared/PrivacyPolicyBody'
@@ -23,7 +25,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return buildLegalPageMetadata('privacy', locale as Locale, {
     title: 'Privacy Policy | WOW Superagency',
@@ -64,4 +66,6 @@ const PolicyPage = async ({ params }: Props) => {
   )
 }
 
-export default PolicyPage
+export const generateMetadata = withPageSeo('/policy', pageMetadata)
+
+export default withPageSchema(PolicyPage, generateMetadata)

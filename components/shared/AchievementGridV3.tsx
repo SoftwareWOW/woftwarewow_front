@@ -1,5 +1,5 @@
 import CounterAnimation from '@/utils/CounterAnimation'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 const stats = [
   { id: 1, label: 'Startups accelerated', value: 81 },

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { CONTENT, LOCAL_SEO_PAGE_METADATA } from './_content/page-content'
 import ProfessionalServicesHero from './_components/ProfessionalServicesHero'
 import WhatMattersMost from './_components/WhatMattersMost'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'marketing.services.local-seo' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: LOCAL_SEO_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props) {
+async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -59,3 +61,7 @@ export default async function Page({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/marketing/services/local-seo', pageMetadata)
+
+export default withPageSchema(Page, generateMetadata)

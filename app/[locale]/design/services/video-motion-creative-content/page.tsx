@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import WhatWeCreateSection from './_components/WhatWeCreateSection'
 import PowerOfMotionSection from './_components/PowerOfMotionSection'
 import CreativeToolkit from './_components/CreativeToolkit'
@@ -19,7 +21,7 @@ const NAV_PAGE_ID = 'design.services.video-motion-creative-content' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: VIDEO_MOTION_CREATIVE_CONTENT_PAGE_METADATA.title,
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function VideoMotionCreativeContentPage({ params }: Props) {
+async function VideoMotionCreativeContentPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -92,3 +94,7 @@ export default async function VideoMotionCreativeContentPage({ params }: Props) 
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/design/services/video-motion-creative-content', pageMetadata)
+
+export default withPageSchema(VideoMotionCreativeContentPage, generateMetadata)

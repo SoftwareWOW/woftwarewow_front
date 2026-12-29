@@ -29,7 +29,7 @@ const Jobs = ({ jobs, sectionHeader = false }: JobsProps) => {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute left-1/2 top-1/2 -z-30 -translate-x-1/2 -translate-y-1/2 scale-x-[2.7] scale-y-[6] sm:scale-y-[4] md:scale-y-[3.4] lg:scale-y-[2.8] xl:scale-y-[2.3] 2xl:scale-y-[1.5]">
-        <Image src={gradientBg} alt="gradient-bg" />
+        <Image src={gradientBg} alt="" />
       </div>
 
       {sectionHeader ? (

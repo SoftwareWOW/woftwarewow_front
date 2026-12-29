@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BlogHero, { type BlogHeroPost } from '@/app/[locale]/blog/_components/BlogHero'
 
 import type { Locale } from '@/i18n/config'
@@ -77,7 +79,7 @@ function buildHeroPost(
   }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const { cms } = await loadBlogPageData(locale as Locale)
   return buildBlogPageMetadata(cms, DEFAULT_METADATA)
@@ -107,4 +109,6 @@ const BlogPage = async ({ params }: Props) => {
   )
 }
 
-export default BlogPage
+export const generateMetadata = withPageSeo('/blog', pageMetadata)
+
+export default withPageSchema(BlogPage, generateMetadata)

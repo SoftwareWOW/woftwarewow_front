@@ -1,5 +1,6 @@
 import { defaultLocale, locales, type Locale } from '@/i18n/config'
 import { loadPublicHelpArticles } from '@/lib/help-kb/articles'
+import { isTestHelpArticle } from '@/lib/help-kb/types'
 import { helpKbCanonicalUrl } from '@/lib/help-kb/urls'
 
 export const dynamic = 'force-dynamic'
@@ -26,18 +27,23 @@ function alternateLinks(paths: Partial<Record<Locale, string>>): string {
 }
 
 export async function GET() {
-  const now = new Date().toISOString()
   const home = Object.fromEntries(locales.map((locale) => [locale, '']))
-  const urls: Array<{ loc: string; lastmod: string; paths: Partial<Record<Locale, string>> }> = locales.map(
-    (locale) => ({ loc: helpKbCanonicalUrl('', locale), lastmod: now, paths: home }),
-  )
+  const urls: Array<{ loc: string; lastmod: string | null; paths: Partial<Record<Locale, string>> }> = []
   for (const locale of locales) {
-    for (const article of await loadPublicHelpArticles(locale)) {
+    const articles = (await loadPublicHelpArticles(locale)).filter((article) => !isTestHelpArticle(article))
+    // The home page lists the articles, so it changes when the newest of them does.
+    const dates = articles.flatMap((article) => (article.updatedAt ? [new Date(article.updatedAt).getTime()] : []))
+    urls.push({
+      loc: helpKbCanonicalUrl('', locale),
+      lastmod: dates.length ? new Date(Math.max(...dates)).toISOString() : null,
+      paths: home,
+    })
+    for (const article of articles) {
       // English standing in for a missing translation has no address of its own to index.
       if (article.contentLocale !== locale) continue
       urls.push({
         loc: helpKbCanonicalUrl(`/${article.urlSlug}`, locale),
-        lastmod: article.updatedAt ?? now,
+        lastmod: article.updatedAt,
         paths: Object.fromEntries(
           Object.entries(article.publishedSlugs).map(([item, slug]) => [item, `/${slug}`]),
         ),
@@ -51,7 +57,7 @@ ${urls
   .map(
     (entry) => `  <url>
     <loc>${xmlEscape(entry.loc)}</loc>
-    <lastmod>${xmlEscape(entry.lastmod)}</lastmod>${alternateLinks(entry.paths)}
+${entry.lastmod ? `    <lastmod>${xmlEscape(entry.lastmod)}</lastmod>` : ''}${alternateLinks(entry.paths)}
   </url>`,
   )
   .join('\n')}

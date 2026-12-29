@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -21,7 +23,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
 
   return {
@@ -48,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ProductDesignPrototypingServicePage({ params }: Props) {
+async function ProductDesignPrototypingServicePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -93,3 +95,7 @@ export default async function ProductDesignPrototypingServicePage({ params }: Pr
     </DivisionNavImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/software/services/product-design-prototyping', pageMetadata)
+
+export default withPageSchema(ProductDesignPrototypingServicePage, generateMetadata)

@@ -1,11 +1,8 @@
 'use client'
 
-import { Icon, addCollection } from '@iconify/react'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
-import Link from 'next/link'
+import { Icon } from '@/components/shared/brand-icon'
+import Link from '@/components/shared/SiteLink'
 import type { CmsSocialLink } from '@/lib/strapi/social-icons'
-
-addCollection(simpleIcons)
 
 type TeamSocialLinksProps = {
   links: CmsSocialLink[]

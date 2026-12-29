@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BusinessProblems from '@/components/wow/wowintelligence/BusinessProblems'
 import IntelligenceClients from '@/components/wow/wowintelligence/IntelligenceClients'
 import IntelligenceRfq from '@/components/wow/wowintelligence/IntelligenceRfq'
@@ -26,7 +28,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props) {
+async function pageMetadata({ params }: Props) {
   const { locale } = await params
   const dictionary = await getDictionary(locale as Locale)
   const { title, description } = dictionary.divisionLandings.intelligence.metadata
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: Props) {
   return divisionPageMetadata(locale, '/intelligence', title, description)
 }
 
-export default async function WowIntelligencePage({ params }: Props) {
+async function WowIntelligencePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -73,3 +75,7 @@ export default async function WowIntelligencePage({ params }: Props) {
     </DivisionLandingImageProvider>
   )
 }
+
+export const generateMetadata = withPageSeo('/intelligence', pageMetadata)
+
+export default withPageSchema(WowIntelligencePage, generateMetadata)

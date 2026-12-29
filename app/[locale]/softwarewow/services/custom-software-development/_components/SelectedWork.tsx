@@ -10,7 +10,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useState } from 'react'
 
 const INITIAL_VISIBLE_COUNT = 2

@@ -5,7 +5,7 @@ import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import { INTELLIGENCE_SERVICES } from '@/data/intelligenceServices'
 import useScrollingSoftwareServices from '@/hooks/useScrollingSoftwareServices'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import ButtonComponent, { ButtonComponentList } from '../shared/ButtonComponent'
 
 const IntelligenceServices = () => {

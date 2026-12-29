@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import CreativeProcessSection from '@/app/[locale]/design/services/brand-identity-strategy/_components/CreativeProcessSection'
 import DesignHero from '@/app/[locale]/design/_components/DesignHero'
 import MarketingUseCaseAdvantageSection from '@/app/[locale]/intelligence/use-cases/marketing/_components/MarketingUseCaseAdvantageSection'
@@ -15,7 +17,7 @@ const NAV_PAGE_ID = 'hub.services.design-creativity' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: DESIGN_CREATIVITY_PAGE_METADATA.title,
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function HubDesignCreativityPage({ params }: Props) {
+async function HubDesignCreativityPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -86,3 +88,7 @@ export default async function HubDesignCreativityPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/hub/services/design-creativity', pageMetadata)
+
+export default withPageSchema(HubDesignCreativityPage, generateMetadata)

@@ -1,11 +1,8 @@
 'use client'
 
-import { Icon, addCollection } from '@iconify/react'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import { HOST_TOOLS } from './host-content'
 import type { LocalizedHostContent } from './localize-host-content'
-
-addCollection(simpleIcons)
 
 type HostToolsIconsProps = {
   icons?: LocalizedHostContent['tools']['icons']

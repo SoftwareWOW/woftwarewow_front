@@ -95,7 +95,7 @@ const Faq = ({
   titleBefore,
   titleAccent,
   description = DEFAULT_DESCRIPTION,
-  viewAllHref = '/rfq',
+  viewAllHref = '/faq',
   initialActiveId = null,
   sectionClassName = 'relative overflow-x-clip px-3 md:px-4',
   innerClassName = 'relative z-10',

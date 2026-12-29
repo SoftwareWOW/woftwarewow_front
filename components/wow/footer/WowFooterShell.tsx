@@ -18,7 +18,7 @@ import { staticFooterClass, stickyFooterClass } from '@/components/wow/footer-la
 import { useFooterScrollChain } from '@/components/wow/footer/useFooterScrollChain'
 import { useStickyFooterHeight } from '@/components/wow/useStickyFooterHeight'
 import { useMeetDialogOptional } from '@/components/wow/shared/MeetDialogProvider'
-import { Link } from '@/i18n/navigation'
+import Link from '@/components/shared/SiteLink'
 import { cn } from '@/utils/cn'
 import { useFooterPanelMinHeight } from '@/components/wow/footer/useFooterPanelMinHeight'
 import { FooterAskWowTabIcon } from '@/components/wow/footer/FooterAskWowTabIcon'

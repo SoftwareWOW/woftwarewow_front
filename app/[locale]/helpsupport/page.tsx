@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import type { Locale } from '@/i18n/config'
 import type { Metadata } from 'next'
@@ -27,13 +29,13 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const cms = await loadSuperagencyPage(PAGE_SLUG, locale as Locale)
   return buildSuperagencyPageMetadata(cms, { title: 'Help & Support' })
 }
 
-export default async function HelpSupportPage({ params }: Props) {
+async function HelpSupportPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
   const cms = await loadSuperagencyPage(PAGE_SLUG, locale as Locale)
@@ -50,3 +52,7 @@ export default async function HelpSupportPage({ params }: Props) {
     </LayoutOne>
   )
 }
+
+export const generateMetadata = withPageSeo('/helpsupport', pageMetadata)
+
+export default withPageSchema(HelpSupportPage, generateMetadata)

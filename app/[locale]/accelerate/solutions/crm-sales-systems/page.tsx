@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { CONTENT, CRM_SALES_SYSTEMS_PAGE_METADATA } from './_content/page-content'
 import SoftwareTechHero from './_components/SoftwareTechHero'
 import WhatWeBuild from './_components/WhatWeBuild'
@@ -15,7 +17,7 @@ const NAV_PAGE_ID = 'accelerate.solutions.crm-sales-systems' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: CRM_SALES_SYSTEMS_PAGE_METADATA.title,
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props) {
+async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -55,3 +57,7 @@ export default async function Page({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/accelerate/solutions/crm-sales-systems', pageMetadata)
+
+export default withPageSchema(Page, generateMetadata)

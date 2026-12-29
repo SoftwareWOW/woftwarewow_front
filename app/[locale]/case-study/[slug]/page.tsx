@@ -1,3 +1,6 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { caseStudyNodes, caseStudySeo } from '@/lib/seo/cms-seo'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import CaseStudyDetailsPageContent from '@/components/wow/case-study/CaseStudyDetailsPageContent'
 import {
   buildCaseStudyDetailsMetadata,
@@ -18,7 +21,7 @@ export async function generateStaticParams() {
   return generateCaseStudyStaticParams()
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function pageMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, locale } = await params
   return buildCaseStudyDetailsMetadata(slug, locale as Locale)
 }
@@ -36,4 +39,6 @@ const CaseStudyDetailsPage = async ({ params }: PageProps) => {
   )
 }
 
-export default CaseStudyDetailsPage
+export const generateMetadata = withPageSeo('/case-study/[slug]', pageMetadata, caseStudySeo())
+
+export default withPageSchema(CaseStudyDetailsPage, generateMetadata, caseStudyNodes())

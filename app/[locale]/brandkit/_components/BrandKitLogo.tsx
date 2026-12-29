@@ -4,7 +4,7 @@ import SectionLabel from '@/components/wow/shared/SectionLabel'
 import type { CmsBrandKitLogosSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeSectionHeader } from '@/lib/strapi/cms-section-props'
 import { divisionBrandLogos, type DivisionId } from '@/components/wow/nav/nav-brand-assets'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import type { ReactNode } from 'react'
 
 const navBase = '/images/wow/nav'

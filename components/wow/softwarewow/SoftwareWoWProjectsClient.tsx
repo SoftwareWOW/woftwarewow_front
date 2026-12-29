@@ -2,7 +2,7 @@
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useState } from 'react'
 import ButtonComponent, { ButtonComponentList } from '../shared/ButtonComponent'
 

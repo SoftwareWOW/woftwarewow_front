@@ -11,7 +11,7 @@ import {
   publishedPortfolioProjects,
   type PortfolioProject,
 } from '@/app/[locale]/portfolio/_data/projects'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useState } from 'react'
 
 const INITIAL_VISIBLE_COUNT = 2

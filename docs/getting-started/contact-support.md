@@ -1,4 +1,6 @@
 ---
+created: 2026-12-13
+updated: 2026-12-20
 title: Contact support
 description: How to reach WOW Superagency support when the help articles are not enough.
 status: published

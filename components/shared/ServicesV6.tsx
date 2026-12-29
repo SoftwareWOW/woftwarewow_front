@@ -1,7 +1,7 @@
 'use client'
 import gradientBg from '@/public/images/services-gradient-bg-2.png'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useState } from 'react'
 import RevealWrapper from '../animation/RevealWrapper'
 import TextAppearAnimation from '../animation/TextAppearAnimation'

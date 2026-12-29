@@ -11,7 +11,7 @@ import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 const FEATURED_SLUGS = ['inity-inc', 'smartek', 'ccg-breakthrough'] as const
 

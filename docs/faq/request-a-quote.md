@@ -1,4 +1,6 @@
 ---
+created: 2026-12-14
+updated: 2026-12-20
 title: Request a quote (RFQ)
 description: How to request a quote from WOW Superagency for a project or ongoing work.
 status: published

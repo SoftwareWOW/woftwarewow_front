@@ -12,6 +12,7 @@ import type { Metadata } from 'next';
 export type LoadedCaseStudy = {
   study: CaseStudyData;
   seo: Pick<Metadata, 'title' | 'description'> | null;
+  updatedAt?: string | null;
 };
 
 export async function loadCaseStudyBySlug(
@@ -37,5 +38,6 @@ export async function loadCaseStudyBySlug(
   return {
     study: mapStrapiCaseStudy(project, resolvedSlug),
     seo: mapStrapiCaseStudySeo(project),
+    updatedAt: project.updatedAt,
   };
 }

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { WowMarketingSolutionRoute } from '@/app/[locale]/marketing/_lib/wowMarketingOfferingRoute'
 import {
   WOW_MARKETING_NAV_SOLUTION_SLUGS,
@@ -16,7 +18,7 @@ export function generateStaticParams() {
   return WOW_MARKETING_NAV_SOLUTION_SLUGS.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const solution = getWowMarketingNavSolution(slug)
 
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function MarketingSolutionPage({ params }: Props) {
+async function MarketingSolutionPage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale as Locale)
 
@@ -41,3 +43,7 @@ export default async function MarketingSolutionPage({ params }: Props) {
 
   return WowMarketingSolutionRoute({ params })
 }
+
+export const generateMetadata = withPageSeo('/marketing/solutions/[slug]', pageMetadata)
+
+export default withPageSchema(MarketingSolutionPage, generateMetadata)

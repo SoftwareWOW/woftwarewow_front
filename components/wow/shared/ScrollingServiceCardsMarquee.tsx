@@ -4,7 +4,7 @@ import useScrollingSoftwareServices, {
   SCROLLING_SERVICE_CARDS_OPTIONS,
 } from '@/hooks/useScrollingSoftwareServices'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 export type ScrollingServiceCardItem = {
   slug: string

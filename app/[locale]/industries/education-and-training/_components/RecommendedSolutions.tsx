@@ -4,7 +4,7 @@ import TextAppearAnimation02 from '@/components/animation/TextAppearAnimation02'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems, mergeSectionHeader } from '@/lib/strapi/cms-section-props'
 

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import CompanyGallery from '@/components/careerpage/CompanyGallery'
 import LayoutOne from '@/components/shared/LayoutOne'
 import type { Metadata } from 'next'
@@ -41,7 +43,7 @@ function mapRfqGroupsToFaqItems(section?: CmsRfqAccordionSection | null): CmsFaq
   }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const cms = await loadSuperagencyPage(PAGE_SLUG, locale as Locale)
   return buildSuperagencyPageMetadata(cms, { title: 'Career' })
@@ -80,4 +82,6 @@ const CareerPage = async ({ params }: Props) => {
   )
 }
 
-export default CareerPage
+export const generateMetadata = withPageSeo('/career', pageMetadata)
+
+export default withPageSchema(CareerPage, generateMetadata)

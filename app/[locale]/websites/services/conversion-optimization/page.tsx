@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BusinessWebsitesChallengeSection from '@/app/[locale]/websites/services/business-websites/_components/BusinessWebsitesChallengeSection'
 import EcommerceWebsitesTechnologiesSection from '@/app/[locale]/websites/services/ecommerce-websites/_components/EcommerceWebsitesTechnologiesSection'
 import EcommerceWebsitesGrowthPiecesSection from '@/app/[locale]/websites/services/ecommerce-websites/_components/EcommerceWebsitesGrowthPiecesSection'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'websites.services.conversion-optimization' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: CONVERSION_OPTIMIZATION_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ConversionOptimizationPage({ params }: Props) {
+async function ConversionOptimizationPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -103,3 +105,7 @@ export default async function ConversionOptimizationPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/websites/services/conversion-optimization', pageMetadata)
+
+export default withPageSchema(ConversionOptimizationPage, generateMetadata)

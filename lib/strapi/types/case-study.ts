@@ -61,6 +61,7 @@ export type StrapiCaseStudyProject = {
   testimonial?: StrapiCaseStudyTestimonial | null;
   successMetrics?: StrapiCaseStudySuccessMetric[] | null;
   seo?: StrapiCaseStudySeo | null;
+  updatedAt?: string | null;
   clientImage?: StrapiImageWithAlt | null;
   challengeBeforeImage?: StrapiImageWithAlt | null;
   challengeAfterImage?: StrapiImageWithAlt | null;

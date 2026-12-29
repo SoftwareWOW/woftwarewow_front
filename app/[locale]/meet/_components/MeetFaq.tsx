@@ -134,7 +134,7 @@ const MeetFaq = ({ items }: MeetFaqProps = {}) => {
             </TextAppearAnimation>
                   <RevealWrapper className="mt-6 flex justify-end md:mt-8">
                           <ButtonComponentList>
-                            <ButtonComponent href="/rfq"   variant="white">
+                            <ButtonComponent href="/faq" variant="white">
                         View All FAQ
                             </ButtonComponent>
                           </ButtonComponentList>

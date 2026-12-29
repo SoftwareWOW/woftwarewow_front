@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { ReactNode } from 'react'
 import { useContactDialogOptional } from './ContactDialogProvider'
 import { useMeetDialogOptional } from './MeetDialogProvider'

@@ -38,6 +38,7 @@ export type StrapiBlogPost = {
   category?: StrapiBlogCategory | null;
   author?: StrapiBlogAuthor | null;
   seo?: StrapiPageSeo | null;
+  updatedAt?: string | null;
   order?: number | null;
 };
 

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { CONTENT, CRM_SETUP_OPTIMIZATION_PAGE_METADATA } from './_content/page-content'
 import DigitalTransformationHero from './_components/DigitalTransformationHero'
 import TheGap from './_components/TheGap'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'accelerate.services.crm-setup-optimization' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: CRM_SETUP_OPTIMIZATION_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props) {
+async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -58,3 +60,7 @@ export default async function Page({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/accelerate/services/crm-setup-optimization', pageMetadata)
+
+export default withPageSchema(Page, generateMetadata)

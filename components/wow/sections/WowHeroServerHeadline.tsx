@@ -8,7 +8,10 @@ type WowHeroServerHeadlineProps = {
   lead?: string | null
 }
 
-/** Server-rendered hero copy for faster LCP; removed after client hero mounts. */
+/**
+ * Server-rendered hero copy for faster LCP; removed after client hero mounts.
+ * Hidden from assistive technology: the page's one real H1 is in WowHero and stays there.
+ */
 export default function WowHeroServerHeadline({
   headline,
   lead,
@@ -19,6 +22,7 @@ export default function WowHeroServerHeadline({
   return (
     <div
       id="wow-hero-ssr-headline"
+      aria-hidden
       className="
         pointer-events-none
         fixed
@@ -34,7 +38,7 @@ export default function WowHeroServerHeadline({
         dark:bg-[#0D0D0D]
       "
     >
-      <h1
+      <div
         className="
           max-w-4xl
           break-words
@@ -48,7 +52,7 @@ export default function WowHeroServerHeadline({
         "
       >
         {title}
-      </h1>
+      </div>
       <p
         className="
           mt-8

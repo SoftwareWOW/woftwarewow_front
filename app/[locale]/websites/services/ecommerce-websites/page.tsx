@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import OperationsUseCasePoweredSection from '@/app/[locale]/intelligence/use-cases/operations/_components/OperationsUseCasePoweredSection'
 import ModernizationPath from '@/app/[locale]/packages/digital-transformation/_components/ModernizationPath'
 import PaidSocialHero from '@/app/[locale]/social/services/paid-social-advertising-community-management/_components/PaidSocialHero'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'websites.services.ecommerce-websites' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: ECOMMERCE_WEBSITES_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function EcommerceWebsitesPage({ params }: Props) {
+async function EcommerceWebsitesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -98,3 +100,7 @@ export default async function EcommerceWebsitesPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/websites/services/ecommerce-websites', pageMetadata)
+
+export default withPageSchema(EcommerceWebsitesPage, generateMetadata)

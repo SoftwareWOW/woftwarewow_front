@@ -158,6 +158,8 @@ function helpResponse(
   return remember(respond({ request: { headers } }))
 }
 
+const ROOT_FILES = new Set(['/robots.txt', '/sitemap.xml', '/llms.txt'])
+
 export default function proxy(request: NextRequest) {
   const host = hostname(request)
   const { pathname } = request.nextUrl
@@ -216,7 +218,7 @@ export default function proxy(request: NextRequest) {
     }
 
     const url = request.nextUrl.clone()
-    if (pathname === '/sitemap.xml' || pathname === '/robots.txt' || pathname === '/llms.txt') {
+    if (ROOT_FILES.has(pathname)) {
       url.pathname = `/help${pathname}`
       return NextResponse.rewrite(url)
     }
@@ -254,6 +256,9 @@ export default function proxy(request: NextRequest) {
     url.pathname = pathname === '/' ? '/support' : `/support${pathname}`
     return NextResponse.rewrite(url)
   }
+
+  // These live at the site root. The language middleware would send them to /en-US/… , which does not exist.
+  if (ROOT_FILES.has(pathname)) return NextResponse.next()
 
   return intlMiddleware(request)
 }

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 
 const CARD_WIDTH_PX = 370
 const IMAGE_HEIGHT_PX = 399

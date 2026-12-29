@@ -1,14 +1,11 @@
 'use client'
 
-import { Icon, addCollection } from '@iconify/react'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import {
   InstagramIcon,
   LinkedInIcon,
   YouTubeIcon,
 } from '@/components/wow/wowsocial/social-icons'
-
-addCollection(simpleIcons)
 
 const iconClass = 'size-8 sm:size-9'
 

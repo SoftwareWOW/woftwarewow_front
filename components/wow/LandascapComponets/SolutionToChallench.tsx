@@ -168,7 +168,7 @@ const SolutionToChallenges = ({
       />
 
       <div className="absolute left-1/2 top-[47%] -z-40 -translate-x-1/2 -translate-y-[45%] scale-x-[2.7] scale-y-[3.8] opacity-60 dark:opacity-40 sm:scale-y-[3.3] md:scale-y-[3.2] lg:scale-y-[2.4] xl:scale-x-[2.4] xl:scale-y-[1.2]">
-        <Image src={gradientBg} alt="gradient-bg" />
+        <Image src={gradientBg} alt="" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1320px]">

@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import { CONTENT, CONTENT_MARKETING_PAGE_METADATA } from './_content/page-content'
 import BrandAuthorityHero from './_components/BrandAuthorityHero'
 import AuthorityFoundation from './_components/AuthorityFoundation'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'marketing.services.content-marketing' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: CONTENT_MARKETING_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props) {
+async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -67,3 +69,7 @@ export default async function Page({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/marketing/services/content-marketing', pageMetadata)
+
+export default withPageSchema(Page, generateMetadata)

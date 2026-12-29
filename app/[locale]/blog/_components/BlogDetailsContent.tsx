@@ -65,7 +65,7 @@ const BlogDetailsContent = ({ post, restBlogPosts }: BlogDetailsContentProps) =>
             <div className="sticky top-24 max-md:mb-10">
               <TableOfContent tableOfContents={tableOfContents}>
                 <div className="mb-7 mt-10 lg:mt-16 xl:mt-20">
-                  <h6>Share This Post</h6>
+                  <h6 aria-level={2}>Share This Post</h6>
                 </div>
                 <BlogShareButtons
                   title={post.title || 'Blog post'}

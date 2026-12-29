@@ -1,14 +1,9 @@
 'use client'
 
 import RevealWrapper from '@/components/animation/RevealWrapper'
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import Marquee from 'react-fast-marquee'
 import { ACCELERATE_SALES_TOOLS } from './accelerate-content'
-
-addCollection(logos)
-addCollection(simpleIcons)
 
 /** Pipedrive wordmark from logos:pipedrive renders as a near-solid black block with brightness filters. */
 const PipedriveMark = ({ className }: { className?: string }) => (

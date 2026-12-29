@@ -3,7 +3,7 @@ import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/Bu
 import InstrumentText from '@/components/wow/shared/InstrumentText'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { MARKETING_PORTFOLIO } from './marketing-content'
 import type { LocalizedMarketingContent } from './localize-marketing-content'
 

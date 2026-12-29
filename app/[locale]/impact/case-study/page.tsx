@@ -1,3 +1,6 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { caseStudyListSeo } from '@/lib/seo/cms-seo'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import {
   createDivisionCaseStudyListMetadata,
   createDivisionCaseStudyListPage,
@@ -5,5 +8,6 @@ import {
 
 export const revalidate = 60
 
-export const generateMetadata = createDivisionCaseStudyListMetadata()
-export default createDivisionCaseStudyListPage('wowImpact')
+export const generateMetadata = withPageSeo('/impact/case-study', createDivisionCaseStudyListMetadata('wowImpact'), caseStudyListSeo('wowImpact'))
+
+export default withPageSchema(createDivisionCaseStudyListPage('wowImpact'), generateMetadata)

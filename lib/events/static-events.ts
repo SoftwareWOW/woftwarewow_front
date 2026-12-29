@@ -78,11 +78,7 @@ export const STATIC_EVENT_DETAILS: Record<string, EventDetail> = {
 }
 
 export function getStaticEventBySlug(slug: string): EventDetail | null {
-  return (
-    STATIC_EVENT_DETAILS[slug] ??
-    STATIC_EVENT_DETAILS[DEFAULT_STATIC_EVENT_SLUG] ??
-    null
-  )
+  return STATIC_EVENT_DETAILS[slug] ?? null
 }
 
 export function getStaticEventSlugs(): string[] {

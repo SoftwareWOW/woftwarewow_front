@@ -1,3 +1,6 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { eventNodes, eventSeo } from '@/lib/seo/cms-seo'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
 import type { Locale } from '@/i18n/config'
@@ -29,7 +32,7 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function pageMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, locale } = await params
   const event = await loadLearningEventBySlug(slug, locale as Locale)
   if (!event) return { title: 'Event' }
@@ -40,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-export default async function EventDetailsPage({ params }: PageProps) {
+async function EventDetailsPage({ params }: PageProps) {
   const { slug, locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -71,3 +74,7 @@ export default async function EventDetailsPage({ params }: PageProps) {
     </LayoutOne>
   )
 }
+
+export const generateMetadata = withPageSeo('/event/[slug]', pageMetadata, eventSeo)
+
+export default withPageSchema(EventDetailsPage, generateMetadata, eventNodes)

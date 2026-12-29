@@ -37,10 +37,10 @@ export function createDivisionCaseStudyListPage(divisionId: DivisionId) {
   }
 }
 
-export function createDivisionCaseStudyListMetadata() {
+export function createDivisionCaseStudyListMetadata(divisionId: DivisionId) {
   return async function generateMetadata({ params }: ListParams): Promise<Metadata> {
     const { locale } = await params
-    return buildCaseStudyListMetadata(locale as Locale)
+    return buildCaseStudyListMetadata(locale as Locale, divisionId)
   }
 }
 

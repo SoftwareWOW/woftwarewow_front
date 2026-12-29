@@ -3,7 +3,7 @@
 import ButtonComponent from '@/components/wow/shared/ButtonComponent'
 import RevealWrapperV2 from '@/components/animation/RevealWrapperV2'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import { useMemo, useState } from 'react'
 import { PORTFOLIO_FILTERS, portfolioProjects } from '../_data/projects'

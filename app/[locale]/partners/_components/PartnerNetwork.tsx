@@ -1,8 +1,6 @@
 'use client'
 
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import RevealWrapper from '@/components/animation/RevealWrapper'
 import TextAppearAnimation from '@/components/animation/TextAppearAnimation'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
@@ -11,9 +9,6 @@ import useScrollingMarquee from '@/hooks/useScrollingMarquee'
 import { partnerCategories as DEFAULT_PARTNERCATEGORIES } from '../_data/partners'
 import type { CmsTechnologiesSection } from '@/lib/strapi/mappers/page-sections'
 import { mergeFeatureItems, mergeSectionHeader } from '@/lib/strapi/cms-section-props'
-
-addCollection(logos)
-addCollection(simpleIcons)
 
 /** Layout: wow/shared/Marquee — one scrolling row per partner category. */
 function PartnerMarqueeTile({ partner }: { partner: Tech }) {

@@ -1,3 +1,6 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { caseStudyNodes, caseStudySeo } from '@/lib/seo/cms-seo'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import {
   createDivisionCaseStudyDetailsMetadata,
   createDivisionCaseStudyDetailsPage,
@@ -8,5 +11,7 @@ export const revalidate = 60
 export const dynamicParams = true
 
 export const generateStaticParams = createDivisionCaseStudyStaticParams('wowHub')
-export const generateMetadata = createDivisionCaseStudyDetailsMetadata('wowHub')
-export default createDivisionCaseStudyDetailsPage('wowHub')
+
+export const generateMetadata = withPageSeo('/hub/case-study/[slug]', createDivisionCaseStudyDetailsMetadata('wowHub'), caseStudySeo('wowHub'))
+
+export default withPageSchema(createDivisionCaseStudyDetailsPage('wowHub'), generateMetadata, caseStudyNodes('wowHub'))

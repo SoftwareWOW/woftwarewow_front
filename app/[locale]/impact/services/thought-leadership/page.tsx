@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BrandIdentityWorkSection from '@/app/[locale]/design/services/brand-identity-strategy/_components/BrandIdentityWorkSection'
 import SalesJourneyGap from '@/app/[locale]/accelerate/services/sales-process-optimization/_components/SalesJourneyGap'
 import CustomerServiceUseCaseExperienceSection from '@/app/[locale]/intelligence/use-cases/customer-service/_components/CustomerServiceUseCaseExperienceSection'
@@ -16,7 +18,7 @@ const NAV_PAGE_ID = 'impact.services.thought-leadership' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: THOUGHT_LEADERSHIP_PAGE_METADATA.title,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ThoughtLeadershipPage({ params }: Props) {
+async function ThoughtLeadershipPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -81,3 +83,7 @@ export default async function ThoughtLeadershipPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/impact/services/thought-leadership', pageMetadata)
+
+export default withPageSchema(ThoughtLeadershipPage, generateMetadata)

@@ -1,3 +1,6 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { linkGrowthArticles, loadHomeBlogCards } from '@/lib/blog/home-articles'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import LandingScrollResizeGuard from '@/components/wow/sections/LandingScrollResizeGuard'
 import WowHero from '@/components/wow/sections/WowHero'
 import WowHeroServerHeadline from '@/components/wow/sections/WowHeroServerHeadline'
@@ -9,7 +12,6 @@ import { hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
-import { getSiteUrl } from '@/lib/seo/site-url'
 import { getSuperagencyHomepage } from '@/lib/strapi/fetchers/superagency'
 import {
   mapStrapiDivisions,
@@ -64,7 +66,7 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
 
   if (!hasLocale(routing.locales, locale)) {
@@ -72,20 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const dictionary = await getDictionary(locale)
-  const siteUrl = getSiteUrl()
-
-  return {
-    title: dictionary.metadata.title,
-    description: dictionary.metadata.description,
-    alternates: {
-      canonical: `${siteUrl}/${locale}`,
-    },
-    openGraph: {
-      title: dictionary.metadata.title,
-      description: dictionary.metadata.description,
-      url: `${siteUrl}/${locale}`,
-    },
-  }
+  return { title: dictionary.metadata.title, description: dictionary.metadata.description }
 }
 
 const Home = async ({ params }: Props) => {
@@ -99,7 +88,7 @@ const Home = async ({ params }: Props) => {
 
   const typedLocale = locale as Locale
   const dictionary = await getDictionary(locale)
-  const cms = await getSuperagencyHomepage(typedLocale)
+  const [cms, blogCards] = await Promise.all([getSuperagencyHomepage(typedLocale), loadHomeBlogCards(typedLocale)])
 
   const heroCopy = mapStrapiHeroCopy(cms.hero)
   const ecosystem = mapStrapiEcosystem(cms.ecosystem, dictionary.ecosystem)
@@ -111,7 +100,7 @@ const Home = async ({ params }: Props) => {
   const solutionCategories = mapStrapiSolutionCategories(cms.solutionCategories)
   const faqs = mapStrapiFaqs(cms.faqs)
   const projects = mapStrapiProjects(cms.projects)
-  const growthArticles = mapStrapiGrowthArticles(cms.growthArticles)
+  const growthArticles = linkGrowthArticles(mapStrapiGrowthArticles(cms.growthArticles), blogCards)
   const partnerLogos = mapStrapiPartnerLogos(cms.partnerLogos)
   const humanTouch = mapStrapiHumanTouch(cms.humanTouch)
   const growthCta = mapStrapiGrowthCta(cms.growthCta)
@@ -179,4 +168,6 @@ const Home = async ({ params }: Props) => {
   )
 }
 
-export default Home
+export const generateMetadata = withPageSeo('/', pageMetadata)
+
+export default withPageSchema(Home, generateMetadata)

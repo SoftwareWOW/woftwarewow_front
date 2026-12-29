@@ -15,7 +15,7 @@ import { useDivisionLandingImages } from '@/lib/strapi/division-landing/Division
 import { LANDING_SECTION_KEYS } from '@/lib/strapi/division-landing/division-landing-image-manifest'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import { useEffect, useState } from 'react'
 import { SOFTWAREWOW_INDUSTRIES, SOFTWAREWOW_SECTION_SHELL } from './softwarewow-content'
 import type { LocalizedSoftwareWowContent } from './localize-softwarewow-content'

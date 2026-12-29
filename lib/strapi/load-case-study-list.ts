@@ -8,6 +8,13 @@ import {
   type CaseStudyListItem,
 } from '@/lib/strapi/mappers/case-study'
 import type { StrapiCaseStudyProject } from '@/lib/strapi/types/case-study'
+import getMarkDownData from '@/utils/GetMarkDownData'
+
+/** Projects that are not in Strapi have no page under a division: only a few exist as files on the main list. */
+function hrefWithoutCms(slug: string): string {
+  const hasFile = getMarkDownData('data/case-study').some((study) => study.slug === slug)
+  return hasFile ? `/case-study/${slug}` : '/case-study'
+}
 
 function mergeDivisionSeedsWithCms(
   seeds: readonly CaseStudyListItem[],
@@ -19,10 +26,10 @@ function mergeDivisionSeedsWithCms(
     const cmsIndex = cmsProjects.findIndex((project) =>
       matchesCaseStudySlug(project, seed.slug),
     )
-    if (cmsIndex < 0) return { ...seed }
+    if (cmsIndex < 0) return { ...seed, href: hrefWithoutCms(seed.slug) }
 
     const mapped = mappedCms[cmsIndex]
-    if (!mapped) return { ...seed }
+    if (!mapped) return { ...seed, href: hrefWithoutCms(seed.slug) }
 
     return {
       ...seed,

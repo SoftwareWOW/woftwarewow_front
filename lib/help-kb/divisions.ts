@@ -80,11 +80,12 @@ const DIVISION_BY_SLUG = new Map(HELP_DIVISIONS.map((division) => [division.slug
 /** Names and logos are the same in every language; only the links follow the language. */
 export function listHelpDivisions(locale: Locale = defaultLocale): HelpKbBrand[] {
   const home = siteHomeUrl()
+  // Always with the language, otherwise every link would go through a redirect.
   return HELP_DIVISIONS.map((division) => ({
     id: division.id,
     name: division.name,
     slug: division.slug,
-    href: locale === defaultLocale ? division.href : division.href.replace(home, `${home}/${locale}`),
+    href: division.href.replace(home, `${home}/${locale}`),
     logoLight: division.logoLight,
     logoDark: division.logoDark,
     order: division.order,

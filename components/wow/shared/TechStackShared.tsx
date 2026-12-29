@@ -1,8 +1,6 @@
 'use client'
 
-import { Icon, addCollection } from '@iconify/react'
-import logos from '@iconify-json/logos/icons.json'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import { Icon } from '@/components/shared/brand-icon'
 import {
   Code2,
   Server,
@@ -17,9 +15,6 @@ import {
   MessagesSquare,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-
-addCollection(logos)
-addCollection(simpleIcons)
 
 export type Tech = {
   name: string

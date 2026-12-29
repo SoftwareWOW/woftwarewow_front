@@ -7,6 +7,7 @@ import {
   resolveCategoryLabel,
 } from '@/lib/help-kb/catalog'
 import { nativeLanguageName, translationLocales } from '@/lib/help-kb/locale'
+import { isTestHelpArticle } from '@/lib/help-kb/types'
 import { helpKbCanonicalUrl, helpKbSupportHref } from '@/lib/help-kb/urls'
 
 export const dynamic = 'force-dynamic'
@@ -14,7 +15,7 @@ export const runtime = 'nodejs'
 
 export async function GET() {
   const [articles, { brands, categories, types }] = await Promise.all([
-    loadPublicHelpArticles(defaultLocale),
+    loadPublicHelpArticles(defaultLocale).then((items) => items.filter((article) => !isTestHelpArticle(article))),
     loadHelpKbCatalog(defaultLocale),
   ])
   const otherLanguages = await Promise.all(

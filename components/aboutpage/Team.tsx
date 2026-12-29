@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import teamMembers from '@/data/teamMemberData.json'
-import Link from 'next/link'
+import Link from '@/components/shared/SiteLink'
 import ButtonComponent, { ButtonComponentList } from '@/components/wow/shared/ButtonComponent'
 import SectionLabel from '@/components/wow/shared/SectionLabel'
 import TeamSocialLinks from '@/components/shared/TeamSocialLinks'

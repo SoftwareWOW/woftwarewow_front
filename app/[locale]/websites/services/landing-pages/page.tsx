@@ -1,3 +1,5 @@
+import { withPageSchema } from '@/components/seo/withPageSchema'
+import { withPageSeo } from '@/lib/seo/page-seo'
 import BiPredictiveHero from '@/app/[locale]/intelligence/services/business-intelligence-predictive-insights/_components/BiPredictiveHero'
 import LandingPagesProcessSection from './_components/LandingPagesProcessSection'
 import LandingPagesWhatWeBuildSection from './_components/LandingPagesWhatWeBuildSection'
@@ -17,7 +19,7 @@ const NAV_PAGE_ID = 'websites.services.landing-pages' as const
 
 type Props = { params: Promise<{ locale: string }> }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function pageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   return {
     title: LANDING_PAGES_PAGE_METADATA.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function LandingPagesPage({ params }: Props) {
+async function LandingPagesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
 
@@ -101,3 +103,7 @@ export default async function LandingPagesPage({ params }: Props) {
     </div>
   )
 }
+
+export const generateMetadata = withPageSeo('/websites/services/landing-pages', pageMetadata)
+
+export default withPageSchema(LandingPagesPage, generateMetadata)
