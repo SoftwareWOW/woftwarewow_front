@@ -12,6 +12,7 @@ import {
   upsertHelpKbTag,
 } from '@/lib/help-kb/store'
 import { syncHelpArticleFrontmatter } from '@/lib/help-kb/sync-frontmatter'
+import { withHelpIndexNow } from '@/lib/indexnow/help-center'
 import type { HelpKbArticleMeta, HelpKbArticleType, HelpKbCategory, HelpKbTag } from '@/lib/help-kb/types'
 
 const DELETE_ITEM_KINDS = {
@@ -35,7 +36,7 @@ export async function GET(request: Request) {
   return Response.json({ categories, tags, articleTypes })
 }
 
-export async function POST(request: Request) {
+export const POST = withHelpIndexNow(async function saveHelpCenter(request: Request) {
   if (!isHelpKbAdmin(request)) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
   }
@@ -82,4 +83,4 @@ export async function POST(request: Request) {
       { status: 400 },
     )
   }
-}
+})

@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/config';
+import { strapiCacheTag } from '@/lib/strapi/cache-tag';
 import { getStrapiLocaleChain, type StrapiLocale } from '@/lib/strapi/locale';
 
 const DEFAULT_STRAPI_URL = 'https://wow.softwarewow.xyz';
@@ -277,7 +278,7 @@ async function strapiFetchAttemptWithBase<T>(
     headers,
     ...(process.env.NODE_ENV === 'development'
       ? { cache: 'no-store' as const }
-      : { next: { revalidate: revalidateSeconds } }),
+      : { next: { revalidate: revalidateSeconds, tags: [strapiCacheTag(path)] } }),
   });
 
   const rawBody = await response.text();

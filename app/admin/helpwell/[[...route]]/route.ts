@@ -1,6 +1,7 @@
 import { withArticleLanguages } from '@/lib/help-kb/editor-languages'
 import { handleHelpwellDashboardImageUpload } from '@/lib/help-kb/handle-upload'
 import { dashboard } from '@/lib/helpwell'
+import { withHelpIndexNow } from '@/lib/indexnow/help-center'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -19,4 +20,4 @@ async function handle(request: Request) {
 }
 
 export const GET = handle
-export const POST = handle
+export const POST = withHelpIndexNow(handle)

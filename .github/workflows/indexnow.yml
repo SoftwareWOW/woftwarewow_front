@@ -1,0 +1,23 @@
+# Tells search engines which pages changed, after Vercel reports a finished production deployment.
+# Needs the repository secret INDEXNOW_WEBHOOK_SECRET (the same value as in Vercel). It cannot affect the deployment.
+name: IndexNow
+on: deployment_status
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+jobs:
+  changed-pages:
+    if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The new version needs a moment before wow.onl shows it everywhere.
+      - run: sleep 60
+      - run: node scripts/indexnow-deploy.mjs
+        env:
+          INDEXNOW_WEBHOOK_SECRET: ${{ secrets.INDEXNOW_WEBHOOK_SECRET }}
