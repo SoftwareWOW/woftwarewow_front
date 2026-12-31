@@ -44,6 +44,16 @@ export function organizationNode(): SchemaNode {
     name: 'WOW Superagency',
     url: site,
     logo: { '@type': 'ImageObject', url: `${site}/images/wow/wowlogo.png`, width: 289, height: 35 },
+    image: { '@type': 'ImageObject', url: `${site}/images/wow/og-default.jpg`, width: 1200, height: 630 },
+    // As published in the footer, on /locations and in the legal pages. The same in every language: it is one company.
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '90 Burnhamthorpe Rd W, Suite 1400',
+      addressLocality: 'Mississauga',
+      addressRegion: 'ON',
+      postalCode: 'L5B 3C3',
+      addressCountry: 'CA',
+    },
     telephone: PHONE,
     contactPoint: {
       '@type': 'ContactPoint',
