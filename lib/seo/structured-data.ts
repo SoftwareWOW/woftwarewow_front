@@ -79,6 +79,9 @@ function divisionBrand(slug: DivisionSiteSlug): SchemaNode {
   }
 }
 
+/** Pages about the company itself: these name all divisions as its brands. */
+const COMPANY_PATHS = ['/', '/about']
+
 /** Page title without the brand suffix: "Careers | WOW Superagency" → "Careers". */
 function shortName(title: string): string {
   return title.split(/\s+\|\s+/)[0]?.trim() || title
@@ -139,8 +142,13 @@ export function buildPageGraph(seo: PageSeo, extra: SchemaNode[] = []): SchemaNo
   const trail = breadcrumbs(seo)
   const service = serviceNode(seo)
   const about = service ?? extra[0]
+  const isCompany = COMPANY_PATHS.includes(seo.path)
+  const brands = (isCompany ? (Object.keys(DIVISION_NAMES) as DivisionSiteSlug[]) : slug ? [slug] : []).map(divisionBrand)
   const nodes: Array<SchemaNode | null> = [
-    organizationNode(),
+    {
+      ...organizationNode(),
+      ...(brands.length ? { brand: brands.map((brand) => ({ '@id': brand['@id'] })) } : {}),
+    },
     {
       '@type': 'WebSite',
       '@id': websiteId(),
@@ -159,11 +167,12 @@ export function buildPageGraph(seo: PageSeo, extra: SchemaNode[] = []): SchemaNo
       isPartOf: { '@id': websiteId() },
       ...(seo.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: seo.image } } : {}),
       ...(trail ? { breadcrumb: { '@id': trail['@id'] } } : {}),
-      ...(seo.path === '/' || seo.path === '/about' ? { about: { '@id': organizationId() } } : {}),
+      // /locations shows the address and phone number that the organisation node holds.
+      ...(isCompany || seo.path === '/locations' ? { about: { '@id': organizationId() } } : {}),
       ...(about?.['@id'] ? { mainEntity: { '@id': about['@id'] } } : {}),
     },
     trail,
-    slug ? divisionBrand(slug) : null,
+    ...brands,
     service,
     ...extra,
   ]
@@ -204,7 +213,7 @@ export function articleNode(
     '@id': `${seo.url}#article`,
     headline: input.headline,
     description: seo.description || undefined,
-    image: input.image || seo.image || undefined,
+    image: input.image ? new URL(input.image, getSiteUrl()).href : seo.image || undefined,
     datePublished: input.published || undefined,
     dateModified: input.modified || input.published || undefined,
     author: input.author ? { '@type': 'Person', name: input.author } : { '@id': organizationId() },

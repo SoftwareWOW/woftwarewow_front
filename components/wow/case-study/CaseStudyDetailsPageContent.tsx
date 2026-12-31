@@ -12,14 +12,13 @@ import WowSuperAgencyClient from '@/components/wow/sections/WowSuperAgencyClient
 import type { Locale } from '@/i18n/config'
 import type { DivisionId } from '@/i18n/division-paths'
 import { getDictionary } from '@/i18n/dictionary'
-import { normalizeCaseStudyData } from '@/lib/case-study/normalizeCaseStudyData'
+import { loadMarkdownCaseStudy } from '@/lib/case-study/load-markdown-case-study'
 import { getSuperagencyHomepage } from '@/lib/strapi/fetchers/superagency'
 import { loadCaseStudyBySlug } from '@/lib/strapi/load-case-study'
 import {
   mapStrapiTestimonialExtras,
   mapStrapiTestimonials,
 } from '@/lib/strapi/mappers/superagency'
-import getMarkDownContent from '@/utils/GetMarkDownContent'
 import { notFound } from 'next/navigation'
 
 type CaseStudyDetailsPageContentProps = {
@@ -28,15 +27,6 @@ type CaseStudyDetailsPageContentProps = {
   ctaAriaLabel?: string
   /** When set, only load a project that belongs to this division. */
   divisionId?: DivisionId
-}
-
-function loadMarkdownCaseStudy(slug: string) {
-  try {
-    const studyFile = getMarkDownContent('data/case-study/', slug)
-    return normalizeCaseStudyData(studyFile.data as Record<string, unknown>, slug)
-  } catch {
-    return null
-  }
 }
 
 export default async function CaseStudyDetailsPageContent({

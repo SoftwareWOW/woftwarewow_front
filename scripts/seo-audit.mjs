@@ -129,6 +129,9 @@ function checkJsonLd(url, page) {
   const missing = [...refs].filter((id) => !ids.has(id))
   if (missing.length) error('json-ld', `${url} refers to undefined ${missing.join(', ')}`)
   for (const type of ['Organization', 'WebSite']) if (!types.has(type)) error('json-ld', `${url} has no ${type}`)
+  if (/\/(en-US|fr-CA)(\/about)?$/.test(url) && ids.size < 13) error('json-ld', `${url} does not name all 11 divisions`)
+  if (types.has('Event')) error('json-ld', `${url} has Event data: check its date and address against the page first (lib/seo/cms-seo.ts)`)
+  if (/\/case-study\/[^/]+$/.test(url) && !types.has('Article')) error('json-ld', `${url} has no Article`)
   if (!/\/(en-US|fr-CA)$/.test(url) && !types.has('BreadcrumbList')) error('json-ld', `${url} has no BreadcrumbList`)
   return types
 }
@@ -282,6 +285,7 @@ async function auditLeftOut(pages, listed) {
     } else if (canonical !== url && pages.has(canonical)) {
       const share = Math.round(englishShare(page, pages.get(canonical)) * 100)
       if (share < 90) error('wrongly left out', `${url} points to ${canonical} but only ${share}% of the text is the same`)
+      else if (page.jsonLd.join() !== pages.get(canonical).jsonLd.join()) error('json-ld', `${url} describes ${canonical} differently than that page does`)
       else warn('left out: untranslated', `${url}: ${share}% of the text is the same as in English`)
     } else error('wrongly left out', `${url} is indexable but not in the sitemap`)
   })

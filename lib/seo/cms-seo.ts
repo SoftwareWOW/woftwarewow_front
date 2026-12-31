@@ -1,9 +1,10 @@
 import { defaultLocale, type Locale, locales } from '@/i18n/config'
 import { type DivisionId, divisionSlugById } from '@/i18n/division-paths'
+import { loadMarkdownCaseStudy } from '@/lib/case-study/load-markdown-case-study'
 import { loadLearningEventBySlug } from '@/lib/events/load-event-detail'
 import { getStaticEventBySlug } from '@/lib/events/static-events'
 import type { PageParams, PageProps, PageSeo } from '@/lib/seo/page-seo'
-import { articleNode, organizationId, type SchemaNode } from '@/lib/seo/structured-data'
+import { articleNode, type SchemaNode } from '@/lib/seo/structured-data'
 import { isSameText } from '@/lib/seo/translation-status'
 import { loadBlogPostBySlug } from '@/lib/strapi/load-blog-post'
 import { loadCareerPostBySlug } from '@/lib/strapi/load-career-post'
@@ -117,36 +118,22 @@ export function caseStudyNodes(divisionId?: DivisionId) {
   return async ({ params }: PageProps<SlugParams>, seo: PageSeo): Promise<SchemaNode[]> => {
     const { slug, locale } = await params
     const loaded = await loadCaseStudyBySlug(slug, locale as Locale, divisionId)
-    if (!loaded) return []
+    // The page falls back to the same file, and only on the main list.
+    const study = loaded?.study ?? (divisionId ? null : loadMarkdownCaseStudy(slug))
+    if (!study) return []
     return [
       articleNode(seo, {
         type: 'Article',
-        headline: loaded.study.title,
-        image: loaded.study.image,
-        modified: isoDate(loaded.updatedAt),
+        headline: study.title,
+        image: study.image,
+        modified: isoDate(loaded?.updatedAt),
       }),
     ]
   }
 }
 
-/** Only for events entered in Strapi with a real start time. The built-in sample event is never described as an event. */
-export async function eventNodes({ params }: PageProps<SlugParams>, seo: PageSeo): Promise<SchemaNode[]> {
-  const { slug, locale } = await params
-  if (getStaticEventBySlug(slug)) return []
-  const event = await loadLearningEventBySlug(slug, locale as Locale)
-  if (!event?.startsAt || !event.location) return []
-  const online = /online|en ligne|virtual|virtuel/i.test(event.location)
-  return [
-    {
-      '@type': 'Event',
-      '@id': `${seo.url}#event`,
-      name: event.title,
-      description: event.description,
-      startDate: event.startsAt,
-      eventAttendanceMode: `https://schema.org/${online ? 'OnlineEventAttendanceMode' : 'OfflineEventAttendanceMode'}`,
-      location: online ? { '@type': 'VirtualLocation', url: seo.url } : { '@type': 'Place', name: event.location },
-      organizer: { '@id': organizationId() },
-      url: seo.url,
-    },
-  ]
-}
+/*
+ * Events have no Event data on purpose. The start time in Strapi (startsAt) does not match the date the page shows,
+ * one event has no real address, and Google does not accept online-only events. Add it again only for a future event
+ * with a street address and matching dates.
+ */

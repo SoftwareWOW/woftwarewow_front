@@ -1,5 +1,5 @@
 import { withPageSchema } from '@/components/seo/withPageSchema'
-import { eventNodes, eventSeo } from '@/lib/seo/cms-seo'
+import { eventSeo } from '@/lib/seo/cms-seo'
 import { withPageSeo } from '@/lib/seo/page-seo'
 import LayoutOne from '@/components/shared/LayoutOne'
 import WowGrowthCta from '@/components/wow/LandascapComponets/WowGrowthCta'
@@ -77,4 +77,4 @@ async function EventDetailsPage({ params }: PageProps) {
 
 export const generateMetadata = withPageSeo('/event/[slug]', pageMetadata, eventSeo)
 
-export default withPageSchema(EventDetailsPage, generateMetadata, eventNodes)
+export default withPageSchema(EventDetailsPage, generateMetadata)

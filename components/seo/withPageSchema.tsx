@@ -19,8 +19,15 @@ async function PageSchema<P extends PageParams>({
   extra?: ExtraNodes<P>
 }) {
   const [params, metadata] = await Promise.all([props.params, generateMetadata(props)])
-  const seo = readPageSeo(metadata, params)
-  const nodes = buildPageGraph(seo, extra ? await extra(props, seo) : [])
+  let seo = readPageSeo(metadata, params)
+  let source = props
+  // An untranslated page names the English one as its original, so it must describe it with exactly the same data.
+  if (seo.locale !== params.locale) {
+    const original = { ...params, locale: seo.locale }
+    source = { ...props, params: Promise.resolve(original) }
+    seo = readPageSeo(await generateMetadata(source), original)
+  }
+  const nodes = buildPageGraph(seo, extra ? await extra(source, seo) : [])
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(nodes) }} />
 }
 
